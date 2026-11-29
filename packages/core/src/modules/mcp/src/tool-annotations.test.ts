@@ -91,9 +91,8 @@ describe('tool annotations', () => {
   }
 
   it('has no entry without a registered tool', async () => {
-    const registered = new Set(
-      (await listTools(CONTEXTS.root)).map((tool) => tool.name)
-    );
+    const lists = await Promise.all(Object.values(CONTEXTS).map(listTools));
+    const registered = new Set(lists.flat().map((tool) => tool.name));
     const orphans = Object.keys(TOOL_ANNOTATIONS).filter(
       (name) => !registered.has(name)
     );
@@ -114,5 +113,30 @@ describe('tool annotations', () => {
     expect(dashboardToolNames(CONTEXTS.user)).toEqual(
       dashboardToolNames(CONTEXTS.root)
     );
+    const userNotReadOnly = (await listTools(CONTEXTS.user))
+      .filter((tool) => tool.annotations?.readOnlyHint === false)
+      .map((tool) => tool.name);
+    expect(userNotReadOnly.sort()).toEqual(
+      [...writeTools, 'create_project'].sort()
+    );
+  });
+
+  it('registers create_project for users only, the setup reads everywhere', async () => {
+    for (const [label, context] of Object.entries(CONTEXTS)) {
+      const names = new Set(
+        (await listTools(context)).map((tool) => tool.name)
+      );
+      expect({
+        label,
+        createProject: names.has('create_project'),
+        snippet: names.has('get_install_snippet'),
+        checkEvents: names.has('check_events'),
+      }).toEqual({
+        label,
+        createProject: label === 'user',
+        snippet: true,
+        checkEvents: true,
+      });
+    }
   });
 });

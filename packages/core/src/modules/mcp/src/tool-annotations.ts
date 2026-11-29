@@ -52,6 +52,8 @@ export const TOOL_ANNOTATIONS: Record<string, ToolAnnotation> = {
   gsc_get_query_opportunities: read('Search Console query opportunities'),
   gsc_get_query_details: read('Search Console query details'),
   gsc_get_cannibalization: read('Search Console keyword cannibalization'),
+  get_install_snippet: read('Get install snippet'),
+  check_events: read('Check incoming events'),
 
   // Creating is an additive update, so it is not destructive per the spec.
   create_dashboard: {
@@ -105,5 +107,12 @@ export const TOOL_ANNOTATIONS: Record<string, ToolAnnotation> = {
     readOnlyHint: false,
     destructiveHint: true,
     idempotentHint: true,
+  },
+  // Users only, and not behind the read-only guard: it checks admin itself.
+  create_project: {
+    title: 'Create project',
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
   },
 };

@@ -1,0 +1,542 @@
+// Privytics: onboarding from an assistant. Create a project, install the SDK,
+// see the first events. Billing is untouched: projects are created through
+// `createOnboardingProject`, which applies the free-plan rules.
+
+import { randomUUID } from 'node:crypto';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { FREE_TIER_EVENTS_LIMIT } from '@openpanel/payments/prices';
+import { stripTrailingSlash } from '@openpanel/shared';
+import {
+  getInstallSnippets,
+  type InstallSnippet,
+  type SnippetFramework,
+  usesClientSecret,
+} from '@openpanel/shared/install-snippets';
+import { z } from 'zod';
+import { defineRedisScript } from '../../../../buffers/redis-script';
+import type { CoreConfig } from '../../../../config';
+import { TRPCForbiddenError } from '../../../../rpc/errors';
+import type { ServiceDeps } from '../../../../services';
+import { formatClickhouseDate } from '../../../../shared/ch-dates';
+import { queryEventsCore } from '../../../event/event.service';
+import {
+  isFreeTierBlocked,
+  isIngestionWoundDown,
+} from '../../../ingest/ingest.service';
+import { createOnboardingProject } from '../../../onboarding/onboarding.service';
+import { getProjectActivationStatus } from '../../../project/project.service';
+import type { McpAuthContext } from '../auth';
+import { dashboardBaseUrl } from './dashboard-links';
+import {
+  type McpToolDeps,
+  projectIdSchema,
+  resolveProjectId,
+  table,
+  withErrorHandling,
+} from './shared';
+
+const SITE_URL = 'https://privytics.com';
+const DEFAULT_API_URL = 'https://api.privytics.com';
+/** A self-hosted API_URL with a path is not known here; never our cloud's. */
+const UNKNOWN_API_URL = '<your API_URL>';
+
+const PROJECT_TYPES = ['website', 'app', 'backend'] as const;
+const NAME_MIN_LENGTH = 3;
+const NAME_MAX_LENGTH = 64;
+const MAX_ALLOWED_ORIGINS = 10;
+/** Parallel calls would each create a workspace with its own free allowance. */
+const CREATE_PROJECT_LOCK_TTL_MS = 30_000;
+const LOCK_HELD =
+  'Another project is being created for your account; retry in a few seconds.';
+const NOT_WORKSPACE_ADMIN =
+  'Only workspace owners and admins can add projects to a workspace.';
+const CLIENT_SECRET_NOTE =
+  'Shown only once. Store it in an env var, never commit it.';
+/** Tells workspaces created over MCP apart, to measure the channel. */
+const MCP_ATTRIBUTION = { utmSource: 'claude' } as const;
+
+const RECENT_EVENTS_LIMIT = 5;
+const DAY_MS = 86_400_000;
+const LATEST_EVENT_COLUMNS = [
+  'name',
+  'origin',
+  'sdk_name',
+  'created_at',
+] as const;
+const SECRET_ENV_VAR = 'OPENPANEL_CLIENT_SECRET';
+/** `NAME=value` lines of a snippet: the env vars its SDK reads. */
+const ENV_VAR_LINE = /^([A-Z][A-Z0-9_]*)=/gm;
+
+const releaseLockScript = defineRedisScript(`
+if redis.call("GET", KEYS[1]) == ARGV[1] then
+  return redis.call("DEL", KEYS[1])
+end
+return 0
+`);
+
+/** `type` as `@openpanel/sdk-info` declares it; core cannot import that package. */
+const FRAMEWORK_TYPES = {
+  html: ['website'],
+  react: ['website'],
+  vue: ['website'],
+  remix: ['website'],
+  nextjs: ['website'],
+  nuxt: ['website'],
+  astro: ['website'],
+  rest: ['backend', 'app', 'website'],
+  'react-native': ['app'],
+  node: ['backend'],
+  express: ['backend'],
+  python: ['backend'],
+  rust: ['backend'],
+  ruby: ['backend'],
+  ios: ['app'],
+  android: ['app'],
+} satisfies Record<string, SnippetFramework['type']>;
+type FrameworkKey = keyof typeof FRAMEWORK_TYPES;
+const FRAMEWORK_KEYS = Object.keys(FRAMEWORK_TYPES) as [
+  FrameworkKey,
+  ...FrameworkKey[],
+];
+
+/** Guides under `/for/` named after the language rather than the key. */
+const GUIDE_SLUGS: Partial<Record<FrameworkKey, string>> = {
+  html: 'script-tag',
+  ios: 'swift',
+  android: 'kotlin',
+};
+
+type IngestionStatus = 'accepting' | 'blocked_free_limit' | 'blocked_wind_down';
+
+type UserContext = Extract<McpAuthContext, { clientType: 'user' }>;
+
+/** An expected refusal: answered as `isError` without an error log. */
+interface Refusal {
+  error: string;
+}
+
+export function projectDashboardUrl(
+  config: CoreConfig,
+  organizationId: string,
+  projectId: string
+): string {
+  return `${dashboardBaseUrl(config)}/${organizationId}/${projectId}`;
+}
+
+export function billingUrl(config: CoreConfig, organizationId: string): string {
+  return `${dashboardBaseUrl(config)}/${organizationId}/billing`;
+}
+
+export function installGuideUrl(framework: FrameworkKey): string {
+  if (framework === 'rest') {
+    return `${SITE_URL}/docs`;
+  }
+  return `${SITE_URL}/for/${GUIDE_SLUGS[framework] ?? framework}`;
+}
+
+/**
+ * What ingestion would answer for this project right now, from the same
+ * checks `/track` runs. Both fail open, as ingestion does.
+ */
+async function ingestionStatus(
+  deps: ServiceDeps,
+  projectId: string
+): Promise<IngestionStatus> {
+  const request = {
+    projectId,
+    selfHosted: deps.config.selfHosted,
+    logger: deps.logger,
+  };
+  const [woundDown, freeTierBlock] = await Promise.all([
+    isIngestionWoundDown(deps, request),
+    isFreeTierBlocked(deps, { ...request, type: 'track' }),
+  ]);
+  if (woundDown) {
+    return 'blocked_wind_down';
+  }
+  return freeTierBlock === 'free_limit' ? 'blocked_free_limit' : 'accepting';
+}
+
+function envVarsOf(snippets: InstallSnippet[], usesSecret: boolean): string[] {
+  const named = snippets.flatMap((snippet) =>
+    [...snippet.code.matchAll(ENV_VAR_LINE)].map((match) => match[1] ?? '')
+  );
+  if (named.length > 0 || !usesSecret) {
+    return named;
+  }
+  return [SECRET_ENV_VAR];
+}
+
+function pluralizeWorkspaces(count: number): string {
+  return count === 1 ? '1 workspace' : `${count} workspaces`;
+}
+
+/** Where the project goes: an existing workspace, or the name of a new one. */
+async function targetWorkspace(
+  { deps, services }: McpToolDeps,
+  userId: string,
+  input: { name: string; organizationId?: string; workspaceName?: string }
+): Promise<{ organizationId: string } | { organization: string } | Refusal> {
+  const { organizationId, workspaceName } = input;
+  if (organizationId && workspaceName) {
+    return { error: 'Pass organizationId or workspaceName, not both.' };
+  }
+  if (organizationId) {
+    try {
+      await services.auth.requireOrganizationAdmin({
+        userId,
+        organizationId,
+        message: NOT_WORKSPACE_ADMIN,
+      });
+    } catch (err) {
+      if (err instanceof TRPCForbiddenError) {
+        return { error: err.message };
+      }
+      throw err;
+    }
+    return { organizationId };
+  }
+  if (workspaceName) {
+    return { organization: workspaceName };
+  }
+  const memberships = await deps.db.member.findMany({
+    where: { userId },
+    orderBy: { createdAt: 'asc' },
+    select: { organization: { select: { id: true, name: true } } },
+  });
+  if (memberships.length === 0) {
+    return { organization: input.name };
+  }
+  const listed = memberships
+    .map(({ organization }) => `${organization.id} (${organization.name})`)
+    .join(', ');
+  // Not thrown: workspace names are personal data and must stay out of the error log.
+  return {
+    error: `You belong to ${pluralizeWorkspaces(memberships.length)}: ${listed}. Pass organizationId, or workspaceName to create a new workspace.`,
+  };
+}
+
+interface CreateProjectInput {
+  name: string;
+  types: (typeof PROJECT_TYPES)[number][];
+  domain?: string;
+  allowedOrigins?: string[];
+  organizationId?: string;
+  workspaceName?: string;
+}
+
+async function createProject(
+  tools: McpToolDeps,
+  userId: string,
+  input: CreateProjectInput
+) {
+  const { deps } = tools;
+  const { name, types, domain } = input;
+  if (types.includes('website') && !domain) {
+    return { error: 'domain is required for a website project.' };
+  }
+  const target = await targetWorkspace(tools, userId, input);
+  if ('error' in target) {
+    return target;
+  }
+  // Always explicit: onboarding falls back to `*` for a website without any.
+  const cors = input.allowedOrigins ?? (domain ? [new URL(domain).origin] : []);
+
+  let created: Awaited<ReturnType<typeof createOnboardingProject>>;
+  try {
+    created = await createOnboardingProject(
+      deps,
+      {
+        ...target,
+        attribution: MCP_ATTRIBUTION,
+        project: name,
+        domain: domain ?? null,
+        cors,
+        website: types.includes('website'),
+        app: types.includes('app'),
+        backend: types.includes('backend'),
+      },
+      userId
+    );
+  } catch (err) {
+    // The free plan's one-project limit.
+    if (err instanceof TRPCForbiddenError && 'organizationId' in target) {
+      return {
+        error: err.message,
+        billingUrl: billingUrl(deps.config, target.organizationId),
+      };
+    }
+    throw err;
+  }
+
+  const { projectId, organizationId } = created;
+  if (!projectId) {
+    throw new Error('The new client has no project');
+  }
+  // `requiresPlan` comes from the row just written; the status reads a cache
+  // that fails open.
+  const accepting =
+    !created.requiresPlan &&
+    (await ingestionStatus(deps, projectId)) === 'accepting';
+  const returnsSecret = types.includes('app') || types.includes('backend');
+  return {
+    projectId,
+    organizationId,
+    clientId: created.id,
+    ...(returnsSecret && {
+      clientSecret: created.secret,
+      clientSecretNote: CLIENT_SECRET_NOTE,
+    }),
+    allowedOrigins: cors.map((origin) => stripTrailingSlash(origin)),
+    dashboardUrl: projectDashboardUrl(deps.config, organizationId, projectId),
+    eventsAccepted: accepting,
+    ...(!accepting && { billingUrl: billingUrl(deps.config, organizationId) }),
+  };
+}
+
+async function withCreateProjectLock<T>(
+  { redis }: ServiceDeps,
+  userId: string,
+  fn: () => Promise<T>
+): Promise<T | Refusal> {
+  const key = `mcp:create-project:${userId}`;
+  const holder = randomUUID();
+  const acquired = await redis.set(
+    key,
+    holder,
+    'PX',
+    CREATE_PROJECT_LOCK_TTL_MS,
+    'NX'
+  );
+  if (acquired !== 'OK') {
+    return { error: LOCK_HELD };
+  }
+  try {
+    return await fn();
+  } finally {
+    // The TTL frees it anyway; a failed release must not lose the one-time secret.
+    await releaseLockScript(redis, [key], [holder]).catch(() => undefined);
+  }
+}
+
+function registerCreateProject(
+  server: McpServer,
+  tools: McpToolDeps,
+  context: UserContext
+) {
+  const freeEvents = FREE_TIER_EVENTS_LIMIT.toLocaleString('en-US');
+  server.tool(
+    'create_project',
+    `Creates a project in one of your Privytics workspaces and returns its client id. If you pass workspaceName, or have no workspace yet, it creates a new workspace; only the first workspace you own includes the free plan (${freeEvents} events per month, one project). Fails if you are not an admin of the given workspace or its plan does not allow another project.`,
+    {
+      name: z
+        .string()
+        .trim()
+        .min(NAME_MIN_LENGTH)
+        .max(NAME_MAX_LENGTH)
+        .describe('Project name'),
+      types: z
+        .array(z.enum(PROJECT_TYPES))
+        .min(1)
+        .describe('What the project tracks'),
+      domain: z
+        .url({ protocol: /^https?$/ })
+        .optional()
+        .describe(
+          'Full URL of the site, such as https://example.com or http://localhost:3000. Required for a website.'
+        ),
+      allowedOrigins: z
+        .array(z.string().trim().min(1))
+        // An empty list would make onboarding store `*` for a website.
+        .min(1)
+        .max(MAX_ALLOWED_ORIGINS)
+        .optional()
+        .describe(
+          "Browser origins whose events are accepted. Defaults to the domain's origin."
+        ),
+      organizationId: z
+        .string()
+        .optional()
+        .describe('Workspace to add the project to'),
+      workspaceName: z
+        .string()
+        .trim()
+        .min(NAME_MIN_LENGTH)
+        .max(NAME_MAX_LENGTH)
+        .optional()
+        .describe('Name of a new workspace to create for the project'),
+    },
+    async (input) =>
+      withErrorHandling(tools.deps, () =>
+        withCreateProjectLock(tools.deps, context.userId, () =>
+          createProject(tools, context.userId, input)
+        )
+      )
+  );
+}
+
+function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
+  const { context, deps } = tools;
+  server.tool(
+    'get_install_snippet',
+    "Returns install code for a framework, preconfigured with the project's client id and Privytics' ingestion URL, plus the setup guide URL.",
+    {
+      projectId: projectIdSchema(context),
+      framework: z.enum(FRAMEWORK_KEYS).describe('Framework or platform'),
+    },
+    async ({ projectId: inputProjectId, framework }) =>
+      withErrorHandling(deps, async () => {
+        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const [project, client, status] = await Promise.all([
+          deps.db.project.findUniqueOrThrow({
+            where: { id: projectId },
+            select: { organizationId: true, cors: true },
+          }),
+          deps.db.client.findFirst({
+            where: { projectId, type: 'write' },
+            orderBy: { createdAt: 'asc' },
+            select: { id: true },
+          }),
+          ingestionStatus(deps, projectId),
+        ]);
+        const projectUrl = projectDashboardUrl(
+          deps.config,
+          project.organizationId,
+          projectId
+        );
+        if (!client) {
+          throw new Error(
+            `The project has no client for sending events. Clients: ${projectUrl}/settings/clients`
+          );
+        }
+        const apiUrl =
+          deps.config.apiPublicUrl ??
+          (deps.config.selfHosted ? UNKNOWN_API_URL : DEFAULT_API_URL);
+        const target = { key: framework, type: FRAMEWORK_TYPES[framework] };
+        const snippets = getInstallSnippets(target, {
+          clientId: client.id,
+          clientSecret: null,
+          apiUrl,
+        });
+        const usesSecret = usesClientSecret(target);
+        const accepting = status === 'accepting';
+        return {
+          framework,
+          clientId: client.id,
+          apiUrl,
+          snippets,
+          usesSecret,
+          envVars: envVarsOf(snippets, usesSecret),
+          guideUrl: installGuideUrl(framework),
+          allowedOrigins: project.cors,
+          eventsAccepted: accepting,
+          ...(!accepting && {
+            billingUrl: billingUrl(deps.config, project.organizationId),
+          }),
+        };
+      })
+  );
+}
+
+type EventsStatus =
+  | 'receiving'
+  | 'no_recent_events'
+  | 'none_yet'
+  | Exclude<IngestionStatus, 'accepting'>;
+
+const BLOCKED_DETAIL: Record<Exclude<IngestionStatus, 'accepting'>, string> = {
+  blocked_free_limit:
+    'The workspace has no event allowance left this month on its plan.',
+  blocked_wind_down: 'Event ingestion is suspended for this workspace.',
+};
+
+function eventsDetail(
+  status: EventsStatus,
+  latestEventAt: string | undefined,
+  billing: string
+): string {
+  switch (status) {
+    case 'receiving':
+      return `Events arrived in the last 24 hours; the latest at ${latestEventAt} UTC.`;
+    case 'no_recent_events':
+      return 'The project has received events before, but none in the last 24 hours.';
+    case 'none_yet':
+      return 'No events have arrived yet. Browser events are accepted only from the allowed origins; app and server SDKs send the client secret.';
+    default:
+      return `${BLOCKED_DETAIL[status]} Ingestion answers 202 {"blocked":true}, so the SDK reports success while the event is dropped. Billing: ${billing}`;
+  }
+}
+
+function registerCheckEvents(server: McpServer, tools: McpToolDeps) {
+  const { context, deps } = tools;
+  server.tool(
+    'check_events',
+    'Reports whether a project is receiving events: status, the five most recent events from the last 24 hours, and the browser origins the project accepts.',
+    { projectId: projectIdSchema(context) },
+    async ({ projectId: inputProjectId }) =>
+      withErrorHandling(deps, async () => {
+        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const [activation, ingestion, events, project] = await Promise.all([
+          getProjectActivationStatus(deps, projectId),
+          ingestionStatus(deps, projectId),
+          queryEventsCore(deps, {
+            projectId,
+            startDate: formatClickhouseDate(new Date(Date.now() - DAY_MS)),
+            limit: RECENT_EVENTS_LIMIT,
+          }),
+          deps.db.project.findUniqueOrThrow({
+            where: { id: projectId },
+            select: { organizationId: true, cors: true },
+          }),
+        ]);
+
+        let status: EventsStatus = 'none_yet';
+        if (ingestion !== 'accepting') {
+          status = ingestion;
+        } else if (events.length > 0) {
+          status = 'receiving';
+        } else if (activation.hasFirstEvent) {
+          status = 'no_recent_events';
+        }
+
+        const { organizationId } = project;
+        const projectUrl = projectDashboardUrl(
+          deps.config,
+          organizationId,
+          projectId
+        );
+        const billing = billingUrl(deps.config, organizationId);
+        const isBlocked = ingestion !== 'accepting';
+        const { columns, rows } = table(events, {
+          limit: RECENT_EVENTS_LIMIT,
+          columns: LATEST_EVENT_COLUMNS,
+        });
+        return {
+          status,
+          firstEventAt: activation.firstEventAt?.toISOString() ?? null,
+          latestEvents: { columns, rows },
+          allowedOrigins: project.cors,
+          detail: eventsDetail(status, events[0]?.created_at, billing),
+          dashboardUrl: projectUrl,
+          settingsUrl: `${projectUrl}/settings/details`,
+          ...(isBlocked && { billingUrl: billing }),
+        };
+      })
+  );
+}
+
+/**
+ * `create_project` is for an OAuth user only: an old client token belongs to
+ * one organization and has no user to own a new workspace.
+ */
+export function registerSetupTools(
+  server: McpServer,
+  tools: McpToolDeps
+): void {
+  const { context } = tools;
+  if (context.clientType === 'user') {
+    registerCreateProject(server, tools, context);
+  }
+  registerInstallSnippet(server, tools);
+  registerCheckEvents(server, tools);
+}

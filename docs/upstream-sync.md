@@ -89,8 +89,12 @@ customer sees as ours:
 - Brand colours (OpenPanel blue to teal), including `chartColors[0]` in
   `packages/core/src/modules/report/report.constants.ts`
 - Every install snippet sets `apiUrl` to our ingestion host and loads
-  `https://privytics.com/op1.js`
-  (`apps/start/src/components/onboarding/install-snippets.ts`)
+  `https://privytics.com/op1.js`. The snippets live in
+  `packages/shared/src/install-snippets.ts`, so the dashboard and the MCP's
+  `get_install_snippet` serve the same code; upstream's
+  `apps/start/src/components/onboarding/install-snippets.ts` is only a
+  re-export here. When upstream changes that file, port the change to the
+  shared file by hand and keep the old path a re-export.
 
 **Leave pointing at openpanel.dev**: deep technical reference we do not
 publish:
@@ -99,10 +103,9 @@ publish:
   engine docs the assistant's `search_docs` tool reads.
 - The self-hosting env-var link in the AI chat empty state.
 
-The MCP settings tab and the onboarding connect step link our own
-`${BRAND.docsUrl}/claude` (`/docs/claude`, which also is the connector's
-documentation in the protected-resource metadata). Keep it when upstream
-changes those screens.
+The MCP settings tab links our own `${BRAND.docsUrl}/claude` (`/docs/claude`,
+which also is the connector's documentation in the protected-resource
+metadata). Keep it when upstream changes that screen.
 
 One safeguard when linking out: following upstream docs verbatim leaves the
 default `apiUrl`, which sends events to OpenPanel's host. The note in
@@ -147,7 +150,7 @@ from upstream before:
 grep -rn "userjot\|window\.uj" --include="*.tsx" --include="*.ts" apps/start/src
 grep -rn "ANALYTICS FROM" -A2 apps/start/src/routes/widget/badge.tsx | grep -i openpanel
 grep -rn "93c5fd\|3b82f6\|rgb(59 130 246)\|2563EB" --include="*.tsx" --include="*.ts" apps/start/src packages/core/src/modules/report
-grep -rn "isSelfHosted ? apiUrl\|openpanel.dev/op1\|api.openpanel.dev\|hello@openpanel" apps/start/src
+grep -rn "isSelfHosted ? apiUrl\|openpanel.dev/op1\|api.openpanel.dev\|hello@openpanel" apps/start/src packages/shared/src/install-snippets.ts
 grep -rn "OpenPanel Cloud, hosted\|api.openpanel.dev/mcp" packages/core/src
 ```
 

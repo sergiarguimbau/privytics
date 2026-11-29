@@ -6,6 +6,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./install-snippets": "./src/install-snippets.ts",
     "./server": "./src/server/index.ts"
   },
   "scripts": {

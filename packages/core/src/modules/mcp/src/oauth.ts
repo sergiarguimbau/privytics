@@ -34,7 +34,10 @@ const KEY_SET_FAILURES = new Set([
 const INVALID_ACCESS_TOKEN = 'Invalid or expired access token';
 
 /** Tools a user may call without naming a project. Everything else needs one. */
-const TOOLS_WITHOUT_PROJECT: ReadonlySet<string> = new Set(['list_projects']);
+const TOOLS_WITHOUT_PROJECT: ReadonlySet<string> = new Set([
+  'list_projects',
+  'create_project',
+]);
 const NO_PROJECT_ACCESS = 'Project not found or you do not have access to it.';
 const PROJECT_REQUIRED =
   'projectId is required. list_projects returns the projects you can access.';
@@ -190,10 +193,11 @@ export async function scopeToProject(
   params: unknown
 ): Promise<McpAuthContext | string> {
   const { name, projectId } = toolCall(params);
+  // These tools take no projectId, so a stray one must not make them fail.
+  if (typeof name === 'string' && TOOLS_WITHOUT_PROJECT.has(name)) {
+    return context;
+  }
   if (typeof projectId !== 'string') {
-    if (typeof name === 'string' && TOOLS_WITHOUT_PROJECT.has(name)) {
-      return context;
-    }
     const isKnownTool =
       typeof name === 'string' && Object.hasOwn(TOOL_ANNOTATIONS, name);
     return isKnownTool ? PROJECT_REQUIRED : `Unknown tool: ${String(name)}`;

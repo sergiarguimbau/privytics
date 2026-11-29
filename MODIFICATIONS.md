@@ -89,6 +89,15 @@ https://github.com/sergiarguimbau/privytics
   onboarding card no longer show URLs with a token: they give the plain URL
   and assume sign-in with OAuth, so an install where OAuth is off can only use
   the header example under "Advanced: API token".
+- The MCP server has three onboarding tools: `create_project` (creates the
+  user's workspace and project through the existing onboarding rules, so only
+  the first workspace a user owns gets the free plan and the one-project limit
+  still applies), `get_install_snippet` and `check_events`
+  (`packages/core/src/modules/mcp/src/tools/setup.ts`); `list_projects` also
+  reports each workspace's plan and whether a project can be added. Workspaces
+  created this way carry the attribution `utmSource: claude`. The install
+  snippets moved to `packages/shared/src/install-snippets.ts`, so the dashboard
+  and the MCP serve the same code.
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 

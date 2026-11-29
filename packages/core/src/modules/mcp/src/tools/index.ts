@@ -24,11 +24,13 @@ import { registerGscOverviewTools } from './gsc/overview';
 import { registerGscPageTools } from './gsc/pages';
 import { registerGscQueryTools } from './gsc/queries';
 import { registerProjectTools } from './projects';
+import { registerSetupTools } from './setup';
 import type { McpToolDeps } from './shared';
 
 export function registerAllTools(server: McpServer, tools: McpToolDeps): void {
   // Project access — always call first to discover available projects
   registerProjectTools(server, tools);
+  registerSetupTools(server, tools);
   registerDashboardLinkTools(server, tools);
   registerDashboardManagementTools(server, tools);
   registerReportTools(server, tools);
