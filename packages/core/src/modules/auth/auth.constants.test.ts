@@ -5,6 +5,7 @@
 import { describe, expect, test } from 'bun:test';
 import { MAX_PASSWORD, MAX_TOKEN } from '../../shared/limits.constants';
 import {
+  oauthRedirectKind,
   zPassword,
   zRequestResetPassword,
   zResetPassword,
@@ -89,5 +90,37 @@ describe('emails and names', () => {
     });
     expect(ok.success).toBe(true);
     expect(ok.success && ok.data.firstName).toBe('Ada');
+  });
+});
+
+describe('who an authorization code goes to', () => {
+  const kind = (uri: string) => oauthRedirectKind(new URL(uri));
+
+  test("only Claude's own callback is Claude", () => {
+    expect(kind('https://claude.ai/api/mcp/auth_callback')).toBe('claude');
+    expect(kind('https://claude.com/api/mcp/auth_callback')).toBe('claude');
+    expect(kind('https://claude.ai/api/mcp/auth_callback?state=s')).toBe(
+      'claude'
+    );
+  });
+
+  test('anything else on a Claude host is not', () => {
+    for (const uri of [
+      'https://claude.ai/',
+      'https://claude.ai/api/mcp/auth_callback/',
+      'https://claude.ai/api/mcp/other',
+      'https://claude.ai:8443/api/mcp/auth_callback',
+      'http://claude.ai/api/mcp/auth_callback',
+      'https://claude.ai.evil.test/api/mcp/auth_callback',
+    ]) {
+      expect({ uri, kind: kind(uri) }).toEqual({ uri, kind: 'other' });
+    }
+  });
+
+  test('every loopback host and port over http is this machine', () => {
+    expect(kind('http://localhost:61234/callback')).toBe('loopback');
+    expect(kind('http://127.0.0.1/callback')).toBe('loopback');
+    expect(kind('http://[::1]:5000/callback')).toBe('loopback');
+    expect(kind('https://localhost/callback')).toBe('other');
   });
 });

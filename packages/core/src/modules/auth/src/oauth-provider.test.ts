@@ -598,6 +598,18 @@ describe('authorize', () => {
     }
   });
 
+  test("another path on Claude's host does not get errors", async () => {
+    const redirect = 'https://claude.ai/elsewhere';
+    const clientId = await registerClient(redirect);
+    const response = await authorize({
+      ...validAuthorizeParams(clientId, redirect, pkce().challenge),
+      scope: 'privytics admin',
+    });
+    expect(response.headers.get('location')).toBe(
+      `${DASHBOARD_URL}/oauth/error?error=invalid_scope`
+    );
+  });
+
   test('localhost under a custom scheme is not this machine', async () => {
     const redirect = 'someapp://localhost/callback';
     const clientId = await registerClient(redirect);
@@ -608,6 +620,116 @@ describe('authorize', () => {
     expect(response.headers.get('location')).toBe(
       `${DASHBOARD_URL}/oauth/error?error=invalid_scope`
     );
+  });
+});
+
+describe('one client, one recipient', () => {
+  test('a client mixing recipients, or with a fragment, is refused before anything is stored', async () => {
+    const refused = [
+      [CLAUDE_REDIRECT, UNTRUSTED_REDIRECT],
+      [LOOPBACK_REDIRECT, UNTRUSTED_REDIRECT],
+      [CLAUDE_REDIRECT, LOOPBACK_REDIRECT],
+      [CLAUDE_REDIRECT, 'https://claude.ai/elsewhere'],
+      [UNTRUSTED_REDIRECT, 'https://other.untrusted.test/callback'],
+      [UNTRUSTED_REDIRECT, 'https://app.untrusted.test:8443/callback'],
+      ['someapp://localhost/callback', 'otherapp://localhost/callback'],
+      [`${UNTRUSTED_REDIRECT}#fragment`],
+    ];
+    // Other suites share this table, so count only this test's clients.
+    const clientName = `refused-${randomBytes(6).toString('hex')}`;
+    const stored = () =>
+      deps.db.oauthClient.count({ where: { name: clientName } });
+    for (const redirectUris of refused) {
+      const response = await register({
+        client_name: clientName,
+        redirect_uris: redirectUris,
+      });
+      expect({ redirectUris, status: response.status }).toEqual({
+        redirectUris,
+        status: 400,
+      });
+      expect(await response.json()).toMatchObject({
+        error: 'invalid_client_metadata',
+      });
+    }
+    expect(await stored()).toBe(0);
+  });
+
+  test('loopback on any host and port, or paths on one origin, still register', async () => {
+    for (const redirectUris of [
+      [
+        'http://127.0.0.1:33418/callback',
+        'http://localhost:54321/callback',
+        'http://[::1]/callback',
+      ],
+      [UNTRUSTED_REDIRECT, 'https://app.untrusted.test/other/callback'],
+      [CLAUDE_REDIRECT, CLAUDE_COM_REDIRECT],
+    ]) {
+      const response = await register({ redirect_uris: redirectUris });
+      expect({ redirectUris, status: response.status }).toEqual({
+        redirectUris,
+        status: 201,
+      });
+    }
+  });
+
+  test('the consent page can read every redirect a client registered', async () => {
+    const redirectUris = [
+      UNTRUSTED_REDIRECT,
+      'https://app.untrusted.test/other/callback',
+    ];
+    const registered = await ensureStatus(
+      await register({ redirect_uris: redirectUris }),
+      201
+    );
+    const { client_id: clientId } = (await registered.json()) as {
+      client_id: string;
+    };
+    const signIn = await post('/sign-in/email', {
+      email: await createUser(),
+      password: PASSWORD,
+    });
+    const url = new URL(authUrl('/oauth2/public-client'));
+    url.searchParams.set('client_id', clientId);
+    const response = await auth.handler(
+      new Request(url.toString(), {
+        headers: {
+          cookie: cookiesOf(signIn),
+          [betterAuth.TRUSTED_IP_HEADER]: nextIp(),
+        },
+      })
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      client_id: clientId,
+      redirect_uris: redirectUris,
+    });
+  });
+
+  test('with consent stored, only the registered redirect gets a code', async () => {
+    const clientId = await registerClient(CLAUDE_REDIRECT);
+    const { cookie } = await connect(
+      await createUser(),
+      clientId,
+      CLAUDE_REDIRECT
+    );
+    const authorizeTo = async (redirectUri: string) => {
+      const response = await authorize(
+        validAuthorizeParams(clientId, redirectUri, pkce().challenge),
+        { accept: 'text/html', cookie }
+      );
+      return new URL(response.headers.get('location') ?? '');
+    };
+    // With consent stored, Claude gets a code without being asked again...
+    const toClaude = await authorizeTo(CLAUDE_REDIRECT);
+    expect(`${toClaude.origin}${toClaude.pathname}`).toBe(CLAUDE_REDIRECT);
+    expect(toClaude.searchParams.has('code')).toBe(true);
+    // ...and nowhere else does.
+    const elsewhere = await authorizeTo(UNTRUSTED_REDIRECT);
+    expect(`${elsewhere.origin}${elsewhere.pathname}`).toBe(
+      `${DASHBOARD_URL}/oauth/error`
+    );
+    expect(elsewhere.searchParams.has('code')).toBe(false);
   });
 });
 

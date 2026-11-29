@@ -6,6 +6,7 @@ import {
 import { describe, expect, test } from 'vitest';
 import { AuthError } from './client';
 import {
+  clientConsentTarget,
   consentTarget,
   isOAuthLinkExpired,
   isPastExpiry,
@@ -74,6 +75,13 @@ test('a signed query past its `exp` is expired before anyone clicks', () => {
 });
 
 describe('consentTarget', () => {
+  test("names Claude only for Claude's own callback", () => {
+    expect(consentTarget('https://claude.ai/some/page')).toEqual({
+      kind: 'other',
+      host: 'claude.ai',
+    });
+  });
+
   test('names claude.ai only over https', () => {
     expect(consentTarget('https://claude.ai/api/mcp/auth_callback')).toEqual({
       kind: 'claude',
@@ -113,5 +121,39 @@ describe('consentTarget', () => {
       host: 'app.example.com',
     });
     expect(consentTarget(null).kind).toBe('other');
+  });
+});
+
+describe('clientConsentTarget', () => {
+  const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
+  const LOOPBACK = 'http://127.0.0.1:33418/callback';
+  const UNTRUSTED = 'https://app.untrusted.test/callback';
+
+  test('a client that can also send codes elsewhere never reads as Claude', () => {
+    expect(clientConsentTarget(CLAUDE, [CLAUDE, UNTRUSTED])).toEqual({
+      kind: 'other',
+      host: 'app.untrusted.test',
+    });
+    expect(clientConsentTarget(CLAUDE, [CLAUDE, LOOPBACK]).kind).toBe(
+      'loopback'
+    );
+    expect(clientConsentTarget(LOOPBACK, [LOOPBACK, UNTRUSTED]).kind).toBe(
+      'other'
+    );
+  });
+
+  test("a client with one recipient shows this request's host", () => {
+    expect(clientConsentTarget(CLAUDE, [CLAUDE])).toEqual({
+      kind: 'claude',
+      host: 'claude.ai',
+    });
+    expect(
+      clientConsentTarget('http://localhost:61234/callback', [LOOPBACK])
+    ).toEqual({ kind: 'loopback', host: 'localhost' });
+  });
+
+  test('redirects that could not be read count as untrusted', () => {
+    expect(clientConsentTarget(CLAUDE, undefined).kind).toBe('other');
+    expect(clientConsentTarget(CLAUDE, []).kind).toBe('other');
   });
 });

@@ -23,6 +23,7 @@ const REFRESH_TOKEN_SECONDS = 30 * 24 * 60 * 60;
 const TOKEN_RATE_LIMIT = { window: 60, max: 600 };
 const AUTHORIZE_PATH = '/oauth2/authorize';
 const REGISTER_PATH = '/oauth2/register';
+const PUBLIC_CLIENT_PATH = '/oauth2/public-client';
 const MAX_REGISTRATION_BYTES = 16 * 1024;
 const MAX_REDIRECT_URIS = 5;
 const MAX_CLIENT_NAME_LENGTH = 100;
@@ -58,7 +59,7 @@ export const OAUTH_EXPOSED_PATHS = [
   REGISTER_PATH,
   '/oauth2/consent',
   '/oauth2/continue',
-  '/oauth2/public-client',
+  PUBLIC_CLIENT_PATH,
   '/oauth2/revoke',
   '/jwks',
 ];
@@ -120,7 +121,35 @@ function registrationProblem(
   ) {
     return `URIs must be at most ${MAX_URI_LENGTH} characters`;
   }
-  return undefined;
+  return redirectRecipientProblem(redirectUris);
+}
+
+/**
+ * Consent is stored per client, not per redirect: once a user approves a
+ * client, every URI it registered receives codes without asking again. So a
+ * client has one recipient: Claude, this machine, or a single origin.
+ */
+function redirectRecipientProblem(redirectUris: unknown): string | undefined {
+  if (!Array.isArray(redirectUris)) {
+    return undefined;
+  }
+  const recipients = new Set<string>();
+  for (const uri of redirectUris) {
+    const isAbsolute = typeof uri === 'string' && URL.canParse(uri);
+    if (!isAbsolute || uri.includes('#')) {
+      return 'redirect_uris must be absolute URIs without a fragment';
+    }
+    recipients.add(redirectRecipient(new URL(uri)));
+  }
+  return recipients.size > 1
+    ? 'redirect_uris must all go to one recipient: Claude, this computer or a single origin'
+    : undefined;
+}
+
+/** Every loopback host and port is this machine; `origin` is "null" for a custom scheme. */
+function redirectRecipient(url: URL): string {
+  const kind = oauthRedirectKind(url);
+  return kind === 'other' ? `${url.protocol}//${url.host}` : kind;
 }
 
 function redirectError(url: URL): string | null {
@@ -222,6 +251,23 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
         },
       ],
       after: [
+        {
+          // The provider leaves them out, and the consent page has to warn
+          // about every place this client's codes can go, not only this
+          // request's.
+          matcher: (ctx: { path?: string }) => ctx.path === PUBLIC_CLIENT_PATH,
+          handler: createAuthMiddleware(async (ctx) => {
+            const returned: unknown = ctx.context.returned;
+            if (!isRecord(returned) || typeof returned.client_id !== 'string') {
+              return;
+            }
+            const client = await deps.db.oauthClient.findUnique({
+              where: { clientId: returned.client_id },
+              select: { redirectUris: true },
+            });
+            return { ...returned, redirect_uris: client?.redirectUris ?? [] };
+          }),
+        },
         {
           // Anyone can register a redirect, and an error goes there with no
           // user action: an open redirect. Only Claude and this machine

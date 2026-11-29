@@ -93,3 +93,32 @@ export function consentTarget(redirectUri: string | null): ConsentTarget {
   const isWeb = url.protocol === 'https:' || url.protocol === 'http:';
   return { kind, host: isWeb ? url.host : `${url.protocol}//${url.host}` };
 }
+
+const LEAST_TRUSTED_FIRST: ConsentTarget['kind'][] = [
+  'other',
+  'loopback',
+  'claude',
+];
+
+/**
+ * Consent covers the client, not this redirect: approving lets it send codes
+ * to every URI it registered without asking again. So the page shows the
+ * least trusted of them, and 'other' when they could not be read.
+ */
+export function clientConsentTarget(
+  redirectUri: string | null,
+  registeredRedirectUris: readonly string[] | undefined
+): ConsentTarget {
+  const requested = consentTarget(redirectUri);
+  if (!registeredRedirectUris?.length) {
+    return { ...requested, kind: 'other' };
+  }
+  const trust = (target: ConsentTarget) =>
+    LEAST_TRUSTED_FIRST.indexOf(target.kind);
+  return registeredRedirectUris
+    .map(consentTarget)
+    .reduce(
+      (least, target) => (trust(target) < trust(least) ? target : least),
+      requested
+    );
+}

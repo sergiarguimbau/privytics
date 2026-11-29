@@ -14,6 +14,7 @@ import { useLogout } from '@/hooks/use-logout';
 import { AuthError, unwrap, useAuthClient } from '@/integrations/auth/client';
 import {
   type ConsentTarget,
+  clientConsentTarget,
   consentTarget,
   isOAuthLinkExpired,
   isPastExpiry,
@@ -69,18 +70,22 @@ function ConsentPage() {
   const logout = useLogout(`/login${oauthSearch}`);
   const { data: session } = useSuspenseQuery(trpc.auth.session.queryOptions());
   const query = new URLSearchParams(oauthSearch);
-  const target = consentTarget(query.get('redirect_uri'));
+  const redirectUri = query.get('redirect_uri');
   const clientId = query.get('client_id') ?? '';
-  const { data: client } = useQuery({
+  const { data: client, isPending: isClientPending } = useQuery({
     queryKey: ['oauth-public-client', clientId],
     queryFn: () =>
       unwrap(
-        authClient.$fetch<{ client_name?: string }>('/oauth2/public-client', {
-          query: { client_id: clientId },
-        })
+        authClient.$fetch<{ client_name?: string; redirect_uris?: string[] }>(
+          '/oauth2/public-client',
+          { query: { client_id: clientId } }
+        )
       ),
-    enabled: Boolean(clientId),
   });
+  // Until the client's other redirects are known, Allow waits.
+  const target = isClientPending
+    ? consentTarget(redirectUri)
+    : clientConsentTarget(redirectUri, client?.redirect_uris);
   const consent = useMutation({
     // `oauthProviderClient` adds the signed query from the address bar.
     mutationFn: (accept: boolean) =>
@@ -179,7 +184,7 @@ function ConsentPage() {
           Deny
         </Button>
         <Button
-          disabled={busy}
+          disabled={busy || isClientPending}
           loading={consent.isPending && consent.variables === true}
           onClick={() => consent.mutate(true)}
           size="xl"

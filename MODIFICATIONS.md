@@ -60,8 +60,10 @@ https://github.com/sergiarguimbau/privytics
 - Added an OAuth authorization server so MCP clients such as Claude connect
   with the user's own account instead of a pasted token. It is built on
   better-auth's `@better-auth/oauth-provider` and `@better-auth/mcp` plugins
-  and runs only when `API_URL` is the root of an https (or loopback) origin:
-  dynamic client registration with size limits and a daily purge of clients
+  and runs only when `API_URL` is the root of an https (or loopback) origin
+  and `DASHBOARD_URL` is set:
+  dynamic client registration with size limits, one recipient per client
+  (Claude, this computer or a single origin) and a daily purge of clients
   nobody approved,
   PKCE, access tokens bound to the MCP URL, discovery documents, and
   revocation of connected assistants on a password reset or a two-factor
