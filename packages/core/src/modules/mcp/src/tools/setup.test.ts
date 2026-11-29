@@ -106,11 +106,13 @@ async function createOrganization(
     ownerId,
     members = [],
     eventsLimit = FREE_TIER_EVENTS_LIMIT,
+    eventsExceededAt,
     windDownStep,
   }: {
     ownerId: string;
     members?: { userId: string; role: string }[];
     eventsLimit?: number;
+    eventsExceededAt?: Date;
     windDownStep?: string;
   }
 ) {
@@ -121,6 +123,7 @@ async function createOrganization(
       createdByUserId: ownerId,
       subscriptionStatus: 'free',
       subscriptionPeriodEventsLimit: eventsLimit,
+      subscriptionPeriodEventsCountExceededAt: eventsExceededAt,
       windDownStep,
       members: {
         create: [{ userId: ownerId, role: 'owner' }, ...members].map(
@@ -134,12 +137,18 @@ async function createOrganization(
 async function createProject(
   id: string,
   organizationId: string,
-  data: { firstEventAt?: Date; cors?: string[] } = {}
+  data: {
+    name?: string;
+    domain?: string;
+    firstEventAt?: Date;
+    cors?: string[];
+  } = {}
 ) {
   await deps.db.project.create({
     data: {
       id,
-      name: id,
+      name: data.name ?? id,
+      domain: data.domain,
       organizationId,
       types: ['website'],
       cors: data.cors ?? ['https://example.com'],
@@ -218,8 +227,45 @@ afterAll(async () => {
 });
 
 describe('create_project', () => {
+  beforeAll(async () => {
+    const labels = [
+      'ada',
+      'gus',
+      'hana',
+      'owner',
+      'bea',
+      'hal',
+      'ivy',
+      'cy',
+      'dee',
+      'jun',
+      'kim',
+    ];
+    for (const label of labels) {
+      await createUser(label);
+    }
+    await createOrganization(`${RUN}-gus`, { ownerId: user('gus') });
+    await createOrganization(`${RUN}-hana`, { ownerId: user('hana') });
+    await createOrganization(`${RUN}-team`, {
+      ownerId: user('owner'),
+      members: [{ userId: user('bea'), role: 'member' }],
+    });
+    await createOrganization(`${RUN}-admins`, {
+      ownerId: user('hal'),
+      members: [{ userId: user('ivy'), role: 'admin' }],
+    });
+    await createOrganization(`${RUN}-winding`, {
+      ownerId: user('kim'),
+      windDownStep: 'blocked',
+    });
+    await createOrganization(`${RUN}-exceeded`, {
+      ownerId: user('kim'),
+      eventsExceededAt: new Date(),
+    });
+  });
+
   test('a user without a workspace gets their first one, with the free plan', async () => {
-    const ada = await createUser('ada');
+    const ada = user('ada');
     const answer = await callAsUser(ada, 'create_project', {
       name: `${RUN} Ada site`,
       types: ['website'],
@@ -245,28 +291,49 @@ describe('create_project', () => {
     expect(answer.text).not.toContain('mcpToken');
   });
 
+  test('a name without Latin letters or digits still gets usable ids', async () => {
+    const answer = await callAsUser(user('jun'), 'create_project', {
+      name: '日本語サイト',
+      types: ['website'],
+      domain: 'https://jun.example',
+    });
+    expect(answer.isError).toBe(false);
+    const [organization] = await ownedOrganizations(user('jun'));
+    const projectId = organization?.projects[0]?.id;
+    expect(organization?.id).toMatch(/^organization-\d{4}$/);
+    expect(projectId).toMatch(/^project-\d{4}$/);
+    expect(answer.json).toMatchObject({
+      projectId,
+      organizationId: organization?.id,
+      dashboardUrl: `${DASHBOARD}/${organization?.id}/${projectId}`,
+      eventsAccepted: true,
+    });
+    expect(
+      await callAsUser(user('jun'), 'check_events', { projectId })
+    ).toMatchObject({ isError: false, json: { status: 'none_yet' } });
+  });
+
   test('with workspaces and no target, it lists them', async () => {
-    const answer = await callAsUser(user('ada'), 'create_project', {
+    const answer = await callAsUser(user('gus'), 'create_project', {
       name: 'Another site',
       types: ['website'],
-      domain: 'https://ada.example',
+      domain: 'https://gus.example',
     });
-    const [organization] = await ownedOrganizations(user('ada'));
     expect(answer).toMatchObject({
       isError: true,
       json: {
-        error: `You belong to 1 workspace: ${organization?.id} (${organization?.name}). Pass organizationId, or workspaceName to create a new workspace.`,
+        error: `You belong to 1 workspace: ${RUN}-gus (${RUN}-gus name). Pass organizationId, or workspaceName to create a new workspace.`,
       },
     });
   });
 
   test('a second owned workspace has no free events and says so', async () => {
-    const answer = await callAsUser(user('ada'), 'create_project', {
-      name: 'Ada backend',
+    const answer = await callAsUser(user('hana'), 'create_project', {
+      name: 'Hana backend',
       types: ['backend'],
-      workspaceName: `${RUN} Ada second`,
+      workspaceName: `${RUN} Hana second`,
     });
-    const organizations = await ownedOrganizations(user('ada'));
+    const organizations = await ownedOrganizations(user('hana'));
     expect(organizations).toHaveLength(2);
     expect(organizations[1]?.subscriptionPeriodEventsLimit).toBe(0);
     expect(answer.isError).toBe(false);
@@ -284,12 +351,7 @@ describe('create_project', () => {
   });
 
   test('an invited member who owns nothing gets the free plan on a new workspace', async () => {
-    const owner = await createUser('owner');
-    const bea = await createUser('bea');
-    await createOrganization(`${RUN}-team`, {
-      ownerId: owner,
-      members: [{ userId: bea, role: 'member' }],
-    });
+    const bea = user('bea');
     const answer = await callAsUser(bea, 'create_project', {
       name: 'Bea app',
       types: ['app'],
@@ -345,12 +407,7 @@ describe('create_project', () => {
   });
 
   test('an admin may add a project to a workspace they do not own', async () => {
-    const hal = await createUser('hal');
-    const ivy = await createUser('ivy');
-    await createOrganization(`${RUN}-admins`, {
-      ownerId: hal,
-      members: [{ userId: ivy, role: 'admin' }],
-    });
+    const ivy = user('ivy');
     const answer = await callAsUser(ivy, 'create_project', {
       name: 'Ivy site',
       types: ['website'],
@@ -365,8 +422,27 @@ describe('create_project', () => {
     expect(await ownedOrganizations(ivy)).toHaveLength(0);
   });
 
+  test('a workspace whose events are refused says so, with the billing URL', async () => {
+    for (const organizationId of [`${RUN}-winding`, `${RUN}-exceeded`]) {
+      const answer = await callAsUser(user('kim'), 'create_project', {
+        name: 'Kim backend',
+        types: ['backend'],
+        organizationId,
+      });
+      expect({ organizationId, ...answer }).toMatchObject({
+        organizationId,
+        isError: false,
+        json: {
+          organizationId,
+          eventsAccepted: false,
+          billingUrl: `${DASHBOARD}/${organizationId}/billing`,
+        },
+      });
+    }
+  });
+
   test('two calls at once create one workspace', async () => {
-    const cy = await createUser('cy');
+    const cy = user('cy');
     const answers = await Promise.all(
       ['one', 'two'].map((label) =>
         callAsUser(cy, 'create_project', {
@@ -385,7 +461,7 @@ describe('create_project', () => {
   });
 
   test('validates its input', async () => {
-    const dee = await createUser('dee');
+    const dee = user('dee');
     const invalid: Record<string, unknown>[] = [
       { name: 'ab', types: ['backend'] },
       { name: 'x'.repeat(65), types: ['backend'] },
@@ -449,10 +525,32 @@ describe('create_project', () => {
 });
 
 describe('list_projects for a user', () => {
+  const team = `${RUN}-listed`;
+  const teamSite = `${RUN}-listed-site`;
+
+  beforeAll(async () => {
+    const lee = await createUser('lee');
+    const gil = await createUser('gil');
+    const eve = await createUser('eve');
+    const fay = await createUser('fay');
+    await createOrganization(team, { ownerId: lee });
+    await createProject(teamSite, team, {
+      name: 'Team site',
+      domain: 'https://team.example',
+      cors: ['https://team.example'],
+    });
+    await createOrganization(`${RUN}-empty`, {
+      ownerId: gil,
+      members: [
+        { userId: eve, role: 'admin' },
+        { userId: fay, role: 'member' },
+      ],
+    });
+  });
+
   test('reports plan, role, project limits and origins', async () => {
-    const answer = await callAsUser(user('owner'), 'list_projects');
+    const answer = await callAsUser(user('lee'), 'list_projects');
     expect(answer.isError).toBe(false);
-    const team = `${RUN}-team`;
     expect(answer.json.organizations).toEqual([
       {
         id: team,
@@ -464,37 +562,29 @@ describe('list_projects for a user', () => {
         billingUrl: `${DASHBOARD}/${team}/billing`,
       },
     ]);
-    const [project] = answer.json.projects;
-    expect(project).toEqual({
-      id: expect.any(String),
-      name: 'Team site',
-      organizationId: team,
-      domain: 'https://team.example',
-      types: ['website'],
-      allowedOrigins: ['https://team.example'],
-      firstEventAt: null,
-      access: 'write',
-      dashboardUrl: `${DASHBOARD}/${team}/${project.id}`,
-    });
+    expect(answer.json.projects).toEqual([
+      {
+        id: teamSite,
+        name: 'Team site',
+        organizationId: team,
+        domain: 'https://team.example',
+        types: ['website'],
+        allowedOrigins: ['https://team.example'],
+        firstEventAt: null,
+        access: 'write',
+        dashboardUrl: `${DASHBOARD}/${team}/${teamSite}`,
+      },
+    ]);
     expect(answer.json.newWorkspaceIncludesFreePlan).toBe(false);
   });
 
   test('an admin of an empty workspace can create; a member never can', async () => {
-    const eve = await createUser('eve');
-    const fay = await createUser('fay');
-    await createOrganization(`${RUN}-empty`, {
-      ownerId: user('owner'),
-      members: [
-        { userId: eve, role: 'admin' },
-        { userId: fay, role: 'member' },
-      ],
-    });
-    const asAdmin = await callAsUser(eve, 'list_projects');
+    const asAdmin = await callAsUser(user('eve'), 'list_projects');
     expect(asAdmin.json.organizations).toMatchObject([
       { id: `${RUN}-empty`, role: 'admin', canCreateProject: true },
     ]);
     expect(asAdmin.json.newWorkspaceIncludesFreePlan).toBe(true);
-    const asMember = await callAsUser(fay, 'list_projects');
+    const asMember = await callAsUser(user('fay'), 'list_projects');
     expect(asMember.json.organizations).toMatchObject([
       { id: `${RUN}-empty`, role: 'member', canCreateProject: false },
     ]);
@@ -502,6 +592,19 @@ describe('list_projects for a user', () => {
 });
 
 describe('get_install_snippet', () => {
+  const site = `${RUN}-snippets-site`;
+  const spent = `${RUN}-snippets-spent`;
+  const snippet = (projectId: string, framework: string) =>
+    callAsUser(user('sam'), 'get_install_snippet', { projectId, framework });
+
+  beforeAll(async () => {
+    const sam = await createUser('sam');
+    await createOrganization(`${RUN}-snippets`, { ownerId: sam });
+    await createProject(site, `${RUN}-snippets`);
+    await createOrganization(spent, { ownerId: sam, eventsLimit: 0 });
+    await createProject(`${spent}-site`, spent);
+  });
+
   test('every /for guide it links exists, and rest links the docs', async () => {
     const tools = await listToolSchemas(userContext('anyone'));
     const frameworks: string[] =
@@ -535,16 +638,11 @@ describe('get_install_snippet', () => {
   });
 
   test('preconfigures the write client and our ingestion URL', async () => {
-    const answer = await callAsUser(user('owner'), 'list_projects');
-    const projectId = answer.json.projects[0].id;
     const client = await deps.db.client.findFirstOrThrow({
-      where: { projectId, type: 'write' },
+      where: { projectId: site, type: 'write' },
     });
 
-    const html = await callAsUser(user('owner'), 'get_install_snippet', {
-      projectId,
-      framework: 'html',
-    });
+    const html = await snippet(site, 'html');
     expect(html.isError).toBe(false);
     expect(html.json).toMatchObject({
       framework: 'html',
@@ -553,7 +651,7 @@ describe('get_install_snippet', () => {
       usesSecret: false,
       envVars: [],
       guideUrl: 'https://privytics.com/for/script-tag',
-      allowedOrigins: ['https://team.example'],
+      allowedOrigins: ['https://example.com'],
       eventsAccepted: true,
     });
     const htmlCode = html.json.snippets.map((s: { code: string }) => s.code);
@@ -561,35 +659,38 @@ describe('get_install_snippet', () => {
     expect(htmlCode.join('\n')).toContain(`apiUrl: '${API}'`);
     expect(htmlCode.join('\n')).not.toContain('openpanel.dev');
 
-    const node = await callAsUser(user('owner'), 'get_install_snippet', {
-      projectId,
-      framework: 'node',
-    });
+    const node = await snippet(site, 'node');
     expect(node.json).toMatchObject({
       usesSecret: true,
-      envVars: ['OPENPANEL_CLIENT_SECRET'],
+      envVars: [],
       guideUrl: 'https://privytics.com/for/node',
     });
-    const rust = await callAsUser(user('owner'), 'get_install_snippet', {
-      projectId,
-      framework: 'rust',
-    });
-    expect(rust.json.envVars).toEqual([
+  });
+
+  test('names env vars only for the snippets that read them', async () => {
+    const readFromEnv = [
       'OPENPANEL_TRACK_URL',
       'OPENPANEL_CLIENT_ID',
       'OPENPANEL_CLIENT_SECRET',
-    ]);
+    ];
+    const tools = await listToolSchemas(userContext('anyone'));
+    const frameworks: string[] =
+      tools.get_install_snippet.properties.framework.enum;
+    for (const framework of frameworks) {
+      const { json } = await snippet(site, framework);
+      const readsEnv = framework === 'rust' || framework === 'ruby';
+      expect({ framework, envVars: json.envVars }).toEqual({
+        framework,
+        envVars: readsEnv ? readFromEnv : [],
+      });
+    }
   });
 
   test('a workspace without allowance gets the billing URL', async () => {
-    const [, second] = await ownedOrganizations(user('ada'));
-    const answer = await callAsUser(user('ada'), 'get_install_snippet', {
-      projectId: second?.projects[0]?.id,
-      framework: 'python',
-    });
+    const answer = await snippet(`${spent}-site`, 'python');
     expect(answer.json).toMatchObject({
       eventsAccepted: false,
-      billingUrl: `${DASHBOARD}/${second?.id}/billing`,
+      billingUrl: `${DASHBOARD}/${spent}/billing`,
     });
   });
 });
@@ -615,7 +716,8 @@ describe('check_events', () => {
   const THREE_DAYS_MINUTES = 3 * 24 * 60;
 
   beforeAll(async () => {
-    const owner = user('owner');
+    const owner = await createUser('checker');
+    await createUser('stranger');
     await createOrganization(`${RUN}-ok`, { ownerId: owner });
     await createProject(`${RUN}-receiving`, `${RUN}-ok`);
     await createProject(`${RUN}-quiet`, `${RUN}-ok`, {
@@ -639,7 +741,7 @@ describe('check_events', () => {
   });
 
   const check = (projectId: string) =>
-    callAsUser(user('owner'), 'check_events', { projectId });
+    callAsUser(user('checker'), 'check_events', { projectId });
 
   test('receiving: recent events, origins and links', async () => {
     const answer = await check(`${RUN}-receiving`);
@@ -698,9 +800,8 @@ describe('check_events', () => {
   });
 
   test('a project the user cannot open is refused before the tool runs', async () => {
-    const stranger = await createUser('stranger');
     expect(
-      await callAsUser(stranger, 'check_events', {
+      await callAsUser(user('stranger'), 'check_events', {
         projectId: `${RUN}-receiving`,
       })
     ).toMatchObject({
@@ -712,12 +813,12 @@ describe('check_events', () => {
   test('a user must name the project, for this tool and get_install_snippet', async () => {
     const required =
       'projectId is required. list_projects returns the projects you can access.';
-    expect(await callAsUser(user('owner'), 'check_events')).toMatchObject({
+    expect(await callAsUser(user('checker'), 'check_events')).toMatchObject({
       isError: true,
       text: required,
     });
     expect(
-      await callAsUser(user('owner'), 'get_install_snippet', {
+      await callAsUser(user('checker'), 'get_install_snippet', {
         framework: 'html',
       })
     ).toMatchObject({ isError: true, text: required });
@@ -735,7 +836,7 @@ describe('check_events', () => {
       (await callTool(root(`${RUN}-ok`), 'check_events', args)).json
     ).toMatchObject({ status: 'receiving' });
     expect(
-      await callTool(root(`${RUN}-team`), 'check_events', args)
+      await callTool(root(`${RUN}-spent`), 'check_events', args)
     ).toMatchObject({
       isError: true,
       text: 'Error: Project not found or does not belong to your organization',

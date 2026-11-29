@@ -63,8 +63,7 @@ const LATEST_EVENT_COLUMNS = [
   'sdk_name',
   'created_at',
 ] as const;
-const SECRET_ENV_VAR = 'OPENPANEL_CLIENT_SECRET';
-/** `NAME=value` lines of a snippet: the env vars its SDK reads. */
+/** `NAME=value` lines of a snippet: the env vars its SDK reads at startup. */
 const ENV_VAR_LINE = /^([A-Z][A-Z0-9_]*)=/gm;
 
 const releaseLockScript = defineRedisScript(`
@@ -157,14 +156,10 @@ async function ingestionStatus(
   return freeTierBlock === 'free_limit' ? 'blocked_free_limit' : 'accepting';
 }
 
-function envVarsOf(snippets: InstallSnippet[], usesSecret: boolean): string[] {
-  const named = snippets.flatMap((snippet) =>
+function envVarsOf(snippets: InstallSnippet[]): string[] {
+  return snippets.flatMap((snippet) =>
     [...snippet.code.matchAll(ENV_VAR_LINE)].map((match) => match[1] ?? '')
   );
-  if (named.length > 0 || !usesSecret) {
-    return named;
-  }
-  return [SECRET_ENV_VAR];
 }
 
 function pluralizeWorkspaces(count: number): string {
@@ -270,7 +265,7 @@ async function createProject(
   }
 
   const { projectId, organizationId } = created;
-  if (!projectId) {
+  if (projectId === null) {
     throw new Error('The new client has no project');
   }
   // `requiresPlan` comes from the row just written; the status reads a cache
@@ -426,7 +421,7 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
           apiUrl,
           snippets,
           usesSecret,
-          envVars: envVarsOf(snippets, usesSecret),
+          envVars: envVarsOf(snippets),
           guideUrl: installGuideUrl(framework),
           allowedOrigins: project.cors,
           eventsAccepted: accepting,

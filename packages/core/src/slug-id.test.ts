@@ -108,6 +108,16 @@ describe('getId', () => {
     expect(findUnique).toHaveBeenCalledTimes(MAX_ATTEMPTS);
   });
 
+  it('names a row after its table when the name has no slug', async () => {
+    const { db } = dbWithTakenIds(() => false);
+    for (const name of ['日本語サイト', '🚀🚀🚀', '...']) {
+      expect(await getId({ db }, 'project', name)).toMatch(/^project-\d{4}$/);
+      expect(await getId({ db }, 'organization', name)).toMatch(
+        /^organization-\d{4}$/
+      );
+    }
+  });
+
   it('never gives a project an id reserved by session buffer keys', async () => {
     const { db } = dbWithTakenIds(() => false);
     expect(await getId({ db }, 'project', 'Wallclock')).toMatch(

@@ -77,10 +77,13 @@ export async function getId(
     throw new Error('findUnique does not exists');
   }
 
-  const base = slug(name);
+  const nameSlug = slug(name);
+  // A name without Latin letters or digits ('日本語', '🚀') slugs to ''.
+  const base = nameSlug || tableName;
   const unsuffixedBase = base.replace(NUMERIC_SUFFIX, '');
-  const isReserved = RESERVED_IDS[tableName]?.has(base) ?? false;
-  for (let attempt = isReserved ? 1 : 0; attempt < MAX_ATTEMPTS; attempt++) {
+  const needsSuffix =
+    !nameSlug || (RESERVED_IDS[tableName]?.has(base) ?? false);
+  for (let attempt = needsSuffix ? 1 : 0; attempt < MAX_ATTEMPTS; attempt++) {
     const digits =
       attempt <= SHORT_SUFFIX_ATTEMPTS
         ? SHORT_SUFFIX_DIGITS
