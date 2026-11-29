@@ -12,22 +12,28 @@ const BASE = 'https://privytics.com';
 // that stamps "now" on every URL tells crawlers that everything changed on
 // every deploy, and once Google proves lastmod dishonest it ignores it
 // site-wide, taking the blog's real dates down too. Bump SITE_UPDATED when
-// the home, /docs or /for copy materially changes, and LEGAL_UPDATED together
-// with the "Last updated" line in app/legal/content.json.
+// the home or /for copy materially changes, DOCS_UPDATED when /docs or
+// /docs/claude does, and each legal date together with that document's "Last
+// updated" line in app/legal/content.json.
 const SITE_UPDATED = new Date('2026-11-16T00:00:00Z');
-const LEGAL_UPDATED = new Date('2026-11-16T00:00:00Z');
+const PRIVACY_UPDATED = new Date('2026-11-29T00:00:00Z');
+const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
+const DPA_UPDATED = new Date('2026-11-29T00:00:00Z');
+const COOKIE_UPDATED = new Date('2026-11-17T00:00:00Z');
+const DOCS_UPDATED = new Date('2026-11-29T00:00:00Z');
 
 // Keep in sync with the routes under apps/public/app.
 // /blog has no lastModified: it changes whenever a post does.
 const ROUTES: { path: string; priority: number; lastModified?: Date }[] = [
   { path: '', priority: 1, lastModified: SITE_UPDATED },
-  { path: '/docs', priority: 0.8, lastModified: SITE_UPDATED },
+  { path: '/docs', priority: 0.8, lastModified: DOCS_UPDATED },
+  { path: '/docs/claude', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/blog', priority: 0.8 },
   { path: '/for', priority: 0.8, lastModified: SITE_UPDATED },
-  { path: '/privacy', priority: 0.5, lastModified: LEGAL_UPDATED },
-  { path: '/terms', priority: 0.5, lastModified: LEGAL_UPDATED },
-  { path: '/dpa', priority: 0.5, lastModified: LEGAL_UPDATED },
-  { path: '/cookie', priority: 0.5, lastModified: LEGAL_UPDATED },
+  { path: '/privacy', priority: 0.5, lastModified: PRIVACY_UPDATED },
+  { path: '/terms', priority: 0.5, lastModified: TERMS_UPDATED },
+  { path: '/dpa', priority: 0.5, lastModified: DPA_UPDATED },
+  { path: '/cookie', priority: 0.5, lastModified: COOKIE_UPDATED },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

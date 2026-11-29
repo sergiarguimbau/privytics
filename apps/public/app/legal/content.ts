@@ -7,3 +7,4 @@ export const PRIVACY_MD: string = content.privacy;
 export const DPA_MD: string = content.dpa;
 export const COOKIE_MD: string = content.cookie;
 export const DOCS_MD: string = content.docs;
+export const CLAUDE_DOCS_MD: string = content.claude;

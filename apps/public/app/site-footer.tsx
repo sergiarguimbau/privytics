@@ -49,6 +49,7 @@ export function SiteFooter() {
           <h4>Resources</h4>
           <a href="/#pricing">Pricing</a>
           <a href="/docs">Docs</a>
+          <a href="/docs/claude">Claude and MCP</a>
           <a href="/for">Setup guides</a>
           <a href="/blog">Blog</a>
           <a
