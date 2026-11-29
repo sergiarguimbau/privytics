@@ -28,6 +28,30 @@ export const RESERVED_PROJECT_IDS = new Set([
   'wallclock',
 ]);
 
+// Privytics: an organization id is the dashboard's first path segment, and a
+// static top-level route there (`/login`, `/connected-apps`) wins over
+// `/$organizationId`, so an organization named like one could never be opened.
+// slug-id.test.ts checks this against apps/start's route files.
+export const RESERVED_ORGANIZATION_IDS = new Set([
+  'account',
+  'api',
+  'connected-apps',
+  'invite',
+  'login',
+  'oauth',
+  'onboarding',
+  'reset-password',
+  'share',
+  'unsubscribe',
+  'verify',
+  'widget',
+]);
+
+const RESERVED_IDS: Partial<Record<string, Set<string>>> = {
+  project: RESERVED_PROJECT_IDS,
+  organization: RESERVED_ORGANIZATION_IDS,
+};
+
 function randomSuffix(digits: number): string {
   const lowest = 10 ** (digits - 1);
   return String(lowest + Math.floor(Math.random() * 9 * lowest));
@@ -49,7 +73,7 @@ export async function getId(
 
   const base = slug(name);
   const unsuffixedBase = base.replace(NUMERIC_SUFFIX, '');
-  const isReserved = tableName === 'project' && RESERVED_PROJECT_IDS.has(base);
+  const isReserved = RESERVED_IDS[tableName]?.has(base) ?? false;
   for (let attempt = isReserved ? 1 : 0; attempt < MAX_ATTEMPTS; attempt++) {
     const digits =
       attempt <= SHORT_SUFFIX_ATTEMPTS

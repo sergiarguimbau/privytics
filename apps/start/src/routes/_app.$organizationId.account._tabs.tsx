@@ -17,6 +17,7 @@ function Component() {
     { id: 'account', label: 'Profile' },
     { id: 'email-preferences', label: 'Email preferences' },
     { id: 'two-factor', label: 'Two-factor auth' },
+    { id: 'connected-apps', label: 'Connected apps' },
   ]);
 
   const handleTabChange = (tabId: string) => {

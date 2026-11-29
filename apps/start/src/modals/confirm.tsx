@@ -1,25 +1,29 @@
 import { popModal } from '.';
 import { ModalContent, ModalHeader } from './Modal/Container';
 import { Button } from '@/components/ui/button';
-import { DialogFooter } from '@/components/ui/dialog';
+import { DialogDescription, DialogFooter } from '@/components/ui/dialog';
 
-export type ConfirmProps = {
+export interface ConfirmProps {
   title: string;
   text: string;
+  confirmLabel?: string;
   onConfirm: () => void;
   onCancel?: () => void;
-};
+}
 
 export default function Confirm({
   title,
   text,
+  confirmLabel = 'Yes',
   onConfirm,
   onCancel,
 }: ConfirmProps) {
   return (
     <ModalContent>
       <ModalHeader title={title} />
-      <p className="-mt-2 text-base">{text}</p>
+      <DialogDescription className="-mt-2 text-base text-foreground">
+        {text}
+      </DialogDescription>
       <DialogFooter>
         <Button
           onClick={() => {
@@ -36,7 +40,7 @@ export default function Confirm({
             onConfirm();
           }}
         >
-          Yes
+          {confirmLabel}
         </Button>
       </DialogFooter>
     </ModalContent>

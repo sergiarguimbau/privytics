@@ -72,6 +72,8 @@ export default function SetupTwoFactor() {
     onSuccess: () => {
       setStep('recovery');
       queryClient.invalidateQueries(trpc.auth.twoFactorStatus.pathFilter());
+      // Turning 2FA on revokes every connected app on the server.
+      queryClient.invalidateQueries(trpc.connectedApps.list.pathFilter());
     },
     onError: (error) => {
       toast.error(error.message);

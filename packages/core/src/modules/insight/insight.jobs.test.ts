@@ -70,6 +70,7 @@ function stubJobCtx(
     conversation: {} as Services['conversation'],
     assistant: {} as Services['assistant'],
     mcp: {} as Services['mcp'],
+    connectedApps: {} as Services['connectedApps'],
     ai: {} as Services['ai'],
   };
   return {
@@ -189,6 +190,7 @@ test('insightsDaily fans out one insightsProject enqueue per candidate, jobId de
       conversation: {} as Services['conversation'],
       assistant: {} as Services['assistant'],
       mcp: {} as Services['mcp'],
+      connectedApps: {} as Services['connectedApps'],
       ai: {} as Services['ai'],
     },
     requestId: 'req_1',

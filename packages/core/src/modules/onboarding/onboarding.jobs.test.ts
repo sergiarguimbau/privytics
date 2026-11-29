@@ -67,6 +67,7 @@ function stubJobCtx(
     conversation: {} as Services['conversation'],
     assistant: {} as Services['assistant'],
     mcp: {} as Services['mcp'],
+    connectedApps: {} as Services['connectedApps'],
     ai: {} as Services['ai'],
   };
   return {

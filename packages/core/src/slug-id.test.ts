@@ -2,10 +2,30 @@ import { describe, expect, it, mock } from 'bun:test';
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import type { ServiceDeps } from './services';
-import { getId, RESERVED_PROJECT_IDS } from './slug-id';
+import {
+  getId,
+  RESERVED_ORGANIZATION_IDS,
+  RESERVED_PROJECT_IDS,
+} from './slug-id';
 
 const MAX_ATTEMPTS = 10;
 const FIXED_SESSION_KEY_SEGMENT = /session:([a-z_]+)[:'"`]/g;
+const DASHBOARD_ROUTES_DIR = `${import.meta.dir}/../../../apps/start/src/routes`;
+
+/** `_login.login.tsx` is `/login`; pathless `_x` and `$param` segments are not. */
+function dashboardTopLevelSegments(): Set<string> {
+  const segments = new Set<string>();
+  for (const file of new Glob('*.tsx').scanSync(DASHBOARD_ROUTES_DIR)) {
+    const [first] = file
+      .replace(/\.tsx$/, '')
+      .split('.')
+      .filter((part) => !(part.startsWith('_') || part === 'index'));
+    if (first && !first.startsWith('$')) {
+      segments.add(first);
+    }
+  }
+  return segments;
+}
 
 function fixedSessionKeySegmentsInSource(): Set<string> {
   const segments = new Set<string>();
@@ -30,6 +50,7 @@ function dbWithTakenIds(isTaken: (id: string) => boolean) {
   );
   const db = {
     dashboard: { findUnique },
+    organization: { findUnique },
     project: { findUnique },
   } as unknown as ServiceDeps['db'];
   return { db, findUnique };
@@ -61,6 +82,22 @@ describe('getId', () => {
     expect(await getId({ db }, 'project', 'Wallclock')).toMatch(
       /^wallclock-\d{4}$/
     );
+  });
+
+  it('never gives an organization the id of a top-level dashboard route', async () => {
+    const { db } = dbWithTakenIds(() => false);
+    expect(await getId({ db }, 'organization', 'Connected apps')).toMatch(
+      /^connected-apps-\d{4}$/
+    );
+    expect(await getId({ db }, 'organization', 'Acme')).toBe('acme');
+  });
+
+  it('reserves every top-level dashboard route as an organization id', () => {
+    const segments = dashboardTopLevelSegments();
+    expect(segments.has('login')).toBe(true);
+    expect(
+      [...segments].filter((segment) => !RESERVED_ORGANIZATION_IDS.has(segment))
+    ).toEqual([]);
   });
 
   it('reserves every fixed segment of a session Redis key', () => {

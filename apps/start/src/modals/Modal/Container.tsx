@@ -13,9 +13,26 @@ interface ModalContentProps extends DialogContentProps {
 
 export function ModalContent({ children, ...props }: ModalContentProps) {
   const contentRef = useRef<HTMLDivElement>(null);
+  // Privytics: these dialogs open without a Radix trigger, so on close Radix
+  // has nothing to hand focus back to and it lands on <body>.
+  const openerRef = useRef(
+    typeof document === 'undefined' ? null : document.activeElement
+  );
   return (
     <DialogContent
       {...props}
+      onCloseAutoFocus={(event) => {
+        props.onCloseAutoFocus?.(event);
+        const opener = openerRef.current;
+        if (
+          !event.defaultPrevented &&
+          opener instanceof HTMLElement &&
+          opener.isConnected
+        ) {
+          event.preventDefault();
+          opener.focus();
+        }
+      }}
       onPointerDownOutside={(e) => {
         if (!contentRef.current) {
           return;

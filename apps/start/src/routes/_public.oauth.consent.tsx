@@ -1,19 +1,16 @@
 import { useMutation, useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, redirect, useLocation } from '@tanstack/react-router';
-import {
-  CheckIcon,
-  GlobeIcon,
-  LaptopIcon,
-  SparklesIcon,
-  TriangleAlertIcon,
-} from 'lucide-react';
+import { CheckIcon, TriangleAlertIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { AuthHeading } from '@/components/auth/auth-shell';
+import {
+  OAuthTargetIcon,
+  oauthTargetLabel,
+} from '@/components/auth/oauth-target';
 import { Button } from '@/components/ui/button';
 import { useLogout } from '@/hooks/use-logout';
 import { AuthError, unwrap, useAuthClient } from '@/integrations/auth/client';
 import {
-  type ConsentTarget,
   clientConsentTarget,
   consentTarget,
   isOAuthLinkExpired,
@@ -124,7 +121,7 @@ function ConsentPage() {
   return (
     <div className="col w-full gap-8">
       <div className="col gap-5">
-        <TargetIcon kind={target.kind} />
+        <OAuthTargetIcon kind={target.kind} />
         <AuthHeading
           description={
             // Its height is kept while the name loads, so the buttons below
@@ -134,7 +131,7 @@ function ConsentPage() {
                 `Name given by the app: ${truncate(client.client_name)}`}
             </span>
           }
-          title={`${targetLabel(target)} wants to connect to your Privytics account`}
+          title={`${oauthTargetLabel(target)} wants to connect to your Privytics account`}
         />
       </div>
 
@@ -215,35 +212,10 @@ function ConsentPage() {
   );
 }
 
-function targetLabel(target: ConsentTarget): string {
-  if (target.kind === 'loopback') {
-    return `An app on your computer (${target.host})`;
-  }
-  return target.host;
-}
-
 function truncate(name: string): string {
   return name.length > CLIENT_NAME_MAX_LENGTH
     ? `${name.slice(0, CLIENT_NAME_MAX_LENGTH - 1)}…`
     : name;
-}
-
-// Fixed per kind: a registered `logo_uri` would hand the user's IP and user
-// agent to whoever registered the client.
-function TargetIcon({ kind }: { kind: ConsentTarget['kind'] }) {
-  if (kind === 'claude') {
-    return (
-      <div className="center-center size-12 rounded-xl bg-[#D97757] text-white">
-        <SparklesIcon size={24} />
-      </div>
-    );
-  }
-  const Icon = kind === 'loopback' ? LaptopIcon : GlobeIcon;
-  return (
-    <div className="center-center size-12 rounded-xl bg-def-200 text-muted-foreground">
-      <Icon size={24} />
-    </div>
-  );
 }
 
 function Capability({ children }: { children: React.ReactNode }) {

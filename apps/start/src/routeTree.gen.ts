@@ -22,6 +22,7 @@ import { Route as WidgetCounterRouteImport } from './routes/widget/counter'
 import { Route as WidgetBadgeRouteImport } from './routes/widget/badge'
 import { Route as ApiHealthcheckRouteImport } from './routes/api/healthcheck'
 import { Route as ApiConfigRouteImport } from './routes/api/config'
+import { Route as StepsConnectedAppsRouteImport } from './routes/_steps.connected-apps'
 import { Route as PublicOnboardingRouteImport } from './routes/_public.onboarding'
 import { Route as LoginVerifyRouteImport } from './routes/_login.verify'
 import { Route as LoginResetPasswordRouteImport } from './routes/_login.reset-password'
@@ -61,6 +62,7 @@ import { Route as AppOrganizationIdMembersTabsMembersRouteImport } from './route
 import { Route as AppOrganizationIdMembersTabsInvitationsRouteImport } from './routes/_app.$organizationId.members._tabs.invitations'
 import { Route as AppOrganizationIdAccountTabsTwoFactorRouteImport } from './routes/_app.$organizationId.account._tabs.two-factor'
 import { Route as AppOrganizationIdAccountTabsEmailPreferencesRouteImport } from './routes/_app.$organizationId.account._tabs.email-preferences'
+import { Route as AppOrganizationIdAccountTabsConnectedAppsRouteImport } from './routes/_app.$organizationId.account._tabs.connected-apps'
 import { Route as AppOrganizationIdProjectIdSettingsTabsRouteImport } from './routes/_app.$organizationId.$projectId.settings._tabs'
 import { Route as AppOrganizationIdProjectIdSessionsSessionIdRouteImport } from './routes/_app.$organizationId.$projectId.sessions_.$sessionId'
 import { Route as AppOrganizationIdProjectIdReportsReportIdRouteImport } from './routes/_app.$organizationId.$projectId.reports_.$reportId'
@@ -195,6 +197,11 @@ const ApiConfigRoute = ApiConfigRouteImport.update({
   id: '/api/config',
   path: '/api/config',
   getParentRoute: () => rootRouteImport,
+} as any)
+const StepsConnectedAppsRoute = StepsConnectedAppsRouteImport.update({
+  id: '/connected-apps',
+  path: '/connected-apps',
+  getParentRoute: () => StepsRoute,
 } as any)
 const PublicOnboardingRoute = PublicOnboardingRouteImport.update({
   id: '/onboarding',
@@ -478,6 +485,12 @@ const AppOrganizationIdAccountTabsEmailPreferencesRoute =
   AppOrganizationIdAccountTabsEmailPreferencesRouteImport.update({
     id: '/email-preferences',
     path: '/email-preferences',
+    getParentRoute: () => AppOrganizationIdAccountTabsRoute,
+  } as any)
+const AppOrganizationIdAccountTabsConnectedAppsRoute =
+  AppOrganizationIdAccountTabsConnectedAppsRouteImport.update({
+    id: '/connected-apps',
+    path: '/connected-apps',
     getParentRoute: () => AppOrganizationIdAccountTabsRoute,
   } as any)
 const AppOrganizationIdProjectIdSettingsTabsRoute =
@@ -775,6 +788,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof LoginResetPasswordRoute
   '/verify': typeof LoginVerifyRoute
   '/onboarding': typeof PublicOnboardingRoute
+  '/connected-apps': typeof StepsConnectedAppsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/healthcheck': typeof ApiHealthcheckRoute
   '/widget/badge': typeof WidgetBadgeRoute
@@ -816,6 +830,7 @@ export interface FileRoutesByFullPath {
   '/$organizationId/$projectId/reports/$reportId': typeof AppOrganizationIdProjectIdReportsReportIdRoute
   '/$organizationId/$projectId/sessions/$sessionId': typeof AppOrganizationIdProjectIdSessionsSessionIdRoute
   '/$organizationId/$projectId/settings': typeof AppOrganizationIdProjectIdSettingsTabsRouteWithChildren
+  '/$organizationId/account/connected-apps': typeof AppOrganizationIdAccountTabsConnectedAppsRoute
   '/$organizationId/account/email-preferences': typeof AppOrganizationIdAccountTabsEmailPreferencesRoute
   '/$organizationId/account/two-factor': typeof AppOrganizationIdAccountTabsTwoFactorRoute
   '/$organizationId/members/invitations': typeof AppOrganizationIdMembersTabsInvitationsRoute
@@ -871,6 +886,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof LoginResetPasswordRoute
   '/verify': typeof LoginVerifyRoute
   '/onboarding': typeof PublicOnboardingRoute
+  '/connected-apps': typeof StepsConnectedAppsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/healthcheck': typeof ApiHealthcheckRoute
   '/widget/badge': typeof WidgetBadgeRoute
@@ -911,6 +927,7 @@ export interface FileRoutesByTo {
   '/$organizationId/$projectId/reports/$reportId': typeof AppOrganizationIdProjectIdReportsReportIdRoute
   '/$organizationId/$projectId/sessions/$sessionId': typeof AppOrganizationIdProjectIdSessionsSessionIdRoute
   '/$organizationId/$projectId/settings': typeof AppOrganizationIdProjectIdSettingsTabsIndexRoute
+  '/$organizationId/account/connected-apps': typeof AppOrganizationIdAccountTabsConnectedAppsRoute
   '/$organizationId/account/email-preferences': typeof AppOrganizationIdAccountTabsEmailPreferencesRoute
   '/$organizationId/account/two-factor': typeof AppOrganizationIdAccountTabsTwoFactorRoute
   '/$organizationId/members/invitations': typeof AppOrganizationIdMembersTabsInvitationsRoute
@@ -961,6 +978,7 @@ export interface FileRoutesById {
   '/_login/reset-password': typeof LoginResetPasswordRoute
   '/_login/verify': typeof LoginVerifyRoute
   '/_public/onboarding': typeof PublicOnboardingRoute
+  '/_steps/connected-apps': typeof StepsConnectedAppsRoute
   '/api/config': typeof ApiConfigRoute
   '/api/healthcheck': typeof ApiHealthcheckRoute
   '/widget/badge': typeof WidgetBadgeRoute
@@ -1010,6 +1028,7 @@ export interface FileRoutesById {
   '/_app/$organizationId/$projectId/sessions_/$sessionId': typeof AppOrganizationIdProjectIdSessionsSessionIdRoute
   '/_app/$organizationId/$projectId/settings': typeof AppOrganizationIdProjectIdSettingsRouteWithChildren
   '/_app/$organizationId/$projectId/settings/_tabs': typeof AppOrganizationIdProjectIdSettingsTabsRouteWithChildren
+  '/_app/$organizationId/account/_tabs/connected-apps': typeof AppOrganizationIdAccountTabsConnectedAppsRoute
   '/_app/$organizationId/account/_tabs/email-preferences': typeof AppOrganizationIdAccountTabsEmailPreferencesRoute
   '/_app/$organizationId/account/_tabs/two-factor': typeof AppOrganizationIdAccountTabsTwoFactorRoute
   '/_app/$organizationId/members/_tabs/invitations': typeof AppOrganizationIdMembersTabsInvitationsRoute
@@ -1071,6 +1090,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify'
     | '/onboarding'
+    | '/connected-apps'
     | '/api/config'
     | '/api/healthcheck'
     | '/widget/badge'
@@ -1112,6 +1132,7 @@ export interface FileRouteTypes {
     | '/$organizationId/$projectId/reports/$reportId'
     | '/$organizationId/$projectId/sessions/$sessionId'
     | '/$organizationId/$projectId/settings'
+    | '/$organizationId/account/connected-apps'
     | '/$organizationId/account/email-preferences'
     | '/$organizationId/account/two-factor'
     | '/$organizationId/members/invitations'
@@ -1167,6 +1188,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify'
     | '/onboarding'
+    | '/connected-apps'
     | '/api/config'
     | '/api/healthcheck'
     | '/widget/badge'
@@ -1207,6 +1229,7 @@ export interface FileRouteTypes {
     | '/$organizationId/$projectId/reports/$reportId'
     | '/$organizationId/$projectId/sessions/$sessionId'
     | '/$organizationId/$projectId/settings'
+    | '/$organizationId/account/connected-apps'
     | '/$organizationId/account/email-preferences'
     | '/$organizationId/account/two-factor'
     | '/$organizationId/members/invitations'
@@ -1256,6 +1279,7 @@ export interface FileRouteTypes {
     | '/_login/reset-password'
     | '/_login/verify'
     | '/_public/onboarding'
+    | '/_steps/connected-apps'
     | '/api/config'
     | '/api/healthcheck'
     | '/widget/badge'
@@ -1305,6 +1329,7 @@ export interface FileRouteTypes {
     | '/_app/$organizationId/$projectId/sessions_/$sessionId'
     | '/_app/$organizationId/$projectId/settings'
     | '/_app/$organizationId/$projectId/settings/_tabs'
+    | '/_app/$organizationId/account/_tabs/connected-apps'
     | '/_app/$organizationId/account/_tabs/email-preferences'
     | '/_app/$organizationId/account/_tabs/two-factor'
     | '/_app/$organizationId/members/_tabs/invitations'
@@ -1451,6 +1476,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/config'
       preLoaderRoute: typeof ApiConfigRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_steps/connected-apps': {
+      id: '/_steps/connected-apps'
+      path: '/connected-apps'
+      fullPath: '/connected-apps'
+      preLoaderRoute: typeof StepsConnectedAppsRouteImport
+      parentRoute: typeof StepsRoute
     }
     '/_public/onboarding': {
       id: '/_public/onboarding'
@@ -1800,6 +1832,13 @@ declare module '@tanstack/react-router' {
       path: '/email-preferences'
       fullPath: '/$organizationId/account/email-preferences'
       preLoaderRoute: typeof AppOrganizationIdAccountTabsEmailPreferencesRouteImport
+      parentRoute: typeof AppOrganizationIdAccountTabsRoute
+    }
+    '/_app/$organizationId/account/_tabs/connected-apps': {
+      id: '/_app/$organizationId/account/_tabs/connected-apps'
+      path: '/connected-apps'
+      fullPath: '/$organizationId/account/connected-apps'
+      preLoaderRoute: typeof AppOrganizationIdAccountTabsConnectedAppsRouteImport
       parentRoute: typeof AppOrganizationIdAccountTabsRoute
     }
     '/_app/$organizationId/$projectId/settings/_tabs': {
@@ -2583,6 +2622,7 @@ const AppOrganizationIdProjectIdRouteWithChildren =
   )
 
 interface AppOrganizationIdAccountTabsRouteChildren {
+  AppOrganizationIdAccountTabsConnectedAppsRoute: typeof AppOrganizationIdAccountTabsConnectedAppsRoute
   AppOrganizationIdAccountTabsEmailPreferencesRoute: typeof AppOrganizationIdAccountTabsEmailPreferencesRoute
   AppOrganizationIdAccountTabsTwoFactorRoute: typeof AppOrganizationIdAccountTabsTwoFactorRoute
   AppOrganizationIdAccountTabsIndexRoute: typeof AppOrganizationIdAccountTabsIndexRoute
@@ -2590,6 +2630,8 @@ interface AppOrganizationIdAccountTabsRouteChildren {
 
 const AppOrganizationIdAccountTabsRouteChildren: AppOrganizationIdAccountTabsRouteChildren =
   {
+    AppOrganizationIdAccountTabsConnectedAppsRoute:
+      AppOrganizationIdAccountTabsConnectedAppsRoute,
     AppOrganizationIdAccountTabsEmailPreferencesRoute:
       AppOrganizationIdAccountTabsEmailPreferencesRoute,
     AppOrganizationIdAccountTabsTwoFactorRoute:
@@ -2719,12 +2761,14 @@ const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
 interface StepsRouteChildren {
+  StepsConnectedAppsRoute: typeof StepsConnectedAppsRoute
   StepsOnboardingProjectRoute: typeof StepsOnboardingProjectRoute
   StepsOnboardingProjectIdConnectRoute: typeof StepsOnboardingProjectIdConnectRoute
   StepsOnboardingProjectIdVerifyRoute: typeof StepsOnboardingProjectIdVerifyRoute
 }
 
 const StepsRouteChildren: StepsRouteChildren = {
+  StepsConnectedAppsRoute: StepsConnectedAppsRoute,
   StepsOnboardingProjectRoute: StepsOnboardingProjectRoute,
   StepsOnboardingProjectIdConnectRoute: StepsOnboardingProjectIdConnectRoute,
   StepsOnboardingProjectIdVerifyRoute: StepsOnboardingProjectIdVerifyRoute,

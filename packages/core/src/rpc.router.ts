@@ -7,6 +7,7 @@ import { authRouter } from './modules/auth/auth.rpc';
 import { chartRouter } from './modules/chart/chart.rpc';
 import { clientRouter } from './modules/client/client.rpc';
 import { cohortRouter } from './modules/cohort/cohort.rpc';
+import { connectedAppsRouter } from './modules/connected-apps/connected-apps.rpc';
 import { conversationRouter } from './modules/conversation/conversation.rpc';
 import { customEventRouter } from './modules/custom-event/custom-event.rpc';
 import { dashboardRouter } from './modules/dashboard/dashboard.rpc';
@@ -66,6 +67,7 @@ export const appRouter = createTRPCRouter({
   report: reportRouter,
   dashboard: dashboardRouter,
   widget: widgetRouter,
+  connectedApps: connectedAppsRouter,
 });
 
 export type AppRouter = typeof appRouter;

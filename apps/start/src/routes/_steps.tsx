@@ -1,13 +1,15 @@
+import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { LogOutIcon } from 'lucide-react';
+import { LogOutIcon, PlugIcon } from 'lucide-react';
 import { BRAND } from '@/brand';
 import { LogoSquare } from '@/components/logo';
 import {
   STEP_NAMES,
   useOnboardingShellConfig,
 } from '@/components/onboarding/onboarding-shell';
-import { Button } from '@/components/ui/button';
+import { Button, LinkButton } from '@/components/ui/button';
 import { useLogout } from '@/hooks/use-logout';
+import { useTRPC } from '@/integrations/trpc/react';
 import { cn } from '@/utils/cn';
 import { trackFunnel } from '@/utils/funnel-tracking';
 import { createEntityTitle, PAGE_TITLES } from '@/utils/title';
@@ -21,7 +23,12 @@ export const Route = createFileRoute('/_steps')({
 
 function OnboardingLayout() {
   const logout = useLogout();
+  const trpc = useTRPC();
   const { step, wide } = useOnboardingShellConfig();
+  // Privytics: without an organization there is no account page to find them on.
+  const { data: connectedApps = [] } = useQuery(
+    trpc.connectedApps.list.queryOptions()
+  );
   const width = wide ? 'max-w-5xl' : 'max-w-2xl';
   return (
     <div className="min-h-screen bg-background">
@@ -35,23 +42,39 @@ function OnboardingLayout() {
           <LogoSquare className="size-8 shrink-0" />
           <span>{BRAND.name}</span>
         </a>
-        <Button
-          icon={LogOutIcon}
-          loading={logout.isPending}
-          onClick={() => {
-            trackFunnel('onboarding_signed_out', {
-              step: STEP_NAMES[step - 1] ?? String(step),
-            });
-            logout.mutate();
-          }}
-          size="sm"
-          variant="ghost"
-        >
-          Sign out
-        </Button>
+        <div className="row items-center gap-1">
+          {step && connectedApps.length > 0 && (
+            <LinkButton
+              aria-label="Connected apps"
+              icon={PlugIcon}
+              responsive
+              size="sm"
+              to="/connected-apps"
+              variant="ghost"
+            >
+              Connected apps
+            </LinkButton>
+          )}
+          <Button
+            icon={LogOutIcon}
+            loading={logout.isPending}
+            onClick={() => {
+              if (step) {
+                trackFunnel('onboarding_signed_out', {
+                  step: STEP_NAMES[step - 1] ?? String(step),
+                });
+              }
+              logout.mutate();
+            }}
+            size="sm"
+            variant="ghost"
+          >
+            Sign out
+          </Button>
+        </div>
       </header>
       <main className={cn('mx-auto w-full px-6 pt-8 pb-24', width)}>
-        <StepIndicator current={step} />
+        {step && <StepIndicator current={step} />}
         <Outlet />
       </main>
     </div>

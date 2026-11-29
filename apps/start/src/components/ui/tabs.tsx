@@ -7,16 +7,35 @@ const Tabs = TabsPrimitive.Root;
 const TabsList = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
->(({ className, ...props }, ref) => (
-  <TabsPrimitive.List
-    className={cn(
-      'hide-scrollbar inline-flex h-auto w-full items-center justify-start overflow-x-auto border-border border-b text-muted-foreground',
-      className
-    )}
-    ref={ref}
-    {...props}
-  />
-));
+>(({ className, ...props }, ref) => {
+  const listRef = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(ref, () => listRef.current as HTMLDivElement);
+  // A page opened on a later tab would otherwise start with that tab scrolled
+  // out of view on narrow screens, behind the hidden scrollbar.
+  React.useEffect(() => {
+    const list = listRef.current;
+    const active = list?.querySelector('[data-state="active"]');
+    if (!(list && active)) {
+      return;
+    }
+    const overflow =
+      active.getBoundingClientRect().right - list.getBoundingClientRect().right;
+    if (overflow > 0) {
+      list.scrollLeft += overflow;
+    }
+  }, []);
+
+  return (
+    <TabsPrimitive.List
+      className={cn(
+        'hide-scrollbar inline-flex h-auto w-full items-center justify-start overflow-x-auto border-border border-b text-muted-foreground',
+        className
+      )}
+      ref={listRef}
+      {...props}
+    />
+  );
+});
 TabsList.displayName = TabsPrimitive.List.displayName;
 
 const TabsTrigger = React.forwardRef<

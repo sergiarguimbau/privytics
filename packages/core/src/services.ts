@@ -9,6 +9,7 @@ import { createRetentionService } from './modules/chart/retention.service';
 import { createSankeyService } from './modules/chart/sankey.service';
 import { createClientService } from './modules/client/client.service';
 import { createCohortService } from './modules/cohort/cohort.service';
+import { createConnectedAppsService } from './modules/connected-apps/connected-apps.service';
 import { createConversationService } from './modules/conversation/conversation.service';
 import { createCustomEventService } from './modules/custom-event/custom-event.service';
 import { createDashboardService } from './modules/dashboard/dashboard.service';
@@ -100,6 +101,7 @@ export interface Services {
   conversation: ReturnType<typeof createConversationService>;
   assistant: ReturnType<typeof createAssistantService>;
   mcp: ReturnType<typeof createMcpService>;
+  connectedApps: ReturnType<typeof createConnectedAppsService>;
 }
 
 // A hoisted `function` declaration, not a `const` arrow: a `const` would put
@@ -148,6 +150,7 @@ export function createServices(deps: ServiceDeps): Services {
     conversation: createConversationService(deps, services),
     assistant: createAssistantService(deps, services),
     mcp: createMcpService(deps, services),
+    connectedApps: createConnectedAppsService(deps, services),
   };
   return container;
 }

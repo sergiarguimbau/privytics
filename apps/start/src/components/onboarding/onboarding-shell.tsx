@@ -1,8 +1,8 @@
 import { useMatches } from '@tanstack/react-router';
 
 export interface OnboardingShellConfig {
-  /** 1-based position in STEP_NAMES. */
-  step: number;
+  /** 1-based position in STEP_NAMES; none on a page outside the steps. */
+  step?: number;
   /** The install step has a sidebar and needs the wider container. */
   wide: boolean;
 }
@@ -12,6 +12,7 @@ export const STEP_NAMES = ['Create project', 'Install'] as const;
 const SHELL_BY_ROUTE: Record<string, OnboardingShellConfig> = {
   '/_steps/onboarding/project': { step: 1, wide: false },
   '/_steps/onboarding/$projectId/connect': { step: 2, wide: true },
+  '/_steps/connected-apps': { wide: false },
 };
 
 const DEFAULT_CONFIG: OnboardingShellConfig = { step: 1, wide: false };

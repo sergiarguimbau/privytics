@@ -21,6 +21,8 @@ export default function DisableTwoFactor() {
     onSuccess: () => {
       toast.success('Two-factor authentication disabled');
       queryClient.invalidateQueries(trpc.auth.twoFactorStatus.pathFilter());
+      // Turning 2FA off revokes every connected app on the server.
+      queryClient.invalidateQueries(trpc.connectedApps.list.pathFilter());
       popModal();
     },
     onError: (error) => {

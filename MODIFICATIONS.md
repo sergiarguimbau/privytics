@@ -66,10 +66,14 @@ https://github.com/sergiarguimbau/privytics
   dynamic client registration with size limits, one recipient per client
   (Claude, this computer or a single origin) and a daily purge of clients
   nobody approved,
-  PKCE, access tokens bound to the MCP URL, discovery documents, and
+  PKCE, access tokens bound to the MCP URL, discovery documents,
   revocation of connected assistants on a password reset or a two-factor
-  change (`packages/core/src/modules/auth/src/oauth-provider.ts`,
-  `packages/core/src/modules/connected-apps/`). `openpanel doctor` says when
+  change, and a Connected apps tab in account settings to see and disconnect
+  them, also at `/connected-apps` for someone who has no organization yet
+  (`packages/core/src/modules/auth/src/oauth-provider.ts`,
+  `packages/core/src/modules/connected-apps/`,
+  `apps/start/src/components/settings/connected-apps.tsx`).
+  `openpanel doctor` says when
   it is off because `API_URL` has a path or is not https
   (`self-hosting/cli/src/doctor/checks.ts`).
 - The MCP server accepts those OAuth access tokens: each one acts as its user,
