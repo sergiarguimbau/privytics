@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { defineJob } from '../../jobs/define';
-import { purgeAbandonedOAuthClients } from './connected-apps.service';
+import {
+  purgeAbandonedOAuthClients,
+  purgeSupersededRefreshTokens,
+} from './connected-apps.service';
 
 const OAUTH_CLIENT_PURGE_CRON = '20 4 * * *';
 
@@ -10,8 +13,12 @@ export const connectedAppsCronJobs = {
     payload: z.null(),
     cron: { pattern: OAUTH_CLIENT_PURGE_CRON },
     handler: async ({ ctx }) => {
-      const purged = await purgeAbandonedOAuthClients(ctx.db);
-      ctx.logger.info({ purged }, 'Purged abandoned OAuth clients');
+      const tokens = await purgeSupersededRefreshTokens(ctx.db);
+      const clients = await purgeAbandonedOAuthClients(ctx.db);
+      ctx.logger.info(
+        { tokens, clients },
+        'Purged superseded OAuth refresh tokens and abandoned clients'
+      );
     },
   }),
 };

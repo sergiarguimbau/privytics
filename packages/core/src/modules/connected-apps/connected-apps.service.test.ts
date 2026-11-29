@@ -11,6 +11,7 @@ const BOOTSTRAP_TIMEOUT_MS = 30_000;
 
 let deps: ServiceDeps;
 let purgeAbandonedOAuthClients: typeof import('./connected-apps.service').purgeAbandonedOAuthClients;
+let purgeSupersededRefreshTokens: typeof import('./connected-apps.service').purgeSupersededRefreshTokens;
 let connectedApps: ReturnType<
   typeof import('./connected-apps.service').createConnectedAppsService
 >;
@@ -46,6 +47,7 @@ beforeAll(async () => {
   await bootstrapTestDatabases();
   const service = await import('./connected-apps.service');
   purgeAbandonedOAuthClients = service.purgeAbandonedOAuthClients;
+  purgeSupersededRefreshTokens = service.purgeSupersededRefreshTokens;
   deps = await testServiceDeps();
   connectedApps = service.createConnectedAppsService(deps, testServices());
   await cleanUp();
@@ -103,7 +105,12 @@ function grant(userId: string, clientId: string, createdAt = new Date()) {
   });
 }
 
-function issueRefreshToken(userId: string, clientId: string, createdAt: Date) {
+function issueRefreshToken(
+  userId: string,
+  clientId: string,
+  createdAt: Date,
+  rotation: { expiresAt?: Date; rotatedAt?: Date } = {}
+) {
   return deps.db.oauthRefreshToken.create({
     data: {
       id: `${PREFIX}-token-${userId}-${clientId}-${createdAt.getTime()}`,
@@ -113,6 +120,8 @@ function issueRefreshToken(userId: string, clientId: string, createdAt: Date) {
       scopes: ['privytics'],
       createdAt,
       expiresAt: new Date(createdAt.getTime() + DAY_MS),
+      ...rotation,
+      revoked: rotation.rotatedAt,
     },
   });
 }
@@ -121,7 +130,7 @@ async function grantState(userId: string, clientId: string) {
   const [consents, liveTokens] = await Promise.all([
     deps.db.oauthConsent.count({ where: { userId, clientId } }),
     deps.db.oauthRefreshToken.count({
-      where: { userId, clientId, revoked: null },
+      where: { userId, clientId, revoked: null, expiresAt: { gt: new Date() } },
     }),
   ]);
   return { consents, liveTokens };
@@ -208,4 +217,72 @@ test('one user revoking a shared client leaves the other user connected', async 
   });
   const apps = await connectedApps.list(USER_ID);
   expect(apps.map(({ clientId }) => clientId)).not.toContain(shared.clientId);
+});
+
+test('a client approved and then disconnected is not purged', async () => {
+  const disconnected = await createClient('disconnected', {
+    ageMs: 2 * DAY_MS,
+  });
+  await grant(USER_ID, disconnected.clientId);
+  await issueRefreshToken(USER_ID, disconnected.clientId, new Date());
+  await connectedApps.revoke(USER_ID, disconnected.clientId);
+
+  await purgeAbandonedOAuthClients(deps.db);
+
+  expect(
+    await deps.db.oauthClient.count({
+      where: { clientId: disconnected.clientId },
+    })
+  ).toBe(1);
+});
+
+test('superseded refresh tokens are deleted once expired, the newest never', async () => {
+  const client = await createClient('rotated', { ageMs: 0 });
+  const now = Date.now();
+  const expiredSuperseded = await issueRefreshToken(
+    USER_ID,
+    client.clientId,
+    new Date(now - 40 * DAY_MS),
+    {
+      expiresAt: new Date(now - 10 * DAY_MS),
+      rotatedAt: new Date(now - 39 * DAY_MS),
+    }
+  );
+  await deps.db.oauthAccessToken.create({
+    data: {
+      id: `${PREFIX}-access`,
+      token: `${PREFIX}-access`,
+      clientId: client.clientId,
+      refreshId: expiredSuperseded.id,
+      createdAt: new Date(now - 40 * DAY_MS),
+      expiresAt: new Date(now - 40 * DAY_MS),
+    },
+  });
+  const liveSuperseded = await issueRefreshToken(
+    USER_ID,
+    client.clientId,
+    new Date(now - DAY_MS),
+    { expiresAt: new Date(now + DAY_MS), rotatedAt: new Date(now - 60_000) }
+  );
+  const expiredNewest = await issueRefreshToken(
+    USER_ID,
+    client.clientId,
+    new Date(now - 39 * DAY_MS),
+    { expiresAt: new Date(now - 9 * DAY_MS) }
+  );
+
+  expect(await purgeSupersededRefreshTokens(deps.db)).toBeGreaterThanOrEqual(1);
+
+  const left = await deps.db.oauthRefreshToken.findMany({
+    where: { clientId: client.clientId },
+    select: { id: true },
+    orderBy: { createdAt: 'asc' },
+  });
+  expect(left.map(({ id }) => id)).toEqual([
+    expiredNewest.id,
+    liveSuperseded.id,
+  ]);
+  expect(
+    await deps.db.oauthAccessToken.count({ where: { id: `${PREFIX}-access` } })
+  ).toBe(0);
 });

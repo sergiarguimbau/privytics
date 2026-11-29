@@ -208,7 +208,17 @@ function decodeJwtPayload(token: string): Record<string, unknown> {
   return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
 }
 
-test('an MCP client connects with OAuth and lists the tools', async ({
+function listTools(request: APIRequestContext, accessToken: string) {
+  return request.post(mcpUrl(), {
+    headers: {
+      accept: 'application/json, text/event-stream',
+      authorization: `Bearer ${accessToken}`,
+    },
+    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+  });
+}
+
+test('an MCP client connects with OAuth, lists the tools and is disconnected from Connected apps', async ({
   page,
   request,
   seed,
@@ -257,18 +267,43 @@ test('an MCP client connects with OAuth and lists the tools', async ({
   expect(claims.client_id).toBe(clientId);
   expect(String(claims.scope).split(' ')).toContain('privytics');
 
-  const toolsResponse = await request.post(mcpUrl(), {
-    headers: {
-      accept: 'application/json, text/event-stream',
-      authorization: `Bearer ${tokens.access_token}`,
-    },
-    data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
-  });
+  const toolsResponse = await listTools(request, tokens.access_token);
   expect(toolsResponse.status()).toBe(200);
   const listed: { result: { tools: { name: string }[] } } =
     await toolsResponse.json();
   const names = listed.result.tools.map((tool) => tool.name);
   expect(names).toContain('list_projects');
+
+  await page.goto(`/${seed.organizationId}/account`);
+  await waitForHydration(page);
+  await page.getByRole('tab', { name: 'Connected apps' }).click();
+  await expect(page).toHaveURL(/\/account\/connected-apps$/);
+  // Newest first, so earlier runs' connections of this client name come after.
+  const row = page
+    .getByRole('listitem')
+    .filter({ hasText: 'Name given by the app: E2E MCP client' })
+    .first();
+  await expect(row).toContainText('An app on your computer (127.0.0.1)');
+  await page.screenshot({ path: `${SHOTS_DIR}/oauth-connected-apps.png` });
+  await row.getByRole('button', { name: /^Disconnect/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Disconnect this app?' });
+  const revoked = page.waitForResponse((response) =>
+    response.url().includes('connectedApps.revoke')
+  );
+  await dialog.getByRole('button', { name: 'Disconnect', exact: true }).click();
+  expect((await revoked).ok()).toBe(true);
+  await expect(page.getByText('App disconnected')).toBeVisible();
+
+  expect((await listTools(request, tokens.access_token)).status()).toBe(401);
+  const refreshed = await request.post(`${apiUrl()}/api/auth/oauth2/token`, {
+    form: {
+      grant_type: 'refresh_token',
+      refresh_token: tokens.refresh_token ?? '',
+      client_id: clientId,
+    },
+  });
+  expect(refreshed.status()).toBe(400);
+  expect(await refreshed.json()).toMatchObject({ error: 'invalid_grant' });
   expect(issues.unexpected()).toEqual([]);
 });
 

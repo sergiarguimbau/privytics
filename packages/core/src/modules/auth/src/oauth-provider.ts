@@ -159,6 +159,32 @@ function redirectError(url: URL): string | null {
   );
 }
 
+/**
+ * The provider issues a refresh token only for `offline_access`, which our
+ * challenge and resource metadata do not ask for. Without one the app signs in
+ * again every hour, and a disconnected client keeps no row that saves it from
+ * the daily purge. Registration grants every scope; a client created without
+ * this one is left as asked.
+ */
+async function scopeWithOfflineAccess(
+  db: Db,
+  { scope, client_id: clientId }: Record<string, unknown>
+): Promise<unknown> {
+  const requested = typeof scope === 'string' ? scope.split(' ') : [];
+  const isMissing =
+    requested.includes(MCP_SCOPE) && !requested.includes(OFFLINE_ACCESS_SCOPE);
+  if (!(isMissing && typeof clientId === 'string')) {
+    return scope;
+  }
+  const client = await db.oauthClient.findUnique({
+    where: { clientId },
+    select: { scopes: true },
+  });
+  return client?.scopes.includes(OFFLINE_ACCESS_SCOPE)
+    ? `${scope} ${OFFLINE_ACCESS_SCOPE}`
+    : scope;
+}
+
 function isRedirectBody(value: unknown): value is { url: string } {
   return (
     isRecord(value) && value.redirect === true && typeof value.url === 'string'
@@ -240,10 +266,11 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
             const isFormPost = ctx.method === 'POST';
             const params: Record<string, unknown> =
               (isFormPost ? ctx.body : ctx.query) ?? {};
-            if (params.resource !== undefined) {
-              return;
-            }
-            const filled = { ...params, resource };
+            const filled = {
+              ...params,
+              resource: params.resource ?? resource,
+              scope: await scopeWithOfflineAccess(deps.db, params),
+            };
             return {
               context: isFormPost ? { body: filled } : { query: filled },
             };

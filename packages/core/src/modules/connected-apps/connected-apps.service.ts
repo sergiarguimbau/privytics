@@ -28,6 +28,12 @@ interface GrantOwner {
  * Access tokens are unstored JWTs; the MCP refuses them once the consent is
  * gone. Returns how many consents were withdrawn.
  *
+ * The refresh tokens are expired, not marked revoked. Shown a revoked token,
+ * /oauth2/token and /oauth2/revoke delete every token the user holds for the
+ * client, and those rows are what keeps an approved client from
+ * `purgeAbandonedOAuthClients`. /oauth2/token refuses an expired token before
+ * it looks; /oauth2/revoke marks it revoked and keeps the row.
+ *
  * ponytail: /oauth2/token never re-checks the consent, so a refresh rotated
  * mid-transaction, or a code exchanged after this (up to 10 minutes), leaves a
  * live refresh token. It is useless until the same user consents to the same
@@ -38,11 +44,12 @@ export async function revokeOAuthGrants(
   db: Db,
   { userId, clientId }: GrantOwner
 ): Promise<number> {
+  const now = new Date();
   const [consents] = await db.$transaction([
     db.oauthConsent.deleteMany({ where: { userId, clientId } }),
     db.oauthRefreshToken.updateMany({
-      where: { userId, clientId, revoked: null },
-      data: { revoked: new Date() },
+      where: { userId, clientId, expiresAt: { gt: now } },
+      data: { expiresAt: now },
     }),
   ]);
   return consents.count;
@@ -50,9 +57,20 @@ export async function revokeOAuthGrants(
 
 /**
  * Dynamic registration creates a client per connection attempt. One nobody
- * owns and nobody approved within a day is never going to be used. A client
- * registered by a signed-in user, or created for a partner with an owner or a
- * reference, is kept.
+ * owns and nobody ever approved within a day is never going to be used. An
+ * approved one is kept after a disconnect, because apps that cache their client
+ * id reconnect with it; its refresh-token rows outlive the consent (authorize
+ * asks for one, see `scopeWithOfflineAccess`). A client registered by a
+ * signed-in user, or created for a partner with an owner or a reference, is
+ * kept.
+ *
+ * ponytail: the provider still deletes a user's rows for a client when shown a
+ * revoked token: a refresh token replayed after rotation, or a revoked one sent
+ * to /oauth2/revoke.
+ * If that user then disconnects before the app authorizes again, the client is
+ * purged and an app that cached its id gets invalid_client until it registers
+ * again. Upgrade path: mark the client when a consent is stored and keep
+ * marked clients.
  */
 export async function purgeAbandonedOAuthClients(
   db: Db,
@@ -64,7 +82,23 @@ export async function purgeAbandonedOAuthClients(
       referenceId: null,
       createdAt: { lt: new Date(now.getTime() - ABANDONED_CLIENT_AGE_MS) },
       consents: { none: {} },
+      refreshTokens: { none: {} },
     },
+  });
+  return count;
+}
+
+/**
+ * Rotation keeps the token it replaced, one row per refresh. Once expired the
+ * token endpoint refuses it before its replay check, so the row is dead weight.
+ * The newest token of a chain is never superseded and stays.
+ */
+export async function purgeSupersededRefreshTokens(
+  db: Db,
+  now = new Date()
+): Promise<number> {
+  const { count } = await db.oauthRefreshToken.deleteMany({
+    where: { rotatedAt: { not: null }, expiresAt: { lt: now } },
   });
   return count;
 }

@@ -29,8 +29,12 @@ const CLIENT_NAME = 'oauth-provider-test';
 const PREFIX = 'oauth-provider-test';
 const PASSWORD = 'correct horse battery';
 const SCOPE = 'privytics offline_access';
+/** What our 401 challenge and resource metadata ask for. */
+const MCP_SCOPE_ONLY = 'privytics';
 /** Creating and migrating the test databases on a fresh runner. */
 const BOOTSTRAP_TIMEOUT_MS = 30_000;
+/** Older than the 24 hours after which an unapproved client is purged. */
+const PURGEABLE_CLIENT_AGE_MS = 2 * 24 * 60 * 60 * 1000;
 const TOKEN_RATE_LIMIT_DEFAULT = 20;
 const REGISTER_RATE_LIMIT = 5;
 /** Rate-limit counters live in Redis for a minute; a rerun must not land in them. */
@@ -236,12 +240,14 @@ async function connect(
       email,
       password: PASSWORD,
       oauth_query: oauthQuery,
-    })
+    }),
+  scope = SCOPE
 ): Promise<Connection> {
   const { verifier, challenge } = pkce();
-  const oauthQuery = await signedLoginQuery(
-    validAuthorizeParams(clientId, callbackRedirect, challenge)
-  );
+  const oauthQuery = await signedLoginQuery({
+    ...validAuthorizeParams(clientId, callbackRedirect, challenge),
+    scope,
+  });
   const signIn = await ensureStatus(await signInWith(oauthQuery), 200);
   const cookie = cookiesOf(signIn);
   let callback = redirectUrl(await signIn.json());
@@ -292,6 +298,27 @@ function refresh({ clientId, refreshToken }: Connection): Promise<Response> {
     refresh_token: refreshToken,
     client_id: clientId,
   });
+}
+
+/** RFC 7009, as an app drops a token it holds. */
+function revokeRefreshToken({
+  clientId,
+  refreshToken,
+}: Connection): Promise<Response> {
+  return auth.handler(
+    new Request(authUrl('/oauth2/revoke'), {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/x-www-form-urlencoded',
+        [betterAuth.TRUSTED_IP_HEADER]: nextIp(),
+      },
+      body: new URLSearchParams({
+        token: refreshToken,
+        token_type_hint: 'refresh_token',
+        client_id: clientId,
+      }).toString(),
+    })
+  );
 }
 
 let userCounter = 0;
@@ -524,6 +551,29 @@ describe('authorize', () => {
     );
     expect(query.get('resource')).toBe(MCP_URL);
     expect(query.has('sig')).toBe(true);
+  });
+
+  test('a request for the MCP scope alone also asks for a refresh token, unless the client may not have one', async () => {
+    const scopeOf = async (clientId: string) =>
+      new URLSearchParams(
+        await signedLoginQuery({
+          ...validAuthorizeParams(
+            clientId,
+            LOOPBACK_REDIRECT,
+            pkce().challenge
+          ),
+          scope: MCP_SCOPE_ONLY,
+        })
+      ).get('scope');
+    const narrowClientId = await registerClient(LOOPBACK_REDIRECT);
+    // Registration grants every scope; a client created for a partner may not.
+    await deps.db.oauthClient.update({
+      where: { clientId: narrowClientId },
+      data: { scopes: [MCP_SCOPE_ONLY] },
+    });
+
+    expect(await scopeOf(await registerClient(LOOPBACK_REDIRECT))).toBe(SCOPE);
+    expect(await scopeOf(narrowClientId)).toBe(MCP_SCOPE_ONLY);
   });
 
   test('an invalid request never redirects to a host anyone could register', async () => {
@@ -814,6 +864,77 @@ describe('revocation', () => {
     expect(await consentCount(first.userId, clientId)).toBe(0);
     expect((await refresh(second)).status).toBe(200);
     expect(await consentCount(second.userId, clientId)).toBe(1);
+  });
+
+  test('a client disconnected after a refresh keeps its id through the daily purge', async () => {
+    const {
+      purgeAbandonedOAuthClients,
+      purgeSupersededRefreshTokens,
+      revokeOAuthGrants,
+    } = await import('../../connected-apps/connected-apps.service');
+    const email = await createUser();
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const connection = await connect(email, clientId);
+    const rotation = await ensureStatus(await refresh(connection), 200);
+    const { refresh_token: latest } = (await rotation.json()) as {
+      refresh_token: string;
+    };
+
+    await revokeOAuthGrants(deps.db, { userId: connection.userId, clientId });
+    // What an app does next: refresh after the MCP's 401, with the token it
+    // holds and, by mistake, the one it replaced.
+    for (const refreshToken of [latest, connection.refreshToken]) {
+      const refused = await refresh({ ...connection, refreshToken });
+      expect(refused.status).toBe(400);
+    }
+    await deps.db.oauthClient.update({
+      where: { clientId },
+      data: { createdAt: new Date(Date.now() - PURGEABLE_CLIENT_AGE_MS) },
+    });
+    await purgeSupersededRefreshTokens(deps.db);
+    await purgeAbandonedOAuthClients(deps.db);
+
+    expect(await deps.db.oauthRefreshToken.count({ where: { clientId } })).toBe(
+      1
+    );
+    const reconnected = await connect(email, clientId);
+    expect(jwtClaims(reconnected.accessToken).azp).toBe(clientId);
+  });
+
+  test('an app that asked for the MCP scope alone keeps its id after a disconnect and its own revocation', async () => {
+    const { purgeAbandonedOAuthClients, revokeOAuthGrants } = await import(
+      '../../connected-apps/connected-apps.service'
+    );
+    const email = await createUser();
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const connection = await connect(
+      email,
+      clientId,
+      undefined,
+      undefined,
+      MCP_SCOPE_ONLY
+    );
+    expect(jwtClaims(connection.accessToken).scope).toBe(SCOPE);
+
+    await revokeOAuthGrants(deps.db, { userId: connection.userId, clientId });
+    expect((await revokeRefreshToken(connection)).status).toBe(200);
+    await deps.db.oauthClient.update({
+      where: { clientId },
+      data: { createdAt: new Date(Date.now() - PURGEABLE_CLIENT_AGE_MS) },
+    });
+    await purgeAbandonedOAuthClients(deps.db);
+
+    expect(await deps.db.oauthRefreshToken.count({ where: { clientId } })).toBe(
+      1
+    );
+    const reconnected = await connect(
+      email,
+      clientId,
+      undefined,
+      undefined,
+      MCP_SCOPE_ONLY
+    );
+    expect(jwtClaims(reconnected.accessToken).azp).toBe(clientId);
   });
 
   test('a password reset disconnects every assistant', async () => {

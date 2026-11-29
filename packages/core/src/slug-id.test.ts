@@ -11,17 +11,48 @@ import {
 const MAX_ATTEMPTS = 10;
 const FIXED_SESSION_KEY_SEGMENT = /session:([a-z_]+)[:'"`]/g;
 const DASHBOARD_ROUTES_DIR = `${import.meta.dir}/../../../apps/start/src/routes`;
+const ORGANIZATION_PARAM = '$organizationId';
+/** What the route generator skips: a `-` file or folder, and type declarations. */
+const IGNORED_ROUTE_FILE = /(^|\/)-|\.d\.ts$/;
+/** A `/`, or a `.` that is not inside a `[.]` escape. */
+const ROUTE_PART_SEPARATOR = /\/|\.(?![^[]*\])/;
+const ROUTE_GROUP = /^\(.*\)$/;
+const ROUTE_ESCAPE = /\[(.*?)\]/g;
+const PATHLESS_ROUTE_TOKENS = new Set(['index', 'route']);
 
-/** `_login.login.tsx` is `/login`; pathless `_x` and `$param` segments are not. */
-function dashboardTopLevelSegments(): Set<string> {
+function isPathlessRoutePart(part: string): boolean {
+  return (
+    part.startsWith('_') ||
+    ROUTE_GROUP.test(part) ||
+    PATHLESS_ROUTE_TOKENS.has(part)
+  );
+}
+
+/**
+ * Each route file's URL segments: `_login.login.tsx` is `/login`,
+ * `api/config.tsx` is `/api/config`, `ai_` is `/ai`, `sitemap[.]xml` is
+ * `/sitemap.xml`; pathless `_x`, `(group)`, `index` and `route` parts are none.
+ */
+function dashboardRoutePaths(): string[][] {
+  return [...new Glob('**/*.{ts,tsx}').scanSync(DASHBOARD_ROUTES_DIR)]
+    .filter((file) => !IGNORED_ROUTE_FILE.test(file))
+    .map((file) =>
+      file
+        .replace(/\.tsx?$/, '')
+        .split(ROUTE_PART_SEPARATOR)
+        .filter((part) => !isPathlessRoutePart(part))
+        .map((part) => part.replace(/_$/, '').replace(ROUTE_ESCAPE, '$1'))
+    );
+}
+
+/** The static segments right below `parent`; a `$param` segment is not one. */
+function staticRouteSegmentsBelow(parent: string[]): Set<string> {
   const segments = new Set<string>();
-  for (const file of new Glob('*.tsx').scanSync(DASHBOARD_ROUTES_DIR)) {
-    const [first] = file
-      .replace(/\.tsx$/, '')
-      .split('.')
-      .filter((part) => !(part.startsWith('_') || part === 'index'));
-    if (first && !first.startsWith('$')) {
-      segments.add(first);
+  for (const path of dashboardRoutePaths()) {
+    const isBelowParent = parent.every((part, index) => path[index] === part);
+    const segment = path[parent.length];
+    if (isBelowParent && segment && !segment.startsWith('$')) {
+      segments.add(segment);
     }
   }
   return segments;
@@ -92,11 +123,27 @@ describe('getId', () => {
     expect(await getId({ db }, 'organization', 'Acme')).toBe('acme');
   });
 
+  it('never gives a project the id of a static route under its organization', async () => {
+    const { db } = dbWithTakenIds(() => false);
+    expect(await getId({ db }, 'project', 'Settings')).toMatch(
+      /^settings-\d{4}$/
+    );
+  });
+
   it('reserves every top-level dashboard route as an organization id', () => {
-    const segments = dashboardTopLevelSegments();
+    const segments = staticRouteSegmentsBelow([]);
     expect(segments.has('login')).toBe(true);
+    expect(segments.has('widget')).toBe(true);
     expect(
       [...segments].filter((segment) => !RESERVED_ORGANIZATION_IDS.has(segment))
+    ).toEqual([]);
+  });
+
+  it('reserves every static route under an organization as a project id', () => {
+    const segments = staticRouteSegmentsBelow([ORGANIZATION_PARAM]);
+    expect(segments.has('settings')).toBe(true);
+    expect(
+      [...segments].filter((segment) => !RESERVED_PROJECT_IDS.has(segment))
     ).toEqual([]);
   });
 

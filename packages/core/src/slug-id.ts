@@ -19,12 +19,18 @@ const NUMERIC_SUFFIX = /-\d{4}$/;
 // `session:<segment>:…` keys, so a project id equal to a segment could write
 // over another project's session state. The session keys are spread over the
 // buffer and the session module, so slug-id.test.ts scans the source for them.
+// Privytics: a project id is also the segment after `/$organizationId`, where
+// a static route (`/acme/settings`) wins; the test checks those route files too.
 export const RESERVED_PROJECT_IDS = new Set([
+  'account',
+  'billing',
   'end',
   'hwm',
+  'members',
   'profile',
   'projects',
   'reaper',
+  'settings',
   'wallclock',
 ]);
 

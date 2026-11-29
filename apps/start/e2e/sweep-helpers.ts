@@ -217,7 +217,17 @@ export const ORGANIZATION_ROUTES: RouteSpec[] = [
     path: fixed('/account/two-factor'),
     scope: 'organization',
   },
+  {
+    route: '$organizationId/account/connected-apps',
+    path: fixed('/account/connected-apps'),
+    scope: 'organization',
+  },
   { route: '/account', path: fixed('/account'), scope: 'global' },
+  {
+    route: '/connected-apps',
+    path: fixed('/connected-apps'),
+    scope: 'global',
+  },
   { route: '/login (signed in)', path: fixed('/login'), scope: 'global' },
   {
     route: '/reset-password (no token)',
