@@ -15,15 +15,31 @@
  * seeds from cannot fork.
  */
 
-import { afterAll, beforeAll, describe, expect, it, mock } from 'bun:test';
+import {
+  afterAll,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  mock,
+  spyOn,
+} from 'bun:test';
+import { randomUUID } from 'node:crypto';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { encrypt } from '@openpanel/shared/server';
+import { testCoreConfig } from '../../../../../test/config-fixture';
 import {
   pinFixtureClock,
   releaseFixtureClock,
 } from '../../../../../test/fixture-clock';
+import type { McpAuthContext } from '../auth';
 import type { McpToolDeps } from '../tools/shared';
 
 const TEST_PROJECT_ID = 'mcp-integration-test';
 const TEST_ORG_ID = 'mcp-integration-org';
+/** GSC tokens are stored encrypted; any 64 hex characters will do here. */
+const TEST_ENCRYPTION_KEY = '0'.repeat(64);
 
 // Bypass Redis caching — prevents a real Redis round trip from gating every
 // assertion. Captured before mock.module runs: unlike vitest's importOriginal,
@@ -95,7 +111,9 @@ beforeAll(async () => {
 
   const { testServiceDeps } = await import('../../../../../test/service-deps');
   const { createServices } = await import('../../../../services');
-  const deps = await testServiceDeps();
+  const deps = await testServiceDeps({
+    config: testCoreConfig({ encryptionKey: TEST_ENCRYPTION_KEY }),
+  });
   TOOLS = {
     context: CTX,
     dbJsonNull: null,
@@ -870,5 +888,264 @@ describe('get_user_last_seen_distribution', () => {
     });
     expect(res.distribution.columns).toEqual(['days', 'users']);
     expect(Array.isArray(res.distribution.rows)).toBe(true);
+  });
+});
+
+/**
+ * The proof that every tool works: each one, once, through the real MCP
+ * server and the per-call project scoping an OAuth user gets, with the GSC
+ * fixture connected. Google's API is the only thing stubbed.
+ */
+describe('every tool, as a member with write access', () => {
+  const USER_ID = `mcp-integration-user-${randomUUID()}`;
+  const GROUP_ID = 'acme';
+  const GSC_SITE = 'https://example.com/';
+  const GSC_PAGE = 'https://example.com/pricing';
+  const GSC_QUERY = 'privacy analytics';
+  const GSC_TABLES = ['gsc_daily', 'gsc_pages_daily', 'gsc_queries_daily'];
+  const GSC_METRICS = { clicks: 3, impressions: 40, ctr: 0.075, position: 4.2 };
+  const TOKEN_LIFETIME_MS = 86_400_000;
+  const USER: Extract<McpAuthContext, { clientType: 'user' }> = {
+    clientType: 'user',
+    userId: USER_ID,
+    projectId: null,
+    organizationId: '',
+    canWrite: false,
+  };
+  const REPORT = {
+    name: 'Purchases',
+    series: [{ type: 'event', name: 'purchase', segment: 'event' }],
+  };
+
+  let createMcpServer: typeof import('../server').createMcpServer;
+  let scopeToProject: typeof import('../oauth').scopeToProject;
+  let toolNames: string[];
+  let fetchSpy: ReturnType<typeof spyOn<typeof globalThis, 'fetch'>>;
+  const createdOrganizations: string[] = [];
+
+  beforeAll(async () => {
+    ({ createMcpServer } = await import('../server'));
+    ({ scopeToProject } = await import('../oauth'));
+    const { TOOL_ANNOTATIONS } = await import('../tool-annotations');
+    toolNames = Object.keys(TOOL_ANNOTATIONS);
+    const { db, ch, config } = TOOLS.deps;
+    const email = `${USER_ID}@openpanel.test`;
+    await db.user.create({ data: { id: USER_ID, email, name: 'Ada' } });
+    await db.member.create({
+      data: {
+        userId: USER_ID,
+        email,
+        organizationId: TEST_ORG_ID,
+        role: 'member',
+      },
+    });
+    await db.client.create({
+      data: {
+        name: 'Integration client',
+        organizationId: TEST_ORG_ID,
+        projectId: TEST_PROJECT_ID,
+        type: 'write',
+      },
+    });
+    await db.gscConnection.create({
+      data: {
+        projectId: TEST_PROJECT_ID,
+        siteUrl: GSC_SITE,
+        accessToken: encrypt(config.encryptionKey, 'gsc-access-token'),
+        refreshToken: encrypt(config.encryptionKey, 'gsc-refresh-token'),
+        accessTokenExpiresAt: new Date(Date.now() + TOKEN_LIFETIME_MS),
+      },
+    });
+    const day = {
+      project_id: TEST_PROJECT_ID,
+      date: CHARLIE_DAY,
+      ...GSC_METRICS,
+    };
+    await ch.insert({
+      table: 'gsc_daily',
+      values: [day],
+      format: 'JSONEachRow',
+    });
+    await ch.insert({
+      table: 'gsc_pages_daily',
+      values: [{ ...day, page: GSC_PAGE }],
+      format: 'JSONEachRow',
+    });
+    await ch.insert({
+      table: 'gsc_queries_daily',
+      values: [{ ...day, query: GSC_QUERY }],
+      format: 'JSONEachRow',
+    });
+    await ch.insert({
+      table: 'groups',
+      values: [
+        {
+          id: GROUP_ID,
+          project_id: TEST_PROJECT_ID,
+          type: 'company',
+          name: 'Acme',
+          properties: {},
+          created_at: `${CHARLIE_DAY} 12:00:00`,
+          version: 1,
+        },
+      ],
+      format: 'JSONEachRow',
+    });
+
+    const realFetch = globalThis.fetch;
+    fetchSpy = spyOn(globalThis, 'fetch').mockImplementation((async (
+      input: Parameters<typeof fetch>[0],
+      init?: Parameters<typeof fetch>[1]
+    ) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (!url.startsWith('https://www.googleapis.com/')) {
+        return realFetch(input, init);
+      }
+      return Response.json({
+        rows: [{ keys: [GSC_QUERY, GSC_PAGE], ...GSC_METRICS }],
+      });
+    }) as typeof fetch);
+  });
+
+  afterAll(async () => {
+    fetchSpy.mockRestore();
+    const { db, ch } = TOOLS.deps;
+    for (const table of [...GSC_TABLES, 'groups']) {
+      await ch.command({
+        query: `DELETE FROM ${table} WHERE project_id = '${TEST_PROJECT_ID}'`,
+      });
+    }
+    await db.organization.deleteMany({
+      where: { id: { in: createdOrganizations } },
+    });
+    await db.user.deleteMany({ where: { id: USER_ID } });
+  });
+
+  async function callTool(name: string, args: Record<string, unknown>) {
+    const scoped = await scopeToProject(TOOLS.deps, USER, {
+      name,
+      arguments: args,
+    });
+    if (typeof scoped === 'string') {
+      return { name, error: scoped };
+    }
+    const server = createMcpServer({
+      ...TOOLS,
+      context: scoped,
+      dbJsonNull: TOOLS.deps.prisma.DbNull,
+    });
+    const client = new Client({ name: 'tools-integration', version: '0' });
+    const [clientTransport, serverTransport] =
+      InMemoryTransport.createLinkedPair();
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    try {
+      const result = await client.callTool({ name, arguments: args });
+      const [content] = result.content as [{ text: string }];
+      return result.isError
+        ? { name, error: content.text }
+        : { name, data: JSON.parse(content.text) };
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  }
+
+  it('answers every tool without an error', async () => {
+    const answered: string[] = [];
+    async function answer(name: string, args: Record<string, unknown> = {}) {
+      const result = await callTool(name, {
+        projectId: TEST_PROJECT_ID,
+        ...args,
+      });
+      expect(result).toEqual({ name, data: expect.anything() });
+      answered.push(name);
+      return 'data' in result ? result.data : undefined;
+    }
+    const allTime = { startDate: '2000-01-01', endDate: '2099-01-01' };
+    const charlie = { profileId: FIXTURE.profiles.charlie };
+
+    await answer('list_projects', { projectId: undefined });
+    const created = await answer('create_project', {
+      projectId: undefined,
+      name: 'Integration backend',
+      types: ['backend'],
+      workspaceName: 'Integration workspace',
+    });
+    createdOrganizations.push(created.organizationId);
+    await answer('get_dashboard_urls');
+    await answer('list_event_names');
+    await answer('list_event_properties');
+    await answer('get_event_property_values', {
+      eventName: 'purchase',
+      propertyKey: 'plan',
+    });
+    await answer('query_events', allTime);
+    await answer('query_sessions', allTime);
+    await answer('find_profiles');
+    await answer('get_profile', charlie);
+    await answer('get_profile_sessions', charlie);
+    await answer('get_profile_metrics', charlie);
+    await answer('list_group_types');
+    await answer('find_groups');
+    await answer('get_group', { groupId: GROUP_ID });
+    await answer('get_analytics_overview');
+    await answer('get_rolling_active_users', { days: 7 });
+    await answer('get_weekly_retention_series');
+    await answer('get_top_pages');
+    await answer('get_entry_exit_pages', { mode: 'entry' });
+    await answer('get_page_performance');
+    await answer('get_page_conversions', { conversionEvent: 'purchase' });
+    await answer('get_top_referrers');
+    await answer('get_country_breakdown');
+    await answer('get_device_breakdown');
+    await answer('get_funnel', { steps: ['session_start', 'purchase'] });
+    await answer('get_retention_cohort');
+    await answer('get_user_last_seen_distribution');
+    await answer('get_user_flow', {
+      startEvent: 'session_start',
+      mode: 'after',
+    });
+    const gsc = await answer('gsc_get_overview');
+    expect(gsc.summary.total_clicks).toBe(GSC_METRICS.clicks);
+    await answer('gsc_get_top_pages');
+    await answer('gsc_get_page_details', { page: GSC_PAGE });
+    await answer('gsc_get_top_queries');
+    await answer('gsc_get_query_opportunities');
+    await answer('gsc_get_query_details', { query: GSC_QUERY });
+    await answer('gsc_get_cannibalization');
+    await answer('get_install_snippet', { framework: 'node' });
+    await answer('check_events');
+
+    const { dashboard } = await answer('create_dashboard', {
+      name: 'Integration',
+    });
+    const dashboardId = dashboard.id;
+    await answer('list_dashboards');
+    await answer('get_dashboard', { dashboardId });
+    await answer('update_dashboard', { dashboardId, name: 'Integration 2' });
+    const { report } = await answer('create_report', {
+      dashboardId,
+      report: REPORT,
+    });
+    const reportId = report.id;
+    await answer('list_reports', { dashboardId });
+    await answer('get_report_data', { reportId });
+    await answer('update_report', {
+      reportId,
+      report: { ...REPORT, name: 'Sales' },
+    });
+    await answer('duplicate_report', { reportId });
+    await answer('update_report_layout', {
+      reportId,
+      layout: { x: 0, y: 0, w: 6, h: 8 },
+    });
+    await answer('reset_dashboard_layout', { dashboardId });
+    await answer('delete_report', { reportId });
+    await answer('delete_dashboard', { dashboardId, forceDelete: true });
+
+    expect(answered.toSorted()).toEqual(toolNames.toSorted());
+    // The three detail tools ask Google live; the rest read the synced rows.
+    expect(fetchSpy.mock.calls.length).toBeGreaterThan(0);
   });
 });
