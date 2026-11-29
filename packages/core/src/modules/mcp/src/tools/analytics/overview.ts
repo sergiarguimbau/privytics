@@ -54,7 +54,7 @@ function fitInterval(
     if (points(candidate) <= MAX_SERIES_POINTS) {
       return {
         interval: candidate,
-        note: `Requested interval "${requested}" would return ~${points(requested)} points over this range, above the ${MAX_SERIES_POINTS}-point limit. Coarsened to "${candidate}" (~${points(candidate)} points) — the date range is unchanged. Narrow the range to get "${requested}" resolution.`,
+        note: `Requested interval "${requested}" would return ~${points(requested)} points over this range, above the ${MAX_SERIES_POINTS}-point limit. Coarsened to "${candidate}" (~${points(candidate)} points); the date range is unchanged. Narrow the range to get "${requested}" resolution.`,
       };
     }
   }
@@ -72,7 +72,7 @@ export function registerOverviewTools(
 ) {
   server.tool(
     'get_analytics_overview',
-    'Get key analytics metrics for a date range: unique visitors, total pageviews, sessions, bounce rate, average session duration, and views per session. Includes a time-series breakdown by interval — the interval is automatically coarsened if the requested one would produce an unreadably long series, and the response says so when that happens.',
+    'Get key analytics metrics for a date range: unique visitors, total pageviews, sessions, bounce rate, average session duration, and views per session. Includes a time-series breakdown by interval. The interval is automatically coarsened if the requested one would produce an unreadably long series, and the response says so when that happens.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

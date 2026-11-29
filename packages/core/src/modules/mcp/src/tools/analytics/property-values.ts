@@ -67,7 +67,7 @@ export function registerPropertyValueTools(
 ) {
   server.tool(
     'list_event_properties',
-    'Lists the event columns and custom property keys available for filters and breakdowns. Returns `columns` (top-level event columns like `path`, `country`, `device` — use the bare name in filters) and `properties` (custom JSON keys — use prefixed as `properties.<key>` in filters). Dotted sub-keys are rolled up to their root and ranked by prominence, so `properties.__query.utm_source` appears as `__query`; you can still filter on the exact full key.',
+    'Lists the event columns and custom property keys available for filters and breakdowns. Returns `columns` (top-level event columns like `path`, `country`, `device`; use the bare name in filters) and `properties` (custom JSON keys; use prefixed as `properties.<key>` in filters). Dotted sub-keys are rolled up to their root and ranked by prominence, so `properties.__query.utm_source` appears as `__query`; you can still filter on the exact full key.',
     {
       projectId: projectIdSchema(context),
       eventName: z
@@ -166,7 +166,7 @@ export function registerPropertyValueTools(
           total_distinct: distinct.length,
           ...(distinct.length > take
             ? {
-                note: `Showing ${take} of ${distinct.length} distinct values. This property is high-cardinality — it is a poor breakdown dimension. Raise \`limit\` if you need more.`,
+                note: `Showing ${take} of ${distinct.length} distinct values. This property is high-cardinality, so it is a poor breakdown dimension. Raise \`limit\` if you need more.`,
               }
             : {}),
         };

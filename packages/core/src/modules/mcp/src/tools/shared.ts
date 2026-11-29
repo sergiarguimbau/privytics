@@ -250,7 +250,7 @@ export function table<T extends object>(
       total_rows: rows.length,
       ...(moreAvailable
         ? {
-            note: `Showing the top ${head.length} ${unit}${rankedBy}. This is a capped query — more ${unit} exist beyond the limit, so do not read ${head.length} as the total. Raise \`limit\` or narrow the range to see the rest.`,
+            note: `Showing the top ${head.length} ${unit}${rankedBy}. This is a capped query: more ${unit} exist beyond the limit, so do not read ${head.length} as the total. Raise \`limit\` or narrow the range to see the rest.`,
           }
         : {}),
     };
@@ -261,7 +261,7 @@ export function table<T extends object>(
       columns,
       rows: out,
       total_rows: rows.length,
-      note: `Showing the top ${head.length} of ${rows.length} ${unit}${rankedBy}. The remaining ${tail.length} were omitted — raise \`limit\` to see them.`,
+      note: `Showing the top ${head.length} of ${rows.length} ${unit}${rankedBy}. The remaining ${tail.length} were omitted. Raise \`limit\` to see them.`,
     };
   }
 

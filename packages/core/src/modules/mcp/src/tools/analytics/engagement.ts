@@ -26,7 +26,7 @@ export function registerEngagementTools(
         .default(false)
         .optional()
         .describe(
-          'Include the raw per-day histogram (one row per distinct "days since last seen"). Off by default — the bucketed summary answers the question in a fraction of the size.'
+          'Include the raw per-day histogram (one row per distinct "days since last seen"). Off by default: the bucketed summary answers the question in a fraction of the size.'
         ),
     },
     async ({ projectId: inputProjectId, includeDistribution }) =>

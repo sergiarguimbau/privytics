@@ -22,7 +22,7 @@ export function registerEventTools(
 ) {
   server.tool(
     'query_events',
-    `Query raw analytics events with optional filters. Returns individual event records as a columnar table. Defaults to the last 30 days and the ${DEFAULT_EVENT_LIMIT} most relevant events, with a commonly-useful field set — pass \`fields\` to add columns like origin, city, or sdk_name.`,
+    `Query raw analytics events with optional filters. Returns individual event records as a columnar table. Defaults to the last 30 days and the ${DEFAULT_EVENT_LIMIT} most relevant events, with a commonly-useful field set. Pass \`fields\` to add columns like origin, city, or sdk_name.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

@@ -86,7 +86,7 @@ export async function authenticateToken(
       'MCP auth: token has no colon separator'
     );
     throw new McpAuthError(
-      'Invalid token format — expected base64(clientId:clientSecret)'
+      'Invalid token format: expected base64(clientId:clientSecret)'
     );
   }
 
@@ -123,14 +123,14 @@ export async function authenticateToken(
 
   if (!client.secret) {
     throw new McpAuthError(
-      'This client has no secret — only clients with a secret can use MCP'
+      'This client has no secret. Only clients with a secret can use MCP'
     );
   }
 
   if (client.type === 'write') {
     logger.warn({ clientId }, 'MCP auth: write-only client rejected');
     throw new McpAuthError(
-      'Write-only clients cannot use MCP — use a read or root client'
+      'Write-only clients cannot use MCP. Use a read or root client'
     );
   }
 
