@@ -225,12 +225,12 @@ describe('derived values, computed once in the transform', () => {
       DASHBOARD_URL: 'https://app.privytics.com',
     } as NodeJS.ProcessEnv;
     expect(
-      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com' }).core
-        .apiPublicUrl
+      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com' })
+        .core.apiPublicUrl
     ).toBe('https://api.privytics.com');
     expect(
-      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com/' }).core
-        .apiPublicUrl
+      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com/' })
+        .core.apiPublicUrl
     ).toBe('https://api.privytics.com');
     expect(
       loadConfig({ ...withDashboard, API_URL: 'https://example.com/api' }).core
