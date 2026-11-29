@@ -88,18 +88,27 @@ export const zDateRange = {
     ),
 };
 
+const DEFAULT_RANGE_DAYS = 30;
+const DAY_MS = 86_400_000;
+
+/**
+ * A missing start counts back from the end, so an old `endDate` alone still
+ * names a 30-day window. An inverted range is refused because the queries
+ * would answer it with empty rows.
+ */
 export function resolveDateRange(
   startDate?: string,
   endDate?: string
 ): { startDate: string; endDate: string } {
   const end = endDate ?? new Date().toISOString().slice(0, 10);
-  const start =
-    startDate ??
-    new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
-  // Otherwise the queries answer an inverted range with empty rows.
-  if (start > end) {
+  if (startDate && endDate && startDate > endDate) {
     throw new Error('startDate must be on or before endDate');
   }
+  const start =
+    startDate ??
+    new Date(Date.parse(`${end}T00:00:00Z`) - DEFAULT_RANGE_DAYS * DAY_MS)
+      .toISOString()
+      .slice(0, 10);
   return { startDate: start, endDate: end };
 }
 
@@ -425,11 +434,15 @@ export async function withErrorHandling<T>(
     return toText(deps, result);
   } catch (err) {
     const message = toolErrorMessage(err);
+    // A driver's stack can repeat its message, which quotes query arguments.
+    const fromDriver = classifyDriverError(err) !== null || isDriverError(err);
+    const stack = err instanceof Error && !fromDriver ? err.stack : undefined;
     deps.logger.error(
       {
         errorClass: err instanceof Error ? err.constructor.name : typeof err,
         code: errorLabel(err, 'code'),
         message,
+        stack,
       },
       'MCP tool error'
     );

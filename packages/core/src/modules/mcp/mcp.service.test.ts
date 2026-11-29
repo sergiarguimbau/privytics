@@ -53,42 +53,44 @@ beforeAll(async () => {
   ({ handleStatelessMcpRequest } = await import('./mcp.service'));
 });
 
-// Only `list_projects` (the tool this file dispatches through a real
-// `tools/call`) touches Postgres — `db.project.findUnique` is the one method
-// it needs.
+// The tools this file dispatches through a real `tools/call` read only these
+// Postgres methods and `ch.query`.
 const mockFindUnique = mock();
+const mockFindFirst = mock();
+const mockFindGscConnection = mock();
+const mockChQuery = mock();
 const mockGetClientByIdCached = mock();
 
+/** Every log record, so a test can assert what never reaches the logs. */
+const logged: Array<{ level: string; fields: unknown; message: unknown }> = [];
+const recordAt = (level: string) => (fields: unknown, message?: unknown) => {
+  logged.push({ level, fields, message });
+};
 // Real pino spawns a pino-pretty worker thread outside production, which
 // intermittently fails to start under Bun.
-const noopLogger = {
-  fatal: () => {
-    // no-op
-  },
-  error: () => {
-    // no-op
-  },
-  warn: () => {
-    // no-op
-  },
-  info: () => {
-    // no-op
-  },
-  debug: () => {
-    // no-op
-  },
-  trace: () => {
-    // no-op
-  },
-  child: () => noopLogger,
+const recordingLogger = {
+  fatal: recordAt('fatal'),
+  error: recordAt('error'),
+  warn: recordAt('warn'),
+  info: recordAt('info'),
+  debug: recordAt('debug'),
+  trace: recordAt('trace'),
+  child: () => recordingLogger,
 };
 
+const DASHBOARD_URL = 'https://dash.example';
+
 const deps = {
-  db: { project: { findUnique: mockFindUnique } },
+  db: {
+    project: { findUnique: mockFindUnique, findFirst: mockFindFirst },
+    gscConnection: { findUnique: mockFindGscConnection },
+  },
+  ch: { query: mockChQuery },
+  config: { dashboardUrl: DASHBOARD_URL },
   // The tool runtime is handed `Prisma.DbNull` off the scope; nothing in this
   // suite writes a Json column, so a marker is enough.
   prisma: { DbNull: 'DbNull', JsonNull: 'JsonNull' },
-  logger: noopLogger,
+  logger: recordingLogger,
 } as unknown as ServiceDeps;
 
 const services = {
@@ -123,7 +125,32 @@ beforeEach(() => {
   mockVerifyPassword.mockReset();
   mockVerifyPassword.mockResolvedValue(true);
   mockFindUnique.mockReset();
+  mockFindFirst.mockReset();
+  mockFindGscConnection.mockReset();
+  mockFindGscConnection.mockResolvedValue(null);
+  mockChQuery.mockReset();
+  mockChQuery.mockResolvedValue({
+    json: async () => ({ data: [], rows: 0, meta: [] }),
+  });
+  logged.length = 0;
 });
+
+interface ToolCallBody {
+  result: { content: [{ type: 'text'; text: string }]; isError?: boolean };
+}
+
+async function callTool(name: string, args: Record<string, unknown>) {
+  const res = await post(VALID_TOKEN, {
+    jsonrpc: '2.0',
+    id: 10,
+    method: 'tools/call',
+    params: { name, arguments: args },
+  });
+  if (res.status !== 200) {
+    throw new Error(`tools/call answered ${res.status}`);
+  }
+  return (res.body as ToolCallBody).result;
+}
 
 describe('handleStatelessMcpRequest — auth', () => {
   it('401s a request with no token, without ever reaching the MCP server', async () => {
@@ -384,5 +411,78 @@ describe('handleStatelessMcpRequest — protocol', () => {
     expect(first.status).toBe(200);
     expect(second.status).toBe(200);
     expect(mockGetClientByIdCached).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('handleStatelessMcpRequest — tool calls', () => {
+  const EMAIL = 'ada@example.com';
+
+  it('never logs a tool argument, such as an email filter', async () => {
+    const result = await callTool('find_profiles', { email: EMAIL });
+
+    expect(result.isError).toBeUndefined();
+    // The email did reach the query, as a bound parameter.
+    expect(JSON.stringify(mockChQuery.mock.calls)).toContain(EMAIL);
+    expect(logged).toContainEqual(
+      expect.objectContaining({
+        message: 'MCP tool call',
+        fields: expect.objectContaining({ tool: 'find_profiles' }),
+      })
+    );
+    expect(JSON.stringify(logged)).not.toContain(EMAIL);
+  });
+
+  it('logs the projectId a root client names per call', async () => {
+    mockGetClientByIdCached.mockResolvedValue({
+      ...READ_CLIENT,
+      type: 'root',
+      projectId: null,
+    });
+    mockFindFirst.mockResolvedValue({ id: 'proj-9' });
+
+    await callTool('find_profiles', { projectId: 'proj-9', email: EMAIL });
+
+    expect(logged).toContainEqual({
+      level: 'info',
+      message: 'MCP tool call',
+      fields: {
+        tool: 'find_profiles',
+        organizationId: 'org-1',
+        projectId: 'proj-9',
+        clientType: 'root',
+      },
+    });
+    expect(JSON.stringify(logged)).not.toContain(EMAIL);
+  });
+
+  it('answers a gsc_* tool without a Search Console connection with the settings URL', async () => {
+    const result = await callTool('gsc_get_overview', {});
+
+    expect(mockFindGscConnection).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { projectId: 'proj-1' } })
+    );
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain(
+      `${DASHBOARD_URL}/org-1/proj-1/settings/gsc`
+    );
+  });
+
+  it('reads a `properties.`-prefixed key as the bare property key', async () => {
+    await callTool('get_event_property_values', {
+      eventName: 'purchase',
+      propertyKey: 'plan',
+    });
+    const prefixed = await callTool('get_event_property_values', {
+      eventName: 'purchase',
+      propertyKey: 'properties.plan',
+    });
+
+    expect(mockChQuery).toHaveBeenCalledTimes(2);
+    const [bareQuery, prefixedQuery] = mockChQuery.mock.calls.map(
+      ([query]) => query as { query_params: Record<string, unknown> }
+    );
+    expect(prefixedQuery).toEqual(bareQuery);
+    expect(Object.values(bareQuery!.query_params)).toContain('plan');
+    expect(JSON.parse(prefixed.content[0].text).property).toBe('plan');
   });
 });

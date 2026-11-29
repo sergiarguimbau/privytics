@@ -1,16 +1,21 @@
 import { beforeAll, beforeEach, describe, expect, it, mock } from 'bun:test';
+import { createHash } from 'node:crypto';
 
 const mockGetClientByIdCached = mock();
 const mockVerifyPassword = mock();
 const mockGetCache = mock();
-const noopLogger = {
-  fatal: () => {},
-  error: () => {},
-  warn: () => {},
-  info: () => {},
-  debug: () => {},
-  trace: () => {},
-  child: () => noopLogger,
+const logged: Array<{ level: string; fields: unknown; message: unknown }> = [];
+const recordAt = (level: string) => (fields: unknown, message?: unknown) => {
+  logged.push({ level, fields, message });
+};
+const recordingLogger = {
+  fatal: recordAt('fatal'),
+  error: recordAt('error'),
+  warn: recordAt('warn'),
+  info: recordAt('info'),
+  debug: recordAt('debug'),
+  trace: recordAt('trace'),
+  child: () => recordingLogger,
 };
 
 // Only `@openpanel/redis`'s `getCache` and argon2 verification are mocked, at
@@ -30,7 +35,7 @@ mock.module('@openpanel/shared/server', () => ({
 
 import type { ServiceDeps, Services } from '../../../services';
 
-const deps = { logger: noopLogger } as unknown as ServiceDeps;
+const deps = { logger: recordingLogger } as unknown as ServiceDeps;
 const services = {
   client: { getClientByIdCached: mockGetClientByIdCached },
 } as unknown as Services;
@@ -48,6 +53,7 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
+  logged.length = 0;
   mockGetClientByIdCached.mockReset();
   mockVerifyPassword.mockReset();
   mockGetCache.mockReset();
@@ -121,6 +127,21 @@ describe('authenticateToken', () => {
     );
   });
 
+  it('logs only the length of a malformed client id, which can be a pasted secret', async () => {
+    const pastedSecret = 'sec_0123456789abcdef';
+    const token = Buffer.from(`${pastedSecret}:rest`).toString('base64');
+    await expect(authenticate(token)).rejects.toThrow(
+      'Invalid client ID format'
+    );
+    expect(logged).toEqual([
+      {
+        level: 'warn',
+        fields: { clientIdLength: pastedSecret.length },
+        message: 'MCP auth: invalid client ID format',
+      },
+    ]);
+  });
+
   it('throws McpAuthError when clientSecret is empty', async () => {
     const token = Buffer.from(`${VALID_CLIENT_ID}:`).toString('base64');
     await expect(authenticate(token)).rejects.toThrow(
@@ -153,6 +174,26 @@ describe('authenticateToken', () => {
     await expect(authenticate(VALID_TOKEN)).rejects.toThrow(
       'Invalid credentials'
     );
+  });
+
+  it('warns with the client id, and nothing from the secret, when the secret is wrong', async () => {
+    mockGetClientByIdCached.mockResolvedValue(baseClient);
+    mockVerifyPassword.mockResolvedValue(false);
+    await expect(authenticate(VALID_TOKEN)).rejects.toThrow(
+      'Invalid credentials'
+    );
+    expect(logged).toContainEqual({
+      level: 'warn',
+      fields: { clientId: VALID_CLIENT_ID },
+      message: 'MCP auth: invalid secret',
+    });
+    const secretHash = createHash('sha256')
+      .update(VALID_SECRET)
+      .digest('hex')
+      .slice(0, 16);
+    const everything = JSON.stringify(logged);
+    expect(everything).not.toContain(VALID_SECRET);
+    expect(everything).not.toContain(secretHash);
   });
 
   it('returns read client context on success', async () => {

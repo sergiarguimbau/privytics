@@ -753,6 +753,29 @@ describe('a date-only endDate includes that day', () => {
   });
 });
 
+// The core queries would answer an inverted range with empty rows.
+describe('an inverted date range is refused', () => {
+  const INVERTED = {
+    projectId: TEST_PROJECT_ID,
+    startDate: '2099-01-01',
+    endDate: '2000-01-01',
+  };
+
+  it('by query_events', async () => {
+    const server = makeServer();
+    registerEventTools(server as any, TOOLS);
+    const res = await server.invoke('query_events', INVERTED);
+    expect(res.error).toBe('startDate must be on or before endDate');
+  });
+
+  it('by query_sessions', async () => {
+    const server = makeServer();
+    registerSessionTools(server as any, TOOLS);
+    const res = await server.invoke('query_sessions', INVERTED);
+    expect(res.error).toBe('startDate must be on or before endDate');
+  });
+});
+
 describe('get_rolling_active_users', () => {
   it('returns DAU series (may be empty — dau_mv not auto-populated)', async () => {
     const server = makeServer();

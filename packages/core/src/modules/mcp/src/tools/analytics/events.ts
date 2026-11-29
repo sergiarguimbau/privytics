@@ -4,6 +4,7 @@ import { queryEventsCore } from '../../../../event/event.service';
 import {
   type McpToolDeps,
   projectIdSchema,
+  resolveDateRange,
   resolveProjectId,
   table,
   withErrorHandling,
@@ -80,6 +81,7 @@ export function registerEventTools(
         const take = input.limit ?? DEFAULT_EVENT_LIMIT;
         const events = await queryEventsCore(deps, {
           ...input,
+          ...resolveDateRange(input.startDate, input.endDate),
           projectId,
           limit: take + 1,
         });

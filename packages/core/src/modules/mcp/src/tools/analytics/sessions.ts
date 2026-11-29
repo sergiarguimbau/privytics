@@ -5,6 +5,7 @@ import { dashboardBaseUrl } from '../dashboard-links';
 import {
   type McpToolDeps,
   projectIdSchema,
+  resolveDateRange,
   resolveProjectId,
   table,
   withErrorHandling,
@@ -61,6 +62,7 @@ export function registerSessionTools(
         const take = input.limit ?? DEFAULT_SESSION_LIMIT;
         const sessions = await querySessionsCore(deps, {
           ...input,
+          ...resolveDateRange(input.startDate, input.endDate),
           projectId,
           limit: take + 1,
         });

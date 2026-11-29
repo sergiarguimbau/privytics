@@ -66,7 +66,11 @@ export async function authenticateToken(
       clientId
     )
   ) {
-    logger.warn({ clientId }, 'MCP auth: invalid client ID format');
+    // Unvalidated, it can be a whole secret pasted without its client id.
+    logger.warn(
+      { clientIdLength: clientId.length },
+      'MCP auth: invalid client ID format'
+    );
     throw new McpAuthError('Invalid client ID format');
   }
 
@@ -116,6 +120,7 @@ export async function authenticateToken(
   );
 
   if (!isVerified) {
+    logger.warn({ clientId }, 'MCP auth: invalid secret');
     throw new McpAuthError('Invalid credentials');
   }
 

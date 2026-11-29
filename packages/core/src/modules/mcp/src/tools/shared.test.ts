@@ -77,10 +77,24 @@ describe('resolveDateRange', () => {
     expect(result.startDate).toBe('2024-02-14');
   });
 
+  it('counts a missing startDate back from an old endDate, not from today', () => {
+    expect(resolveDateRange(undefined, '2023-06-30')).toEqual({
+      startDate: '2023-05-31',
+      endDate: '2023-06-30',
+    });
+  });
+
   it('rejects a start after the end', () => {
     expect(() => resolveDateRange('2024-03-01', '2024-02-01')).toThrow(
       'startDate must be on or before endDate'
     );
+  });
+
+  it('only rejects a range when the caller gave both ends', () => {
+    expect(resolveDateRange('2024-04-01')).toEqual({
+      startDate: '2024-04-01',
+      endDate: '2024-03-15',
+    });
   });
 });
 
@@ -309,12 +323,16 @@ describe('withErrorHandling', () => {
     expect(JSON.stringify(logged)).not.toContain('10.0.0.2');
   });
 
-  it('passes our own error message through', async () => {
-    const { capturing } = capture();
+  it('passes our own error message through and logs its stack', async () => {
+    const ownError = new Error('Dashboard not found');
+    const { capturing, logged } = capture();
     const result = await withErrorHandling(capturing, () =>
-      Promise.reject(new Error('Dashboard not found'))
+      Promise.reject(ownError)
     );
     expect(result.content[0].text).toBe('Error: Dashboard not found');
+    expect(logged).toEqual([
+      expect.objectContaining({ errorClass: 'Error', stack: ownError.stack }),
+    ]);
   });
 });
 
