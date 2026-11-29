@@ -423,6 +423,9 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
           snippets,
           usesSecret,
           envVars: envVarsOf(snippets),
+          ...(usesSecret && {
+            secretHint: `The client secret is shown only once, when a client is created. If it is lost, create a new write client at ${projectUrl}/settings/clients and use that client's id with its secret. Keep the secret in an environment variable, never in source control.`,
+          }),
           guideUrl: installGuideUrl(framework),
           allowedOrigins: project.cors,
           eventsAccepted: accepting,

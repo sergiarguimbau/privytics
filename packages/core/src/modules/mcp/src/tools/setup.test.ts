@@ -665,6 +665,8 @@ describe('get_install_snippet', () => {
       envVars: [],
       guideUrl: 'https://privytics.com/for/node',
     });
+    expect(node.json.secretHint).toContain(`/${site}/settings/clients`);
+    expect(html.json.secretHint).toBeUndefined();
   });
 
   test('names env vars only for the snippets that read them', async () => {
