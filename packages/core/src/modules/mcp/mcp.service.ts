@@ -142,11 +142,14 @@ export async function handleStatelessMcpRequest(
   }
   const message: JSONRPCMessage = body;
 
+  const start = Date.now();
   if (context.clientType === 'user' && body.method === 'tools/call') {
     const scoped = await scopeToProject(deps, context, body.params);
     if (typeof scoped === 'string') {
       logToolCall(deps, message, context);
-      return { status: 200, body: toolError(body.id, scoped) };
+      const refusal = toolError(body.id, scoped);
+      logToolResult(deps, message, refusal, start);
+      return { status: 200, body: refusal };
     }
     context = scoped;
   }
@@ -154,7 +157,6 @@ export async function handleStatelessMcpRequest(
   logToolCall(deps, message, context);
   const isInitializeRequest =
     'method' in message && message.method === 'initialize';
-  const start = Date.now();
   const response = await runOnEphemeralServer(
     { context, deps, dbJsonNull: deps.prisma.DbNull, services },
     message,
@@ -283,7 +285,7 @@ function logToolCall(
 function logToolResult(
   deps: ServiceDeps,
   message: JSONRPCMessage,
-  response: JSONRPCMessage,
+  response: unknown,
   start: number
 ) {
   if (!('method' in message && message.method === 'tools/call')) {
@@ -293,9 +295,11 @@ function logToolResult(
     name?: string;
   };
   const isError =
-    'result' in response && (response.result as { isError?: boolean })?.isError;
+    isRecord(response) &&
+    isRecord(response.result) &&
+    response.result.isError === true;
   deps.logger.info(
-    { tool: name, durationMs: Date.now() - start, isError: isError ?? false },
+    { tool: name, durationMs: Date.now() - start, isError },
     'MCP tool result'
   );
 }

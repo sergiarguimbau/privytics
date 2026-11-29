@@ -3,7 +3,7 @@
 // scope. Tokens are signed here with keys the stubbed `getJwks` serves, so
 // every claim can be wrong on its own.
 
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test';
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { testCoreConfig } from '../../../../test/config-fixture';
 import { testServiceDeps } from '../../../../test/service-deps';
@@ -57,6 +57,7 @@ const JWKS = {
 };
 
 let deps: ServiceDeps;
+let jwksFetches = 0;
 let handleStatelessMcpRequest: typeof import('../mcp.service').handleStatelessMcpRequest;
 const services = {} as Services;
 
@@ -184,7 +185,12 @@ beforeAll(async () => {
   deps = await testServiceDeps({
     config: testCoreConfig({ apiPublicUrl: API_URL }),
     auth: {
-      api: { getJwks: async () => JWKS },
+      api: {
+        getJwks: async () => {
+          jwksFetches++;
+          return JWKS;
+        },
+      },
     } as unknown as ServiceDeps['auth'],
   });
   await cleanUp();
@@ -339,6 +345,15 @@ describe('access token verification', () => {
     });
   }
 
+  test('the key set is fetched once, not on every request', async () => {
+    await listTools(accessToken());
+    const before = jwksFetches;
+    await listTools(accessToken());
+    await listTools(accessToken());
+    expect(before).toBeGreaterThan(0);
+    expect(jwksFetches).toBe(before);
+  });
+
   test('401s a JWT in the query, valid or not', async () => {
     const response = await listTools({ value: accessToken(), inQuery: true });
     expect(response.status).toBe(401);
@@ -431,12 +446,33 @@ describe('the user context', () => {
     });
     expect(result.isError).toBeUndefined();
     const created = JSON.parse(result.content[0].text) as {
-      dashboard: { organizationId: string; projectId: string };
+      dashboard: {
+        organizationId: string;
+        projectId: string;
+        dashboard_url: string;
+      };
     };
     expect(created.dashboard).toMatchObject({
       organizationId: MEMBER_ORG,
       projectId: MEMBER_PROJECT,
     });
+    // Links are built from the organization the call was scoped to.
+    expect(created.dashboard.dashboard_url).toContain(
+      `/${MEMBER_ORG}/${MEMBER_PROJECT}/`
+    );
+  });
+
+  test('a refused call is logged as a failed result', async () => {
+    const info = spyOn(deps.logger, 'info');
+    try {
+      await callTool('list_dashboards', { projectId: FOREIGN_PROJECT });
+      expect(info).toHaveBeenCalledWith(
+        expect.objectContaining({ tool: 'list_dashboards', isError: true }),
+        'MCP tool result'
+      );
+    } finally {
+      info.mockRestore();
+    }
   });
 
   test('a project tool without a projectId is refused before it runs', async () => {
