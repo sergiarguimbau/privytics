@@ -39,12 +39,14 @@ const READ_CTX: McpAuthContext = {
   projectId: 'proj-abc',
   organizationId: 'org-1',
   clientType: 'read',
+  canWrite: false,
 };
 
 const ROOT_CTX: McpAuthContext = {
   projectId: null,
   organizationId: 'org-1',
   clientType: 'root',
+  canWrite: true,
 };
 
 describe('resolveDateRange', () => {

@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
-import { BotIcon, CopyIcon, ExternalLinkIcon, ZapIcon } from 'lucide-react';
+import { BotIcon, CopyIcon, ExternalLinkIcon } from 'lucide-react';
+import { BRAND } from '@/brand';
 import CopyInput from '@/components/forms/copy-input';
 import {
   Accordion,
@@ -14,94 +15,27 @@ import { trackFunnel } from '@/utils/funnel-tracking';
 
 const SERVER_NAME = 'privytics';
 const PANEL = 'mcp';
+const CLAUDE_CONNECTORS_URL = 'https://claude.ai/customize/connectors';
 
-interface Connection {
-  endpoint: string;
-  token: string;
+/** What every client is given. Never with a query: tokens only travel in a header. */
+export function mcpServerUrl(apiUrl: string): string {
+  return `${apiUrl}/mcp`;
 }
 
-// Install links are documented by Cursor (base64 JSON config) and VS Code
-// (percent-encoded JSON). Claude Code takes one command. claude.ai and
-// ChatGPT have no deep link: the user pastes the URL as a custom connector,
-// with the token in the query string because neither can send headers.
-type Host =
-  | {
-      key: string;
-      label: string;
-      kind: 'install';
-      href: (connection: Connection) => string;
-    }
-  | {
-      key: string;
-      label: string;
-      kind: 'command';
-      command: (connection: Connection) => string;
-    }
-  | {
-      key: string;
-      label: string;
-      kind: 'paste';
-      settingsUrl: string;
-      hint: string;
-    };
+// Until the listing in Claude's directory, this opens Claude's "add custom
+// connector" dialog with our name and URL filled in. Claude signs in with OAuth.
+export function claudeConnectorUrl(serverUrl: string): string {
+  const query = new URLSearchParams({
+    modal: 'add-custom-connector',
+    connectorName: BRAND.name,
+    connectorUrl: serverUrl,
+  });
+  return `${CLAUDE_CONNECTORS_URL}?${query}`;
+}
 
-const HOSTS: Host[] = [
-  {
-    key: 'cursor',
-    label: 'Cursor',
-    kind: 'install',
-    href: ({ endpoint, token }) => {
-      const config = btoa(
-        JSON.stringify({
-          url: endpoint,
-          headers: { Authorization: `Bearer ${token}` },
-        })
-      );
-      return `cursor://anysphere.cursor-deeplink/mcp/install?name=${SERVER_NAME}&config=${encodeURIComponent(config)}`;
-    },
-  },
-  {
-    key: 'vscode',
-    label: 'VS Code',
-    kind: 'install',
-    href: ({ endpoint, token }) =>
-      `vscode:mcp/install?${encodeURIComponent(
-        JSON.stringify({
-          name: SERVER_NAME,
-          type: 'http',
-          url: endpoint,
-          headers: { Authorization: `Bearer ${token}` },
-        })
-      )}`,
-  },
-  {
-    key: 'claude-code',
-    label: 'Claude Code',
-    kind: 'command',
-    command: ({ endpoint, token }) =>
-      `claude mcp add --transport http ${SERVER_NAME} ${endpoint} --header "Authorization: Bearer ${token}"`,
-  },
-  {
-    key: 'claude',
-    label: 'Claude',
-    kind: 'paste',
-    settingsUrl: 'https://claude.ai/settings/connectors',
-    hint: 'Settings → Connectors → Add custom connector',
-  },
-  {
-    key: 'chatgpt',
-    label: 'ChatGPT',
-    kind: 'paste',
-    settingsUrl: 'https://chatgpt.com/#settings/Connectors',
-    hint: 'Settings → Connectors → Create (Developer mode)',
-  },
-];
-
-const KIND_CAPTIONS: Record<Host['kind'], string> = {
-  install: 'One click',
-  command: 'One command',
-  paste: 'Paste the URL',
-};
+export function claudeCodeCommand(serverUrl: string): string {
+  return `claude mcp add --transport http ${SERVER_NAME} ${serverUrl}`;
+}
 
 interface Props {
   projectId: string;
@@ -111,70 +45,17 @@ interface Props {
   mcpToken: string | null;
 }
 
-/** The MCP token and the quickest documented route into each assistant. */
+/** The MCP server URL and the quickest documented route into each assistant. */
 export function McpConnect({
   projectId,
   organizationId,
   apiUrl,
   mcpToken,
 }: Props) {
-  const connection: Connection | null = mcpToken
-    ? { endpoint: `${apiUrl}/mcp`, token: mcpToken }
-    : null;
+  const serverUrl = mcpServerUrl(apiUrl);
 
-  const track = (host: Host) =>
-    trackFunnel('onboarding_mcp_connect_clicked', {
-      projectId,
-      host: host.key,
-      kind: host.kind,
-    });
-
-  const renderAction = (host: Host, current: Connection) => {
-    if (host.kind === 'install') {
-      return (
-        <a
-          className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
-          href={host.href(current)}
-          onClick={() => track(host)}
-        >
-          <ZapIcon className="mr-1.5 size-3.5" />
-          Install
-        </a>
-      );
-    }
-    if (host.kind === 'command') {
-      return (
-        <Button
-          icon={CopyIcon}
-          onClick={() => {
-            track(host);
-            clipboard(host.command(current), 'Run it in your terminal');
-          }}
-          size="sm"
-          variant="outline"
-        >
-          Copy command
-        </Button>
-      );
-    }
-    return (
-      <Button
-        icon={ExternalLinkIcon}
-        onClick={() => {
-          track(host);
-          clipboard(
-            `${current.endpoint}?token=${current.token}`,
-            `Paste it as the server URL: ${host.hint}`
-          );
-          window.open(host.settingsUrl, '_blank', 'noopener');
-        }}
-        size="sm"
-        variant="outline"
-      >
-        Copy URL
-      </Button>
-    );
-  };
+  const track = (host: string, kind: string) =>
+    trackFunnel('onboarding_mcp_connect_clicked', { projectId, host, kind });
 
   return (
     <Accordion
@@ -199,47 +80,96 @@ export function McpConnect({
               </span>
             </span>
             <span className="font-normal text-muted-foreground text-sm">
-              Give Cursor, Claude or ChatGPT read access to this project over
-              MCP and ask it questions instead of building reports.
+              Connect Claude, Cursor or another assistant over MCP and ask it
+              questions instead of building reports.
             </span>
           </span>
         </AccordionTrigger>
         <AccordionContent className="col gap-4 px-5 pb-5">
-          {connection ? (
-            <>
-              <ul className="col divide-y">
-                {HOSTS.map((host) => (
-                  <li
-                    className="row items-center justify-between gap-3 py-2.5"
-                    key={host.key}
-                  >
-                    <div className="col">
-                      <span className="font-medium text-sm">{host.label}</span>
-                      <span className="text-muted-foreground text-xs">
-                        {KIND_CAPTIONS[host.kind]}
-                      </span>
-                    </div>
-                    {renderAction(host, connection)}
-                  </li>
-                ))}
-              </ul>
-              <CopyInput
-                label="MCP token"
-                onCopy={() =>
-                  trackFunnel('onboarding_credentials_copied', {
-                    projectId,
-                    what: 'mcpToken',
-                  })
-                }
-                value={connection.token}
-              />
-            </>
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              The MCP token was shown once when the project was created. Create
-              another MCP client to connect an assistant.
-            </p>
-          )}
+          <ul className="col divide-y">
+            <li className="row items-center justify-between gap-3 py-2.5">
+              <div className="col">
+                <span className="font-medium text-sm">Claude</span>
+                <span className="text-muted-foreground text-xs">
+                  Web and Desktop
+                </span>
+              </div>
+              <a
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'sm' })
+                )}
+                href={claudeConnectorUrl(serverUrl)}
+                onClick={() => track('claude', 'connector')}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <ExternalLinkIcon className="mr-1.5 size-3.5" />
+                Add to Claude
+              </a>
+            </li>
+            <li className="row items-center justify-between gap-3 py-2.5">
+              <div className="col">
+                <span className="font-medium text-sm">Claude Code</span>
+                <span className="text-muted-foreground text-xs">
+                  One command, then /mcp
+                </span>
+              </div>
+              <Button
+                icon={CopyIcon}
+                onClick={() => {
+                  track('claude-code', 'command');
+                  clipboard(
+                    claudeCodeCommand(serverUrl),
+                    'Run it in your terminal, then /mcp in Claude Code to sign in'
+                  );
+                }}
+                size="sm"
+                variant="outline"
+              >
+                Copy command
+              </Button>
+            </li>
+          </ul>
+          <CopyInput
+            label="Cursor, VS Code and others: server URL"
+            onCopy={() => track('other', 'url')}
+            value={serverUrl}
+          />
+          <p className="text-muted-foreground text-sm">
+            You sign in to {BRAND.name} and approve the connection in your
+            browser.
+          </p>
+          <details className="text-sm">
+            <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+              Advanced: API token
+            </summary>
+            <div className="col gap-3 pt-3">
+              {mcpToken ? (
+                <>
+                  <p className="text-muted-foreground">
+                    For clients that cannot sign in. Send it as an{' '}
+                    <code>Authorization: Bearer</code> header; it only reads
+                    this project.
+                  </p>
+                  <CopyInput
+                    label="MCP token"
+                    onCopy={() =>
+                      trackFunnel('onboarding_credentials_copied', {
+                        projectId,
+                        what: 'mcpToken',
+                      })
+                    }
+                    value={mcpToken}
+                  />
+                </>
+              ) : (
+                <p className="text-muted-foreground">
+                  The MCP token was shown once, when the project was created.
+                  Create another MCP client in Settings → MCP if you need one.
+                </p>
+              )}
+            </div>
+          </details>
           <Link
             className="self-start text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
             onClick={() =>
@@ -251,7 +181,7 @@ export function McpConnect({
             params={{ organizationId, projectId }}
             to="/$organizationId/$projectId/settings/mcp"
           >
-            Windsurf, Raycast and config files in Settings → MCP
+            All options in Settings → MCP
           </Link>
         </AccordionContent>
       </AccordionItem>

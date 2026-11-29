@@ -1,6 +1,7 @@
 // MCP's stateless POST transport, mounted at `/mcp`.
 //
-// `http/rate-limit.ts` limits it per client id in the token, under a per-IP budget.
+// `http/rate-limit.ts` limits it per client id in an old token or per OAuth
+// access token, under a per-IP budget.
 //
 // The JSON-RPC body comes off the CONTEXT, not from `request.json`: Elysia has
 // already consumed the stream by the time the handler runs, and reading it
@@ -12,12 +13,11 @@ import {
   MCP_SCOPE,
   mcpResourceUrl,
 } from '../auth/auth.constants';
+import { PROTECTED_RESOURCE_PATH } from './src/oauth';
 
 const METHOD_NOT_ALLOWED = 405;
 const NOT_FOUND = 404;
 const JSONRPC_METHOD_NOT_FOUND = -32_601;
-/** RFC 9728: clients look under the root and under the resource's path. */
-const PROTECTED_RESOURCE_PATH = '/.well-known/oauth-protected-resource';
 const PROTECTED_RESOURCE_CACHE_CONTROL = 'public, max-age=300';
 const RESOURCE_DOCUMENTATION = 'https://privytics.com/docs/claude';
 
@@ -72,9 +72,13 @@ export const mcpRoutes = defineRoutes((app, deps) => {
         request.headers.get('authorization') ?? undefined
       );
 
-      const { status, body: responseBody } =
-        await ctx.services.mcp.handleStatelessMcpRequest(token, body);
+      const {
+        status,
+        headers,
+        body: responseBody,
+      } = await ctx.services.mcp.handleStatelessMcpRequest(token, body);
       set.status = status;
+      Object.assign(set.headers, headers);
       return responseBody;
     });
 });

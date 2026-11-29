@@ -1,4 +1,7 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type {
+  McpServer,
+  RegisteredTool,
+} from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import type { CoreConfig } from '../../../../config';
 import type { ServiceDeps } from '../../../../services';
@@ -10,6 +13,7 @@ import {
   GRID_ROW_HEIGHT,
   zReport,
 } from '../../../report/report.constants';
+import type { McpAuthContext } from '../auth';
 import { requireDashboard } from './dashboard-access';
 import { dashboardBaseUrl } from './dashboard-links';
 import {
@@ -274,20 +278,43 @@ function canonicalReportConfig(report: {
   };
 }
 
+const READ_ONLY_MESSAGE = 'You have read-only access to this project.';
+
 /**
  * The tool list an MCP client receives differs by `clientType`: read clients
  * get the read tools only, root clients get both halves. The split is two
  * functions rather than an early return inside one, so a tool cannot change
  * audience by being added on the wrong side of a line.
+ * Privytics: users get both halves too; their role decides per project.
  */
 export function registerDashboardManagementTools(
   server: McpServer,
   tools: McpToolDeps
 ) {
   registerDashboardReadTools(server, tools);
-  if (tools.context.clientType === 'root') {
-    registerDashboardWriteTools(server, tools);
+  if (tools.context.clientType !== 'read') {
+    registerDashboardWriteTools(guardWrites(server, tools.context), tools);
   }
+}
+
+/**
+ * Privytics: where writing is authorized. Without write access every write
+ * tool keeps its schema and answers the read-only error.
+ */
+function guardWrites(server: McpServer, context: McpAuthContext): McpServer {
+  if (context.canWrite) {
+    return server;
+  }
+  const register = server.tool.bind(server) as (
+    ...args: unknown[]
+  ) => RegisteredTool;
+  const guarded: McpServer = Object.create(server);
+  guarded.tool = ((...args: unknown[]) =>
+    register(...args.slice(0, -1), () => ({
+      content: [{ type: 'text' as const, text: READ_ONLY_MESSAGE }],
+      isError: true,
+    }))) as McpServer['tool'];
+  return guarded;
 }
 
 function registerDashboardReadTools(

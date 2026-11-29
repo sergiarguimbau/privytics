@@ -34,7 +34,11 @@ export interface SeedManifest {
   totals: { sessions: number; events: number; profiles: number };
 }
 
-/** What the MCP settings page hands out: `<api>/mcp?token=base64(clientId:clientSecret)` for a read or root client. */
+/**
+ * The root client's MCP token, `base64(clientId:clientSecret)`, for an
+ * `Authorization: Bearer` header. `url` still carries it as `?token=`, which
+ * MCP accepts only while `QUERY_TOKEN_GRACE_PERIOD` lasts.
+ */
 function mcpEndpoint(
   apiUrl: string | null,
   client: { id: string; secret: string }

@@ -39,3 +39,26 @@ test('without OAuth there is no protected resource metadata', async () => {
   );
   expect(response.status).toBe(404);
 });
+
+test('a POST without a token gets the 401 challenge as a header', async () => {
+  const { deps } = stubAppDeps();
+  const response = await mcpRoutes({
+    ...deps,
+    config: testCoreConfig({ apiPublicUrl: API_URL }),
+  }).handle(
+    new Request(`${API_URL}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' }),
+    })
+  );
+  expect(response.status).toBe(401);
+  expect(response.headers.get('www-authenticate')).toBe(
+    `Bearer resource_metadata="${API_URL}/.well-known/oauth-protected-resource/mcp", scope="privytics"`
+  );
+  expect(await response.json()).toEqual({
+    jsonrpc: '2.0',
+    error: { code: -32_001, message: 'Missing authentication token' },
+    id: 1,
+  });
+});

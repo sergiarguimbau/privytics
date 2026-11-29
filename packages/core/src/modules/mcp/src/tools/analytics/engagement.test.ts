@@ -95,6 +95,7 @@ const READ_CTX = {
   projectId: 'proj-1',
   organizationId: 'org-1',
   clientType: 'read' as const,
+  canWrite: false,
 };
 
 /** What `createMcpServer` hands every tool at runtime. */

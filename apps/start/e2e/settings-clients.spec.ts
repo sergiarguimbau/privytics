@@ -39,8 +39,11 @@ const createClientButton = (page: Page) =>
   page.getByRole('button', { name: 'Create client' });
 
 function listTools(token: string) {
-  return api.post(`${apiUrl()}/mcp?token=${token}`, {
-    headers: { accept: 'application/json, text/event-stream' },
+  return api.post(`${apiUrl()}/mcp`, {
+    headers: {
+      accept: 'application/json, text/event-stream',
+      authorization: `Bearer ${token}`,
+    },
     data: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
   });
 }

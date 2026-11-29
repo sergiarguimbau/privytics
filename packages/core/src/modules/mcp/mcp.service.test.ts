@@ -115,8 +115,13 @@ const READ_CLIENT = {
 // deliver the message for real.
 const realSend = InMemoryTransport.prototype.send;
 
-function post(token: string | undefined, body: unknown) {
-  return handleStatelessMcpRequest(deps, services, token, body);
+function post(token: string | undefined, body: unknown, inQuery = false) {
+  return handleStatelessMcpRequest(
+    deps,
+    services,
+    token === undefined ? undefined : { value: token, inQuery },
+    body
+  );
 }
 
 beforeEach(() => {
@@ -160,28 +165,71 @@ describe('handleStatelessMcpRequest — auth', () => {
       method: 'tools/list',
     });
 
+    // Without OAuth (no apiPublicUrl) the challenge names no metadata.
     expect(res).toEqual({
       status: 401,
-      body: { error: 'Missing authentication token' },
+      headers: { 'www-authenticate': 'Bearer scope="privytics"' },
+      body: {
+        jsonrpc: '2.0',
+        error: { code: -32_001, message: 'Missing authentication token' },
+        id: 1,
+      },
     });
     expect(mockGetClientByIdCached).not.toHaveBeenCalled();
   });
 
-  it('401s a request with a wrong secret', async () => {
+  it('401s a request with a wrong secret, saying the token is invalid', async () => {
     mockVerifyPassword.mockResolvedValue(false);
 
     const res = await post(VALID_TOKEN, {
+      jsonrpc: '2.0',
+      id: 'list',
+      method: 'tools/list',
+    });
+
+    expect(res).toEqual({
+      status: 401,
+      headers: {
+        'www-authenticate': 'Bearer scope="privytics", error="invalid_token"',
+      },
+      body: {
+        jsonrpc: '2.0',
+        error: { code: -32_001, message: 'Invalid credentials' },
+        id: 'list',
+      },
+    });
+  });
+
+  it('401s a JWT without OAuth', async () => {
+    const res = await post('header.payload.signature', {
       jsonrpc: '2.0',
       id: 1,
       method: 'tools/list',
     });
 
     expect(res.status).toBe(401);
+    expect(mockGetClientByIdCached).not.toHaveBeenCalled();
+  });
+
+  it('still accepts an old token in the URL during the grace period, with a warning', async () => {
+    const res = await post(
+      VALID_TOKEN,
+      { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+      true
+    );
+
+    expect(res.status).toBe(200);
+    expect(logged).toContainEqual({
+      level: 'warn',
+      fields: { clientId: CLIENT_ID },
+      message: 'MCP token in URL (deprecated)',
+    });
+    expect(JSON.stringify(logged)).not.toContain(CLIENT_SECRET);
   });
 });
 
 describe('handleStatelessMcpRequest — protocol', () => {
-  const INVALID_BODIES: Array<[string, unknown]> = [
+  const INVALID_BODIES: [string, unknown][] = [
     ['id without method', { jsonrpc: '2.0', id: 9 }],
     ['a response message', { jsonrpc: '2.0', id: 9, result: {} }],
     ['missing jsonrpc', { id: 9, method: 'ping' }],
@@ -218,7 +266,7 @@ describe('handleStatelessMcpRequest — protocol', () => {
     ['a string', 'hello'],
     ['null', null],
     ['an array', [1, 2]],
-  ] as Array<[string, unknown]>) {
+  ] as [string, unknown][]) {
     it(`400s ${label} body instead of throwing`, async () => {
       const res = await post(VALID_TOKEN, body);
       expect(res.status).toBe(400);
@@ -317,6 +365,26 @@ describe('handleStatelessMcpRequest — protocol', () => {
       where: { id: 'proj-1' },
       select: expect.any(Object),
     });
+  });
+
+  it('treats a tools/call without `arguments` as empty arguments', async () => {
+    mockFindUnique.mockResolvedValue(null);
+
+    const res = await post(VALID_TOKEN, {
+      jsonrpc: '2.0',
+      id: 4,
+      method: 'tools/call',
+      params: { name: 'list_projects' },
+    });
+
+    expect(res.status).toBe(200);
+    const body = res.body as ToolCallBody;
+    expect(body.result.isError).toBeUndefined();
+    expect(JSON.parse(body.result.content[0].text)).toEqual({
+      clientType: 'read',
+      projects: [],
+    });
+    expect(mockFindUnique).toHaveBeenCalledTimes(1);
   });
 
   it('closes the ephemeral server — and with it the transport pair it opened', async () => {

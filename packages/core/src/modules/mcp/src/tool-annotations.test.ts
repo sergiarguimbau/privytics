@@ -9,16 +9,26 @@ import { TOOL_ANNOTATIONS } from './tool-annotations';
 import { registerDashboardManagementTools } from './tools/dashboard-management';
 import type { McpToolDeps } from './tools/shared';
 
-const CONTEXTS: Record<'read' | 'root', McpAuthContext> = {
+const CONTEXTS: Record<McpAuthContext['clientType'], McpAuthContext> = {
   read: {
     projectId: 'project-1',
     organizationId: 'organization-1',
     clientType: 'read',
+    canWrite: false,
   },
   root: {
     projectId: null,
     organizationId: 'organization-1',
     clientType: 'root',
+    canWrite: true,
+  },
+  // What `tools/list` sees for an OAuth user: no project yet.
+  user: {
+    projectId: null,
+    organizationId: '',
+    clientType: 'user',
+    userId: 'user-1',
+    canWrite: false,
   },
 };
 
@@ -100,5 +110,9 @@ describe('tool annotations', () => {
       .map((tool) => tool.name);
     expect(writeTools.length).toBeGreaterThan(0);
     expect(notReadOnly.sort()).toEqual(writeTools.sort());
+    // A user without write access still sees them; calling one is refused.
+    expect(dashboardToolNames(CONTEXTS.user)).toEqual(
+      dashboardToolNames(CONTEXTS.root)
+    );
   });
 });

@@ -343,6 +343,7 @@ test('a website project leads to the connect step with its one-time credentials'
   // The assistant card is collapsed until asked for.
   await expect(page.getByText(client.mcpToken)).toHaveCount(0);
   await page.getByRole('button', { name: /Connect an AI assistant/ }).click();
+  await page.getByText('Advanced: API token').click();
   await expect(page.getByText(client.mcpToken)).toBeVisible();
   expect(client.mcpToken).not.toBe(btoa(`${client.id}:${client.secret}`));
 

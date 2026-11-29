@@ -1,17 +1,42 @@
 import { createHash } from 'node:crypto';
 import { getCache } from '@openpanel/redis';
 import type { ServiceDeps, Services } from '../../../services';
+import { bearerToken } from '../../../shared/bearer-token';
 import { verifyClientSecret } from '../../../shared/client-secret';
 
-export interface McpAuthContext {
+interface McpAuthScope {
   /**
    * Fixed project ID for read clients.
    * null for root clients — they can query any project in their organization.
+   * Privytics: for a user, the project the call names, already checked; null
+   * when it names none.
    */
   projectId: string | null;
+  /** Privytics: for a user, the project's organization; '' without a project. */
   organizationId: string;
-  clientType: 'read' | 'root';
+  /** Privytics: root clients write; a user writes where their role allows it. */
+  canWrite: boolean;
 }
+
+export type McpAuthContext =
+  | (McpAuthScope & { clientType: 'read' | 'root' })
+  // Privytics: an OAuth access token, which belongs to a user, not a project.
+  | (McpAuthScope & { clientType: 'user'; userId: string });
+
+/** Privytics: where the request carried its token. */
+export interface PresentedToken {
+  value: string;
+  inQuery: boolean;
+}
+
+/**
+ * Privytics: `?token=` is deprecated and only accepted for the old token
+ * format. Set to false when the grace period ends; the query is then ignored.
+ * Ending it also means dropping the query read in `mcpTokenClientId`
+ * (`http/rate-limit.ts`, which cannot import this) and the `?token=` URLs in
+ * `packages/seed/src/manifest.ts` and `hub.config.ts`.
+ */
+export const QUERY_TOKEN_GRACE_PERIOD = true;
 
 export class McpAuthError extends Error {
   constructor(message: string) {
@@ -24,7 +49,7 @@ export class McpAuthError extends Error {
  * Authenticate an MCP token.
  *
  * Token format: base64(clientId:clientSecret)
- * Accepted via ?token= query param or Authorization: Bearer header.
+ * Accepted via Authorization: Bearer header, or ?token= during its grace period.
  *
  * - write-only clients are rejected (no read access)
  * - read clients get a fixed projectId
@@ -33,7 +58,8 @@ export class McpAuthError extends Error {
 export async function authenticateToken(
   deps: ServiceDeps,
   services: Services,
-  token: string | undefined
+  token: string | undefined,
+  { inQuery = false }: { inQuery?: boolean } = {}
 ): Promise<McpAuthContext> {
   const logger = deps.logger;
   if (!token) {
@@ -124,30 +150,38 @@ export async function authenticateToken(
     throw new McpAuthError('Invalid credentials');
   }
 
+  if (inQuery) {
+    // The list of clients to rotate when the grace period ends.
+    logger.warn({ clientId }, 'MCP token in URL (deprecated)');
+  }
+
   const isRoot = client.type === 'root';
 
   return {
     projectId: isRoot ? null : (client.projectId ?? null),
     organizationId: client.organizationId,
     clientType: isRoot ? 'root' : 'read',
+    canWrite: isRoot,
   };
 }
 
 /**
  * Extract the MCP token from a request.
- * Checks ?token= query param first, then Authorization: Bearer header.
+ * Checks the Authorization: Bearer header first, then ?token= while its grace
+ * period lasts.
  */
 export function extractToken(
   query: Record<string, unknown>,
-  authHeader: string | undefined
-): string | undefined {
-  if (typeof query['token'] === 'string') {
-    return query['token'];
+  authHeader: string | undefined,
+  queryTokenGracePeriod = QUERY_TOKEN_GRACE_PERIOD
+): PresentedToken | undefined {
+  const value = bearerToken(authHeader);
+  if (value) {
+    return { value, inQuery: false };
   }
-  // RFC 7235: the auth scheme is case-insensitive.
-  const [scheme, value] = (authHeader ?? '').split(' ');
-  if (scheme?.toLowerCase() === 'bearer' && value) {
-    return value;
+  const queryToken = query.token;
+  if (queryTokenGracePeriod && typeof queryToken === 'string' && queryToken) {
+    return { value: queryToken, inQuery: true };
   }
   return undefined;
 }

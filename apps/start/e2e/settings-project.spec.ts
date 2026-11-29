@@ -32,15 +32,6 @@ const DOMAIN = 'https://e2e-settings.example.com';
 const FRAMEWORK_COUNT = 15;
 /** WCAG AA for large text. */
 const MIN_READABLE_CONTRAST = 3;
-const AI_CLIENTS = [
-  'Claude Desktop',
-  'Claude Code (CLI)',
-  'Cursor',
-  'Windsurf',
-  'VS Code (Copilot)',
-  'Raycast',
-];
-
 let api: APIRequestContext;
 let project: ThrowawayProject;
 let organizationId: string;
@@ -337,7 +328,7 @@ test.describe('tracking script', () => {
 });
 
 test.describe('mcp', () => {
-  test('the endpoint and client snippets point at the API, and the endpoint answers tools/list', async ({
+  test('the server URL and client setup point at the API without a token, and the endpoint answers tools/list', async ({
     page,
     seed,
   }) => {
@@ -348,12 +339,25 @@ test.describe('mcp', () => {
     await gotoHydrated(page, settingsPath('mcp'), createButton);
 
     await expect(page.getByText(endpoint, { exact: true })).toBeVisible();
-    for (const name of AI_CLIENTS) {
-      await page.getByRole('button', { name, exact: true }).click();
-      const panel = page.getByRole('region', { name });
-      await expect(panel.locator('pre')).toContainText(endpoint);
-      await expect(panel.locator('pre')).toContainText('BASE64_TOKEN');
-    }
+    const claudeLink = new URL(
+      (await page
+        .getByRole('link', { name: 'Add to Claude' })
+        .getAttribute('href')) ?? ''
+    );
+    expect(claudeLink.origin + claudeLink.pathname).toBe(
+      'https://claude.ai/customize/connectors'
+    );
+    expect(claudeLink.searchParams.get('modal')).toBe('add-custom-connector');
+    expect(claudeLink.searchParams.get('connectorName')).toBe('Privytics');
+    expect(claudeLink.searchParams.get('connectorUrl')).toBe(endpoint);
+    await expect(page.locator('pre').first()).toHaveText(
+      `claude mcp add --transport http privytics ${endpoint}`
+    );
+    // The API token only travels in a header.
+    await expect(page.locator('pre').last()).toContainText(
+      'Bearer BASE64_TOKEN'
+    );
+    await expect(page.getByText('?token=')).toHaveCount(0);
     await screenshot(page, 'mcp');
 
     const token = Buffer.from(

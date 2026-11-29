@@ -97,8 +97,12 @@ publish:
 
 - The per-framework SDK links in `packages/sdks/_info/frameworks.tsx`, and the
   engine docs the assistant's `search_docs` tool reads.
-- MCP settings docs, and the self-hosting env-var link in the AI chat empty
-  state.
+- The self-hosting env-var link in the AI chat empty state.
+
+The MCP settings tab and the onboarding connect step link our own
+`${BRAND.docsUrl}/claude` (`/docs/claude`, which also is the connector's
+documentation in the protected-resource metadata). Keep it when upstream
+changes those screens.
 
 One safeguard when linking out: following upstream docs verbatim leaves the
 default `apiUrl`, which sends events to OpenPanel's host. The note in

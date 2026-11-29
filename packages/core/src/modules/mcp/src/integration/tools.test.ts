@@ -115,6 +115,7 @@ const CTX = {
   projectId: TEST_PROJECT_ID,
   organizationId: 'org-test',
   clientType: 'read' as const,
+  canWrite: false,
 };
 
 /** What `createMcpServer` hands every tool at runtime. Built in `beforeAll`. */

@@ -7,6 +7,7 @@ const CONTEXT: McpAuthContext = {
   projectId: 'proj-abc',
   organizationId: 'org-1',
   clientType: 'read',
+  canWrite: false,
 };
 
 function depsWith(connection: { siteUrl: string } | null) {

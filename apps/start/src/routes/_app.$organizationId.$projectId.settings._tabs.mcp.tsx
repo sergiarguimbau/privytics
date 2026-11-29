@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ExternalLinkIcon, PlusIcon } from 'lucide-react';
+import { BRAND } from '@/brand';
 import CopyInput from '@/components/forms/copy-input';
-import Syntax from '@/components/syntax';
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+  claudeCodeCommand,
+  claudeConnectorUrl,
+  mcpServerUrl,
+} from '@/components/onboarding/mcp-connect';
+import Syntax from '@/components/syntax';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useAppContext } from '@/hooks/use-app-context';
 import { pushModal } from '@/modals';
@@ -20,237 +20,108 @@ export const Route = createFileRoute(
 });
 
 const TOKEN_PLACEHOLDER = 'BASE64_TOKEN';
-const DOCS_URL = 'https://openpanel.dev/docs/mcp';
-
-type AiClient = {
-  id: string;
-  name: string;
-  description: React.ReactNode;
-  configFile?: string;
-  language: 'json' | 'bash';
-  snippet: (mcpUrl: string) => string;
-};
-
-const buildClients = (mcpEndpoint: string): AiClient[] => {
-  const url = mcpEndpoint;
-  const headers = { Authorization: `Bearer ${TOKEN_PLACEHOLDER}` };
-  // Fallback for clients that can't send headers.
-  const urlWithToken = `${mcpEndpoint}?token=${TOKEN_PLACEHOLDER}`;
-
-  return [
-    {
-      id: 'claude-desktop',
-      name: 'Claude Desktop',
-      description: (
-        <>
-          Add the following block to <code>claude_desktop_config.json</code>.
-          You can open it from{' '}
-          <strong>Settings → Developer → Edit Config</strong>.
-        </>
-      ),
-      configFile:
-        'macOS: ~/Library/Application Support/Claude/claude_desktop_config.json',
-      language: 'json',
-      snippet: () =>
-        JSON.stringify(
-          {
-            mcpServers: {
-              privytics: {
-                type: 'streamable-http',
-                url,
-                headers,
-              },
-            },
-          },
-          null,
-          2
-        ),
-    },
-    {
-      id: 'claude-code',
-      name: 'Claude Code (CLI)',
-      description: (
-        <>
-          Run this once in your terminal. If your setup can't pass headers, use{' '}
-          <code>"{urlWithToken}"</code> as the URL instead and drop the{' '}
-          <code>--header</code> flag.
-        </>
-      ),
-      language: 'bash',
-      snippet: () =>
-        `claude mcp add --transport http privytics ${url} \\\n  --header "Authorization: Bearer ${TOKEN_PLACEHOLDER}"`,
-    },
-    {
-      id: 'cursor',
-      name: 'Cursor',
-      description: (
-        <>
-          Add the server to your global config at{' '}
-          <code>~/.cursor/mcp.json</code> or your project config at{' '}
-          <code>.cursor/mcp.json</code>.
-        </>
-      ),
-      configFile: '~/.cursor/mcp.json',
-      language: 'json',
-      snippet: () =>
-        JSON.stringify(
-          {
-            mcpServers: {
-              privytics: {
-                url,
-                transport: 'streamable-http',
-                headers,
-              },
-            },
-          },
-          null,
-          2
-        ),
-    },
-    {
-      id: 'windsurf',
-      name: 'Windsurf',
-      description: (
-        <>
-          Add the server to <code>~/.codeium/windsurf/mcp_config.json</code>.
-          Windsurf accepts both <code>serverUrl</code> and <code>url</code>.
-        </>
-      ),
-      configFile: '~/.codeium/windsurf/mcp_config.json',
-      language: 'json',
-      snippet: () =>
-        JSON.stringify(
-          {
-            mcpServers: {
-              privytics: {
-                serverUrl: url,
-                headers,
-              },
-            },
-          },
-          null,
-          2
-        ),
-    },
-    {
-      id: 'vscode',
-      name: 'VS Code (Copilot)',
-      description: (
-        <>
-          Add the server to <code>.vscode/mcp.json</code> in your workspace, or
-          to your user-level MCP config.
-        </>
-      ),
-      configFile: '.vscode/mcp.json',
-      language: 'json',
-      snippet: () =>
-        JSON.stringify(
-          {
-            servers: {
-              privytics: {
-                type: 'http',
-                url,
-                headers,
-              },
-            },
-          },
-          null,
-          2
-        ),
-    },
-    {
-      id: 'raycast',
-      name: 'Raycast',
-      description: (
-        <>
-          Copy the JSON below, then run the <strong>Install Server</strong>{' '}
-          command in Raycast; it auto-fills the form from your clipboard. The
-          install form takes a URL only, so the token goes in the query string.
-        </>
-      ),
-      language: 'json',
-      snippet: () =>
-        JSON.stringify(
-          {
-            name: 'privytics',
-            transport: 'streamable-http',
-            url: urlWithToken,
-          },
-          null,
-          2
-        ),
-    },
-  ];
-};
+const DOCS_URL = `${BRAND.docsUrl}/claude`;
 
 function Component() {
   const { apiUrl } = useAppContext();
-  const mcpEndpoint = `${apiUrl}/mcp`;
-  const clients = buildClients(mcpEndpoint);
+  const serverUrl = mcpServerUrl(apiUrl);
+  const headerConfig = JSON.stringify(
+    {
+      url: serverUrl,
+      headers: { Authorization: `Bearer ${TOKEN_PLACEHOLDER}` },
+    },
+    null,
+    2
+  );
 
   return (
     <div className="col gap-6">
       <div className="col gap-2">
         <h2 className="font-semibold text-lg">MCP Server</h2>
         <p className="text-muted-foreground text-sm">
-          Connect any MCP-compatible AI client (Claude, Cursor, Windsurf, …) to
-          your Privytics data. Most of its tools read (events, sessions,
-          profiles, funnels, retention and more), but it can also create, edit
-          and delete dashboards and reports, so treat the token as write access.
+          Connect Claude, Cursor or any other MCP client to your {BRAND.name}{' '}
+          data. You sign in with your {BRAND.name} account and approve the
+          connection, and the assistant sees the projects you see. Most of its
+          tools read (events, sessions, profiles, funnels, retention and more);
+          others create, edit and delete dashboards and reports where you have
+          write access.
         </p>
       </div>
 
+      <CopyInput label="Server URL" value={serverUrl} />
+
       <div className="col gap-2">
-        <CopyInput label="Endpoint" value={mcpEndpoint} />
-        <p className="text-muted-foreground text-xs">
-          Send your token as an <code>Authorization: Bearer</code> header, with{' '}
-          <code>base64(clientId:clientSecret)</code> in place of{' '}
-          <code>{TOKEN_PLACEHOLDER}</code>. Clients that can't set headers take
-          it as a <code>?token=</code> query param instead.
-        </p>
+        <div className="font-medium">Connect your AI client</div>
+        <div className="col divide-y rounded-lg border">
+          <section className="col gap-3 p-4">
+            <h3 className="font-medium text-sm">Claude (web and Desktop)</h3>
+            <p className="text-muted-foreground text-sm">
+              Opens Claude with {BRAND.name} filled in as a custom connector.
+              Add it, then click <strong>Connect</strong> and sign in.
+            </p>
+            <a
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'self-start'
+              )}
+              href={claudeConnectorUrl(serverUrl)}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <ExternalLinkIcon className="mr-2 h-4 w-4" />
+              Add to Claude
+            </a>
+          </section>
+          <section className="col gap-3 p-4">
+            <h3 className="font-medium text-sm">Claude Code</h3>
+            <Syntax
+              className="border"
+              code={claudeCodeCommand(serverUrl)}
+              language="bash"
+              wrapLines
+            />
+            <p className="text-muted-foreground text-sm">
+              Then run <code>/mcp</code> in Claude Code and choose{' '}
+              <code>privytics</code> to sign in.
+            </p>
+          </section>
+          <section className="col gap-3 p-4">
+            <h3 className="font-medium text-sm">Cursor, VS Code and others</h3>
+            <p className="text-muted-foreground text-sm">
+              Add the server URL above as a remote (HTTP) MCP server. The client
+              opens your browser to sign in.
+            </p>
+          </section>
+        </div>
       </div>
 
       <div className="col gap-3 rounded-lg border bg-def-200 p-4">
         <div className="col gap-1">
-          <div className="font-medium">Need a token?</div>
+          <div className="font-medium">Advanced: API token</div>
           <p className="text-muted-foreground text-sm">
-            Only <code>read</code> and <code>root</code> clients can
-            authenticate with MCP. Create one and copy the MCP token from the
-            success screen. It's only shown once.
+            For scripts and clients that cannot sign in. Create a{' '}
+            <code>read</code> or <code>root</code> client and send{' '}
+            <code>base64(clientId:clientSecret)</code> in an{' '}
+            <code>Authorization: Bearer</code> header, in place of{' '}
+            <code>{TOKEN_PLACEHOLDER}</code>. A read client's token only reads;
+            a root client's token can also create, edit and delete dashboards
+            and reports, so treat it as write access.
           </p>
         </div>
+        <Syntax
+          className="border"
+          code={headerConfig}
+          language="json"
+          wrapLines
+        />
         <div>
-          <Button icon={PlusIcon} onClick={() => pushModal('AddClient')}>
+          <Button
+            icon={PlusIcon}
+            onClick={() => pushModal('AddClient', { type: 'read' })}
+          >
             Create MCP client
           </Button>
         </div>
-      </div>
-
-      <div className="col gap-2">
-        <div className="font-medium">Configure your AI client</div>
-        <Accordion className="rounded-lg border" collapsible type="single">
-          {clients.map((client) => (
-            <AccordionItem className="px-4" key={client.id} value={client.id}>
-              <AccordionTrigger>{client.name}</AccordionTrigger>
-              <AccordionContent className="col gap-3">
-                <p className="text-muted-foreground text-sm">
-                  {client.description}
-                </p>
-                {client.configFile && (
-                  <p className="text-muted-foreground text-xs">
-                    <span className="font-medium">Config file:</span>{' '}
-                    <code>{client.configFile}</code>
-                  </p>
-                )}
-                <Syntax
-                  className="border"
-                  code={client.snippet(mcpEndpoint)}
-                  language={client.language}
-                />
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
       </div>
 
       <a
@@ -259,8 +130,8 @@ function Component() {
         rel="noreferrer"
         target="_blank"
       >
-        <ExternalLinkIcon className="h-4 w-4" />
-        Read the full MCP docs
+        <ExternalLinkIcon className="mr-2 h-4 w-4" />
+        Read the MCP docs
       </a>
     </div>
   );

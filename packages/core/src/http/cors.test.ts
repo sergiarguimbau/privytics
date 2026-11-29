@@ -34,3 +34,12 @@ test('private routes admit only the dashboard, open routes any origin', async ()
   expect(await allowedOrigin('/trpc/x', OTHER_ORIGIN)).toBeNull();
   expect(await allowedOrigin('/track', OTHER_ORIGIN)).toBe(OTHER_ORIGIN);
 });
+
+test('a browser MCP client can read the OAuth challenge', async () => {
+  const response = await app.handle(
+    new Request('http://localhost/track', { headers: { origin: OTHER_ORIGIN } })
+  );
+  expect(response.headers.get('access-control-expose-headers')).toBe(
+    'WWW-Authenticate'
+  );
+});

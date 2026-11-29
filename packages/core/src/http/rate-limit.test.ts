@@ -102,6 +102,61 @@ describe('rate-limit buckets', () => {
     ).toBe(`client:${CLIENT_ID}`);
   });
 
+  test('MCP buckets an access token on its hash, read from the header only', () => {
+    const jwt = 'eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJl';
+    const other = 'eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJvdGhlciJ9.c2lnbmF0dXJl';
+    const fingerprint = (token: string) =>
+      fingerprintFor('mcp-token', {
+        request: new Request('https://api.test/mcp', {
+          headers: { authorization: `Bearer ${token}` },
+        }),
+        ipHeaders: DEFAULT_IP_HEADERS,
+      });
+    expect(fingerprint(jwt)).toMatch(/^token:[0-9a-f]{16}$/);
+    expect(fingerprint(jwt)).toBe(fingerprint(jwt));
+    // Two tokens no longer share the bucket their common `{"alg"` prefix named.
+    expect(fingerprint(other)).not.toBe(fingerprint(jwt));
+    expect(fingerprint(jwt)).not.toContain(jwt.slice(0, 16));
+
+    const inQuery = new Request(`https://api.test/mcp?token=${jwt}`);
+    expect(
+      fingerprintFor('mcp-token', {
+        request: inQuery,
+        ipHeaders: DEFAULT_IP_HEADERS,
+      })
+    ).toBe('ip:unknown');
+  });
+
+  test('MCP reads the header before the query', () => {
+    const request = new Request(`https://api.test/mcp?token=${mcpToken}`, {
+      headers: {
+        authorization: `Bearer ${Buffer.from(`${ROTATED_ID}:s`).toString('base64')}`,
+      },
+    });
+    expect(
+      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
+    ).toBe(`client:${ROTATED_ID}`);
+  });
+
+  test('MCP ignores a header it would not authenticate', () => {
+    const fingerprint = (authorization: string, url = 'https://api.test/mcp') =>
+      fingerprintFor('mcp-token', {
+        request: new Request(url, { headers: { authorization } }),
+        ipHeaders: DEFAULT_IP_HEADERS,
+      });
+    const jwt = 'eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJl';
+    // A suffix would otherwise buy a fresh bucket for the same token.
+    expect(fingerprint(`Bearer ${jwt} x1`)).toBe('ip:unknown');
+    const rotated = Buffer.from(`${ROTATED_ID}:s`).toString('base64');
+    const withQuery = `https://api.test/mcp?token=${mcpToken}`;
+    expect(fingerprint(`Basic ${rotated}`, withQuery)).toBe(
+      `client:${CLIENT_ID}`
+    );
+    expect(fingerprint(`Bearer  ${rotated}`, withQuery)).toBe(
+      `client:${CLIENT_ID}`
+    );
+  });
+
   test('authenticated surfaces bucket on the client they authenticate', () => {
     const request = new Request('https://api.test/export/events', {
       headers: { 'openpanel-client-id': CLIENT_ID },

@@ -155,12 +155,14 @@ const READ_CONTEXT = {
   projectId: 'project-1',
   organizationId: 'organization-1',
   clientType: 'read' as const,
+  canWrite: false,
 };
 
 const ROOT_CONTEXT = {
   projectId: null,
   organizationId: 'organization-1',
   clientType: 'root' as const,
+  canWrite: true,
 };
 
 const DASHBOARD = {

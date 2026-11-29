@@ -41,7 +41,8 @@ https://github.com/sergiarguimbau/privytics
 - The AI assistant, MCP server and two-factor issuer identify as Privytics, and
   the assistant points customers at Privytics support and hosts.
 - Kept links to OpenPanel's documentation intact as nominative references: the
-  shared SDK, MCP, and self-hosting guides point to `openpanel.dev/docs`.
+  shared SDK and self-hosting guides point to `openpanel.dev/docs`. The MCP
+  settings tab links our own guide at `privytics.com/docs/claude`.
   Getting-started and install pages point to our own docs so they show the
   correct ingestion host. Self-hosting the fork remains supported (the
   `SELF_HOSTED` code path is unchanged).
@@ -71,6 +72,19 @@ https://github.com/sergiarguimbau/privytics
   `packages/core/src/modules/connected-apps/`). `openpanel doctor` says when
   it is off because `API_URL` has a path or is not https
   (`self-hosting/cli/src/doctor/checks.ts`).
+- The MCP server accepts those OAuth access tokens: each one acts as its user,
+  who must still have approved the client, and every call reaches only the
+  projects that user can see, with the organization taken from the project
+  the call names (`packages/core/src/modules/mcp/src/oauth.ts`). A failed sign-in
+  returns a `WWW-Authenticate` challenge that points clients at the discovery
+  document. The `base64(clientId:clientSecret)` token still works in an
+  `Authorization: Bearer` header, which is now read before the query; `?token=`
+  is deprecated, accepted only in that old format for a grace period, and each
+  use is logged (`QUERY_TOKEN_GRACE_PERIOD` in
+  `packages/core/src/modules/mcp/src/auth.ts`). The MCP settings tab and the
+  onboarding card no longer show URLs with a token: they give the plain URL
+  and assume sign-in with OAuth, so an install where OAuth is off can only use
+  the header example under "Advanced: API token".
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 

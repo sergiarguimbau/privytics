@@ -28,6 +28,12 @@ export function resolveProjectId(
   context: McpAuthContext,
   inputProjectId: string | undefined
 ): Promise<string> {
+  // Privytics: `scopeToProject` checked the user's access before dispatch.
+  if (context.clientType === 'user') {
+    return context.projectId
+      ? Promise.resolve(context.projectId)
+      : Promise.reject(new Error('projectId is required'));
+  }
   return resolveClientProjectId(deps, {
     clientType: context.clientType,
     clientProjectId: context.projectId,
@@ -41,9 +47,10 @@ export function resolveProjectId(
  *
  * - Root clients must supply a projectId per call (multi-project access).
  * - Read clients have it fixed in context — it's not included in the schema.
+ * - Privytics: users name the project on every call.
  */
 export function projectIdSchema(context: McpAuthContext) {
-  return context.projectId === null
+  return context.projectId === null || context.clientType === 'user'
     ? z
         .string()
         .describe(

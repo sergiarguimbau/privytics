@@ -65,6 +65,8 @@ export function corsDelegator({ dashboardOrigins }: CorsOptions) {
       return origin !== null && allowed.has(origin);
     },
     credentials: true,
+    // Privytics: a browser MCP client (the Inspector) reads the OAuth challenge.
+    exposeHeaders: ['WWW-Authenticate'],
     maxAge: CORS_MAX_AGE_SECONDS,
   });
 }

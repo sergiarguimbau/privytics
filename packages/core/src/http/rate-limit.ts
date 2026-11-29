@@ -1,11 +1,13 @@
 // The HTTP limiter: a fixed window with no escalation, matching the published
 // rate-limit docs.
 
+import { createHash } from 'node:crypto';
 import { getRedisCache } from '@openpanel/redis';
 import { Elysia } from 'elysia';
 import type { IpHeaderConfig } from '../config';
 import type { AppDeps } from '../context';
 import type { Logger } from '../logger';
+import { bearerToken } from '../shared/bearer-token';
 import { getTrustedIpFromHeaders } from '../shared/get-client-ip';
 import { requestContext } from './context';
 
@@ -21,6 +23,8 @@ const TOO_MANY_REQUESTS_BODY = {
 } as const;
 
 const MCP_TOKEN_SEPARATOR = ':';
+const JWT_PARTS = 3;
+const ACCESS_TOKEN_KEY_LENGTH = 16;
 
 /**
  * Per-address budgets on top of the per-client limits. A client id is
@@ -39,17 +43,35 @@ const MCP_IP_BUDGET = { max: 3000, windowMs: 60_000 } as const;
  * caller-supplied id only names the bucket where it also names the credential
  * that request is checked against:
  * - `client`: the `openpanel-client-id` header the route authenticates.
- * - `mcp-token`: the client id inside the MCP token, which MCP authenticates;
- *   its callers share egress addresses (hosted AI clients), so not only the ip.
+ * - `mcp-token`: the client id inside an old MCP token, or a hash of an OAuth
+ *   access token, which MCP authenticates; its callers share egress addresses
+ *   (hosted AI clients), so not only the ip.
  * - `ip`: an unauthenticated route, where any header is free to rotate.
  */
 export type RateLimitKey = 'client' | 'mcp-token' | 'ip';
 
+/**
+ * Privytics: an OAuth access token is a JWT (two dots, which
+ * `base64(clientId:secret)` never has), bucketed on its hash because base64
+ * decodes every one to the shared `{"alg"…` prefix. Read from the header only,
+ * as MCP reads it.
+ */
+function mcpAccessTokenFingerprint(request: Request): string | undefined {
+  const token = bearerToken(request.headers.get('authorization'));
+  if (token?.split('.').length !== JWT_PARTS) {
+    return undefined;
+  }
+  const hash = createHash('sha256').update(token).digest('hex');
+  return `token:${hash.slice(0, ACCESS_TOKEN_KEY_LENGTH)}`;
+}
+
 function mcpTokenClientId(request: Request): string | undefined {
+  // Privytics: the header first, as MCP reads it; a dotted token is no
+  // base64(clientId:secret).
   const token =
-    new URL(request.url).searchParams.get('token') ??
-    request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
-  if (!token) {
+    bearerToken(request.headers.get('authorization')) ??
+    new URL(request.url).searchParams.get('token');
+  if (!token || token.includes('.')) {
     return undefined;
   }
   const decoded = Buffer.from(token, 'base64').toString('utf-8');
@@ -95,6 +117,13 @@ export function fingerprintFor(
   keyBy: RateLimitKey,
   caller: RateLimitCaller
 ): string {
+  const accessToken =
+    keyBy === 'mcp-token'
+      ? mcpAccessTokenFingerprint(caller.request)
+      : undefined;
+  if (accessToken) {
+    return accessToken;
+  }
   const clientId = callerIdFor(keyBy, caller.request);
   if (clientId) {
     return `client:${clientId}`;

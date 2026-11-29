@@ -13,11 +13,16 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import type { ServiceDeps, Services } from '../../services';
 import {
-  authenticateToken,
   extractToken,
   type McpAuthContext,
   McpAuthError,
+  type PresentedToken,
 } from './src/auth';
+import {
+  authenticateMcpToken,
+  bearerChallenge,
+  scopeToProject,
+} from './src/oauth';
 import { createMcpServer } from './src/server';
 import type { McpToolDeps } from './src/tools/shared';
 
@@ -37,24 +42,58 @@ const SYNTHETIC_INITIALIZE_ID = '__mcp_init__';
 export interface McpHttpResult {
   status: number;
   body: unknown;
+  headers?: Record<string, string>;
 }
 
 const INVALID_REQUEST_STATUS = 400;
+const UNAUTHORIZED_STATUS = 401;
+/** Server-defined (JSON-RPC leaves -32000..-32099 to servers); MCP servers use it for auth. */
+const JSONRPC_UNAUTHORIZED = -32_001;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/** The caller's id when it is a legal one, else null. */
+function requestId(body: unknown) {
+  const rawId = isRecord(body) ? body.id : undefined;
+  return RequestIdSchema.safeParse(rawId).success ? rawId : null;
+}
+
 /** JSON-RPC `-32600`, echoing the caller's id when it is a legal one. */
 function invalidRequest(body: unknown, message: string): McpHttpResult {
-  const rawId = isRecord(body) ? body.id : undefined;
-  const id = RequestIdSchema.safeParse(rawId).success ? rawId : null;
   return {
     status: INVALID_REQUEST_STATUS,
     body: {
       jsonrpc: '2.0',
-      id,
+      id: requestId(body),
       error: { code: ErrorCode.InvalidRequest, message },
+    },
+  };
+}
+
+/**
+ * Privytics: one 401 for every auth failure, whose challenge points an MCP
+ * client at the OAuth discovery documents.
+ */
+function unauthorized(
+  deps: ServiceDeps,
+  body: unknown,
+  message: string,
+  tokenPresented: boolean
+): McpHttpResult {
+  return {
+    status: UNAUTHORIZED_STATUS,
+    headers: {
+      'www-authenticate': bearerChallenge(
+        deps.config.apiPublicUrl,
+        tokenPresented
+      ),
+    },
+    body: {
+      jsonrpc: '2.0',
+      error: { code: JSONRPC_UNAUTHORIZED, message },
+      id: requestId(body),
     },
   };
 }
@@ -66,16 +105,16 @@ function invalidRequest(body: unknown, message: string): McpHttpResult {
 export async function handleStatelessMcpRequest(
   deps: ServiceDeps,
   services: Services,
-  token: string | undefined,
+  token: PresentedToken | undefined,
   body: unknown
 ): Promise<McpHttpResult> {
   let context: McpAuthContext;
   try {
-    context = await authenticateToken(deps, services, token);
+    context = await authenticateMcpToken(deps, services, token);
   } catch (err) {
     if (err instanceof McpAuthError) {
       deps.logger.warn({ reason: err.message }, 'MCP auth failed');
-      return { status: 401, body: { error: err.message } };
+      return unauthorized(deps, body, err.message, token !== undefined);
     }
     throw err;
   }
@@ -96,7 +135,21 @@ export async function handleStatelessMcpRequest(
   if (!isJSONRPCRequest(body)) {
     return invalidRequest(body, 'Invalid Request: not a JSON-RPC 2.0 request');
   }
+  // Privytics: MCP makes `arguments` optional, but the SDK validates a missing
+  // one against the tool's object schema and fails.
+  if (body.method === 'tools/call' && isRecord(body.params)) {
+    body.params.arguments ??= {};
+  }
   const message: JSONRPCMessage = body;
+
+  if (context.clientType === 'user' && body.method === 'tools/call') {
+    const scoped = await scopeToProject(deps, context, body.params);
+    if (typeof scoped === 'string') {
+      logToolCall(deps, message, context);
+      return { status: 200, body: toolError(body.id, scoped) };
+    }
+    context = scoped;
+  }
 
   logToolCall(deps, message, context);
   const isInitializeRequest =
@@ -110,6 +163,15 @@ export async function handleStatelessMcpRequest(
   logToolResult(deps, message, response, start);
 
   return { status: 200, body: response };
+}
+
+/** A failed `tools/call`, answered without building a server. */
+function toolError(id: unknown, text: string) {
+  return {
+    jsonrpc: '2.0',
+    id,
+    result: { content: [{ type: 'text', text }], isError: true },
+  };
 }
 
 /**
@@ -212,6 +274,7 @@ function logToolCall(
       organizationId: context.organizationId,
       projectId,
       clientType: context.clientType,
+      ...(context.clientType === 'user' && { userId: context.userId }),
     },
     'MCP tool call'
   );
@@ -241,7 +304,7 @@ export function createMcpService(deps: ServiceDeps, services: () => Services) {
   return {
     extractToken,
     handleStatelessMcpRequest: (
-      token: string | undefined,
+      token: PresentedToken | undefined,
       body: unknown
     ): Promise<McpHttpResult> =>
       handleStatelessMcpRequest(deps, services(), token, body),
