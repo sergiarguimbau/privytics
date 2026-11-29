@@ -21,7 +21,7 @@ export function registerUserFlowTools(
 ) {
   server.tool(
     'get_user_flow',
-    'Map user navigation flows as a graph of nodes and links (a Sankey diagram). Shows what events/pages users visit in sequence. Use mode "after" to see what happens after an event, "before" to see what leads up to it, or "between" to map paths from one event to another. Wide flows are trimmed to the highest-volume nodes — use `exclude`/`include` or fewer `steps` to focus the graph rather than raising the limit.',
+    'Map user navigation flows as a graph of nodes and links (a Sankey diagram). Shows what events/pages users visit in sequence. Use mode "after" to see what happens after an event, "before" to see what leads up to it, or "between" to map paths from one event to another. Wide flows are trimmed to the highest-volume nodes.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

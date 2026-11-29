@@ -3,12 +3,12 @@ import {
   type McpToolDeps,
   projectIdSchema,
   resolveDateRange,
-  resolveProjectId,
   table,
   withErrorHandling,
   zDateRange,
   zLimit,
 } from '../shared';
+import { resolveGscProjectId } from './connection';
 
 // Cap pages per query in the MCP response. The core function keeps the
 // full list for the UI, but feeding every page into an LLM blows the
@@ -34,11 +34,16 @@ export function registerGscCannibalizationTools(
 ) {
   server.tool(
     'gsc_get_cannibalization',
-    `Identify keyword cannibalization: search queries where multiple pages on your site compete against each other in Google. Returns queries where 2+ pages rank, sorted by total impressions. Each row's \`pages\` cell is a list of tuples in the order given by the top-level \`page_columns\`, capped at the top ${DEFAULT_PAGES_PER_QUERY} pages by position. High cannibalization can hurt rankings.`,
+    `Identify keyword cannibalization: search queries where multiple pages on your site compete against each other in Google. Returns queries where 2+ pages rank, sorted by total impressions. Each row's \`pages\` cell is a list of tuples in the order given by the top-level \`page_columns\`, capped at the top ${DEFAULT_PAGES_PER_QUERY} pages by position. High cannibalization can hurt rankings. Requires Google Search Console to be connected for the project.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
-      pagesPerQuery: zLimit(DEFAULT_PAGES_PER_QUERY, MAX_PAGES_PER_QUERY),
+      pagesPerQuery: zLimit(
+        DEFAULT_PAGES_PER_QUERY,
+        MAX_PAGES_PER_QUERY
+      ).describe(
+        `Max pages listed per query (default ${DEFAULT_PAGES_PER_QUERY}, max ${MAX_PAGES_PER_QUERY}).`
+      ),
       limit: zLimit(DEFAULT_QUERY_LIMIT, MAX_QUERY_LIMIT),
     },
     async ({
@@ -49,7 +54,11 @@ export function registerGscCannibalizationTools(
       limit,
     }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const pageCap = pagesPerQuery ?? DEFAULT_PAGES_PER_QUERY;
         const rows = await services.gsc.getCannibalization(

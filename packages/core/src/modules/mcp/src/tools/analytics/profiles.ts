@@ -39,7 +39,7 @@ export function registerProfileTools(
 ) {
   server.tool(
     'find_profiles',
-    `Search and filter user profiles. Supports filtering by name, email, location, inactivity, session count, and whether they performed a specific event. Defaults to the ${DEFAULT_PROFILE_LIMIT} most recently created profiles. Build a dashboard link for any row by substituting its \`id\` into the returned \`profile_url_template\`.`,
+    `Search and filter user profiles. Supports filtering by name, email, location, inactivity, session count, and whether they performed a specific event. Defaults to the ${DEFAULT_PROFILE_LIMIT} most recently created profiles. A profile link is the returned \`profile_url_template\` with the profile \`id\` substituted.`,
     {
       projectId: projectIdSchema(context),
       name: z
@@ -113,7 +113,7 @@ export function registerProfileTools(
 
   server.tool(
     'get_profile',
-    'Get a specific user profile by ID along with their most recent events. Useful for understanding an individual user journey.',
+    'Get a specific user profile by ID along with their most recent events.',
     {
       projectId: projectIdSchema(context),
       profileId: z.string().describe('The profile ID to look up'),

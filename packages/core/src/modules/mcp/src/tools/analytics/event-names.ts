@@ -13,7 +13,7 @@ export function registerEventNameTools(
 ) {
   server.tool(
     'list_event_names',
-    'Get the top 50 most common event names tracked in this project. Always call this before querying events if you are unsure of the exact event name.',
+    'Lists the 50 most frequent event names in the project, most frequent first.',
     {
       projectId: projectIdSchema(context),
     },

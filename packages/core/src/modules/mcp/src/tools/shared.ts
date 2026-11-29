@@ -52,19 +52,36 @@ export function projectIdSchema(context: McpAuthContext) {
     : z.string().optional();
 }
 
+const ISO_DATE_MESSAGE = 'Expected a date in YYYY-MM-DD format';
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+/** `z.iso.date()` would put zod's ~330-character calendar regex into every date field of tools/list. */
+const zIsoDate = () =>
+  z
+    .string()
+    .regex(ISO_DATE_PATTERN, ISO_DATE_MESSAGE)
+    .refine(
+      (value) => {
+        const parsed = new Date(`${value}T00:00:00Z`);
+        return (
+          !Number.isNaN(parsed.getTime()) &&
+          parsed.toISOString().slice(0, 10) === value
+        );
+      },
+      { error: ISO_DATE_MESSAGE }
+    );
+
 /**
  * Zod schema for common date range inputs. Both fields are optional and
  * default to the last 30 days when omitted.
  */
 export const zDateRange = {
-  startDate: z
-    .string()
+  startDate: zIsoDate()
     .optional()
     .describe(
       'Start date in YYYY-MM-DD format (e.g. 2024-01-01). Defaults to 30 days ago.'
     ),
-  endDate: z
-    .string()
+  endDate: zIsoDate()
     .optional()
     .describe(
       'End date in YYYY-MM-DD format (e.g. 2024-03-31). Defaults to today.'
@@ -79,6 +96,10 @@ export function resolveDateRange(
   const start =
     startDate ??
     new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+  // Otherwise the queries answer an inverted range with empty rows.
+  if (start > end) {
+    throw new Error('startDate must be on or before endDate');
+  }
   return { startDate: start, endDate: end };
 }
 
@@ -97,7 +118,7 @@ export function zLimit(defaultLimit: number, max: number) {
     .max(max)
     .optional()
     .describe(
-      `Max rows to return (default ${defaultLimit}, max ${max}). Results are ranked, so the default covers the meaningful head of the distribution; only raise it if you specifically need the long tail.`
+      `Max rows to return (default ${defaultLimit}, max ${max}). Results are ranked, so the default covers the meaningful head of the distribution.`
     );
 }
 
@@ -120,6 +141,9 @@ export const MAX_RESPONSE_CHARS = 24_000;
  * recent end of the series; one policy, one number.
  */
 export const MAX_SERIES_POINTS = 180;
+
+const DATABASE_FAILURE_MESSAGE =
+  'The database query failed. Check the parameters or narrow the date range.';
 
 /**
  * A tabular result in columnar form.
@@ -309,6 +333,7 @@ export function toText(
   data: unknown
 ): {
   content: [{ type: 'text'; text: string }];
+  isError?: boolean;
 } {
   let text = JSON.stringify(data);
 
@@ -321,15 +346,71 @@ export function toText(
       { chars: text.length },
       'MCP response exceeded size limit with no shrinkable table'
     );
-    text = JSON.stringify({
+    const tooLarge = JSON.stringify({
       error: 'response_too_large',
-      message: `This tool produced ${text.length} characters, over the ${MAX_RESPONSE_CHARS} limit, and could not be reduced automatically. Narrow the request — a shorter date range, a filter, or a more specific breakdown — and try again.`,
+      message: `This tool produced ${text.length} characters, over the ${MAX_RESPONSE_CHARS} limit, and could not be reduced automatically. Narrow the date range or lower \`limit\`.`,
     });
+    return {
+      content: [{ type: 'text' as const, text: tooLarge }],
+      isError: true,
+    };
   }
 
   return {
     content: [{ type: 'text' as const, text }],
+    ...(isErrorPayload(data) ? { isError: true } : {}),
   };
+}
+
+/** A tool that answers `{ error }` (not found, wrong project) failed. */
+function isErrorPayload(value: unknown): boolean {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as { error?: unknown }).error === 'string'
+  );
+}
+
+/**
+ * The model sees this text, so a driver failure must not hand it Prisma's
+ * invocation dump or a ClickHouse message quoting the generated SQL, and the
+ * log must not keep the arguments they embed (an email filter, say).
+ */
+function toolErrorMessage(err: unknown): string {
+  const failure = classifyDriverError(err);
+  if (failure) {
+    return failure.message;
+  }
+  if (isDriverError(err)) {
+    return DATABASE_FAILURE_MESSAGE;
+  }
+  return err instanceof Error ? err.message : String(err);
+}
+
+function errorLabel(err: unknown, key: 'code' | 'type'): string | undefined {
+  const value =
+    typeof err === 'object' && err !== null
+      ? (err as Record<string, unknown>)[key]
+      : undefined;
+  return typeof value === 'string' ? value : undefined;
+}
+
+/** `ECONNREFUSED`, `ETIMEDOUT`, `EAI_AGAIN`: a transport failure whose message names the host. */
+const NODE_SYSTEM_ERROR_CODE = /^E(AI_)?[A-Z]+$/;
+
+/**
+ * Prisma names its error classes `PrismaClient*`; a ClickHouse server error
+ * carries both labels.
+ */
+function isDriverError(err: unknown): boolean {
+  if (err instanceof Error && err.name.startsWith('PrismaClient')) {
+    return true;
+  }
+  const code = errorLabel(err, 'code');
+  if (code !== undefined && NODE_SYSTEM_ERROR_CODE.test(code)) {
+    return true;
+  }
+  return code !== undefined && errorLabel(err, 'type') !== undefined;
 }
 
 /**
@@ -338,18 +419,20 @@ export function toText(
 export async function withErrorHandling<T>(
   deps: ServiceDeps,
   fn: () => Promise<T>
-): Promise<{ content: [{ type: 'text'; text: string }]; isError?: boolean }> {
+): Promise<ReturnType<typeof toText>> {
   try {
     const result = await fn();
     return toText(deps, result);
   } catch (err) {
-    const raw = err instanceof Error ? err.message : String(err);
-    // The model sees this text, so a driver failure must not hand it Prisma's
-    // invocation dump or a ClickHouse message quoting the generated SQL. The
-    // full error still goes to the log.
-    const failure = classifyDriverError(err);
-    const message = failure ? failure.message : raw;
-    deps.logger.error({ err }, `MCP tool error: ${raw}`);
+    const message = toolErrorMessage(err);
+    deps.logger.error(
+      {
+        errorClass: err instanceof Error ? err.constructor.name : typeof err,
+        code: errorLabel(err, 'code'),
+        message,
+      },
+      'MCP tool error'
+    );
     return {
       content: [{ type: 'text' as const, text: `Error: ${message}` }],
       isError: true,

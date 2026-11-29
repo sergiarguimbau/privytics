@@ -156,7 +156,7 @@ export function registerReportTools(
 ) {
   server.tool(
     'list_dashboards',
-    'List all dashboards for a project. Returns dashboard IDs and names. Use these IDs with list_reports to see what reports each dashboard contains.',
+    'List all dashboards for a project. Returns dashboard IDs and names.',
     {
       projectId: projectIdSchema(context),
     },
@@ -183,7 +183,7 @@ export function registerReportTools(
 
   server.tool(
     'list_reports',
-    'List all reports in a dashboard. Returns report IDs, names, chart types, and the events/metrics they track. Use get_report_data to execute a report and retrieve its actual data. Build a link for any row by substituting its `id` into the returned `report_url_template`.',
+    'List all reports in a dashboard. Returns report IDs, names, chart types, and the events/metrics they track. A report link is the returned `report_url_template` with the report `id` substituted.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID to list reports for'),
@@ -237,7 +237,7 @@ export function registerReportTools(
 
   server.tool(
     'get_report_data',
-    'Execute a saved report and return its data. Works for all chart types: linear/bar/area/pie/map (time-series or breakdowns), metric (aggregate numbers), and funnel (conversion steps). Time-series results come back as a `series` summary table plus a `data` block pivoted to date × series for the highest-volume series. Pass the report ID from list_reports.',
+    'Execute a saved report and return its data. Works for all chart types: linear/bar/area/pie/map (time-series or breakdowns), metric (aggregate numbers), and funnel (conversion steps). Time-series results come back as a `series` summary table plus a `data` block pivoted to date × series for the highest-volume series.',
     {
       projectId: projectIdSchema(context),
       reportId: z.string().describe('The report ID to execute'),

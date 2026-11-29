@@ -70,7 +70,7 @@ export function registerEventTools(
         .array(z.enum(EVENT_COLUMNS_EXTRA))
         .optional()
         .describe(
-          `Extra columns to include beyond the default set (${EVENT_COLUMNS_DEFAULT.join(', ')}). Only request what you need — every extra column costs rows of output.`
+          `Extra columns to return; the defaults are ${EVENT_COLUMNS_DEFAULT.join(', ')}.`
         ),
       limit: zLimit(DEFAULT_EVENT_LIMIT, MAX_EVENT_LIMIT),
     },

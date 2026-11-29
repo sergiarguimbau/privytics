@@ -38,7 +38,7 @@ export function registerPagePerformanceTools(
 ) {
   server.tool(
     'get_page_performance',
-    `Get per-page performance metrics including bounce rate, avg session duration (minutes), sessions, and pageviews. Sort by bounce_rate to find high-bounce landing pages, or by avg_duration to find low-engagement content. Essential for SEO and CRO analysis. Returns the top ${DEFAULT_PERFORMANCE_LIMIT} pages; apply the returned \`seo_thresholds\` yourself to classify each row.`,
+    `Get per-page performance metrics including bounce rate, avg session duration (minutes), sessions, and pageviews. Returns the top ${DEFAULT_PERFORMANCE_LIMIT} pages. The response includes \`seo_thresholds\`.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

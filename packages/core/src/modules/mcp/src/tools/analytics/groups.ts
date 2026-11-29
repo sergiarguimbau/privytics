@@ -41,7 +41,7 @@ export function registerGroupTools(
 ) {
   server.tool(
     'list_group_types',
-    'List all group types defined in this project (e.g. "company", "team", "account"). Groups represent B2B entities. Call this first to discover what group types exist before querying groups.',
+    'Lists the group types defined in the project (for example company).',
     {
       projectId: projectIdSchema(context),
     },
@@ -62,7 +62,7 @@ export function registerGroupTools(
         .string()
         .optional()
         .describe(
-          'Filter by group type (e.g. "company", "team"). Use list_group_types to discover available types.'
+          'Filter by group type (e.g. "company", "team"), as listed by list_group_types.'
         ),
       search: z
         .string()

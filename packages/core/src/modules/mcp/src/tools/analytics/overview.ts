@@ -86,7 +86,7 @@ export function registerOverviewTools(
         .default(true)
         .optional()
         .describe(
-          'Set false to get only the summary totals and skip the per-interval series. Do this when you just need the headline numbers.'
+          'Set false to get only the summary totals and skip the per-interval series.'
         ),
     },
     async ({

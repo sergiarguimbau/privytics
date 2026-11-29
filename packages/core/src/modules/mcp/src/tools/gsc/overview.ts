@@ -6,11 +6,11 @@ import {
   type McpToolDeps,
   projectIdSchema,
   resolveDateRange,
-  resolveProjectId,
   table,
   withErrorHandling,
   zDateRange,
 } from '../shared';
+import { resolveGscProjectId } from './connection';
 
 export function registerGscOverviewTools(
   server: McpServer,
@@ -43,7 +43,11 @@ export function registerGscOverviewTools(
       includeSeries,
     }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const data = await getGscOverview(
           deps,

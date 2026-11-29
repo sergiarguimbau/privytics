@@ -42,7 +42,7 @@ export function registerDashboardLinkTools(
 ) {
   server.tool(
     'get_dashboard_urls',
-    'Get clickable dashboard URLs for the current project. Returns links to all main sections (overview, events, profiles, sessions, etc.) and optionally deep-links to a specific profile, session, dashboard, or report when their IDs are provided. Use these links to let the user navigate directly to relevant pages.',
+    'Returns dashboard URLs for the project and, when given, a profile, session, dashboard or report.',
     {
       projectId: projectIdSchema(context),
       profileId: z

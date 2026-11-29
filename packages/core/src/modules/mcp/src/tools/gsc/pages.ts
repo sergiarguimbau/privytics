@@ -6,12 +6,12 @@ import {
   type McpToolDeps,
   projectIdSchema,
   resolveDateRange,
-  resolveProjectId,
   table,
   withErrorHandling,
   zDateRange,
   zLimit,
 } from '../shared';
+import { resolveGscProjectId } from './connection';
 
 const DEFAULT_GSC_LIMIT = 25;
 const MAX_GSC_LIMIT = 1000;
@@ -29,7 +29,7 @@ export function registerGscPageTools(
 ) {
   server.tool(
     'gsc_get_top_pages',
-    `Get the top-performing pages from Google Search Console, ranked by clicks. Includes impressions, CTR, and average position for each page. Returns the top ${DEFAULT_GSC_LIMIT}; the tail is aggregated into a trailing "(other)" row for clicks and impressions.`,
+    `Get the top-performing pages from Google Search Console, ranked by clicks. Includes impressions, CTR, and average position for each page. Returns the top ${DEFAULT_GSC_LIMIT}; the tail is aggregated into a trailing "(other)" row for clicks and impressions. Requires Google Search Console to be connected for the project.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -37,7 +37,11 @@ export function registerGscPageTools(
     },
     async ({ projectId: inputProjectId, startDate: sd, endDate: ed, limit }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const take = limit ?? DEFAULT_GSC_LIMIT;
         // Fetch the full ranked set (capped) so the tail can be rolled up
@@ -61,7 +65,7 @@ export function registerGscPageTools(
 
   server.tool(
     'gsc_get_page_details',
-    'Get detailed Search Console performance for a specific page: a time-series of clicks/impressions/CTR/position plus the queries that drive traffic to that page.',
+    'Get detailed Search Console performance for a specific page: a time-series of clicks/impressions/CTR/position plus the queries that drive traffic to that page. Requires Google Search Console to be connected for the project.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -81,7 +85,11 @@ export function registerGscPageTools(
       limit,
     }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const details = await getGscPageDetails(
           deps,

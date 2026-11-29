@@ -1,4 +1,8 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import {
+  McpServer,
+  type RegisteredTool,
+} from '@modelcontextprotocol/sdk/server/mcp.js';
+import { TOOL_ANNOTATIONS } from './tool-annotations';
 import { registerAllTools } from './tools/index';
 import type { McpToolDeps } from './tools/shared';
 
@@ -22,7 +26,30 @@ export function createMcpServer(tools: McpToolDeps): McpServer {
     }
   );
 
+  annotateTools(server);
   registerAllTools(server, tools);
 
   return server;
+}
+
+/**
+ * Applies TOOL_ANNOTATIONS inside `server.tool`, so the upstream tool files
+ * keep their registration calls unchanged.
+ */
+function annotateTools(server: McpServer): void {
+  const register = server.tool.bind(server) as (
+    name: string,
+    ...rest: unknown[]
+  ) => RegisteredTool;
+
+  server.tool = ((name: string, ...rest: unknown[]) => {
+    const annotations = TOOL_ANNOTATIONS[name];
+    if (!annotations) {
+      throw new Error(`MCP tool ${name} has no entry in TOOL_ANNOTATIONS`);
+    }
+    const { title, ...hints } = annotations;
+    const tool = register(name, ...rest);
+    tool.update({ title, annotations: { ...hints, openWorldHint: false } });
+    return tool;
+  }) as McpServer['tool'];
 }

@@ -6,10 +6,18 @@ import {
   it,
   setSystemTime,
 } from 'bun:test';
+import { z } from 'zod';
 import type { ServiceDeps } from '../../../../services';
 import { resolveClientProjectId } from '../../../project/project.service';
 import type { McpAuthContext } from '../auth';
-import { MAX_RESPONSE_CHARS, resolveDateRange, table, toText } from './shared';
+import {
+  MAX_RESPONSE_CHARS,
+  resolveDateRange,
+  table,
+  toText,
+  withErrorHandling,
+  zDateRange,
+} from './shared';
 
 const noop = () => undefined;
 /** Neither subject under test here touches a connection: `resolveClientProjectId`
@@ -67,6 +75,12 @@ describe('resolveDateRange', () => {
     const result = resolveDateRange();
     expect(result.endDate).toBe('2024-03-15');
     expect(result.startDate).toBe('2024-02-14');
+  });
+
+  it('rejects a start after the end', () => {
+    expect(() => resolveDateRange('2024-03-01', '2024-02-01')).toThrow(
+      'startDate must be on or before endDate'
+    );
   });
 });
 
@@ -213,8 +227,106 @@ describe('toText', () => {
   });
 
   it('degrades to a explanatory error when nothing is shrinkable', () => {
-    const parsed = parse({ blob: 'x'.repeat(MAX_RESPONSE_CHARS + 1) });
+    const result = toText(deps, { blob: 'x'.repeat(MAX_RESPONSE_CHARS + 1) });
+    const parsed = JSON.parse(result.content[0].text);
+    expect(result.isError).toBe(true);
     expect(parsed.error).toBe('response_too_large');
-    expect(parsed.message).toContain('Narrow the request');
+    expect(parsed.message).toContain('Narrow the date range');
+  });
+
+  it('marks an { error } answer as a tool error and nothing else', () => {
+    expect(toText(deps, { error: 'Profile not found' }).isError).toBe(true);
+    expect(toText(deps, { profile: {} }).isError).toBeUndefined();
+  });
+});
+
+describe('withErrorHandling', () => {
+  const EMAIL = 'ada@example.com';
+
+  function capture() {
+    const logged: unknown[] = [];
+    const capturing = {
+      ...deps,
+      logger: {
+        ...deps.logger,
+        error: (fields: unknown) => logged.push(fields),
+      },
+    } as unknown as ServiceDeps;
+    return { capturing, logged };
+  }
+
+  it('hides an unrecognised driver error from the model and the log', async () => {
+    class PrismaClientUnknownRequestError extends Error {
+      override name = 'PrismaClientUnknownRequestError';
+    }
+    const driverError = new PrismaClientUnknownRequestError(
+      `Invalid invocation: where: { email: "${EMAIL}" }`
+    );
+    const { capturing, logged } = capture();
+    const result = await withErrorHandling(capturing, () =>
+      Promise.reject(driverError)
+    );
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toBe(
+      'Error: The database query failed. Check the parameters or narrow the date range.'
+    );
+    expect(JSON.stringify(logged)).not.toContain(EMAIL);
+    expect(logged).toEqual([
+      expect.objectContaining({
+        errorClass: 'PrismaClientUnknownRequestError',
+      }),
+    ]);
+  });
+
+  it('hides an unrecognised ClickHouse error from the model and the log', async () => {
+    const driverError = Object.assign(
+      new Error(`Syntax error near '${EMAIL}'`),
+      { code: '62', type: 'SYNTAX_ERROR' }
+    );
+    const { capturing, logged } = capture();
+    const result = await withErrorHandling(capturing, () =>
+      Promise.reject(driverError)
+    );
+    expect(result.content[0].text).toBe(
+      'Error: The database query failed. Check the parameters or narrow the date range.'
+    );
+    expect(JSON.stringify(logged)).not.toContain(EMAIL);
+    expect(logged).toEqual([expect.objectContaining({ code: '62' })]);
+  });
+
+  it.each([
+    ['ECONNREFUSED', 'connect ECONNREFUSED 10.0.0.2:8123'],
+    ['EAI_AGAIN', 'getaddrinfo EAI_AGAIN 10.0.0.2'],
+  ])('hides a %s transport error that names the database host', async (code, message) => {
+    const driverError = Object.assign(new Error(message), { code });
+    const { capturing, logged } = capture();
+    const result = await withErrorHandling(capturing, () =>
+      Promise.reject(driverError)
+    );
+    expect(result.content[0].text).toBe(
+      'Error: The database query failed. Check the parameters or narrow the date range.'
+    );
+    expect(JSON.stringify(logged)).not.toContain('10.0.0.2');
+  });
+
+  it('passes our own error message through', async () => {
+    const { capturing } = capture();
+    const result = await withErrorHandling(capturing, () =>
+      Promise.reject(new Error('Dashboard not found'))
+    );
+    expect(result.content[0].text).toBe('Error: Dashboard not found');
+  });
+});
+
+describe('zDateRange', () => {
+  const schema = z.object(zDateRange);
+
+  it('accepts YYYY-MM-DD and rejects anything else', () => {
+    expect(schema.safeParse({ startDate: '2024-01-01' }).success).toBe(true);
+    expect(schema.safeParse({ startDate: '2024-1-1' }).success).toBe(false);
+    expect(schema.safeParse({ endDate: 'last week' }).success).toBe(false);
+    expect(schema.safeParse({ startDate: '2026-13-45' }).success).toBe(false);
+    expect(schema.safeParse({ startDate: '2026-02-30' }).success).toBe(false);
+    expect(schema.safeParse({ startDate: '2024-02-29' }).success).toBe(true);
   });
 });

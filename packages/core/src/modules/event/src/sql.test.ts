@@ -260,7 +260,7 @@ describe('vocab queries', () => {
     const { query, query_params } =
       topEventNamesQuery(PROJECT_ID).toStatement();
     expect(query).toBe(
-      'SELECT name, count() as count FROM distinct_event_names_mv WHERE project_id = {p1:String} GROUP BY name ORDER BY count DESC LIMIT {p2:UInt64}'
+      'SELECT name, sum(event_count) as count FROM distinct_event_names_mv WHERE project_id = {p1:String} GROUP BY name ORDER BY count DESC, name ASC LIMIT {p2:UInt64}'
     );
     expect(query_params).toEqual({ p1: PROJECT_ID, p2: 50 });
   });

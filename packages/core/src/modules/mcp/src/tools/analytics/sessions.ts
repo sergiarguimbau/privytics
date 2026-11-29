@@ -22,7 +22,7 @@ export function registerSessionTools(
 ) {
   server.tool(
     'query_sessions',
-    `Query user sessions with optional filters. Each session represents a single visit with duration, entry/exit pages, bounce status, and attribution data. Defaults to the last 30 days and ${DEFAULT_SESSION_LIMIT} sessions. Build a dashboard link for any row by substituting its \`id\` into the returned \`session_url_template\`.`,
+    `Query user sessions with optional filters. Each session represents a single visit with duration, entry/exit pages, bounce status, and attribution data. Defaults to the last 30 days and ${DEFAULT_SESSION_LIMIT} sessions. A session link is the returned \`session_url_template\` with the session \`id\` substituted.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -51,7 +51,7 @@ export function registerSessionTools(
         .array(z.enum(SESSION_COLUMNS_EXTRA))
         .optional()
         .describe(
-          'Extra columns to include beyond the default set. Only request what you need — every extra column costs rows of output.'
+          `Extra columns to return; the defaults are ${SESSION_COLUMNS_DEFAULT.join(', ')}.`
         ),
       limit: zLimit(DEFAULT_SESSION_LIMIT, MAX_SESSION_LIMIT),
     },

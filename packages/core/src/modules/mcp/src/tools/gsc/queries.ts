@@ -7,12 +7,12 @@ import {
   type McpToolDeps,
   projectIdSchema,
   resolveDateRange,
-  resolveProjectId,
   table,
   withErrorHandling,
   zDateRange,
   zLimit,
 } from '../shared';
+import { resolveGscProjectId } from './connection';
 
 const DEFAULT_GSC_LIMIT = 25;
 const MAX_GSC_LIMIT = 1000;
@@ -98,7 +98,7 @@ export function registerGscQueryTools(
 ) {
   server.tool(
     'gsc_get_top_queries',
-    `Get the top search queries driving traffic from Google Search, ranked by clicks. Includes impressions, CTR, and average position for each query. Returns the top ${DEFAULT_GSC_LIMIT}; the tail is aggregated into a trailing "(other)" row for clicks and impressions.`,
+    `Get the top search queries driving traffic from Google Search, ranked by clicks. Includes impressions, CTR, and average position for each query. Returns the top ${DEFAULT_GSC_LIMIT}; the tail is aggregated into a trailing "(other)" row for clicks and impressions. Requires Google Search Console to be connected for the project.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -106,7 +106,11 @@ export function registerGscQueryTools(
     },
     async ({ projectId: inputProjectId, startDate: sd, endDate: ed, limit }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         // Fetch the full ranked set (capped) so the tail can be rolled up
         // rather than silently cut.
@@ -129,7 +133,7 @@ export function registerGscQueryTools(
 
   server.tool(
     'gsc_get_query_opportunities',
-    `Identify low-hanging-fruit SEO opportunities: queries ranking on positions 4-20 with meaningful search volume where small improvements could yield significant traffic gains. Ranked by opportunity score. Returns the top ${DEFAULT_OPPORTUNITY_LIMIT}.`,
+    `Identify low-hanging-fruit SEO opportunities: queries ranking on positions 4-20 with meaningful search volume where small improvements could yield significant traffic gains. Ranked by opportunity score. Returns the top ${DEFAULT_OPPORTUNITY_LIMIT}. Requires Google Search Console to be connected for the project.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -151,7 +155,11 @@ export function registerGscQueryTools(
       limit,
     }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const take = limit ?? DEFAULT_OPPORTUNITY_LIMIT;
         const queries = await getGscQueries(
@@ -190,7 +198,7 @@ export function registerGscQueryTools(
 
   server.tool(
     'gsc_get_query_details',
-    'Get detailed Search Console data for a specific search query: a time-series of performance plus the pages that rank for that query.',
+    'Get detailed Search Console data for a specific search query: a time-series of performance plus the pages that rank for that query. Requires Google Search Console to be connected for the project.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -209,7 +217,11 @@ export function registerGscQueryTools(
       limit,
     }) =>
       withErrorHandling(deps, async () => {
-        const projectId = await resolveProjectId(deps, context, inputProjectId);
+        const projectId = await resolveGscProjectId(
+          deps,
+          context,
+          inputProjectId
+        );
         const { startDate, endDate } = resolveDateRange(sd, ed);
         const details = await getGscQueryDetails(
           deps,

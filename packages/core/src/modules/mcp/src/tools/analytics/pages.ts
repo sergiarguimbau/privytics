@@ -18,7 +18,7 @@ import {
 const DEFAULT_PAGE_LIMIT = 25;
 const MAX_PAGE_LIMIT = 500;
 const ENTRY_EXIT_PAGEVIEWS =
-  'Pageviews across the entire sessions that entered or exited on this path, including views of other pages. This is not the number of views of the path itself; use get_top_pages or get_page_performance for per-path pageviews.';
+  'Pageviews across the entire sessions that entered or exited on this path, including views of other pages. This is not the number of views of the path itself, which get_top_pages and get_page_performance report.';
 
 type PageRow = {
   origin: string;

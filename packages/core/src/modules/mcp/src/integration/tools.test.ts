@@ -141,7 +141,8 @@ function makeServer() {
       }
       const result = (await handler(input)) as any;
       const text = result.content[0].text as string;
-      if (result.isError) {
+      // A thrown error is plain text; an `{ error }` answer stays JSON.
+      if (result.isError && text.startsWith('Error:')) {
         return { error: text.replace(/^Error:\s*/, '') };
       }
       return JSON.parse(text);

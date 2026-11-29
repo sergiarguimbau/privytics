@@ -78,7 +78,7 @@ export function registerActiveUserTools(
 
   server.tool(
     'get_weekly_retention_series',
-    `Get week-over-week user retention as a time series. For each week, shows how many users were active that week and how many returned the following week. Useful for understanding whether your product retains users. Returns the most recent ${DEFAULT_WEEKLY_POINTS} weeks by default.`,
+    `Get week-over-week user retention as a time series. For each week, shows how many users were active that week and how many returned the following week. Returns the most recent ${DEFAULT_WEEKLY_POINTS} weeks by default.`,
     {
       projectId: projectIdSchema(context),
       limit: zLimit(DEFAULT_WEEKLY_POINTS, MAX_WEEKLY_POINTS),

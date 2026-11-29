@@ -21,14 +21,14 @@ export function registerPageConversionTools(
 ) {
   server.tool(
     'get_page_conversions',
-    `Find which pages drive the most conversions. Given a conversion event (e.g. "sign_up", "purchase"), returns pages ranked by how many unique visitors went on to convert within a configurable time window after the page view. Includes total_visitors and conversion_rate per page. Useful for identifying high-value content and optimizing landing pages. Defaults to the top ${DEFAULT_CONVERSION_LIMIT} pages.`,
+    `Find which pages drive the most conversions. Given a conversion event (e.g. "sign_up", "purchase"), returns pages ranked by how many unique visitors went on to convert within a configurable time window after the page view. Includes total_visitors and conversion_rate per page. Defaults to the top ${DEFAULT_CONVERSION_LIMIT} pages.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
       conversionEvent: z
         .string()
         .describe(
-          'The event name that counts as a conversion (e.g. "sign_up", "purchase", "trial_started"). Use list_event_names to discover available events.'
+          'The event name that counts as a conversion (e.g. "sign_up", "purchase", "trial_started"), as listed by list_event_names.'
         ),
       windowHours: z
         .number()

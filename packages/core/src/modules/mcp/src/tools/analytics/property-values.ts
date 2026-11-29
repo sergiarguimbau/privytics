@@ -58,13 +58,16 @@ function compactPropertyKeys(
   };
 }
 
+/** list_event_properties shows custom keys as `properties.<key>`; the MV stores the bare key. */
+const PROPERTIES_PREFIX = /^properties\./;
+
 export function registerPropertyValueTools(
   server: McpServer,
   { context, deps }: McpToolDeps
 ) {
   server.tool(
     'list_event_properties',
-    'List fields available for filtering or breaking down events. Returns `columns` (top-level event columns like `path`, `country`, `device` — use the bare name in filters) and `properties` (custom JSON keys — use prefixed as `properties.<key>` in filters). Dotted sub-keys are rolled up to their root and ranked by prominence, so `properties.__query.utm_source` appears as `__query`; you can still filter on the exact full key. Use this to discover what data is available before filtering or breaking down.',
+    'Lists the event columns and custom property keys available for filters and breakdowns. Returns `columns` (top-level event columns like `path`, `country`, `device` — use the bare name in filters) and `properties` (custom JSON keys — use prefixed as `properties.<key>` in filters). Dotted sub-keys are rolled up to their root and ranked by prominence, so `properties.__query.utm_source` appears as `__query`; you can still filter on the exact full key.',
     {
       projectId: projectIdSchema(context),
       eventName: z
@@ -109,7 +112,7 @@ export function registerPropertyValueTools(
 
   server.tool(
     'get_event_property_values',
-    `Get the distinct values seen for a specific event property, most recent first. Use this to understand what values exist before filtering (e.g. what plans exist in "plan" property, what countries, what status values). Returns up to ${DEFAULT_VALUE_LIMIT} distinct values by default.`,
+    `Lists the distinct values seen for an event property, most recent first. Returns up to ${DEFAULT_VALUE_LIMIT} distinct values by default.`,
     {
       projectId: projectIdSchema(context),
       eventName: z
@@ -120,8 +123,9 @@ export function registerPropertyValueTools(
       propertyKey: z
         .string()
         .describe(
-          'The property key to get values for (e.g. "plan", "country", "status")'
-        ),
+          'The property key to get values for (e.g. "plan", "country", "status"). A leading "properties." is ignored.'
+        )
+        .transform((key) => key.replace(PROPERTIES_PREFIX, '')),
       limit: zLimit(DEFAULT_VALUE_LIMIT, MAX_VALUE_LIMIT),
     },
     async ({ projectId: inputProjectId, eventName, propertyKey, limit }) =>

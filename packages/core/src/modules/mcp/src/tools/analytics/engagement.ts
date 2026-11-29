@@ -18,7 +18,7 @@ export function registerEngagementTools(
 ) {
   server.tool(
     'get_user_last_seen_distribution',
-    'Get a summary of how recently users were last active: how many are still fresh (0-7 days), somewhat stale (8-30 days), or churned (30+ days). Great for churn analysis and understanding overall engagement health. Pass includeDistribution to also get the raw per-day histogram.',
+    'Summarises how recently users were last active, in buckets of 0-7, 8-14, 15-30, 31-60 and 60+ days since last seen. With includeDistribution it also returns the per-day histogram.',
     {
       projectId: projectIdSchema(context),
       includeDistribution: z

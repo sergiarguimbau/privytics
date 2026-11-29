@@ -8,7 +8,7 @@ export function registerProjectTools(
   server.tool(
     'list_projects',
     context.clientType === 'root'
-      ? 'List all projects in your organization. Use the returned project IDs when calling other tools that require a projectId.'
+      ? 'Lists the projects in your organization with their id, name, domain, types and event count.'
       : 'Returns the single project this client has access to.',
     {},
     async () =>
@@ -17,7 +17,7 @@ export function registerProjectTools(
 
         if (context.clientType === 'root') {
           const projects = await db.project.findMany({
-            where: { organizationId: context.organizationId },
+            where: { organizationId: context.organizationId, deleteAt: null },
             orderBy: { eventsCount: 'desc' },
             select: {
               id: true,

@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'bun:test';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { ServiceDeps, Services } from '../../../services';
+import type { McpAuthContext } from './auth';
+import { createMcpServer } from './server';
+import { TOOL_ANNOTATIONS } from './tool-annotations';
+import { registerDashboardManagementTools } from './tools/dashboard-management';
+import type { McpToolDeps } from './tools/shared';
+
+const CONTEXTS: Record<'read' | 'root', McpAuthContext> = {
+  read: {
+    projectId: 'project-1',
+    organizationId: 'organization-1',
+    clientType: 'read',
+  },
+  root: {
+    projectId: null,
+    organizationId: 'organization-1',
+    clientType: 'root',
+  },
+};
+
+// Registration reads only the context; no handler runs in this file.
+function toolsFor(context: McpAuthContext): McpToolDeps {
+  return {
+    context,
+    deps: {} as ServiceDeps,
+    services: {} as Services,
+    dbJsonNull: null,
+  };
+}
+
+async function listTools(context: McpAuthContext) {
+  const server = createMcpServer(toolsFor(context));
+  const client = new Client({ name: 'annotations-test', version: '0' });
+  const [clientTransport, serverTransport] =
+    InMemoryTransport.createLinkedPair();
+  await server.connect(serverTransport);
+  await client.connect(clientTransport);
+  try {
+    return (await client.listTools()).tools;
+  } finally {
+    await client.close();
+    await server.close();
+  }
+}
+
+function dashboardToolNames(context: McpAuthContext): string[] {
+  const names: string[] = [];
+  const recorder = {
+    tool: (name: string) => {
+      names.push(name);
+    },
+  } as unknown as McpServer;
+  registerDashboardManagementTools(recorder, toolsFor(context));
+  return names;
+}
+
+describe('tool annotations', () => {
+  for (const [label, context] of Object.entries(CONTEXTS)) {
+    it(`gives every ${label} tool a title and an explicit hint`, async () => {
+      const tools = await listTools(context);
+      expect(tools.length).toBeGreaterThan(0);
+      for (const tool of tools) {
+        expect({ name: tool.name, title: tool.title }).toEqual({
+          name: tool.name,
+          title: expect.any(String),
+        });
+        expect(tool.annotations?.openWorldHint).toBe(false);
+        const hinted =
+          tool.annotations?.readOnlyHint === true ||
+          typeof tool.annotations?.destructiveHint === 'boolean';
+        expect({ name: tool.name, hinted }).toEqual({
+          name: tool.name,
+          hinted: true,
+        });
+      }
+    });
+  }
+
+  it('has no entry without a registered tool', async () => {
+    const registered = new Set(
+      (await listTools(CONTEXTS.root)).map((tool) => tool.name)
+    );
+    const orphans = Object.keys(TOOL_ANNOTATIONS).filter(
+      (name) => !registered.has(name)
+    );
+    expect(orphans).toEqual([]);
+  });
+
+  it('marks exactly the dashboard write tools as not read-only', async () => {
+    const readTools = new Set(dashboardToolNames(CONTEXTS.read));
+    const writeTools = dashboardToolNames(CONTEXTS.root).filter(
+      (name) => !readTools.has(name)
+    );
+    const notReadOnly = (await listTools(CONTEXTS.root))
+      .filter((tool) => tool.annotations?.readOnlyHint === false)
+      .map((tool) => tool.name);
+    expect(writeTools.length).toBeGreaterThan(0);
+    expect(notReadOnly.sort()).toEqual(writeTools.sort());
+  });
+});

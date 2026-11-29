@@ -295,7 +295,7 @@ export function eventByIdQuery(query: {
 const TOP_EVENT_NAMES_LIMIT = 50;
 
 export function topEventNamesQuery(projectId: string): SqlFragment {
-  return sql`SELECT name, count() as count FROM ${sql.id(TABLE.eventNamesMv)} WHERE project_id = ${sql.string(projectId)} GROUP BY name ORDER BY count DESC LIMIT ${sql.uint64(TOP_EVENT_NAMES_LIMIT)}`;
+  return sql`SELECT name, sum(event_count) as count FROM ${sql.id(TABLE.eventNamesMv)} WHERE project_id = ${sql.string(projectId)} GROUP BY name ORDER BY count DESC, name ASC LIMIT ${sql.uint64(TOP_EVENT_NAMES_LIMIT)}`;
 }
 
 const EVENT_PROPERTIES_LIMIT = 500;

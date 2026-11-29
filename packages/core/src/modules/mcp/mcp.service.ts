@@ -197,16 +197,20 @@ function logToolCall(
   ) {
     return;
   }
+  // Never the arguments: `find_profiles` takes an email. A root token names
+  // its project per call, so that one id is read from them.
   const { name, arguments: args } = (message.params ?? {}) as {
     name?: string;
-    arguments?: unknown;
+    arguments?: { projectId?: unknown };
   };
+  const projectId =
+    context.projectId ??
+    (typeof args?.projectId === 'string' ? args.projectId : null);
   deps.logger.info(
     {
       tool: name,
-      params: args,
       organizationId: context.organizationId,
-      projectId: context.projectId,
+      projectId,
       clientType: context.clientType,
     },
     'MCP tool call'
