@@ -34,11 +34,10 @@ interface GrantOwner {
  * `purgeAbandonedOAuthClients`. /oauth2/token refuses an expired token before
  * it looks; /oauth2/revoke marks it revoked and keeps the row.
  *
- * ponytail: /oauth2/token never re-checks the consent, so a refresh rotated
- * mid-transaction, or a code exchanged after this (up to 10 minutes), leaves a
- * live refresh token. It is useless until the same user consents to the same
- * client again, then works. Upgrade path: a before-hook on /oauth2/token that
- * refuses both grants without an oauth_consents row.
+ * /oauth2/token refuses a grant without a consent (`oauthProviderPlugins`).
+ * ponytail: a code issued before a disconnect and redeemed within its 10
+ * minutes after the same user approves the same client again is granted; it
+ * only reaches that client. Upgrade path: refuse codes older than the consent.
  */
 export async function revokeOAuthGrants(
   db: Db,

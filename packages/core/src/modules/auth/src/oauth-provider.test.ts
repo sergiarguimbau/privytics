@@ -282,6 +282,37 @@ async function connect(
     }),
   scope = SCOPE
 ): Promise<Connection> {
+  const approval = await approve(clientId, callbackRedirect, signInWith, scope);
+  const exchange = await ensureStatus(await redeem(approval), 200);
+  const tokens = (await exchange.json()) as {
+    access_token: string;
+    refresh_token: string;
+  };
+  const user = await deps.db.user.findUniqueOrThrow({ where: { email } });
+  return {
+    clientId,
+    userId: user.id,
+    cookie: approval.cookie,
+    accessToken: tokens.access_token,
+    refreshToken: tokens.refresh_token,
+  };
+}
+
+interface Approval {
+  clientId: string;
+  callbackRedirect: string;
+  cookie: string;
+  code: string;
+  verifier: string;
+}
+
+/** `connect` up to the code reaching the app. */
+async function approve(
+  clientId: string,
+  callbackRedirect: string,
+  signInWith: (oauthQuery: string) => Promise<Response>,
+  scope: string
+): Promise<Approval> {
   const { verifier, challenge } = pkce();
   const oauthQuery = await signedLoginQuery({
     ...validAuthorizeParams(clientId, callbackRedirect, challenge),
@@ -307,28 +338,28 @@ async function connect(
   if (!reachedClient) {
     throw new Error(`the code went elsewhere: ${callback}`);
   }
-  const exchange = await ensureStatus(
-    await tokenRequest({
-      grant_type: 'authorization_code',
-      code: callback.searchParams.get('code') ?? '',
-      redirect_uri: callbackRedirect,
-      client_id: clientId,
-      code_verifier: verifier,
-    }),
-    200
-  );
-  const tokens = (await exchange.json()) as {
-    access_token: string;
-    refresh_token: string;
-  };
-  const user = await deps.db.user.findUniqueOrThrow({ where: { email } });
   return {
     clientId,
-    userId: user.id,
+    callbackRedirect,
     cookie,
-    accessToken: tokens.access_token,
-    refreshToken: tokens.refresh_token,
+    code: callback.searchParams.get('code') ?? '',
+    verifier,
   };
+}
+
+function redeem({
+  clientId,
+  callbackRedirect,
+  code,
+  verifier,
+}: Approval): Promise<Response> {
+  return tokenRequest({
+    grant_type: 'authorization_code',
+    code,
+    redirect_uri: callbackRedirect,
+    client_id: clientId,
+    code_verifier: verifier,
+  });
 }
 
 function refresh({ clientId, refreshToken }: Connection): Promise<Response> {
@@ -934,6 +965,37 @@ describe('revocation', () => {
     expect(await consentCount(first.userId, clientId)).toBe(0);
     expect((await refresh(second)).status).toBe(200);
     expect(await consentCount(second.userId, clientId)).toBe(1);
+  });
+
+  test('a code redeemed after a disconnect gets no tokens', async () => {
+    const { revokeOAuthGrants } = await import(
+      '../../connected-apps/connected-apps.service'
+    );
+    const email = await createUser();
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const approval = await approve(
+      clientId,
+      LOOPBACK_REDIRECT,
+      (oauthQuery) =>
+        post('/sign-in/email', {
+          email,
+          password: PASSWORD,
+          oauth_query: oauthQuery,
+        }),
+      SCOPE
+    );
+    const user = await deps.db.user.findUniqueOrThrow({ where: { email } });
+
+    await revokeOAuthGrants(deps.db, { userId: user.id, clientId });
+    const refused = await redeem(approval);
+
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toMatchObject({ error: 'invalid_grant' });
+    expect(
+      await deps.db.oauthRefreshToken.count({
+        where: { userId: user.id, clientId, expiresAt: { gt: new Date() } },
+      })
+    ).toBe(0);
   });
 
   test('a client disconnected after a refresh keeps its id through the daily purge', async () => {

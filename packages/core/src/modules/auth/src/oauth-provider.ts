@@ -23,6 +23,7 @@ const REFRESH_TOKEN_SECONDS = 30 * 24 * 60 * 60;
 const TOKEN_RATE_LIMIT = { window: 60, max: 600 };
 const AUTHORIZE_PATH = '/oauth2/authorize';
 const REGISTER_PATH = '/oauth2/register';
+const TOKEN_PATH = '/oauth2/token';
 const PUBLIC_CLIENT_PATH = '/oauth2/public-client';
 const MAX_REGISTRATION_BYTES = 16 * 1024;
 const MAX_REDIRECT_URIS = 5;
@@ -66,7 +67,7 @@ const VSCODE_RECIPIENT = 'vscode';
 /** What an MCP client calls under the auth base path; admin and client CRUD stay hidden. */
 export const OAUTH_EXPOSED_PATHS = [
   AUTHORIZE_PATH,
-  '/oauth2/token',
+  TOKEN_PATH,
   REGISTER_PATH,
   '/oauth2/consent',
   '/oauth2/continue',
@@ -202,6 +203,27 @@ async function scopeWithOfflineAccess(
     : scope;
 }
 
+/** Who a token response was issued to, read from the access token we just signed. */
+function grantOwnerOf(
+  body: unknown
+): { userId: string; clientId: string } | undefined {
+  const token = isRecord(body) ? body.access_token : undefined;
+  const [, payload] = typeof token === 'string' ? token.split('.') : [];
+  if (!payload) {
+    return;
+  }
+  const claims: unknown = JSON.parse(
+    Buffer.from(payload, 'base64url').toString()
+  );
+  if (!isRecord(claims)) {
+    return;
+  }
+  const { sub: userId, client_id: clientId } = claims;
+  return typeof userId === 'string' && typeof clientId === 'string'
+    ? { userId, clientId }
+    : undefined;
+}
+
 function isRedirectBody(value: unknown): value is { url: string } {
   return (
     isRecord(value) && value.redirect === true && typeof value.url === 'string'
@@ -295,6 +317,29 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
         },
       ],
       after: [
+        {
+          // The provider never re-checks the consent, so a code redeemed or a
+          // refresh token rotated after a disconnect would still be granted.
+          matcher: (ctx: { path?: string }) => ctx.path === TOKEN_PATH,
+          handler: createAuthMiddleware(async (ctx) => {
+            const owner = grantOwnerOf(ctx.context.returned);
+            if (!owner) {
+              return;
+            }
+            const consent = await deps.db.oauthConsent.findFirst({
+              where: owner,
+              select: { id: true },
+            });
+            if (consent) {
+              return;
+            }
+            await revokeOAuthGrants(deps.db, owner);
+            throw new APIError('BAD_REQUEST', {
+              error: 'invalid_grant',
+              error_description: 'This connection was revoked; connect again',
+            });
+          }),
+        },
         {
           // The provider leaves them out, and the consent page has to warn
           // about every place this client's codes can go, not only this
