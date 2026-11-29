@@ -5,8 +5,8 @@
 //
 //   bun run send track <event> [--project acme-shop] [--path /pricing] [--profile usr_x] [--prop k=v]... [--revenue 99]
 //   bun run send identify <profileId> [--project] [--email] [--first-name] [--last-name] [--prop k=v]...
-//   bun run send journey [--project acme-shop] [--sessions 1] [--realtime] [--seed 7]
-//   options: --url <api> (default $API_URL), --client <id> --secret <secret> (default: the project's seeded client)
+//   bun run send journey [--project acme-shop] [--sessions 1] [--realtime] [--seed 7] [--example-emails]
+//   options: --url <api> (default $API_URL), --client <id> --secret <secret> or $SEND_CLIENT_SECRET (default: the project's seeded client)
 
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -31,10 +31,12 @@ const USAGE = `Usage: bun run send <track|identify|journey> [options]
   identify <profileId>   send an identify  --email a@b  --first-name A  --last-name B  --prop k=v
   journey                generate a session with the project's archetype and replay it live
                          --sessions N (default 1)  --realtime (real dwell times; default caps gaps at 1s)  --seed N
+                         --example-emails (identify people as <handle>@example.com, without an avatar)
 
   --project <id>         which seeded project (default: acme-web)
   --url <api>            default $API_URL
   --client <id> --secret <secret>   override the project's seeded write client
+                         $SEND_CLIENT_SECRET instead of --secret keeps it out of the process list
 `;
 
 /** Gaps between replayed events are capped so a journey takes seconds, not minutes. */
@@ -104,7 +106,8 @@ function resolveTarget(values: {
   const manifest = readManifest();
   const seeded = manifest?.projects.find((project) => project.id === projectId);
   const clientId = values.client ?? seeded?.clientId;
-  const clientSecret = values.secret ?? seeded?.clientSecret;
+  const clientSecret =
+    values.secret ?? process.env.SEND_CLIENT_SECRET ?? seeded?.clientSecret;
   if (!(clientId && clientSecret)) {
     throw new Error(
       `No client for ${projectId}: run \`bun run seed\` first or pass --client and --secret.`
@@ -151,6 +154,12 @@ function trackBody(
   };
 }
 
+/** The seed's people use real mail domains, which must not reach a real deployment. */
+function withExampleEmail(person: Person): Person {
+  const [handle = person.id] = person.email.split('@');
+  return { ...person, email: `${handle}@example.com`, avatar: '' };
+}
+
 function identifyBody(person: Person) {
   // Empty strings fail validation (`avatar` must be a URL); send only what is set.
   const optional = Object.fromEntries(
@@ -194,7 +203,7 @@ async function replay(
   visitor: Visitor,
   events: readonly JourneyEvent[],
   utm: Record<string, string>,
-  realtime: boolean
+  { realtime, exampleEmails }: { realtime: boolean; exampleEmails: boolean }
 ): Promise<void> {
   const sender = { userAgent: visitor.userAgent, ip: visitor.geo.ip };
   let identified: Person | null = visitor.identified ? visitor.person : null;
@@ -207,8 +216,11 @@ async function replay(
     previous = event.at;
     if (event.person && event.person !== identified) {
       identified = event.person;
+      const person = exampleEmails
+        ? withExampleEmail(event.person)
+        : event.person;
       console.log(
-        `identify ${event.person.id} → ${await post(target, sender, identifyBody(event.person))}`
+        `identify ${person.id} → ${await post(target, sender, identifyBody(person))}`
       );
     }
     const landingQuery =
@@ -244,6 +256,7 @@ async function main(): Promise<void> {
       'last-name': { type: 'string' },
       sessions: { type: 'string' },
       realtime: { type: 'boolean', default: false },
+      'example-emails': { type: 'boolean', default: false },
       seed: { type: 'string' },
       help: { type: 'boolean', default: false },
     },
@@ -333,7 +346,10 @@ async function main(): Promise<void> {
       console.log(
         `\nsession ${i + 1}: ${journey.events.length} events, ${current.person ? `person ${current.person.id}` : 'anonymous'}`
       );
-      await replay(target, current, journey.events, utm, values.realtime);
+      await replay(target, current, journey.events, utm, {
+        realtime: values.realtime,
+        exampleEmails: values['example-emails'],
+      });
       world.touch(current, new Date(), {
         identified: journey.identified !== null,
         anonymousEvents: journey.events.some((event) => event.person === null),
