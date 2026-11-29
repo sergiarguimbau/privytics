@@ -1,0 +1,817 @@
+// The OAuth authorization server for MCP, built the way the API builds it and
+// run against the migrated test database: registration, authorize, sign-in
+// with the signed query, consent, token exchange and the revocations.
+
+import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
+import { testCoreConfig } from '../../../../test/config-fixture';
+import { stubAppDeps } from '../../../../test/http-fixtures';
+import { testServiceDeps } from '../../../../test/service-deps';
+import type { ServiceDeps } from '../../../services';
+
+const sentEmails: { url: string }[] = [];
+const sendEmail = mock(
+  (_template: string, options: { data: { url: string } }) => {
+    sentEmails.push({ url: options.data.url });
+    return Promise.resolve();
+  }
+);
+mock.module('../../../clients/email', () => ({ sendEmail }));
+
+const API_URL = 'http://localhost:3999';
+const DASHBOARD_URL = 'http://dashboard.test';
+const MCP_URL = `${API_URL}/mcp`;
+const LOOPBACK_REDIRECT = 'http://127.0.0.1/callback';
+const CLAUDE_REDIRECT = 'https://claude.ai/api/mcp/auth_callback';
+const CLAUDE_COM_REDIRECT = 'https://claude.com/api/mcp/auth_callback';
+const UNTRUSTED_REDIRECT = 'https://app.untrusted.test/callback';
+const CLIENT_NAME = 'oauth-provider-test';
+const PREFIX = 'oauth-provider-test';
+const PASSWORD = 'correct horse battery';
+const SCOPE = 'privytics offline_access';
+/** Creating and migrating the test databases on a fresh runner. */
+const BOOTSTRAP_TIMEOUT_MS = 30_000;
+const TOKEN_RATE_LIMIT_DEFAULT = 20;
+const REGISTER_RATE_LIMIT = 5;
+/** Rate-limit counters live in Redis for a minute; a rerun must not land in them. */
+const RUN_OCTETS = `${randomInt(256)}.${randomInt(256)}`;
+
+let deps: ServiceDeps;
+let betterAuth: typeof import('./better-auth');
+let auth: ReturnType<typeof authAt>;
+let ipCounter = 0;
+
+function nextIp(): string {
+  ipCounter += 1;
+  return `10.${RUN_OCTETS}.${ipCounter}`;
+}
+
+function authAt(apiPublicUrl: string | undefined) {
+  const config = testCoreConfig({ dashboardUrl: DASHBOARD_URL });
+  const instance = betterAuth.createAuth({
+    db: deps.db,
+    logger: deps.logger,
+    redis: deps.redis,
+    config: {
+      ...config,
+      apiPublicUrl,
+      auth: {
+        ...config.auth,
+        secret: 'test-auth-secret-at-least-32-characters',
+        trustedOrigins: [DASHBOARD_URL],
+      },
+    },
+  });
+  if (!instance) {
+    throw new Error('createAuth returned null with a secret');
+  }
+  return instance;
+}
+
+function authUrl(path: string): string {
+  return `${API_URL}${betterAuth.AUTH_BASE_PATH}${path}`;
+}
+
+/** A browser on the dashboard calling the API with fetch. */
+function post(
+  path: string,
+  body: unknown,
+  { cookie, ip }: { cookie?: string; ip?: string } = {}
+): Promise<Response> {
+  return auth.handler(
+    new Request(authUrl(path), {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json',
+        origin: DASHBOARD_URL,
+        [betterAuth.TRUSTED_IP_HEADER]: ip ?? nextIp(),
+        ...(cookie && { cookie }),
+      },
+      body: JSON.stringify(body),
+    })
+  );
+}
+
+/** An MCP client calling the token endpoint server to server. */
+function tokenRequest(
+  form: Record<string, string>,
+  ip = nextIp(),
+  instance = auth
+): Promise<Response> {
+  return instance.handler(
+    new Request(authUrl('/oauth2/token'), {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/x-www-form-urlencoded',
+        [betterAuth.TRUSTED_IP_HEADER]: ip,
+      },
+      body: new URLSearchParams(form).toString(),
+    })
+  );
+}
+
+function register(
+  metadata: Record<string, unknown>,
+  { instance = auth, ip = nextIp() } = {}
+): Promise<Response> {
+  return instance.handler(
+    new Request(authUrl('/oauth2/register'), {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        [betterAuth.TRUSTED_IP_HEADER]: ip,
+      },
+      body: JSON.stringify({
+        client_name: CLIENT_NAME,
+        token_endpoint_auth_method: 'none',
+        ...metadata,
+      }),
+    })
+  );
+}
+
+/** Helpers throw rather than assert: assertions belong to the tests. */
+async function ensureStatus(
+  response: Response,
+  status: number
+): Promise<Response> {
+  if (response.status !== status) {
+    throw new Error(
+      `${response.status} instead of ${status}: ${await response.text()}`
+    );
+  }
+  return response;
+}
+
+async function registerClient(redirectUri: string): Promise<string> {
+  const response = await register({ redirect_uris: [redirectUri] });
+  await ensureStatus(response, 201);
+  return ((await response.json()) as { client_id: string }).client_id;
+}
+
+function cookiesOf(response: Response): string {
+  return response.headers
+    .getSetCookie()
+    .filter((cookie) => !cookie.includes('Max-Age=0'))
+    .map((cookie) => cookie.slice(0, cookie.indexOf(';')))
+    .join('; ');
+}
+
+interface Pkce {
+  verifier: string;
+  challenge: string;
+}
+
+function pkce(): Pkce {
+  const verifier = randomBytes(32).toString('base64url');
+  const challenge = createHash('sha256').update(verifier).digest('base64url');
+  return { verifier, challenge };
+}
+
+function authorize(
+  params: Record<string, string>,
+  headers: Record<string, string> = { accept: 'text/html' }
+): Promise<Response> {
+  const url = new URL(authUrl('/oauth2/authorize'));
+  for (const [key, value] of Object.entries(params)) {
+    url.searchParams.set(key, value);
+  }
+  return auth.handler(
+    new Request(url.toString(), {
+      headers: { [betterAuth.TRUSTED_IP_HEADER]: nextIp(), ...headers },
+    })
+  );
+}
+
+function validAuthorizeParams(
+  clientId: string,
+  redirectUri: string,
+  challenge: string
+): Record<string, string> & { state: string } {
+  return {
+    response_type: 'code',
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    scope: SCOPE,
+    state: randomBytes(8).toString('hex'),
+    code_challenge: challenge,
+    code_challenge_method: 'S256',
+  };
+}
+
+/** The signed query authorize hands the login page, as the browser keeps it. */
+async function signedLoginQuery(params: Record<string, string>) {
+  const response = await ensureStatus(await authorize(params), 302);
+  const location = response.headers.get('location') ?? '';
+  if (!location.startsWith(`${DASHBOARD_URL}/login?`)) {
+    throw new Error(`authorize did not go to the login page: ${location}`);
+  }
+  return new URL(location).search.slice(1);
+}
+
+function redirectUrl(body: unknown): URL {
+  const { redirect, url } = body as { redirect?: boolean; url?: string };
+  if (!(redirect && url)) {
+    throw new Error(`not a redirect: ${JSON.stringify(body)}`);
+  }
+  return new URL(url);
+}
+
+interface Connection {
+  clientId: string;
+  userId: string;
+  cookie: string;
+  accessToken: string;
+  refreshToken: string;
+}
+
+/** Signs in from the login page, approves the consent page, redeems the code. */
+async function connect(
+  email: string,
+  clientId: string,
+  callbackRedirect = 'http://127.0.0.1:54321/callback',
+  signInWith = (oauthQuery: string) =>
+    post('/sign-in/email', {
+      email,
+      password: PASSWORD,
+      oauth_query: oauthQuery,
+    })
+): Promise<Connection> {
+  const { verifier, challenge } = pkce();
+  const oauthQuery = await signedLoginQuery(
+    validAuthorizeParams(clientId, callbackRedirect, challenge)
+  );
+  const signIn = await ensureStatus(await signInWith(oauthQuery), 200);
+  const cookie = cookiesOf(signIn);
+  let callback = redirectUrl(await signIn.json());
+  if (callback.pathname === '/oauth/consent') {
+    const consent = await ensureStatus(
+      await post(
+        '/oauth2/consent',
+        { accept: true, oauth_query: callback.search.slice(1) },
+        { cookie }
+      ),
+      200
+    );
+    callback = redirectUrl(await consent.json());
+  }
+  const reachedClient =
+    `${callback.origin}${callback.pathname}` === callbackRedirect &&
+    callback.searchParams.get('iss') === API_URL;
+  if (!reachedClient) {
+    throw new Error(`the code went elsewhere: ${callback}`);
+  }
+  const exchange = await ensureStatus(
+    await tokenRequest({
+      grant_type: 'authorization_code',
+      code: callback.searchParams.get('code') ?? '',
+      redirect_uri: callbackRedirect,
+      client_id: clientId,
+      code_verifier: verifier,
+    }),
+    200
+  );
+  const tokens = (await exchange.json()) as {
+    access_token: string;
+    refresh_token: string;
+  };
+  const user = await deps.db.user.findUniqueOrThrow({ where: { email } });
+  return {
+    clientId,
+    userId: user.id,
+    cookie,
+    accessToken: tokens.access_token,
+    refreshToken: tokens.refresh_token,
+  };
+}
+
+function refresh({ clientId, refreshToken }: Connection): Promise<Response> {
+  return tokenRequest({
+    grant_type: 'refresh_token',
+    refresh_token: refreshToken,
+    client_id: clientId,
+  });
+}
+
+let userCounter = 0;
+
+async function createUser(): Promise<string> {
+  userCounter += 1;
+  const id = `${PREFIX}-${userCounter}`;
+  const email = `${id}@openpanel.test`;
+  const { hashPassword } = await import('./password');
+  await deps.db.user.create({
+    data: {
+      id,
+      email,
+      name: 'Ada',
+      accounts: {
+        // better-auth finds the password account by `accountId` = user id.
+        create: {
+          provider: 'credential',
+          accountId: id,
+          password: await hashPassword(PASSWORD),
+        },
+      },
+    },
+  });
+  return email;
+}
+
+function jwtClaims(token: string): Record<string, unknown> {
+  const [, payload = ''] = token.split('.');
+  return JSON.parse(Buffer.from(payload, 'base64url').toString());
+}
+
+function consentCount(userId: string, clientId: string): Promise<number> {
+  return deps.db.oauthConsent.count({ where: { userId, clientId } });
+}
+
+async function cleanUp() {
+  await deps.db.oauthClient.deleteMany({ where: { name: CLIENT_NAME } });
+  await deps.db.user.deleteMany({
+    where: { email: { startsWith: `${PREFIX}-` } },
+  });
+}
+
+beforeAll(async () => {
+  const { bootstrapTestDatabases } = await import(
+    '../../../../../../test/bootstrap-databases'
+  );
+  await bootstrapTestDatabases();
+  betterAuth = await import('./better-auth');
+  deps = await testServiceDeps();
+  await cleanUp();
+  auth = authAt(API_URL);
+}, BOOTSTRAP_TIMEOUT_MS);
+
+afterAll(cleanUp);
+
+describe('discovery', () => {
+  async function routes(apiPublicUrl: string | undefined) {
+    const { authRoutes } = await import('../auth.routes');
+    const { deps: appDeps } = stubAppDeps();
+    return authRoutes({
+      ...appDeps,
+      auth: authAt(apiPublicUrl),
+      config: testCoreConfig({ dashboardUrl: DASHBOARD_URL, apiPublicUrl }),
+    });
+  }
+
+  test('the generated client has every column the plugins write', async () => {
+    // The Prisma adapter checks the schema on each call and throws on drift,
+    // which would take sign-in down with it.
+    expect(await auth.api.getSession({ headers: new Headers() })).toBeNull();
+    expect((await auth.api.getOAuthServerConfig()).issuer).toBe(API_URL);
+  });
+
+  test('metadata at the root advertises what an MCP client needs', async () => {
+    const response = await (await routes(API_URL)).handle(
+      new Request(`${API_URL}/.well-known/oauth-authorization-server`)
+    );
+    expect(response.status).toBe(200);
+    const metadata = (await response.json()) as Record<string, unknown>;
+    expect(metadata).toMatchObject({
+      issuer: API_URL,
+      code_challenge_methods_supported: ['S256'],
+      grant_types_supported: ['authorization_code', 'refresh_token'],
+      registration_endpoint: authUrl('/oauth2/register'),
+      authorization_response_iss_parameter_supported: true,
+      response_types_supported: ['code'],
+    });
+    expect(metadata.token_endpoint_auth_methods_supported).toContain('none');
+    expect(metadata.scopes_supported).toEqual(['privytics', 'offline_access']);
+    expect(metadata).not.toHaveProperty(
+      'client_id_metadata_document_supported'
+    );
+    // Hidden or not handled here, so a client must not be told to use them.
+    for (const unserved of [
+      'introspection_endpoint',
+      'dpop_signing_alg_values_supported',
+      'backchannel_logout_supported',
+    ]) {
+      expect(metadata).not.toHaveProperty(unserved);
+    }
+    expect(metadata.revocation_endpoint_auth_methods_supported).toContain(
+      'none'
+    );
+  });
+
+  test('without an origin-root API_URL there is no authorization server', async () => {
+    const response = await (await routes(undefined)).handle(
+      new Request(`${API_URL}/.well-known/oauth-authorization-server`)
+    );
+    expect(response.status).toBe(404);
+    expect((await register({}, { instance: authAt(undefined) })).status).toBe(
+      404
+    );
+  });
+
+  test('only what an MCP client calls is mounted', async () => {
+    for (const path of [
+      '/token',
+      '/oauth2/introspect',
+      '/oauth2/userinfo',
+      '/oauth2/get-clients',
+      '/oauth2/get-consents',
+      '/oauth2/delete-consent',
+      '/oauth2/create-client',
+      '/.well-known/oauth-authorization-server',
+    ]) {
+      const response = await auth.handler(
+        new Request(authUrl(path), {
+          headers: { [betterAuth.TRUSTED_IP_HEADER]: nextIp() },
+        })
+      );
+      expect({ path, status: response.status }).toEqual({ path, status: 404 });
+    }
+    const jwks = await auth.handler(
+      new Request(authUrl('/jwks'), {
+        headers: { [betterAuth.TRUSTED_IP_HEADER]: nextIp() },
+      })
+    );
+    expect(jwks.status).toBe(200);
+  });
+});
+
+describe('registration', () => {
+  test('a loopback redirect registers a public native client for the MCP', async () => {
+    const response = await register({ redirect_uris: [LOOPBACK_REDIRECT] });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({
+      token_endpoint_auth_method: 'none',
+      application_type: 'native',
+      scope: SCOPE,
+    });
+  });
+
+  test('oversized or server-fetched metadata is refused before anything is stored', async () => {
+    const cases = [
+      {
+        redirect_uris: [LOOPBACK_REDIRECT],
+        software_statement: 'x'.repeat(17_000),
+      },
+      {
+        redirect_uris: Array.from(
+          { length: 6 },
+          (_, index) => `http://127.0.0.1/callback/${index}`
+        ),
+      },
+      { redirect_uris: [LOOPBACK_REDIRECT], client_name: 'n'.repeat(101) },
+      { redirect_uris: [`${UNTRUSTED_REDIRECT}?${'q'.repeat(2048)}`] },
+      {
+        redirect_uris: [LOOPBACK_REDIRECT],
+        logo_uri: `https://logo.test/${'l'.repeat(2048)}`,
+      },
+      {
+        redirect_uris: [LOOPBACK_REDIRECT],
+        backchannel_logout_uri: 'https://logout.test/backchannel',
+      },
+      {
+        redirect_uris: [LOOPBACK_REDIRECT],
+        backchannel_logout_session_required: false,
+      },
+    ];
+    const before = await deps.db.oauthClient.count();
+    for (const metadata of cases) {
+      const response = await register(metadata);
+      expect(response.status).toBe(400);
+      expect(await response.json()).toMatchObject({
+        error: 'invalid_client_metadata',
+      });
+    }
+    expect(await deps.db.oauthClient.count()).toBe(before);
+  });
+
+  test('one address registers at most five clients a minute', async () => {
+    const ip = nextIp();
+    const statuses: number[] = [];
+    for (let index = 0; index <= REGISTER_RATE_LIMIT; index++) {
+      statuses.push(
+        (await register({ redirect_uris: [LOOPBACK_REDIRECT] }, { ip })).status
+      );
+    }
+    expect(statuses.slice(0, REGISTER_RATE_LIMIT)).toEqual(
+      new Array(REGISTER_RATE_LIMIT).fill(201)
+    );
+    expect(statuses.at(-1)).toBe(429);
+  });
+
+  test('the token endpoint allows far more than the default per address', async () => {
+    const ip = nextIp();
+    for (let index = 0; index <= TOKEN_RATE_LIMIT_DEFAULT; index++) {
+      const response = await tokenRequest(
+        { grant_type: 'refresh_token', refresh_token: 'x', client_id: 'x' },
+        ip
+      );
+      expect(response.status).not.toBe(429);
+    }
+  });
+});
+
+describe('authorize', () => {
+  test('a request that names no resource is bound to the MCP', async () => {
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const query = new URLSearchParams(
+      await signedLoginQuery(
+        validAuthorizeParams(
+          clientId,
+          'http://127.0.0.1:54321/callback',
+          pkce().challenge
+        )
+      )
+    );
+    expect(query.get('resource')).toBe(MCP_URL);
+    expect(query.has('sig')).toBe(true);
+  });
+
+  test('an invalid request never redirects to a host anyone could register', async () => {
+    const clientId = await registerClient(UNTRUSTED_REDIRECT);
+    const valid = validAuthorizeParams(
+      clientId,
+      UNTRUSTED_REDIRECT,
+      pkce().challenge
+    );
+    const { code_challenge: _, ...withoutPkce } = valid;
+    for (const params of [
+      { ...valid, scope: 'privytics admin' },
+      { ...valid, prompt: 'none' },
+      { ...valid, code_challenge_method: 'plain' },
+      { ...valid, resource: 'https://elsewhere.test/mcp' },
+      withoutPkce,
+    ]) {
+      const response = await authorize(params);
+      expect(response.status).toBe(302);
+      const location = new URL(response.headers.get('location') ?? '');
+      expect(`${location.origin}${location.pathname}`).toBe(
+        `${DASHBOARD_URL}/oauth/error`
+      );
+      expect(location.searchParams.has('error')).toBe(true);
+      // Its text comes from whoever built the request.
+      expect(location.searchParams.has('error_description')).toBe(false);
+    }
+
+    const fromFetch = await authorize(
+      { ...valid, scope: 'privytics admin' },
+      { accept: 'application/json' }
+    );
+    expect(redirectUrl(await fromFetch.json()).toString()).toBe(
+      `${DASHBOARD_URL}/oauth/error?error=invalid_scope`
+    );
+  });
+
+  test("the provider's own errors skip the login page, which a signed-in user never sees", async () => {
+    const response = await authorize(
+      validAuthorizeParams(
+        'no-such-client',
+        LOOPBACK_REDIRECT,
+        pkce().challenge
+      )
+    );
+    expect(response.headers.get('location')).toBe(
+      `${DASHBOARD_URL}/oauth/error?error=invalid_client`
+    );
+  });
+
+  test('a valid request from that host still reaches the login page', async () => {
+    const clientId = await registerClient(UNTRUSTED_REDIRECT);
+    await signedLoginQuery(
+      validAuthorizeParams(clientId, UNTRUSTED_REDIRECT, pkce().challenge)
+    );
+  });
+
+  test('Claude and this machine still get their errors', async () => {
+    for (const redirect of [
+      CLAUDE_REDIRECT,
+      CLAUDE_COM_REDIRECT,
+      LOOPBACK_REDIRECT,
+    ]) {
+      const clientId = await registerClient(redirect);
+      const response = await authorize({
+        ...validAuthorizeParams(clientId, redirect, pkce().challenge),
+        scope: 'privytics admin',
+      });
+      expect(response.headers.get('location')).toStartWith(
+        `${redirect}?error=invalid_scope`
+      );
+    }
+  });
+
+  test('localhost under a custom scheme is not this machine', async () => {
+    const redirect = 'someapp://localhost/callback';
+    const clientId = await registerClient(redirect);
+    const response = await authorize({
+      ...validAuthorizeParams(clientId, redirect, pkce().challenge),
+      scope: 'privytics admin',
+    });
+    expect(response.headers.get('location')).toBe(
+      `${DASHBOARD_URL}/oauth/error?error=invalid_scope`
+    );
+  });
+});
+
+describe('tokens', () => {
+  test('a code from another loopback port redeems for an MCP-bound JWT', async () => {
+    const email = await createUser();
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const connection = await connect(
+      email,
+      clientId,
+      'http://127.0.0.1:61234/callback'
+    );
+
+    const claims = jwtClaims(connection.accessToken);
+    expect(claims).toMatchObject({
+      iss: API_URL,
+      aud: MCP_URL,
+      sub: connection.userId,
+      azp: clientId,
+      scope: SCOPE,
+    });
+    expect(Number(claims.exp) - Number(claims.iat)).toBe(3600);
+
+    const refreshed = await refresh(connection);
+    expect(refreshed.status).toBe(200);
+    const rotated = (await refreshed.json()) as { refresh_token: string };
+    expect(rotated.refresh_token).not.toBe(connection.refreshToken);
+  });
+
+  test('a dashboard session carries no JWT', async () => {
+    const email = await createUser();
+    const signIn = await post('/sign-in/email', { email, password: PASSWORD });
+    const session = await auth.handler(
+      new Request(authUrl('/get-session'), {
+        headers: {
+          cookie: cookiesOf(signIn),
+          [betterAuth.TRUSTED_IP_HEADER]: nextIp(),
+        },
+      })
+    );
+    expect(session.status).toBe(200);
+    expect(session.headers.get('set-auth-jwt')).toBeNull();
+  });
+});
+
+describe('sign-up', () => {
+  test('a new account made inside an authorize request continues it', async () => {
+    userCounter += 1;
+    const email = `${PREFIX}-${userCounter}@openpanel.test`;
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const connection = await connect(email, clientId, undefined, (oauthQuery) =>
+      post('/sign-up/email', {
+        email,
+        password: PASSWORD,
+        name: 'Ada Lovelace',
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        oauth_query: oauthQuery,
+      })
+    );
+    expect(jwtClaims(connection.accessToken).sub).toBe(connection.userId);
+    expect(await consentCount(connection.userId, clientId)).toBe(1);
+  });
+});
+
+describe('revocation', () => {
+  test("revoking one user's grant leaves another user on the same client connected", async () => {
+    const { revokeOAuthGrants } = await import(
+      '../../connected-apps/connected-apps.service'
+    );
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const first = await connect(await createUser(), clientId);
+    const second = await connect(await createUser(), clientId);
+
+    expect(
+      await revokeOAuthGrants(deps.db, { userId: first.userId, clientId })
+    ).toBe(1);
+
+    const refused = await refresh(first);
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toMatchObject({ error: 'invalid_grant' });
+    expect(await consentCount(first.userId, clientId)).toBe(0);
+    expect((await refresh(second)).status).toBe(200);
+    expect(await consentCount(second.userId, clientId)).toBe(1);
+  });
+
+  test('a password reset disconnects every assistant', async () => {
+    const email = await createUser();
+    const connection = await connect(
+      email,
+      await registerClient(LOOPBACK_REDIRECT)
+    );
+
+    sentEmails.length = 0;
+    await post('/request-password-reset', {
+      email,
+      redirectTo: `${DASHBOARD_URL}/reset-password`,
+    });
+    const token = new URL(sentEmails[0]?.url ?? '').searchParams.get('token');
+    const reset = await post('/reset-password', {
+      token,
+      newPassword: PASSWORD,
+    });
+
+    expect(reset.status).toBe(200);
+    expect(await consentCount(connection.userId, connection.clientId)).toBe(0);
+    expect((await refresh(connection)).status).toBe(400);
+  });
+});
+
+/** RFC 4648 base32, as the TOTP URI carries the secret. */
+function base32Decode(encoded: string): string {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const bits = [...encoded.replace(/=+$/, '')]
+    .map((char) => alphabet.indexOf(char).toString(2).padStart(5, '0'))
+    .join('');
+  const bytes = bits.match(/.{8}/g) ?? [];
+  return String.fromCharCode(...bytes.map((byte) => Number.parseInt(byte, 2)));
+}
+
+describe('two-factor', () => {
+  test('turning it on or off disconnects assistants, and no code is issued before the second factor', async () => {
+    const email = await createUser();
+    const clientId = await registerClient(LOOPBACK_REDIRECT);
+    const connection = await connect(email, clientId);
+
+    const enable = await post(
+      '/two-factor/enable',
+      { password: PASSWORD },
+      { cookie: connection.cookie }
+    );
+    expect(enable.status).toBe(200);
+    const { totpURI } = (await enable.json()) as { totpURI: string };
+    const secret = base32Decode(
+      new URL(totpURI).searchParams.get('secret') ?? ''
+    );
+    const totp = async () =>
+      (await auth.api.generateTOTP({ body: { secret } })).code;
+    const verify = await post(
+      '/two-factor/verify-totp',
+      { code: await totp() },
+      { cookie: connection.cookie }
+    );
+    expect(verify.status).toBe(200);
+    expect(await consentCount(connection.userId, clientId)).toBe(0);
+    expect((await refresh(connection)).status).toBe(400);
+
+    // Approve the client again, through the second factor.
+    const redirect = 'http://127.0.0.1:54321/callback';
+    const firstQuery = await signedLoginQuery(
+      validAuthorizeParams(clientId, redirect, pkce().challenge)
+    );
+    const challenged = await post('/sign-in/email', {
+      email,
+      password: PASSWORD,
+      oauth_query: firstQuery,
+    });
+    const verified = await post(
+      '/two-factor/verify-totp',
+      { code: await totp(), oauth_query: firstQuery },
+      { cookie: cookiesOf(challenged) }
+    );
+    const consentPage = redirectUrl(await verified.json());
+    expect(consentPage.pathname).toBe('/oauth/consent');
+    await post(
+      '/oauth2/consent',
+      { accept: true, oauth_query: consentPage.search.slice(1) },
+      { cookie: cookiesOf(verified) }
+    );
+    expect(await consentCount(connection.userId, clientId)).toBe(1);
+
+    // Consent exists, so authorize would mint a code at once: not before 2FA.
+    const params = validAuthorizeParams(clientId, redirect, pkce().challenge);
+    const oauthQuery = await signedLoginQuery(params);
+    const codesFor = () =>
+      deps.db.verification.count({
+        where: { value: { contains: `"state":"${params.state}"` } },
+      });
+    const passwordStep = await post('/sign-in/email', {
+      email,
+      password: PASSWORD,
+      oauth_query: oauthQuery,
+    });
+    const body = (await passwordStep.json()) as Record<string, unknown>;
+    expect(body).toMatchObject({ twoFactorRedirect: true });
+    expect(body).not.toHaveProperty('url');
+    expect(await codesFor()).toBe(0);
+
+    const secondStep = await post(
+      '/two-factor/verify-totp',
+      { code: await totp(), oauth_query: oauthQuery },
+      { cookie: cookiesOf(passwordStep) }
+    );
+    const callback = redirectUrl(await secondStep.json());
+    expect(callback.searchParams.get('state')).toBe(params.state);
+    expect(callback.searchParams.has('code')).toBe(true);
+    expect(await codesFor()).toBe(1);
+
+    const disable = await post(
+      '/two-factor/disable',
+      { password: PASSWORD },
+      { cookie: cookiesOf(secondStep) }
+    );
+    expect(disable.status).toBe(200);
+    expect(await consentCount(connection.userId, clientId)).toBe(0);
+  });
+});

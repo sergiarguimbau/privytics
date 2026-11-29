@@ -13,6 +13,7 @@ export function testCoreConfig(
     isDevelopment: false,
     selfHosted: false,
     dashboardUrl: '',
+    apiPublicUrl: undefined,
     demoUserId: undefined,
     clickhouseClustered: true,
     adminAuth: undefined,

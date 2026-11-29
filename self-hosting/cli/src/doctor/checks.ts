@@ -50,6 +50,7 @@ const RENAMED_ENV_VARS = [
 const BUNDLED_KAFKA_HOST = 'op-rp:';
 const BUNDLED_API_URL_SSR = 'http://op-api:3000';
 const FAVICON_FLAG_VALUES = new Set(['true', '1', 'false', '0']);
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 const templateCompose = parseDocument(templates.compose);
 
@@ -588,6 +589,33 @@ export const apiUrlSsr: Check = (install) => {
   };
 };
 
+// Privytics: a notice, not a fault. MCP clients still connect with an API
+// token, but an operator should know why none of them offers to sign in. The
+// api applies the same rule when it decides whether to run OAuth.
+export const mcpOAuth: Check = (install) => {
+  const value = install.env.get('API_URL');
+  if (!value) {
+    return null;
+  }
+  const url = URL.canParse(value) ? new URL(value) : undefined;
+  const isOriginRoot = url?.pathname === '/';
+  const isSecure =
+    url?.protocol === 'https:' ||
+    (url?.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname));
+  if (isOriginRoot && isSecure) {
+    return null;
+  }
+  const problem = isOriginRoot ? 'is not https' : 'has a path';
+  return {
+    id: 'env/mcp-oauth',
+    severity: 'info',
+    title: 'MCP clients cannot sign in with OAuth',
+    detail: `OAuth for MCP clients (Claude, Cursor) needs the api at the root of an https origin, and API_URL ${problem}. They keep connecting with an API token in a header.`,
+    manual:
+      'To offer sign-in, serve the api over https on its own origin (e.g. https://api.analytics.example.com) and set API_URL to it.',
+  };
+};
+
 export const dashboardUrl: Check = (install) => {
   if (install.env.get('DASHBOARD_URL')) {
     return null;
@@ -815,6 +843,7 @@ export const checks: Check[] = [
   dashboardUrl,
   apiUrl,
   apiUrlSsr,
+  mcpOAuth,
   adminCredentials,
   selfHosted,
   faviconFetchFlag,

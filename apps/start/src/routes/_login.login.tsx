@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useLocation } from '@tanstack/react-router';
 import { AlertCircle } from 'lucide-react';
 import { useEffect } from 'react';
 import { z } from 'zod';
@@ -10,6 +10,11 @@ import { SignInEmailForm } from '@/components/auth/sign-in-email-form';
 import { SignInOAuth } from '@/components/auth/sign-in-oauth';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useCookieStore } from '@/hooks/use-cookie-store';
+import {
+  OAUTH_LINK_EXPIRED,
+  OAUTH_LINK_EXPIRED_MESSAGE,
+  signedOAuthSearch,
+} from '@/integrations/auth/oauth-query';
 import { useTRPC } from '@/integrations/trpc/react';
 import { trackFunnel } from '@/utils/funnel-tracking';
 import { createTitle, PAGE_TITLES } from '@/utils/title';
@@ -24,6 +29,7 @@ const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   email_not_found: 'Your provider did not share a verified email address',
   unable_to_get_user_info:
     'We could not get a verified email address from your provider. Verify your email with Google or GitHub and try again.',
+  [OAUTH_LINK_EXPIRED]: OAUTH_LINK_EXPIRED_MESSAGE,
 };
 
 function signInErrorMessage(error: string, description?: string): string {
@@ -72,6 +78,7 @@ function LoginPage() {
   const { data: providers } = useSuspenseQuery(
     trpc.auth.providers.queryOptions()
   );
+  const oauthSearch = useLocation({ select: signedOAuthSearch });
   const { data: registrationAllowed } = useSuspenseQuery(
     trpc.auth.registrationAllowed.queryOptions({ inviteId })
   );
@@ -93,12 +100,16 @@ function LoginPage() {
 
   const signUpHref = inviteId
     ? `/onboarding?inviteId=${encodeURIComponent(inviteId)}`
-    : '/onboarding';
+    : `/onboarding${oauthSearch}`;
 
   return (
     <div className="col w-full gap-8">
       <AuthHeading
-        description="Sign in to your Privytics account."
+        description={
+          oauthSearch
+            ? 'Sign in to connect an app to your Privytics account.'
+            : 'Sign in to your Privytics account.'
+        }
         title="Welcome back"
       />
 

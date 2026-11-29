@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { DialogFooter } from '@/components/ui/dialog';
 import { useAppContext } from '@/hooks/use-app-context';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
+import { leaveIfOAuthLinkExpired } from '@/integrations/auth/oauth-query';
 
 const validation = zRequestResetPassword;
 type IForm = z.infer<typeof validation>;
@@ -42,6 +43,11 @@ export default function RequestPasswordReset({ email }: Props) {
       popModal();
     },
     onError(error) {
+      // Privytics: opened from /login inside an authorize request whose
+      // signed query, sent along with this request, is past its 10 minutes.
+      if (leaveIfOAuthLinkExpired(error)) {
+        return;
+      }
       toast.error(error.message);
     },
   });

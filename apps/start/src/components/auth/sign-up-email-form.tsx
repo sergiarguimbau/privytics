@@ -15,6 +15,10 @@ import { InputWithLabel } from '../forms/input-with-label';
 import { Button } from '../ui/button';
 import { PasswordInput } from './password-input';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
+import {
+  leaveIfOAuthLinkExpired,
+  oauthContinueUrl,
+} from '@/integrations/auth/oauth-query';
 import { failureReason, trackFunnel } from '@/utils/funnel-tracking';
 
 const validator = zSignUpEmail;
@@ -40,19 +44,22 @@ export function SignUpEmailForm({
           { headers: inviteId ? { [INVITE_HEADER]: inviteId } : undefined }
         )
       ),
-    onSuccess() {
+    onSuccess(data) {
       trackFunnel('auth_signup_succeeded', {
         provider: 'email',
         hasInvite: Boolean(inviteId),
       });
       toast.success('Successfully signed up');
-      window.location.href = '/';
+      window.location.href = oauthContinueUrl(data) ?? '/';
     },
     onError(error) {
       trackFunnel('auth_signup_failed', {
         provider: 'email',
         reason: failureReason(error),
       });
+      if (leaveIfOAuthLinkExpired(error)) {
+        return;
+      }
       toast.error(error.message);
     },
   });

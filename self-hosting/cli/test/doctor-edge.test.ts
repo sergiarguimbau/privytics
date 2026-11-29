@@ -231,6 +231,39 @@ describe('API_URL_SSR', () => {
   });
 });
 
+describe('MCP OAuth', () => {
+  const findingFor = (value: string) => {
+    const install = loadInstall(V1_FIXTURE);
+    install.env.set('API_URL', value);
+    return runDoctor(install).find(
+      (candidate) => candidate.id === 'env/mcp-oauth'
+    );
+  };
+
+  test('an api behind a path, like the bundled Caddy, has no OAuth', () => {
+    const finding = findingFor('https://analytics.example.com/api');
+    expect(finding?.severity).toBe('info');
+    expect(finding?.fix).toBeUndefined();
+    expect(finding?.detail).toContain('has a path');
+    expect(findingFor('/api')).toBeDefined();
+  });
+
+  test.each([
+    'http://192.168.1.10:3333',
+    'http://analytics.lan',
+  ])('an api on plain http at %s has no OAuth', (value) => {
+    expect(findingFor(value)?.detail).toContain('is not https');
+  });
+
+  test.each([
+    'https://api.analytics.example.com',
+    'https://api.analytics.example.com/',
+    'http://localhost:3333',
+  ])('an api at the root of %s offers it', (value) => {
+    expect(findingFor(value)).toBeUndefined();
+  });
+});
+
 describe('files', () => {
   test('a bootstrap.yaml directory (made by docker) is reported, not written over', () => {
     const dir = v1Copy();

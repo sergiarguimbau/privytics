@@ -1,0 +1,117 @@
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+} from '@tanstack/react-router';
+import { describe, expect, test } from 'vitest';
+import { AuthError } from './client';
+import {
+  consentTarget,
+  isOAuthLinkExpired,
+  isPastExpiry,
+  oauthContinueUrl,
+  signedOAuthSearch,
+} from './oauth-query';
+
+// The shape authorize redirects to /login with: repeated `ba_param` and `sig`.
+const SIGNED_SEARCH =
+  '?client_id=abc&redirect_uri=http%3A%2F%2Flocalhost%3A47777%2Fcallback&scope=privytics+offline_access&exp=1&ba_param=client_id&ba_param=exp&ba_param=redirect_uri&ba_param=scope&sig=x%2By%3D';
+
+function routerAt(href: string) {
+  return createRouter({
+    routeTree: createRootRoute(),
+    history: createMemoryHistory({ initialEntries: [href] }),
+  });
+}
+
+describe('signed OAuth query', () => {
+  test('is read byte for byte from the location the router loaded', () => {
+    const { location } = routerAt(`/login${SIGNED_SEARCH}`).state;
+    expect(signedOAuthSearch(location)).toBe(SIGNED_SEARCH);
+    // The reason for reading `publicHref`: TanStack's own copy breaks the signature.
+    expect(location.searchStr).not.toBe(SIGNED_SEARCH);
+  });
+
+  test('is empty without a signature', () => {
+    const { location } = routerAt('/login?inviteId=inv_1').state;
+    expect(signedOAuthSearch(location)).toBe('');
+  });
+});
+
+describe('oauthContinueUrl', () => {
+  test('follows the URL better-auth hands back inside an authorize request', () => {
+    expect(
+      oauthContinueUrl({
+        redirect: true,
+        url: 'http://localhost:3000/oauth/consent?a=1',
+      })
+    ).toBe('http://localhost:3000/oauth/consent?a=1');
+  });
+
+  test('ignores an ordinary sign-in and a pending second factor', () => {
+    expect(
+      oauthContinueUrl({ redirect: false, token: 't', url: undefined })
+    ).toBe(undefined);
+    expect(oauthContinueUrl({ twoFactorRedirect: true })).toBe(undefined);
+    expect(oauthContinueUrl(null)).toBe(undefined);
+  });
+});
+
+test('an invalid signature is an expired link', () => {
+  expect(isOAuthLinkExpired(new AuthError('x', 'invalid_signature'))).toBe(
+    true
+  );
+  expect(
+    isOAuthLinkExpired(new AuthError('x', 'INVALID_EMAIL_OR_PASSWORD'))
+  ).toBe(false);
+});
+
+test('a signed query past its `exp` is expired before anyone clicks', () => {
+  const now = Date.UTC(2026, 10, 29);
+  const expiry = (seconds: number) => `?exp=${seconds}&sig=x`;
+  expect(isPastExpiry(expiry(now / 1000 - 1), now)).toBe(true);
+  expect(isPastExpiry(expiry(now / 1000 + 600), now)).toBe(false);
+});
+
+describe('consentTarget', () => {
+  test('names claude.ai only over https', () => {
+    expect(consentTarget('https://claude.ai/api/mcp/auth_callback')).toEqual({
+      kind: 'claude',
+      host: 'claude.ai',
+    });
+    expect(consentTarget('https://claude.com/api/mcp/auth_callback')).toEqual({
+      kind: 'claude',
+      host: 'claude.com',
+    });
+    expect(consentTarget('http://claude.ai/cb').kind).toBe('other');
+    expect(consentTarget('https://claude.ai.evil.com/cb')).toEqual({
+      kind: 'other',
+      host: 'claude.ai.evil.com',
+    });
+  });
+
+  test('treats loopback hosts on any port as this computer', () => {
+    expect(consentTarget('http://localhost:61234/callback')).toEqual({
+      kind: 'loopback',
+      host: 'localhost',
+    });
+    expect(consentTarget('http://127.0.0.1/callback').kind).toBe('loopback');
+    expect(consentTarget('http://[::1]:5000/callback').kind).toBe('loopback');
+  });
+
+  test('treats loopback only over http, as RFC 8252 does', () => {
+    expect(consentTarget('someapp://localhost/cb')).toEqual({
+      kind: 'other',
+      host: 'someapp://localhost',
+    });
+    expect(consentTarget('https://localhost/cb').kind).toBe('other');
+  });
+
+  test('shows any other host as it is', () => {
+    expect(consentTarget('https://app.example.com/oauth/callback')).toEqual({
+      kind: 'other',
+      host: 'app.example.com',
+    });
+    expect(consentTarget(null).kind).toBe('other');
+  });
+});

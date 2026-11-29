@@ -57,6 +57,18 @@ https://github.com/sergiarguimbau/privytics
 - Pinned the worker's cron patterns to UTC (`packages/core/src/jobs/schedulers.ts`). The salt-rotation job previously
   followed the host timezone, which would have made the published "rotates at
   midnight UTC" claim depend on server configuration.
+- Added an OAuth authorization server so MCP clients such as Claude connect
+  with the user's own account instead of a pasted token. It is built on
+  better-auth's `@better-auth/oauth-provider` and `@better-auth/mcp` plugins
+  and runs only when `API_URL` is the root of an https (or loopback) origin:
+  dynamic client registration with size limits and a daily purge of clients
+  nobody approved,
+  PKCE, access tokens bound to the MCP URL, discovery documents, and
+  revocation of connected assistants on a password reset or a two-factor
+  change (`packages/core/src/modules/auth/src/oauth-provider.ts`,
+  `packages/core/src/modules/connected-apps/`). `openpanel doctor` says when
+  it is off because `API_URL` has a path or is not https
+  (`self-hosting/cli/src/doctor/checks.ts`).
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 

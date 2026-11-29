@@ -38,6 +38,7 @@ describe('doctor on a v1 install', () => {
       'env/kafka-partitions',
       'env/auth-secret',
       'env/api-url-ssr',
+      'env/mcp-oauth',
       'env/automatic-migrations',
       'env/enabled-queues',
       'env/removed-vars',

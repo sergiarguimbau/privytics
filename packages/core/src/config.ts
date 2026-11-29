@@ -246,6 +246,11 @@ export interface CoreConfig {
   selfHosted: boolean;
   /** DASHBOARD_URL, else the dashboard's public URL. `''` when neither is set. */
   dashboardUrl: string;
+  /**
+   * API_URL's origin when API_URL has no path; undefined otherwise. Turns on
+   * the OAuth authorization server for MCP and is its issuer.
+   */
+  apiPublicUrl: string | undefined;
   /** Set on the demo deployment only: every session resolves to this user. */
   demoUserId: string | undefined;
   /** CLICKHOUSE_CLUSTER. Must agree with what `migrate:deploy` created. */

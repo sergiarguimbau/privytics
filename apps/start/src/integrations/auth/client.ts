@@ -1,3 +1,4 @@
+import { oauthProviderClient } from '@better-auth/oauth-provider/client';
 import {
   inferAdditionalFields,
   twoFactorClient,
@@ -13,6 +14,9 @@ function createDashboardAuthClient(apiUrl: string) {
     baseURL: `${apiUrl}${AUTH_PATH}`,
     fetchOptions: { credentials: 'include' },
     plugins: [
+      // Privytics: on a page opened by an OAuth authorize request (`sig` in the
+      // URL), sends that signed query along so the request continues after login.
+      oauthProviderClient(),
       twoFactorClient(),
       inferAdditionalFields({
         user: {
@@ -33,7 +37,8 @@ export function useAuthClient(): AuthClient {
 
 interface AuthResult<T> {
   data: T | null;
-  error: { message?: string; code?: string } | null;
+  // `error` is how the OAuth provider names its codes (`invalid_signature`).
+  error: { message?: string; code?: string; error?: string } | null;
 }
 
 export class AuthError extends Error {
@@ -49,10 +54,8 @@ export class AuthError extends Error {
 export async function unwrap<T>(request: Promise<AuthResult<T>>): Promise<T> {
   const { data, error } = await request;
   if (error) {
-    throw new AuthError(
-      error.message || error.code || 'Something went wrong',
-      error.code
-    );
+    const code = error.code ?? error.error;
+    throw new AuthError(error.message || code || 'Something went wrong', code);
   }
   if (data === null) {
     throw new Error('Something went wrong');

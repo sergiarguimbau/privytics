@@ -2,12 +2,25 @@ import { LogoSquare } from '../logo';
 import { AuthShowcase } from './auth-showcase';
 import { BRAND } from '@/brand';
 import { useAppContext } from '@/hooks/use-app-context';
+import { cn } from '@/utils/cn';
 
 /** Two columns: the form on the left, social proof on the right. On small screens only the form remains. */
-export function AuthShell({ children }: { children: React.ReactNode }) {
+export function AuthShell({
+  children,
+  showcase = true,
+}: {
+  children: React.ReactNode;
+  showcase?: boolean;
+}) {
   const { isSelfHosted } = useAppContext();
   return (
-    <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <div
+      className={cn(
+        'min-h-screen bg-background',
+        showcase &&
+          'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]'
+      )}
+    >
       <div className="flex min-h-screen flex-col">
         <header className="flex items-center justify-between p-6 lg:px-10 lg:py-8">
           <a
@@ -30,7 +43,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           <span>Privacy-first product analytics · {BRAND.domain}</span>
         </footer>
       </div>
-      <AuthShowcase />
+      {showcase && <AuthShowcase />}
     </div>
   );
 }

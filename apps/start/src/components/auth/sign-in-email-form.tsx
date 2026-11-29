@@ -16,6 +16,10 @@ import { Button } from '../ui/button';
 import { LastUsedBadge } from './last-used-badge';
 import { PasswordInput } from './password-input';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
+import {
+  leaveIfOAuthLinkExpired,
+  oauthContinueUrl,
+} from '@/integrations/auth/oauth-query';
 import { toastAuthError } from '@/integrations/auth/toast-auth-error';
 import { pushModal } from '@/modals';
 import { failureReason, trackFunnel } from '@/utils/funnel-tracking';
@@ -42,17 +46,20 @@ export function SignInEmailForm({
       const totpRequired = 'twoFactorRedirect' in data;
       trackFunnel('auth_signin_succeeded', { provider: 'email', totpRequired });
       if (totpRequired) {
-        window.location.href = '/verify';
+        window.location.href = `/verify${window.location.search}`;
         return;
       }
       toast.success('Successfully signed in');
-      window.location.href = '/';
+      window.location.href = oauthContinueUrl(data) ?? '/';
     },
     onError(error, variables) {
       trackFunnel('auth_signin_failed', {
         provider: 'email',
         reason: failureReason(error),
       });
+      if (leaveIfOAuthLinkExpired(error)) {
+        return;
+      }
       toastAuthError(error, variables.email);
     },
   });

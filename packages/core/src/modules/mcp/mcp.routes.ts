@@ -1,20 +1,25 @@
 // MCP's stateless POST transport, mounted at `/mcp`.
 //
-// OPEN GAP: this route has no rate limit, and it IS live — `apps/api/src/main.ts`
-// mounts `dashboardRoutes` for every non-worker role. So an unauthenticated
-// caller can drive one argon2 verify per request: `src/auth.ts` caches a
-// *correct* secret for 5 minutes under a key containing that secret's hash,
-// which a wrong secret misses every time. Adding a limiter is a task for
-// whoever owns the HTTP surface; nothing in this module can do it.
+// `http/rate-limit.ts` limits it per client id in the token, under a per-IP budget.
 //
 // The JSON-RPC body comes off the CONTEXT, not from `request.json`: Elysia has
 // already consumed the stream by the time the handler runs, and reading it
 // twice throws "Body already used" (caught by the auth contracts).
 
 import { defineRoutes } from '../../http/define';
+import {
+  MCP_RESOURCE_NAME,
+  MCP_SCOPE,
+  mcpResourceUrl,
+} from '../auth/auth.constants';
 
 const METHOD_NOT_ALLOWED = 405;
+const NOT_FOUND = 404;
 const JSONRPC_METHOD_NOT_FOUND = -32_601;
+/** RFC 9728: clients look under the root and under the resource's path. */
+const PROTECTED_RESOURCE_PATH = '/.well-known/oauth-protected-resource';
+const PROTECTED_RESOURCE_CACHE_CONTROL = 'public, max-age=300';
+const RESOURCE_DOCUMENTATION = 'https://privytics.com/docs/claude';
 
 /**
  * A stateless MCP server speaks POST only. Without these the other methods
@@ -28,8 +33,29 @@ const methodNotAllowedBody = {
   id: null,
 };
 
-export const mcpRoutes = defineRoutes((app) =>
-  app
+/** Privytics: `resource` must be exactly the URL people add as the connector. */
+function protectedResourceMetadata(apiPublicUrl: string) {
+  return {
+    resource: mcpResourceUrl(apiPublicUrl),
+    authorization_servers: [apiPublicUrl],
+    scopes_supported: [MCP_SCOPE],
+    bearer_methods_supported: ['header'],
+    resource_name: MCP_RESOURCE_NAME,
+    resource_documentation: RESOURCE_DOCUMENTATION,
+  };
+}
+
+export const mcpRoutes = defineRoutes((app, deps) => {
+  const { apiPublicUrl } = deps.config;
+  const metadata = () =>
+    apiPublicUrl
+      ? Response.json(protectedResourceMetadata(apiPublicUrl), {
+          headers: { 'cache-control': PROTECTED_RESOURCE_CACHE_CONTROL },
+        })
+      : new Response('Not Found', { status: NOT_FOUND });
+  return app
+    .get(PROTECTED_RESOURCE_PATH, metadata)
+    .get(`${PROTECTED_RESOURCE_PATH}/mcp`, metadata)
     .get('/mcp', ({ set }) => {
       set.status = METHOD_NOT_ALLOWED;
       set.headers.allow = 'POST';
@@ -50,5 +76,5 @@ export const mcpRoutes = defineRoutes((app) =>
         await ctx.services.mcp.handleStatelessMcpRequest(token, body);
       set.status = status;
       return responseBody;
-    })
-);
+    });
+});

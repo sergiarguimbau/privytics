@@ -213,6 +213,46 @@ describe('derived values, computed once in the transform', () => {
     ).toBe('https://own');
   });
 
+  it('apiPublicUrl is API_URL only at the root of its origin', () => {
+    expect(loadConfig(base).core.apiPublicUrl).toBeUndefined();
+    // No dashboard means no login or consent page.
+    expect(
+      loadConfig({ ...base, API_URL: 'https://api.privytics.com' }).core
+        .apiPublicUrl
+    ).toBeUndefined();
+    const withDashboard = {
+      ...base,
+      DASHBOARD_URL: 'https://app.privytics.com',
+    } as NodeJS.ProcessEnv;
+    expect(
+      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com' }).core
+        .apiPublicUrl
+    ).toBe('https://api.privytics.com');
+    expect(
+      loadConfig({ ...withDashboard, API_URL: 'https://api.privytics.com/' }).core
+        .apiPublicUrl
+    ).toBe('https://api.privytics.com');
+    expect(
+      loadConfig({ ...withDashboard, API_URL: 'https://example.com/api' }).core
+        .apiPublicUrl
+    ).toBeUndefined();
+    expect(
+      loadConfig({ ...withDashboard, API_URL: 'http://localhost:3333' }).core
+        .apiPublicUrl
+    ).toBe('http://localhost:3333');
+    // The MCP plugin throws on an http resource beyond this machine.
+    for (const unusable of [
+      'not a url',
+      '/api',
+      'http://192.168.1.10:3333',
+      'http://analytics.lan',
+    ]) {
+      expect(
+        loadConfig({ ...withDashboard, API_URL: unusable }).core.apiPublicUrl
+      ).toBeUndefined();
+    }
+  });
+
   it('adminAuth needs both halves or neither', () => {
     expect(loadConfig(base).core.adminAuth).toBeUndefined();
     expect(

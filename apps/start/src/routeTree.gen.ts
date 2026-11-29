@@ -33,6 +33,8 @@ import { Route as ShareReportShareIdRouteImport } from './routes/share.report.$s
 import { Route as ShareOverviewShareIdRouteImport } from './routes/share.overview.$shareId'
 import { Route as ShareDashboardShareIdRouteImport } from './routes/share.dashboard.$shareId'
 import { Route as StepsOnboardingProjectRouteImport } from './routes/_steps.onboarding.project'
+import { Route as PublicOauthErrorRouteImport } from './routes/_public.oauth.error'
+import { Route as PublicOauthConsentRouteImport } from './routes/_public.oauth.consent'
 import { Route as PublicInviteInviteIdRouteImport } from './routes/_public.invite.$inviteId'
 import { Route as AppOrganizationIdSettingsRouteImport } from './routes/_app.$organizationId.settings'
 import { Route as AppOrganizationIdBillingRouteImport } from './routes/_app.$organizationId.billing'
@@ -260,6 +262,16 @@ const StepsOnboardingProjectRoute = StepsOnboardingProjectRouteImport.update({
   id: '/onboarding/project',
   path: '/onboarding/project',
   getParentRoute: () => StepsRoute,
+} as any)
+const PublicOauthErrorRoute = PublicOauthErrorRouteImport.update({
+  id: '/oauth/error',
+  path: '/oauth/error',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicOauthConsentRoute = PublicOauthConsentRouteImport.update({
+  id: '/oauth/consent',
+  path: '/oauth/consent',
+  getParentRoute: () => PublicRoute,
 } as any)
 const PublicInviteInviteIdRoute = PublicInviteInviteIdRouteImport.update({
   id: '/invite/$inviteId',
@@ -772,6 +784,8 @@ export interface FileRoutesByFullPath {
   '/$organizationId/billing': typeof AppOrganizationIdBillingRoute
   '/$organizationId/settings': typeof AppOrganizationIdSettingsRoute
   '/invite/$inviteId': typeof PublicInviteInviteIdRoute
+  '/oauth/consent': typeof PublicOauthConsentRoute
+  '/oauth/error': typeof PublicOauthErrorRoute
   '/onboarding/project': typeof StepsOnboardingProjectRoute
   '/share/dashboard/$shareId': typeof ShareDashboardShareIdRoute
   '/share/overview/$shareId': typeof ShareOverviewShareIdRoute
@@ -865,6 +879,8 @@ export interface FileRoutesByTo {
   '/$organizationId/billing': typeof AppOrganizationIdBillingRoute
   '/$organizationId/settings': typeof AppOrganizationIdSettingsRoute
   '/invite/$inviteId': typeof PublicInviteInviteIdRoute
+  '/oauth/consent': typeof PublicOauthConsentRoute
+  '/oauth/error': typeof PublicOauthErrorRoute
   '/onboarding/project': typeof StepsOnboardingProjectRoute
   '/share/dashboard/$shareId': typeof ShareDashboardShareIdRoute
   '/share/overview/$shareId': typeof ShareOverviewShareIdRoute
@@ -954,6 +970,8 @@ export interface FileRoutesById {
   '/_app/$organizationId/billing': typeof AppOrganizationIdBillingRoute
   '/_app/$organizationId/settings': typeof AppOrganizationIdSettingsRoute
   '/_public/invite/$inviteId': typeof PublicInviteInviteIdRoute
+  '/_public/oauth/consent': typeof PublicOauthConsentRoute
+  '/_public/oauth/error': typeof PublicOauthErrorRoute
   '/_steps/onboarding/project': typeof StepsOnboardingProjectRoute
   '/share/dashboard/$shareId': typeof ShareDashboardShareIdRoute
   '/share/overview/$shareId': typeof ShareOverviewShareIdRoute
@@ -1062,6 +1080,8 @@ export interface FileRouteTypes {
     | '/$organizationId/billing'
     | '/$organizationId/settings'
     | '/invite/$inviteId'
+    | '/oauth/consent'
+    | '/oauth/error'
     | '/onboarding/project'
     | '/share/dashboard/$shareId'
     | '/share/overview/$shareId'
@@ -1155,6 +1175,8 @@ export interface FileRouteTypes {
     | '/$organizationId/billing'
     | '/$organizationId/settings'
     | '/invite/$inviteId'
+    | '/oauth/consent'
+    | '/oauth/error'
     | '/onboarding/project'
     | '/share/dashboard/$shareId'
     | '/share/overview/$shareId'
@@ -1243,6 +1265,8 @@ export interface FileRouteTypes {
     | '/_app/$organizationId/billing'
     | '/_app/$organizationId/settings'
     | '/_public/invite/$inviteId'
+    | '/_public/oauth/consent'
+    | '/_public/oauth/error'
     | '/_steps/onboarding/project'
     | '/share/dashboard/$shareId'
     | '/share/overview/$shareId'
@@ -1518,6 +1542,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/onboarding/project'
       preLoaderRoute: typeof StepsOnboardingProjectRouteImport
       parentRoute: typeof StepsRoute
+    }
+    '/_public/oauth/error': {
+      id: '/_public/oauth/error'
+      path: '/oauth/error'
+      fullPath: '/oauth/error'
+      preLoaderRoute: typeof PublicOauthErrorRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/oauth/consent': {
+      id: '/_public/oauth/consent'
+      path: '/oauth/consent'
+      fullPath: '/oauth/consent'
+      preLoaderRoute: typeof PublicOauthConsentRouteImport
+      parentRoute: typeof PublicRoute
     }
     '/_public/invite/$inviteId': {
       id: '/_public/invite/$inviteId'
@@ -2666,11 +2704,15 @@ const LoginRouteWithChildren = LoginRoute._addFileChildren(LoginRouteChildren)
 interface PublicRouteChildren {
   PublicOnboardingRoute: typeof PublicOnboardingRoute
   PublicInviteInviteIdRoute: typeof PublicInviteInviteIdRoute
+  PublicOauthConsentRoute: typeof PublicOauthConsentRoute
+  PublicOauthErrorRoute: typeof PublicOauthErrorRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
   PublicOnboardingRoute: PublicOnboardingRoute,
   PublicInviteInviteIdRoute: PublicInviteInviteIdRoute,
+  PublicOauthConsentRoute: PublicOauthConsentRoute,
+  PublicOauthErrorRoute: PublicOauthErrorRoute,
 }
 
 const PublicRouteWithChildren =

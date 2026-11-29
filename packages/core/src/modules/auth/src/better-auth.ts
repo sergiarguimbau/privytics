@@ -23,6 +23,11 @@ import { connectUserToOrganization } from '../../organization/organization.servi
 import { INVITE_HEADER, PASSWORD_RESET_REQUIRED } from '../auth.constants';
 import { cookieOptions } from './constants';
 import { isOAuthClientConfigured } from './oauth';
+import {
+  OAUTH_EXPOSED_PATHS,
+  oauthProviderPlugins,
+  revokeOAuthGrantsOnRecovery,
+} from './oauth-provider';
 import { hashPassword, verifyPasswordHash } from './password';
 import { getIsRegistrationAllowed } from './registration';
 import { generateSessionToken } from './token';
@@ -63,6 +68,7 @@ const EXPOSED_PATHS = new Set([
   '/sign-out',
   '/request-password-reset',
   '/reset-password',
+  ...OAUTH_EXPOSED_PATHS,
 ]);
 const EXPOSED_PREFIXES = ['/callback/', '/two-factor/'];
 
@@ -251,8 +257,11 @@ function socialProviders(config: CoreConfig) {
 
 function buildAuth(deps: AuthDeps, secret: string) {
   const { db, config, logger, redis } = deps;
+  const { apiPublicUrl } = config;
   return betterAuth({
     secret,
+    // Only at an origin root: with a path in `baseURL`, `basePath` is ignored.
+    ...(apiPublicUrl && { baseURL: apiPublicUrl }),
     basePath: AUTH_BASE_PATH,
     trustedOrigins: config.auth.trustedOrigins,
     database: prismaAdapter(db, { provider: 'postgresql' }),
@@ -313,6 +322,8 @@ function buildAuth(deps: AuthDeps, secret: string) {
           data: { url: url.toString() },
         });
       },
+      onPasswordReset: ({ user }) =>
+        revokeOAuthGrantsOnRecovery(deps, user.id, 'password reset'),
     },
     databaseHooks: {
       user: {
@@ -363,6 +374,16 @@ function buildAuth(deps: AuthDeps, secret: string) {
       // After `twoFactor`, so a sign-in still waiting for its second factor
       // has no session yet and keeps the invite for later.
       invitePlugin(deps),
+      // After `twoFactor` for the same reason: no authorization code before the
+      // second factor.
+      ...(apiPublicUrl
+        ? oauthProviderPlugins({
+            db,
+            logger,
+            apiPublicUrl,
+            dashboardUrl: config.dashboardUrl,
+          })
+        : []),
     ],
   });
 }

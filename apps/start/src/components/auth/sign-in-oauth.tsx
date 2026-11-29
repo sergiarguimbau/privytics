@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { LastUsedBadge } from './last-used-badge';
 import { useAppContext } from '@/hooks/use-app-context';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
+import { leaveIfOAuthLinkExpired } from '@/integrations/auth/oauth-query';
 import { failureReason, trackFunnel } from '@/utils/funnel-tracking';
 
 export type OAuthProvider = 'google' | 'github';
@@ -89,6 +90,9 @@ export function SignInOAuth({
         type === 'sign-in' ? 'auth_signin_failed' : 'auth_signup_failed',
         { provider, reason: failureReason(error) }
       );
+      if (leaveIfOAuthLinkExpired(error)) {
+        return;
+      }
       toast.error(error.message);
     },
   });

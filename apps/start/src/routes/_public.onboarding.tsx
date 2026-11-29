@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute, redirect } from '@tanstack/react-router';
+import { createFileRoute, redirect, useLocation } from '@tanstack/react-router';
 import { AlertCircleIcon, MailOpenIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { z } from 'zod';
@@ -9,6 +9,7 @@ import { SignInOAuth } from '@/components/auth/sign-in-oauth';
 import { SignUpEmailForm } from '@/components/auth/sign-up-email-form';
 import FullPageLoadingState from '@/components/full-page-loading-state';
 import { useAppContext } from '@/hooks/use-app-context';
+import { signedOAuthSearch } from '@/integrations/auth/oauth-query';
 import { useTRPC } from '@/integrations/trpc/react';
 import { trackFunnel } from '@/utils/funnel-tracking';
 import { isSignedIn } from '@/utils/route-session';
@@ -24,8 +25,10 @@ export const Route = createFileRoute('/_public/onboarding')({
       { name: 'robots', content: 'noindex, follow' },
     ],
   }),
-  beforeLoad: async ({ context, search }) => {
-    if (await isSignedIn(context)) {
+  beforeLoad: async ({ context, search, location }) => {
+    // Privytics: inside an authorize request, as on /login.
+    const oauthSearch = signedOAuthSearch(location);
+    if (!oauthSearch && (await isSignedIn(context))) {
       // A signed-in user opening an invite link accepts it explicitly there.
       if (search.inviteId) {
         throw redirect({
@@ -43,6 +46,9 @@ export const Route = createFileRoute('/_public/onboarding')({
       staleTime: 0,
     });
     if (!registrationAllowed) {
+      if (oauthSearch) {
+        throw redirect({ href: `/login${oauthSearch}`, reloadDocument: true });
+      }
       // Keeps the invite: an existing user accepts it by signing in.
       throw redirect({ to: '/login', search: { inviteId: search.inviteId } });
     }
@@ -73,6 +79,7 @@ function Component() {
     trpc.auth.providers.queryOptions()
   );
   const hasOAuthProviders = providers.google || providers.github;
+  const oauthSearch = useLocation({ select: signedOAuthSearch });
   const { data: invite } = useQuery(
     trpc.organization.getInvite.queryOptions(
       {
@@ -95,10 +102,13 @@ function Component() {
 
   const signInHref = inviteId
     ? `/login?inviteId=${encodeURIComponent(inviteId)}`
-    : '/login';
-  const description = isSelfHosted
+    : `/login${oauthSearch}`;
+  const accountDescription = isSelfHosted
     ? 'Set up your account on this Privytics instance.'
     : '10,000 events a month free. No credit card required.';
+  const description = oauthSearch
+    ? 'Create an account to connect an app to Privytics.'
+    : accountDescription;
 
   return (
     <div className="col w-full gap-8">

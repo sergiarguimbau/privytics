@@ -13,6 +13,7 @@ import {
 } from './jobs/schedulers';
 import { aiCronJobs } from './modules/ai/ai.jobs';
 import { cohortCronJobs, cohortQueueJobs } from './modules/cohort/cohort.jobs';
+import { connectedAppsCronJobs } from './modules/connected-apps/connected-apps.jobs';
 import { eventCronJobs } from './modules/event/event.jobs';
 import { groupCronJobs } from './modules/group/group.jobs';
 import { gscCronJobs, gscQueueJobs } from './modules/gsc/gsc.jobs';
@@ -88,6 +89,7 @@ const cron = defineQueue('cron', {
     ...sessionCronJobs,
     ...miscCronJobs,
     ...integrationCronJobs,
+    ...connectedAppsCronJobs,
   },
 });
 

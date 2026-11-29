@@ -83,3 +83,28 @@ export const zSignInShare = z.object({
     .default('overview'),
 });
 export type ISignInShare = z.infer<typeof zSignInShare>;
+
+// Privytics: the OAuth vocabulary of the MCP connector, shared by the
+// authorization server, the MCP routes and the dashboard's consent page.
+export const MCP_SCOPE = 'privytics';
+export const MCP_RESOURCE_NAME = 'Privytics';
+/** Anthropic has said Claude's callback may move from claude.ai to claude.com. */
+const CLAUDE_HOSTS = new Set(['claude.ai', 'claude.com']);
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+export function mcpResourceUrl(apiPublicUrl: string): string {
+  return `${apiPublicUrl}/mcp`;
+}
+
+/** RFC 8252's loopback: plain http to this machine, never another scheme. */
+export function isLoopbackHttpUrl(url: URL): boolean {
+  return url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname);
+}
+
+/** Who an authorization code sent to this redirect URI ends up with. */
+export function oauthRedirectKind(url: URL): 'claude' | 'loopback' | 'other' {
+  if (url.protocol === 'https:' && CLAUDE_HOSTS.has(url.hostname)) {
+    return 'claude';
+  }
+  return isLoopbackHttpUrl(url) ? 'loopback' : 'other';
+}

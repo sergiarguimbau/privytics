@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useLocation } from '@tanstack/react-router';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { AuthHeading } from '@/components/auth/auth-shell';
@@ -11,6 +11,11 @@ import {
   InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
+import {
+  leaveIfOAuthLinkExpired,
+  oauthContinueUrl,
+  signedOAuthSearch,
+} from '@/integrations/auth/oauth-query';
 import { createTitle, PAGE_TITLES } from '@/utils/title';
 
 export const Route = createFileRoute('/_login/verify')({
@@ -27,6 +32,7 @@ function VerifyPage() {
   const authClient = useAuthClient();
   const [mode, setMode] = useState<'totp' | 'recovery'>('totp');
   const [code, setCode] = useState('');
+  const oauthSearch = useLocation({ select: signedOAuthSearch });
 
   const mutation = useMutation({
     mutationFn: ({ code: value }: { code: string }) =>
@@ -35,11 +41,14 @@ function VerifyPage() {
           ? authClient.twoFactor.verifyTotp({ code: value })
           : authClient.twoFactor.verifyBackupCode({ code: value.trim() })
       ),
-    onSuccess() {
+    onSuccess(data) {
       toast.success('Signed in');
-      window.location.href = '/';
+      window.location.href = oauthContinueUrl(data) ?? '/';
     },
     onError(error) {
+      if (leaveIfOAuthLinkExpired(error)) {
+        return;
+      }
       toast.error(error.message);
       setCode('');
     },
@@ -127,7 +136,7 @@ function VerifyPage() {
       </button>
       <a
         className="text-center text-muted-foreground text-sm hover:text-foreground hover:underline"
-        href="/login"
+        href={`/login${oauthSearch}`}
       >
         Sign in with a different account
       </a>

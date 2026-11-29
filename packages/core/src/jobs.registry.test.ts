@@ -20,6 +20,7 @@ const GOLDEN_SCHEDULER_IDS = [
   'gscSync',
   'insightCleanup',
   'insightsDaily',
+  'oauthClientPurge',
   'onboarding',
   'ping',
   'salt',
@@ -133,6 +134,7 @@ test('the cron queue carries the insight module cron fragment', () => {
       'gscSync',
       'insightCleanup',
       'insightsDaily',
+      'oauthClientPurge',
       'onboarding',
       'ping',
       'salt',
@@ -236,7 +238,7 @@ test('the notification queue carries the notification module job', () => {
   });
 });
 
-test('the cron queue derives the golden 23 scheduler ids', () => {
+test('the cron queue derives the golden 24 scheduler ids', () => {
   const derivedIds = [
     ...schedulersFromRegistry(queues.cron).map((s) => s.id),
     PING_SCHEDULE.id,

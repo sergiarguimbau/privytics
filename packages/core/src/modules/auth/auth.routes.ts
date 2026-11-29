@@ -6,6 +6,7 @@ import {
   type Auth,
   TRUSTED_IP_HEADER,
 } from './src/better-auth';
+import { authServerMetadata } from './src/oauth-provider';
 
 /** The part of Bun's server Elysia hands a route: the peer address. */
 interface SocketAddressSource {
@@ -82,6 +83,16 @@ export const authRoutes = defineRoutes((app, deps) => {
     .get(
       '/oauth/github/callback',
       (context) => forward(context, `${AUTH_BASE_PATH}/callback/github`),
+      route
+    )
+    .get(
+      // Privytics: RFC 8414 discovery for MCP clients, at the root where an
+      // issuer without a path puts it.
+      '/.well-known/oauth-authorization-server',
+      ({ request }) =>
+        deps.auth && deps.config.apiPublicUrl
+          ? authServerMetadata(deps.auth, request)
+          : new Response('Not Found', { status: 404 }),
       route
     );
 });

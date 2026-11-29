@@ -30,7 +30,11 @@ describe('init output', () => {
     const dir = mkdtempSync(join(tmpdir(), 'op-init-'));
     try {
       await writeFiles(dir, await generate());
-      expect(runDoctor(loadInstall(dir))).toEqual([]);
+      // Privytics: the bundled Caddy serves the api under /api, which leaves
+      // OAuth for MCP clients off; doctor says so as a notice.
+      expect(runDoctor(loadInstall(dir)).map(({ id }) => id)).toEqual([
+        'env/mcp-oauth',
+      ]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

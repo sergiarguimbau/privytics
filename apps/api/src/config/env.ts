@@ -9,6 +9,7 @@ import type {
   KafkaSaslMechanism,
 } from '@openpanel/core';
 import { KAFKA_SASL_MECHANISMS, queues } from '@openpanel/core';
+import { isLoopbackHttpUrl } from '@openpanel/core/modules/auth/auth.constants';
 import { z } from 'zod';
 
 export const ROLE_VALUES = ['api', 'worker', 'all'] as const;
@@ -413,6 +414,13 @@ const rawSchema = z.object({
    */
   DASHBOARD_URL: optionalString,
   API_CORS_ORIGINS: optionalString,
+  /**
+   * The API's public URL. OAuth for MCP runs only when it is the root of an
+   * https origin, or of a loopback one on http.
+   * Not validated: until OAuth the api never read it, so a value only the
+   * dashboard understands (a relative `/api`) must not stop an upgrade booting.
+   */
+  API_URL: optionalString,
   /** Signs the three GSC OAuth cookies. Always set in a real deployment. */
   COOKIE_SECRET: z.preprocess(
     blankToUndefined,
@@ -769,6 +777,23 @@ function deriveDashboardUrl(raw: RawEnv): string {
   return raw.DASHBOARD_URL ?? '';
 }
 
+/**
+ * Behind a path (the self-hosted `/api`) better-auth ignores its `basePath` and
+ * the root `/.well-known` documents are not ours to serve, so OAuth stays off.
+ * So it does on plain http beyond this machine (a LAN install), which the MCP
+ * plugin refuses as a resource and would stop the api booting. Without a
+ * dashboard there is no login or consent page to send people to.
+ */
+function deriveApiPublicUrl(raw: RawEnv): string | undefined {
+  if (!(raw.API_URL && raw.DASHBOARD_URL && URL.canParse(raw.API_URL))) {
+    return undefined;
+  }
+  const url = new URL(raw.API_URL);
+  const isOriginRoot = url.pathname === '/';
+  const isSecure = url.protocol === 'https:' || isLoopbackHttpUrl(url);
+  return isOriginRoot && isSecure ? url.origin : undefined;
+}
+
 function deriveDashboardOrigins(raw: RawEnv): string[] {
   return [deriveDashboardUrl(raw), ...splitTokens(raw.API_CORS_ORIGINS)].filter(
     Boolean
@@ -843,6 +868,7 @@ function deriveCoreConfig(raw: RawEnv): CoreConfig {
     isDevelopment: raw.NODE_ENV === DEVELOPMENT,
     selfHosted: raw.SELF_HOSTED,
     dashboardUrl: deriveDashboardUrl(raw),
+    apiPublicUrl: deriveApiPublicUrl(raw),
     demoUserId: raw.DEMO_USER_ID,
     // The same rule packages/db/scripts/migrate-code.ts applies when it creates
     // the schema: `<table>_replicated ON CLUSTER` exists only when the operator
