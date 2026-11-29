@@ -51,6 +51,17 @@ const UNSERVED_METADATA = [
   'backchannel_logout_session_supported',
 ];
 const PUBLIC_CLIENT_AUTH_METHOD = 'none';
+const LOOPBACK_RECIPIENT: ReturnType<typeof oauthRedirectKind> = 'loopback';
+/**
+ * VS Code registers both of its redirect pages next to loopback: the pages
+ * hand the code on to VS Code, so the set is one recipient. The consent page
+ * still names vscode.dev, the least trusted of them.
+ */
+const VSCODE_REDIRECTS = new Set([
+  'https://vscode.dev/redirect',
+  'https://insiders.vscode.dev/redirect',
+]);
+const VSCODE_RECIPIENT = 'vscode';
 
 /** What an MCP client calls under the auth base path; admin and client CRUD stay hidden. */
 export const OAUTH_EXPOSED_PATHS = [
@@ -141,13 +152,19 @@ function redirectRecipientProblem(redirectUris: unknown): string | undefined {
     }
     recipients.add(redirectRecipient(new URL(uri)));
   }
+  if (recipients.has(VSCODE_RECIPIENT)) {
+    recipients.delete(LOOPBACK_RECIPIENT);
+  }
   return recipients.size > 1
-    ? 'redirect_uris must all go to one recipient: Claude, this computer or a single origin'
+    ? 'redirect_uris must all go to one recipient: Claude, this computer, VS Code or a single origin'
     : undefined;
 }
 
 /** Every loopback host and port is this machine; `origin` is "null" for a custom scheme. */
 function redirectRecipient(url: URL): string {
+  if (VSCODE_REDIRECTS.has(`${url.origin}${url.pathname}`)) {
+    return VSCODE_RECIPIENT;
+  }
   const kind = oauthRedirectKind(url);
   return kind === 'other' ? `${url.protocol}//${url.host}` : kind;
 }

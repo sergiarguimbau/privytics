@@ -31,6 +31,45 @@ const PASSWORD = 'correct horse battery';
 const SCOPE = 'privytics offline_access';
 /** What our 401 challenge and resource metadata ask for. */
 const MCP_SCOPE_ONLY = 'privytics';
+const VSCODE_LOOPBACK_REDIRECT = 'http://127.0.0.1:33418/';
+/**
+ * What the clients the docs name send to the registration endpoint, without
+ * their `client_name`, so the clean-up finds the rows. Claude Code's and VS
+ * Code's are copied from Claude Code 2.1 and VS Code 1.140.
+ */
+const DOCUMENTED_CLIENTS = {
+  claude: {
+    redirect_uris: [CLAUDE_REDIRECT],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+  },
+  claudeCode: {
+    redirect_uris: ['http://localhost:54321/callback'],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+  },
+  cursor: {
+    redirect_uris: ['cursor://anysphere.cursor-mcp/oauth/callback'],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+  },
+  vscode: {
+    client_uri: 'https://code.visualstudio.com',
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    redirect_uris: [
+      'https://insiders.vscode.dev/redirect',
+      'https://vscode.dev/redirect',
+      'http://127.0.0.1/',
+      VSCODE_LOOPBACK_REDIRECT,
+    ],
+    scope: MCP_SCOPE_ONLY,
+    token_endpoint_auth_method: 'none',
+    application_type: 'native',
+  },
+};
 /** Creating and migrating the test databases on a fresh runner. */
 const BOOTSTRAP_TIMEOUT_MS = 30_000;
 /** Older than the 24 hours after which an unapproved client is purged. */
@@ -682,6 +721,8 @@ describe('one client, one recipient', () => {
       [CLAUDE_REDIRECT, 'https://claude.ai/elsewhere'],
       [UNTRUSTED_REDIRECT, 'https://other.untrusted.test/callback'],
       [UNTRUSTED_REDIRECT, 'https://app.untrusted.test:8443/callback'],
+      ['https://vscode.dev/redirect', 'https://vscode.dev/elsewhere'],
+      ['https://vscode.dev/redirect', CLAUDE_REDIRECT],
       ['someapp://localhost/callback', 'otherapp://localhost/callback'],
       [`${UNTRUSTED_REDIRECT}#fragment`],
     ];
@@ -721,6 +762,35 @@ describe('one client, one recipient', () => {
         status: 201,
       });
     }
+  });
+
+  test('every client the docs name registers as it really does', async () => {
+    for (const [client, metadata] of Object.entries(DOCUMENTED_CLIENTS)) {
+      const response = await register(metadata);
+      expect({ client, status: response.status }).toEqual({
+        client,
+        status: 201,
+      });
+    }
+  });
+
+  test("VS Code's loopback redirect gets a code and a refresh token", async () => {
+    const registered = await ensureStatus(
+      await register(DOCUMENTED_CLIENTS.vscode),
+      201
+    );
+    const { client_id: clientId } = (await registered.json()) as {
+      client_id: string;
+    };
+    const connection = await connect(
+      await createUser(),
+      clientId,
+      VSCODE_LOOPBACK_REDIRECT,
+      undefined,
+      MCP_SCOPE_ONLY
+    );
+    expect(jwtClaims(connection.accessToken).aud).toBe(MCP_URL);
+    expect((await refresh(connection)).status).toBe(200);
   });
 
   test('the consent page can read every redirect a client registered', async () => {

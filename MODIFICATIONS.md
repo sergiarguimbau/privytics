@@ -64,7 +64,7 @@ https://github.com/sergiarguimbau/privytics
   and runs only when `API_URL` is the root of an https (or loopback) origin
   and `DASHBOARD_URL` is set:
   dynamic client registration with size limits, one recipient per client
-  (Claude, this computer or a single origin) and a daily purge of clients
+  (Claude, this computer, VS Code or a single origin) and a daily purge of clients
   nobody approved,
   PKCE, access tokens bound to the MCP URL, discovery documents,
   revocation of connected assistants on a password reset or a two-factor
