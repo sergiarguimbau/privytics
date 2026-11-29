@@ -31,6 +31,7 @@ import {
   type McpToolDeps,
   projectIdSchema,
   resolveProjectId,
+  ToolRefusal,
   table,
   withErrorHandling,
 } from './shared';
@@ -400,7 +401,7 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
           projectId
         );
         if (!client) {
-          throw new Error(
+          throw new ToolRefusal(
             `The project has no client for sending events. Clients: ${projectUrl}/settings/clients`
           );
         }

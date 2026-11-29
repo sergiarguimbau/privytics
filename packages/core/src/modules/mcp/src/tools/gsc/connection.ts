@@ -2,7 +2,7 @@ import type { ServiceDeps } from '../../../../../services';
 import { getGscConnection } from '../../../../gsc/gsc.service';
 import type { McpAuthContext } from '../../auth';
 import { dashboardBaseUrl } from '../dashboard-links';
-import { resolveProjectId } from '../shared';
+import { resolveProjectId, ToolRefusal } from '../shared';
 
 /**
  * Resolve the project and refuse it when no Search Console site is connected,
@@ -17,7 +17,7 @@ export async function resolveGscProjectId(
   const projectId = await resolveProjectId(deps, context, inputProjectId);
   const connection = await getGscConnection(deps, projectId);
   if (!connection?.siteUrl) {
-    throw new Error(
+    throw new ToolRefusal(
       `Google Search Console is not connected for this project. Connect it at ${dashboardBaseUrl(deps.config)}/${context.organizationId}/${projectId}/settings/gsc`
     );
   }

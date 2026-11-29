@@ -429,6 +429,9 @@ function isDriverError(err: unknown): boolean {
   return code !== undefined && errorLabel(err, 'type') !== undefined;
 }
 
+/** A condition the user can fix, such as a missing connection: not a failure of ours. */
+export class ToolRefusal extends Error {}
+
 /**
  * Wrap a tool handler to catch errors and return them as MCP error content.
  */
@@ -441,18 +444,23 @@ export async function withErrorHandling<T>(
     return toText(deps, result);
   } catch (err) {
     const message = toolErrorMessage(err);
-    // A driver's stack can repeat its message, which quotes query arguments.
-    const fromDriver = classifyDriverError(err) !== null || isDriverError(err);
-    const stack = err instanceof Error && !fromDriver ? err.stack : undefined;
-    deps.logger.error(
-      {
-        errorClass: err instanceof Error ? err.constructor.name : typeof err,
-        code: errorLabel(err, 'code'),
-        message,
-        stack,
-      },
-      'MCP tool error'
-    );
+    if (err instanceof ToolRefusal) {
+      deps.logger.warn({ message }, 'MCP tool refused');
+    } else {
+      // A driver's stack can repeat its message, which quotes query arguments.
+      const fromDriver =
+        classifyDriverError(err) !== null || isDriverError(err);
+      const stack = err instanceof Error && !fromDriver ? err.stack : undefined;
+      deps.logger.error(
+        {
+          errorClass: err instanceof Error ? err.constructor.name : typeof err,
+          code: errorLabel(err, 'code'),
+          message,
+          stack,
+        },
+        'MCP tool error'
+      );
+    }
     return {
       content: [{ type: 'text' as const, text: `Error: ${message}` }],
       isError: true,

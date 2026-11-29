@@ -13,6 +13,7 @@ import type { McpAuthContext } from '../auth';
 import {
   MAX_RESPONSE_CHARS,
   resolveDateRange,
+  ToolRefusal,
   table,
   toText,
   withErrorHandling,
@@ -270,6 +271,21 @@ describe('withErrorHandling', () => {
     } as unknown as ServiceDeps;
     return { capturing, logged };
   }
+
+  it('logs a refusal the user can fix as a warning, not an error', async () => {
+    const warned: unknown[] = [];
+    const { capturing, logged } = capture();
+    capturing.logger.warn = (fields: unknown) => warned.push(fields);
+    const result = await withErrorHandling(capturing, () =>
+      Promise.reject(new ToolRefusal('Search Console is not connected.'))
+    );
+    expect(result.content[0].text).toBe(
+      'Error: Search Console is not connected.'
+    );
+    expect(result.isError).toBe(true);
+    expect(logged).toEqual([]);
+    expect(warned).toEqual([{ message: 'Search Console is not connected.' }]);
+  });
 
   it('hides an unrecognised driver error from the model and the log', async () => {
     class PrismaClientUnknownRequestError extends Error {
