@@ -91,6 +91,7 @@ const deps = {
   // suite writes a Json column, so a marker is enough.
   prisma: { DbNull: 'DbNull', JsonNull: 'JsonNull' },
   logger: recordingLogger,
+  redis: { sadd: () => Promise.resolve(1) },
 } as unknown as ServiceDeps;
 
 const services = {

@@ -83,6 +83,16 @@ describe('rate-limit buckets', () => {
     ).toBe('ip:unknown');
   });
 
+  test('MCP buckets on the last ?token=, the one auth reads', () => {
+    const decoy = Buffer.from(`${ROTATED_ID}:x`).toString('base64');
+    const request = new Request(
+      `https://api.test/mcp?token=${decoy}&token=${mcpToken}`
+    );
+    expect(
+      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
+    ).toBe(`client:${CLIENT_ID}`);
+  });
+
   test('MCP buckets on the token, not on a rotated header', () => {
     const request = new Request(`https://api.test/mcp?token=${mcpToken}`, {
       headers: { 'openpanel-client-id': ROTATED_ID },

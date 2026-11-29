@@ -66,11 +66,11 @@ function mcpAccessTokenFingerprint(request: Request): string | undefined {
 }
 
 function mcpTokenClientId(request: Request): string | undefined {
-  // Privytics: the header first, as MCP reads it; a dotted token is no
-  // base64(clientId:secret).
+  // Privytics: the header first, then the last `token` in the query, as MCP
+  // reads them; a dotted token is no base64(clientId:secret).
   const token =
     bearerToken(request.headers.get('authorization')) ??
-    new URL(request.url).searchParams.get('token');
+    new URL(request.url).searchParams.getAll('token').at(-1);
   if (!token || token.includes('.')) {
     return undefined;
   }

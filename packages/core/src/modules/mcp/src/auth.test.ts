@@ -35,7 +35,11 @@ mock.module('@openpanel/shared/server', () => ({
 
 import type { ServiceDeps, Services } from '../../../services';
 
-const deps = { logger: recordingLogger } as unknown as ServiceDeps;
+const mockSadd = mock(() => Promise.resolve(1));
+const deps = {
+  logger: recordingLogger,
+  redis: { sadd: mockSadd },
+} as unknown as ServiceDeps;
 const services = {
   client: { getClientByIdCached: mockGetClientByIdCached },
 } as unknown as Services;
@@ -224,12 +228,19 @@ describe('authenticateToken', () => {
       message: 'MCP token in URL (deprecated)',
     });
     expect(JSON.stringify(logged)).not.toContain(VALID_SECRET);
+    // Logs rotate before the grace period ends; this set outlives them.
+    expect(mockSadd).toHaveBeenCalledWith(
+      'mcp:query-token-clients',
+      VALID_CLIENT_ID
+    );
   });
 
   it('does not warn for a token in the header', async () => {
     mockGetClientByIdCached.mockResolvedValue(baseClient);
+    mockSadd.mockClear();
     await authenticate(VALID_TOKEN);
     expect(logged.map(({ level }) => level)).not.toContain('warn');
+    expect(mockSadd).not.toHaveBeenCalled();
   });
 
   it('returns read client context on success', async () => {

@@ -37,6 +37,12 @@ export interface PresentedToken {
  * `packages/seed/src/manifest.ts` and `hub.config.ts`.
  */
 export const QUERY_TOKEN_GRACE_PERIOD = true;
+/**
+ * Every client seen with `?token=`, kept until the grace period ends. Logs
+ * rotate and deploys delete them, so this set is the list of clients to
+ * rotate and whose admins to tell.
+ */
+export const QUERY_TOKEN_CLIENTS_KEY = 'mcp:query-token-clients';
 
 export class McpAuthError extends Error {
   constructor(message: string) {
@@ -151,8 +157,10 @@ export async function authenticateToken(
   }
 
   if (inQuery) {
-    // The list of clients to rotate when the grace period ends.
     logger.warn({ clientId }, 'MCP token in URL (deprecated)');
+    deps.redis.sadd(QUERY_TOKEN_CLIENTS_KEY, clientId).catch(() => {
+      logger.warn({ clientId }, 'MCP auth: could not record a URL token use');
+    });
   }
 
   const isRoot = client.type === 'root';
