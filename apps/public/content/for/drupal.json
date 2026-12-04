@@ -22,7 +22,7 @@
     },
     {
       "title": "Free to start, page views included",
-      "body": "The free plan covers 10,000 events a month with no card. Page views start counting the moment the snippet is live, with 12-month history on free, and 5-year event history plus session replay on paid."
+      "body": "The free plan covers 10,000 events a month with no card. Page views start counting the moment the snippet is live, with 12-month history on free and 5-year event history on paid."
     }
   ],
   "steps": [
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Does this need a paid plan?",
-      "a": "No. The free plan tracks up to 10,000 events a month with no card, and page views are included. Session replay and 5-year event history are paid extras you can add later, but the core analytics you set up here is free."
+      "a": "No. The free plan tracks up to 10,000 events a month with no card, and page views are included. A 5-year event history is a paid extra you can add later, but the core analytics you set up here is free."
     },
     {
       "q": "Do I still need a cookie banner?",

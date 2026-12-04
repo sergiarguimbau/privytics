@@ -22,7 +22,7 @@
     },
     {
       "title": "Free to start, no card",
-      "body": "The free plan covers 10,000 events a month with no credit card. That is plenty for most Squarespace sites, and you can upgrade later for session replay and longer history."
+      "body": "The free plan covers 10,000 events a month with no credit card. That is plenty for most Squarespace sites, and you can upgrade later for longer history."
     }
   ],
   "steps": [
@@ -62,7 +62,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In the EU. Your data is stored in Germany. Event history is kept for 12 months on the free plan and 5 years on paid plans, which also add session replay."
+      "a": "In the EU. Your data is stored in Germany. Event history is kept for 12 months on the free plan and 5 years on paid plans."
     },
     {
       "q": "Can I track button clicks or events?",

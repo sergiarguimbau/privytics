@@ -61,7 +61,7 @@
     },
     {
       "q": "When is Privytics the wrong choice?",
-      "a": "Three honest cases. If all you want is a visitor count on a static page and you will never send a custom event, a plain page view counter is less to think about. If session replay is the whole reason you are here, note that replay is a paid feature, so the free tier will not give you it. And if you want to join event data against your own production database in SQL, you want a warehouse and a BI tool, not a product analytics UI. Privytics fits when you want funnels, retention and named events over a small app you actually shipped."
+      "a": "Two honest cases. If all you want is a visitor count on a static page and you will never send a custom event, a plain page view counter is less to think about. And if you want to join event data against your own production database in SQL, you want a warehouse and a BI tool, not a product analytics UI. Privytics fits when you want funnels, retention and named events over a small app you actually shipped."
     }
   ],
   "sourcesUsed": [],

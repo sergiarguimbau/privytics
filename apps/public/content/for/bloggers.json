@@ -58,7 +58,7 @@
     },
     {
       "q": "Is it really free for a blog?",
-      "a": "Yes. The free tier is 10,000 events a month with no card and 12 months of retention. One pageview is one event, so 10,000 events is roughly 10,000 pageviews a month, which covers most personal blogs and small publications. If you grow past that, paid plans add session replay and 5-year event history."
+      "a": "Yes. The free tier is 10,000 events a month with no card and 12 months of retention. One pageview is one event, so 10,000 events is roughly 10,000 pageviews a month, which covers most personal blogs and small publications. If you grow past that, paid plans raise the limit and add 5-year event history."
     },
     {
       "q": "Where is my data stored?",

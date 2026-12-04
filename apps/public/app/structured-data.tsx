@@ -55,7 +55,6 @@ const SOFTWARE = {
     'Analytics event data stored in EU data centres',
     'Funnels, retention and cohorts',
     'Custom events and user profiles',
-    'Session replay on paid plans, masked by default',
     'Consent gating',
     'Data export and no lock-in',
     'GDPR Article 28 DPA on every plan, free included',
@@ -86,7 +85,7 @@ const SOFTWARE = {
       description:
         tier.price === '0'
           ? `${tier.events}, no credit card`
-          : `${tier.events}, with session replay and five years of event history`,
+          : `${tier.events}, with five years of event history`,
       url: 'https://privytics.com/#pricing',
     })),
   },

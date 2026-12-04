@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Do I need a paid plan for this?",
-      "a": "No. Privytics is free for 10,000 events per month with no card required. It also works on every BigCommerce plan, because Script Manager injects into the storefront head on all tiers. Paid Privytics plans add session replay and longer data retention."
+      "a": "No. Privytics is free for 10,000 events per month with no card required. It also works on every BigCommerce plan, because Script Manager injects into the storefront head on all tiers. Paid Privytics plans add longer data retention."
     },
     {
       "q": "Do I still need a cookie banner?",

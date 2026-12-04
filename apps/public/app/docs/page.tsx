@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   // with the brand or it renders twice.
   title: 'Docs: install analytics, track events, identify users',
   description:
-    'Install Privytics cookieless analytics with a script tag or npm package, track custom events, identify users, and enable session replay. Working code included.',
+    'Install Privytics cookieless analytics with a script tag or npm package, track custom events and identify users. Working code included.',
 });
 
 export default function Page() {

@@ -4,9 +4,9 @@ import { Analytics } from './analytics';
 
 // Leads with the idea the brand name encodes (privacy + analytics), with the
 // brand last, matching the '%s | Privytics' template the rest of the site uses.
-// The description sells the benefit instead of repeating the title. No replay
-// in it: it is paid-only. The banner claim is scoped to anonymous tracking and
-// hedged with 'generally', matching the cookie policy.
+// The description sells the benefit instead of repeating the title. The banner
+// claim is scoped to anonymous tracking and hedged with 'generally', matching
+// the cookie policy.
 const title = 'Privacy-first analytics, cookieless and EU-hosted | Privytics';
 const description =
   'No cookies, so anonymous tracking generally needs no consent banner. Funnels, retention and profiles, stored in the EU. 10,000 events a month free, no card.';

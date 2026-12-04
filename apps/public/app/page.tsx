@@ -44,7 +44,6 @@ const ALL_FEATURES = [
   'Cohorts',
   'User profiles',
   'User flows',
-  'Session replay',
   'Revenue tracking',
   'Real-time dashboards',
   'Custom dashboards',
@@ -158,7 +157,7 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] =
     },
     {
       q: 'Do you use cookies?',
-      a: 'No. Privytics sets no cookies and stores nothing on your visitors’ devices, so anonymous analytics generally needs no cookie banner. If you identify users or record sessions, consent gating is built in for when you want to ask first.',
+      a: 'No. Privytics sets no cookies and stores nothing on your visitors’ devices, so anonymous analytics generally needs no cookie banner. If you identify users, consent gating is built in for when you want to ask first.',
       link: {
         href: '/blog/cookieless-analytics-gdpr-cookie-banner',
         label: 'Do you still need a cookie banner? →',
@@ -364,21 +363,6 @@ export default function Page() {
               </div>
             </Reveal>
           </div>
-
-          <Reveal>
-            <div className="replay-callout">
-              <div>
-                <h3>Session replay, private by default</h3>
-                <p>
-                  Watch real sessions to see where people get stuck. Off until
-                  you switch it on, with inputs and text masked in the browser
-                  by default.
-                </p>
-              </div>
-              <span className="replay-tag">Paid plans</span>
-            </div>
-          </Reveal>
-
         </div>
       </section>
 
@@ -443,9 +427,7 @@ export default function Page() {
               <p className="eyebrow">What you get</p>
               <h2>The full product analytics toolkit.</h2>
               <p>
-                Every feature below is on every plan, including free. The one
-                exception is session replay, which comes with paid plans and
-                keeps recordings for 30 days.
+                Every feature below is on every plan, including free.
               </p>
             </div>
           </Reveal>
@@ -519,9 +501,8 @@ export default function Page() {
               <h2>Free up to 10,000 events. Fixed monthly tiers after that.</h2>
               <p>
                 Free covers one project and twelve months of history. Paid plans
-                add session replay and five years of event history. Tiers are
-                stepped, not metered, so a traffic spike inside your tier never
-                changes the bill.
+                add five years of event history. Tiers are stepped, not metered,
+                so a traffic spike inside your tier never changes the bill.
               </p>
             </div>
           </Reveal>

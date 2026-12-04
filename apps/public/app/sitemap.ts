@@ -15,7 +15,7 @@ const BASE = 'https://privytics.com';
 // the home or /for copy materially changes, DOCS_UPDATED when /docs or
 // /docs/claude does, and each legal date together with that document's "Last
 // updated" line in app/legal/content.json.
-const SITE_UPDATED = new Date('2026-11-16T00:00:00Z');
+const SITE_UPDATED = new Date('2026-12-04T00:00:00Z');
 const PRIVACY_UPDATED = new Date('2026-11-29T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
 const DPA_UPDATED = new Date('2026-11-29T00:00:00Z');

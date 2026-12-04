@@ -48,7 +48,7 @@
   "faq": [
     {
       "q": "Do I need a paid Privytics plan?",
-      "a": "No. The free plan covers 10,000 events a month with no card required, and it works on every Ghost tier and on self-hosted Ghost. Paid plans add session replay and 5-year event history, but page views work on the free plan."
+      "a": "No. The free plan covers 10,000 events a month with no card required, and it works on every Ghost tier and on self-hosted Ghost. Paid plans add 5-year event history, but page views work on the free plan."
     },
     {
       "q": "Do I still need a cookie banner?",

@@ -55,8 +55,8 @@ const BODY = `# Privytics
 
 Privytics is a hosted product-analytics service for websites and applications. It records
 page views and custom events, and provides funnels, retention, cohorts, user flows, user
-profiles, revenue per user and dashboards, plus session replay on paid plans. All analytics
-event data is stored in EU data centres in Germany.
+profiles, revenue per user and dashboards. All analytics event data is stored in EU data
+centres in Germany.
 
 ## Key facts
 
@@ -75,9 +75,6 @@ event data is stored in EU data centres in Germany.
   for their own compliance. This is not legal advice.
 - Identified analytics are opt-in: they happen only when you call \`identify()\` with your
   own user id. Consent gating is built in (see below).
-- Session replay is available on paid plans only. It is off until you enable it in the SDK
-  and masks all text and inputs in the browser by default. Recordings are kept for 30 days
-  on every plan.
 - Event history: 12 months on the free plan, 5 years on every paid plan.
 - A GDPR Article 28 data processing agreement is part of the Terms on every plan, free
   included: ${BASE}/dpa
@@ -90,7 +87,7 @@ event data is stored in EU data centres in Germany.
 All prices per month, excluding VAT. Billing runs through Polar as merchant of record.
 
 - Free: 10,000 events a month for your first organization, 1 project, 12 months of event
-  history, no credit card, no time limit, no session replay. A free plan, not a trial.
+  history, no credit card, no time limit. A free plan, not a trial.
 - EUR 10: 100,000 events
 - EUR 20: 500,000 events
 - EUR 40: 1,000,000 events
@@ -98,8 +95,8 @@ All prices per month, excluding VAT. Billing runs through Polar as merchant of r
 - EUR 200: 10,000,000 events
 - Above 10,000,000 events: custom
 
-Paid plans add session replay and 5 years of event history. Pricing is stepped, not
-usage-metered, so the bill does not move with traffic spikes inside a tier.
+Paid plans add 5 years of event history. Pricing is stepped, not usage-metered, so the
+bill does not move with traffic spikes inside a tier.
 
 What counts as an event: each page view and each custom event counts as one. Event
 properties never count extra, and the automatic session start and end markers are not

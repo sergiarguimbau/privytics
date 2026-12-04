@@ -19,10 +19,6 @@
     {
       "title": "Track clicks straight from HTML",
       "body": "With trackAttributes: true you add data-track=\"my_event\" and data-* properties to any element and the SDK fires the event. Useful for marketing pages and server rendered templates where you do not want to ship extra JavaScript per button."
-    },
-    {
-      "title": "Session replay from the same SDK",
-      "body": "Enable replay per project on a paid plan with sessionReplay: { enabled: true }. Text and inputs are masked by default, and you can widen or narrow what is hidden with maskTextSelector and blockSelector rather than adding a second vendor script."
     }
   ],
   "steps": [

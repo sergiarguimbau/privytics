@@ -60,7 +60,7 @@
     },
     {
       "q": "What does it cost across several clients?",
-      "a": "The free tier covers one project: 10,000 events a month with 12-month retention and no card, enough to try Privytics on one client site. A second client project needs a paid plan, from EUR 10 a month for 100,000 events shared across all your projects, which also adds session replay and 5-year event history."
+      "a": "The free tier covers one project: 10,000 events a month with 12-month retention and no card, enough to try Privytics on one client site. A second client project needs a paid plan, from EUR 10 a month for 100,000 events shared across all your projects, which also adds 5-year event history."
     },
     {
       "q": "Can I export a client's data?",

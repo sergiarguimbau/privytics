@@ -57,15 +57,11 @@
     },
     {
       "q": "What happens to the bill when we grow?",
-      "a": "You move up a published step rather than into a negotiation. Free covers 10,000 events a month, then EUR 10 for 100k, 20 for 500k, 40 for 1M, 100 for 5M and 200 for 10M, with custom pricing above 10M. Paid plans also add session replay and extend event history from 12 months to 5 years."
+      "a": "You move up a published step rather than into a negotiation. Free covers 10,000 events a month, then EUR 10 for 100k, 20 for 500k, 40 for 1M, 100 for 5M and 200 for 10M, with custom pricing above 10M. Paid plans also extend event history from 12 months to 5 years."
     },
     {
       "q": "Do we need a cookie banner for this?",
       "a": "That decision is yours as the data controller and we cannot make it for you. What we can describe is the design: the default tracker sets no cookies and stores nothing on the device, and the visitor id is a salted hash of IP, user agent and project id that is rotated daily at midnight UTC rather than a stored identifier. If you call identify() with your own user ids, you are processing identifiable data and need your own lawful basis for it."
-    },
-    {
-      "q": "Can we get session replay on the free plan?",
-      "a": "No. Session replay is on paid plans only and is opt-in per project. When enabled it masks all text and inputs by default, so you review flows rather than reading what a user typed."
     }
   ],
   "sourcesUsed": [],
