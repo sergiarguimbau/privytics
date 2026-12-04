@@ -1054,14 +1054,17 @@ function getCtrBenchmark(position: number): number {
   return CTR_BENCHMARKS['11-20'] ?? 0.012;
 }
 
-function computeOpportunities(
+const DEFAULT_OPPORTUNITY_LIMIT = 50;
+
+export function computeOpportunities(
   queries: Array<{
     query: string;
     clicks: number;
     impressions: number;
     ctr: number;
     position: number;
-  }>
+  }>,
+  limit = DEFAULT_OPPORTUNITY_LIMIT
 ): GscQueryOpportunity[] {
   return queries
     .filter((q) => q.position >= 4 && q.position <= 20 && q.impressions >= 50)
@@ -1073,11 +1076,11 @@ function computeOpportunities(
 
       let reason: string;
       if (q.position <= 6) {
-        reason = `Position ${q.position.toFixed(1)} — one rank improvement could significantly boost clicks`;
+        reason = `Position ${q.position.toFixed(1)}; one rank higher would likely bring more clicks`;
       } else if (q.ctr < benchmark * 0.5) {
-        reason = `CTR (${(q.ctr * 100).toFixed(1)}%) is well below expected ${(benchmark * 100).toFixed(1)}% — title/meta optimization may help`;
+        reason = `CTR (${(q.ctr * 100).toFixed(1)}%) is well below expected ${(benchmark * 100).toFixed(1)}%; a better title or meta description may help`;
       } else {
-        reason = `Position ${q.position.toFixed(1)} with ${q.impressions} impressions — push to page 1 for major gains`;
+        reason = `Position ${q.position.toFixed(1)} with ${q.impressions} impressions; reaching page 1 would bring most of the gain`;
       }
 
       return {
@@ -1091,7 +1094,7 @@ function computeOpportunities(
       };
     })
     .sort((a, b) => b.opportunity_score - a.opportunity_score)
-    .slice(0, 50);
+    .slice(0, limit);
 }
 
 export async function gscGetOverviewCore(

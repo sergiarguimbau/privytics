@@ -510,4 +510,7 @@ test('gscGetQueryOpportunitiesCore filters and scores mid-ranked, high-impressio
   expect(result.total_analyzed).toBe(2);
   expect(result.opportunities).toHaveLength(1);
   expect(result.opportunities[0]?.query).toBe('opportunity');
+  expect(result.opportunities[0]?.reason).toBe(
+    'Position 8.0 with 200 impressions; reaching page 1 would bring most of the gain'
+  );
 });

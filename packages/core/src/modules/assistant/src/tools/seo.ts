@@ -83,7 +83,7 @@ export function seoTools(ctx: ChatToolContext) {
 
     gsc_opportunities: tool({
       description:
-        'Queries with many impressions but a weak position or CTR: the quickest SEO wins.',
+        'Queries with many impressions but a weak position or CTR, where a better rank or title would bring more clicks.',
       inputSchema: z.object({
         ...zOptionalRange,
         minImpressions: z.number().int().min(1).optional(),

@@ -1,7 +1,10 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import type { GscQueryOpportunity } from '../../../../gsc/gsc.service';
-import { getGscQueries, getGscQueryDetails } from '../../../../gsc/gsc.service';
+import {
+  computeOpportunities,
+  getGscQueries,
+  getGscQueryDetails,
+} from '../../../../gsc/gsc.service';
 import {
   MAX_SERIES_POINTS,
   type McpToolDeps,
@@ -22,75 +25,6 @@ const MAX_OPPORTUNITY_LIMIT = 200;
 
 /** `ctr` and `position` are averages — only the counts can be summed. */
 const GSC_ADDITIVE = ['clicks', 'impressions'] as const;
-
-function computeOpportunities(
-  queries: Array<{
-    query: string;
-    clicks: number;
-    impressions: number;
-    ctr: number;
-    position: number;
-  }>,
-  limit: number
-): GscQueryOpportunity[] {
-  const ctrBenchmarks: Record<string, number> = {
-    '1': 0.28,
-    '2': 0.15,
-    '3': 0.11,
-    '4-6': 0.065,
-    '7-10': 0.035,
-    '11-20': 0.012,
-  };
-
-  function getBenchmark(position: number): number {
-    if (position <= 1) {
-      return ctrBenchmarks['1'] ?? 0.28;
-    }
-    if (position <= 2) {
-      return ctrBenchmarks['2'] ?? 0.15;
-    }
-    if (position <= 3) {
-      return ctrBenchmarks['3'] ?? 0.11;
-    }
-    if (position <= 6) {
-      return ctrBenchmarks['4-6'] ?? 0.065;
-    }
-    if (position <= 10) {
-      return ctrBenchmarks['7-10'] ?? 0.035;
-    }
-    return ctrBenchmarks['11-20'] ?? 0.012;
-  }
-
-  return queries
-    .filter((q) => q.position >= 4 && q.position <= 20 && q.impressions >= 50)
-    .map((q) => {
-      const benchmark = getBenchmark(q.position);
-      const ctrGap = Math.max(0, benchmark - q.ctr);
-      const opportunity_score =
-        Math.round(q.impressions * (1 / q.position) * (1 + ctrGap) * 100) / 100;
-
-      let reason: string;
-      if (q.position <= 6) {
-        reason = `Position ${q.position.toFixed(1)}; one rank higher would likely bring more clicks`;
-      } else if (q.ctr < benchmark * 0.5) {
-        reason = `CTR (${(q.ctr * 100).toFixed(1)}%) is well below expected ${(benchmark * 100).toFixed(1)}%; a better title or meta description may help`;
-      } else {
-        reason = `Position ${q.position.toFixed(1)} with ${q.impressions} impressions; reaching page 1 would bring most of the gain`;
-      }
-
-      return {
-        query: q.query,
-        clicks: q.clicks,
-        impressions: q.impressions,
-        ctr: Math.round(q.ctr * 10_000) / 100,
-        position: Math.round(q.position * 10) / 10,
-        opportunity_score,
-        reason,
-      };
-    })
-    .sort((a, b) => b.opportunity_score - a.opportunity_score)
-    .slice(0, limit);
-}
 
 export function registerGscQueryTools(
   server: McpServer,
@@ -133,7 +67,7 @@ export function registerGscQueryTools(
 
   server.tool(
     'gsc_get_query_opportunities',
-    `Identify low-hanging-fruit SEO opportunities: queries ranking on positions 4-20 with meaningful search volume where small improvements could yield significant traffic gains. Ranked by opportunity score. Returns the top ${DEFAULT_OPPORTUNITY_LIMIT}. Requires Google Search Console to be connected for the project.`,
+    `Find search queries ranking in positions 4-20 with enough impressions that a higher rank or a better click-through rate would bring more clicks. Ranked by opportunity score, each with a short reason. Returns the top ${DEFAULT_OPPORTUNITY_LIMIT} by default, up to ${MAX_OPPORTUNITY_LIMIT} with limit. Requires Google Search Console to be connected for the project.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -143,7 +77,7 @@ export function registerGscQueryTools(
         .default(50)
         .optional()
         .describe(
-          'Minimum impression threshold to filter out low-volume queries (default: 50)'
+          'Minimum impressions per query (default: 50). Queries under 50 impressions are never opportunities, so a lower value changes nothing.'
         ),
       limit: zLimit(DEFAULT_OPPORTUNITY_LIMIT, MAX_OPPORTUNITY_LIMIT),
     },
