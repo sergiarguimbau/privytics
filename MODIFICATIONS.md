@@ -42,7 +42,8 @@ https://github.com/sergiarguimbau/privytics
   the assistant points customers at Privytics support and hosts.
 - Kept links to OpenPanel's documentation intact as nominative references: the
   shared SDK and self-hosting guides point to `openpanel.dev/docs`. The MCP
-  settings tab links our own guide at `privytics.com/docs/claude`.
+  settings tab links our own guides at `privytics.com/docs/claude` and
+  `privytics.com/docs/chatgpt`.
   Getting-started and install pages point to our own docs so they show the
   correct ingestion host. Self-hosting the fork remains supported (the
   `SELF_HOSTED` code path is unchanged).
@@ -64,7 +65,7 @@ https://github.com/sergiarguimbau/privytics
   and runs only when `API_URL` is the root of an https (or loopback) origin
   and `DASHBOARD_URL` is set:
   dynamic client registration with size limits, one recipient per client
-  (Claude, this computer, VS Code or a single origin) and a daily purge of clients
+  (Claude, ChatGPT, this computer, VS Code or a single origin) and a daily purge of clients
   nobody approved,
   PKCE, access tokens bound to the MCP URL, discovery documents,
   revocation of connected assistants on a password reset or a two-factor
@@ -82,10 +83,8 @@ https://github.com/sergiarguimbau/privytics
   the call names (`packages/core/src/modules/mcp/src/oauth.ts`). A failed sign-in
   returns a `WWW-Authenticate` challenge that points clients at the discovery
   document. The `base64(clientId:clientSecret)` token still works in an
-  `Authorization: Bearer` header, which is now read before the query; `?token=`
-  is deprecated, accepted only in that old format for a grace period, and each
-  use is logged (`QUERY_TOKEN_GRACE_PERIOD` in
-  `packages/core/src/modules/mcp/src/auth.ts`). The MCP settings tab and the
+  `Authorization: Bearer` header; a token in the URL (`?token=`) is no longer
+  accepted (`packages/core/src/modules/mcp/mcp.routes.ts`). The MCP settings tab and the
   onboarding card no longer show URLs with a token: they give the plain URL
   and assume sign-in with OAuth, so an install where OAuth is off can only use
   the header example under "Advanced: API token".
@@ -95,9 +94,27 @@ https://github.com/sergiarguimbau/privytics
   still applies), `get_install_snippet` and `check_events`
   (`packages/core/src/modules/mcp/src/tools/setup.ts`); `list_projects` also
   reports each workspace's plan and whether a project can be added. Workspaces
-  created this way carry the attribution `utmSource: claude`. The install
+  created this way carry the attribution of the assistant whose OAuth client
+  asked (`utmSource` `claude`, `chatgpt`, or `mcp` for any other). No tool
+  returns a client secret or a checkout link: a server or app SDK gets its
+  secret from a client created in the dashboard, and plan limits point to the
+  public pricing page. Event and session rows leave out profile and session
+  ids, and group members their email, unless the caller asks for those fields.
+  The install
   snippets moved to `packages/shared/src/install-snippets.ts`, so the dashboard
   and the MCP serve the same code.
+- A password reset signs out every session of the user
+  (`revokeSessionsOnPasswordReset` in
+  `packages/core/src/modules/auth/src/better-auth.ts`). Google and GitHub
+  sign-in keep no provider tokens and no profile picture, and migration
+  `20261204120000_drop_social_provider_tokens` clears the ones stored before.
+- Deleting a project also deletes its session replay chunks and its Search
+  Console data from ClickHouse (`deleteFromClickhouse`).
+- The web SDK starts the session replay recorder only once it is enabled: a
+  site that constructs it with `disabled: true` records nothing until
+  `ready()` (`packages/sdks/web/src/index.ts`).
+- Database driver errors are logged without the values they quote
+  (`packages/db/src/logger.ts`).
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 
