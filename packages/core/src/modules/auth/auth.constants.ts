@@ -96,6 +96,13 @@ const CLAUDE_CALLBACKS = new Set([
   'https://claude.ai/api/mcp/auth_callback',
   'https://claude.com/api/mcp/auth_callback',
 ]);
+/**
+ * ChatGPT and Codex use the stable callback when the server returns `iss`,
+ * which ours does, and a per-connector one otherwise.
+ */
+const CHATGPT_ORIGIN = 'https://chatgpt.com';
+const CHATGPT_STABLE_CALLBACK_PATH = '/connector_platform_oauth_redirect';
+const CHATGPT_CONNECTOR_CALLBACK = /^\/connector\/oauth\/[A-Za-z0-9_-]+$/;
 const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function mcpResourceUrl(apiPublicUrl: string): string {
@@ -107,10 +114,25 @@ export function isLoopbackHttpUrl(url: URL): boolean {
   return url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname);
 }
 
+function isChatGptCallback(url: URL): boolean {
+  if (url.origin !== CHATGPT_ORIGIN) {
+    return false;
+  }
+  return (
+    url.pathname === CHATGPT_STABLE_CALLBACK_PATH ||
+    CHATGPT_CONNECTOR_CALLBACK.test(url.pathname)
+  );
+}
+
 /** Who an authorization code sent to this redirect URI ends up with. */
-export function oauthRedirectKind(url: URL): 'claude' | 'loopback' | 'other' {
+export function oauthRedirectKind(
+  url: URL
+): 'claude' | 'chatgpt' | 'loopback' | 'other' {
   if (CLAUDE_CALLBACKS.has(`${url.origin}${url.pathname}`)) {
     return 'claude';
+  }
+  if (isChatGptCallback(url)) {
+    return 'chatgpt';
   }
   return isLoopbackHttpUrl(url) ? 'loopback' : 'other';
 }

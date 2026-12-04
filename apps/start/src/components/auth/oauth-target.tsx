@@ -1,10 +1,18 @@
-import { GlobeIcon, LaptopIcon, SparklesIcon } from 'lucide-react';
+import {
+  GlobeIcon,
+  LaptopIcon,
+  MessageCircleIcon,
+  SparklesIcon,
+} from 'lucide-react';
 import type { ConsentTarget } from '@/integrations/auth/oauth-query';
 
 /** Who receives the app's access, in the words the consent page used. */
 export function oauthTargetLabel(target: ConsentTarget): string {
   if (target.kind === 'loopback') {
     return `An app on your computer (${target.host})`;
+  }
+  if (target.kind === 'chatgpt') {
+    return 'ChatGPT';
   }
   return target.host;
 }
@@ -16,6 +24,13 @@ export function OAuthTargetIcon({ kind }: { kind: ConsentTarget['kind'] }) {
     return (
       <div className="center-center size-12 shrink-0 rounded-xl bg-[#D97757] text-white">
         <SparklesIcon size={24} />
+      </div>
+    );
+  }
+  if (kind === 'chatgpt') {
+    return (
+      <div className="center-center size-12 shrink-0 rounded-xl bg-foreground text-background">
+        <MessageCircleIcon size={24} />
       </div>
     );
   }

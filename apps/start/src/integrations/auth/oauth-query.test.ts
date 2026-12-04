@@ -98,6 +98,19 @@ describe('consentTarget', () => {
     });
   });
 
+  test('names ChatGPT only for its connector callbacks', () => {
+    expect(
+      consentTarget('https://chatgpt.com/connector_platform_oauth_redirect')
+    ).toEqual({ kind: 'chatgpt', host: 'chatgpt.com' });
+    expect(consentTarget('https://chatgpt.com/connector/oauth/abc').kind).toBe(
+      'chatgpt'
+    );
+    expect(consentTarget('https://chatgpt.com/elsewhere')).toEqual({
+      kind: 'other',
+      host: 'chatgpt.com',
+    });
+  });
+
   test('treats loopback hosts on any port as this computer', () => {
     expect(consentTarget('http://localhost:61234/callback')).toEqual({
       kind: 'loopback',
@@ -128,6 +141,7 @@ describe('clientConsentTarget', () => {
   const CLAUDE = 'https://claude.ai/api/mcp/auth_callback';
   const LOOPBACK = 'http://127.0.0.1:33418/callback';
   const UNTRUSTED = 'https://app.untrusted.test/callback';
+  const CHATGPT = 'https://chatgpt.com/connector_platform_oauth_redirect';
 
   test('a client that can also send codes elsewhere never reads as Claude', () => {
     expect(clientConsentTarget(CLAUDE, [CLAUDE, UNTRUSTED])).toEqual({
@@ -140,6 +154,9 @@ describe('clientConsentTarget', () => {
     expect(clientConsentTarget(LOOPBACK, [LOOPBACK, UNTRUSTED]).kind).toBe(
       'other'
     );
+    expect(clientConsentTarget(CHATGPT, [CHATGPT, LOOPBACK]).kind).toBe(
+      'loopback'
+    );
   });
 
   test("a client with one recipient shows this request's host", () => {
@@ -150,6 +167,10 @@ describe('clientConsentTarget', () => {
     expect(
       clientConsentTarget('http://localhost:61234/callback', [LOOPBACK])
     ).toEqual({ kind: 'loopback', host: 'localhost' });
+    expect(clientConsentTarget(CHATGPT, [CHATGPT])).toEqual({
+      kind: 'chatgpt',
+      host: 'chatgpt.com',
+    });
   });
 
   test('redirects that could not be read count as untrusted', () => {

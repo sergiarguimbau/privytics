@@ -117,6 +117,27 @@ describe('who an authorization code goes to', () => {
     }
   });
 
+  test("only ChatGPT's connector callbacks are ChatGPT", () => {
+    expect(kind('https://chatgpt.com/connector_platform_oauth_redirect')).toBe(
+      'chatgpt'
+    );
+    expect(kind('https://chatgpt.com/connector/oauth/abc123')).toBe('chatgpt');
+    for (const uri of [
+      'https://chatgpt.com/',
+      'https://chatgpt.com/connector_platform_oauth_redirect/',
+      'https://chatgpt.com/connector/other',
+      'https://chatgpt.com/connector/oauth/',
+      'https://chatgpt.com/connector/oauth/a/b',
+      'https://chatgpt.com/connector/oauth/x%2F..%2Fother',
+      'https://chatgpt.com:8443/connector_platform_oauth_redirect',
+      'http://chatgpt.com/connector_platform_oauth_redirect',
+      'https://chat.openai.com/connector_platform_oauth_redirect',
+      'https://chatgpt.com.evil.test/connector/oauth/abc123',
+    ]) {
+      expect({ uri, kind: kind(uri) }).toEqual({ uri, kind: 'other' });
+    }
+  });
+
   test('every loopback host and port over http is this machine', () => {
     expect(kind('http://localhost:61234/callback')).toBe('loopback');
     expect(kind('http://127.0.0.1/callback')).toBe('loopback');

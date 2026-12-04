@@ -144,7 +144,7 @@ function ConsentPage() {
       )}
       {target.kind === 'other' && (
         <Notice
-          description={`This request does not come from claude.ai. Only continue if you started it yourself and you trust ${target.host}.`}
+          description={`This request does not come from Claude or ChatGPT. Only continue if you started it yourself and you trust ${target.host}.`}
           title="Check who is asking"
           variant="danger"
         />

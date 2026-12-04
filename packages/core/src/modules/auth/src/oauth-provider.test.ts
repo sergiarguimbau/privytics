@@ -24,6 +24,10 @@ const MCP_URL = `${API_URL}/mcp`;
 const LOOPBACK_REDIRECT = 'http://127.0.0.1/callback';
 const CLAUDE_REDIRECT = 'https://claude.ai/api/mcp/auth_callback';
 const CLAUDE_COM_REDIRECT = 'https://claude.com/api/mcp/auth_callback';
+const CHATGPT_REDIRECT =
+  'https://chatgpt.com/connector_platform_oauth_redirect';
+const CHATGPT_CONNECTOR_REDIRECT =
+  'https://chatgpt.com/connector/oauth/oauth-provider-test';
 const UNTRUSTED_REDIRECT = 'https://app.untrusted.test/callback';
 const CLIENT_NAME = 'oauth-provider-test';
 const PREFIX = 'oauth-provider-test';
@@ -35,7 +39,8 @@ const VSCODE_LOOPBACK_REDIRECT = 'http://127.0.0.1:33418/';
 /**
  * What the clients the docs name send to the registration endpoint, without
  * their `client_name`, so the clean-up finds the rows. Claude Code's and VS
- * Code's are copied from Claude Code 2.1 and VS Code 1.140.
+ * Code's are copied from Claude Code 2.1 and VS Code 1.140. OpenAI does not
+ * publish ChatGPT's, so it is tried with and without a client secret.
  */
 const DOCUMENTED_CLIENTS = {
   claude: {
@@ -48,6 +53,18 @@ const DOCUMENTED_CLIENTS = {
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code'],
     token_endpoint_auth_method: 'none',
+  },
+  chatgpt: {
+    redirect_uris: [CHATGPT_REDIRECT],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+  },
+  chatgptWithSecret: {
+    redirect_uris: [CHATGPT_REDIRECT],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'client_secret_post',
   },
   cursor: {
     redirect_uris: ['cursor://anysphere.cursor-mcp/oauth/callback'],
@@ -701,10 +718,12 @@ describe('authorize', () => {
     );
   });
 
-  test('Claude and this machine still get their errors', async () => {
+  test('Claude, ChatGPT and this machine still get their errors', async () => {
     for (const redirect of [
       CLAUDE_REDIRECT,
       CLAUDE_COM_REDIRECT,
+      CHATGPT_REDIRECT,
+      CHATGPT_CONNECTOR_REDIRECT,
       LOOPBACK_REDIRECT,
     ]) {
       const clientId = await registerClient(redirect);
@@ -715,6 +734,27 @@ describe('authorize', () => {
       expect(response.headers.get('location')).toStartWith(
         `${redirect}?error=invalid_scope`
       );
+    }
+  });
+
+  test('ChatGPT gets an invalid request back with our issuer', async () => {
+    const clientId = await registerClient(CHATGPT_REDIRECT);
+    const valid = validAuthorizeParams(
+      clientId,
+      CHATGPT_REDIRECT,
+      pkce().challenge
+    );
+    const { code_challenge: _, ...withoutPkce } = valid;
+    for (const params of [
+      { ...valid, scope: 'privytics admin' },
+      withoutPkce,
+    ]) {
+      const response = await authorize(params);
+      const location = new URL(response.headers.get('location') ?? '');
+      expect(`${location.origin}${location.pathname}`).toBe(CHATGPT_REDIRECT);
+      expect(location.searchParams.has('error')).toBe(true);
+      expect(location.searchParams.get('iss')).toBe(API_URL);
+      expect(location.searchParams.get('state')).toBe(valid.state);
     }
   });
 
@@ -754,6 +794,10 @@ describe('one client, one recipient', () => {
       [UNTRUSTED_REDIRECT, 'https://app.untrusted.test:8443/callback'],
       ['https://vscode.dev/redirect', 'https://vscode.dev/elsewhere'],
       ['https://vscode.dev/redirect', CLAUDE_REDIRECT],
+      [CHATGPT_REDIRECT, LOOPBACK_REDIRECT],
+      [CHATGPT_REDIRECT, CLAUDE_REDIRECT],
+      [CHATGPT_CONNECTOR_REDIRECT, 'https://vscode.dev/redirect'],
+      [CHATGPT_REDIRECT, 'https://chatgpt.com/elsewhere'],
       ['someapp://localhost/callback', 'otherapp://localhost/callback'],
       [`${UNTRUSTED_REDIRECT}#fragment`],
     ];
@@ -786,6 +830,7 @@ describe('one client, one recipient', () => {
       ],
       [UNTRUSTED_REDIRECT, 'https://app.untrusted.test/other/callback'],
       [CLAUDE_REDIRECT, CLAUDE_COM_REDIRECT],
+      [CHATGPT_REDIRECT, CHATGPT_CONNECTOR_REDIRECT],
     ]) {
       const response = await register({ redirect_uris: redirectUris });
       expect({ redirectUris, status: response.status }).toEqual({
@@ -822,6 +867,61 @@ describe('one client, one recipient', () => {
     );
     expect(jwtClaims(connection.accessToken).aud).toBe(MCP_URL);
     expect((await refresh(connection)).status).toBe(200);
+  });
+
+  test('ChatGPT gets a code and a refresh token, with or without a client secret', async () => {
+    for (const metadata of [
+      DOCUMENTED_CLIENTS.chatgpt,
+      DOCUMENTED_CLIENTS.chatgptWithSecret,
+    ]) {
+      const registered = await ensureStatus(await register(metadata), 201);
+      const { client_id: clientId, client_secret: clientSecret } =
+        (await registered.json()) as {
+          client_id: string;
+          client_secret?: string;
+        };
+      const secret: Record<string, string> = clientSecret
+        ? { client_secret: clientSecret }
+        : {};
+      const email = await createUser();
+      const approval = await approve(
+        clientId,
+        CHATGPT_REDIRECT,
+        (oauthQuery) =>
+          post('/sign-in/email', {
+            email,
+            password: PASSWORD,
+            oauth_query: oauthQuery,
+          }),
+        SCOPE
+      );
+      const exchange = await ensureStatus(
+        await tokenRequest({
+          grant_type: 'authorization_code',
+          code: approval.code,
+          redirect_uri: CHATGPT_REDIRECT,
+          client_id: clientId,
+          code_verifier: approval.verifier,
+          ...secret,
+        }),
+        200
+      );
+      const tokens = (await exchange.json()) as {
+        access_token: string;
+        refresh_token?: string;
+      };
+      expect(jwtClaims(tokens.access_token).aud).toBe(MCP_URL);
+      const refreshed = await tokenRequest({
+        grant_type: 'refresh_token',
+        refresh_token: tokens.refresh_token ?? '',
+        client_id: clientId,
+        ...secret,
+      });
+      expect({ metadata, status: refreshed.status }).toEqual({
+        metadata,
+        status: 200,
+      });
+    }
   });
 
   test('the consent page can read every redirect a client registered', async () => {

@@ -80,8 +80,8 @@ export function McpConnect({
               </span>
             </span>
             <span className="font-normal text-muted-foreground text-sm">
-              Connect Claude, Cursor or another assistant over MCP and ask it
-              questions instead of building reports.
+              Connect Claude, ChatGPT, Cursor or another assistant over MCP and
+              ask it questions instead of building reports.
             </span>
           </span>
         </AccordionTrigger>
@@ -131,7 +131,7 @@ export function McpConnect({
             </li>
           </ul>
           <CopyInput
-            label="Cursor, VS Code and others: server URL"
+            label="ChatGPT, Cursor, VS Code and others: server URL"
             onCopy={() => track('other', 'url')}
             value={serverUrl}
           />

@@ -139,7 +139,7 @@ function registrationProblem(
 /**
  * Consent is stored per client, not per redirect: once a user approves a
  * client, every URI it registered receives codes without asking again. So a
- * client has one recipient: Claude, this machine, or a single origin.
+ * client has one recipient: Claude, ChatGPT, this machine, or a single origin.
  */
 function redirectRecipientProblem(redirectUris: unknown): string | undefined {
   if (!Array.isArray(redirectUris)) {
@@ -157,7 +157,7 @@ function redirectRecipientProblem(redirectUris: unknown): string | undefined {
     recipients.delete(LOOPBACK_RECIPIENT);
   }
   return recipients.size > 1
-    ? 'redirect_uris must all go to one recipient: Claude, this computer, VS Code or a single origin'
+    ? 'redirect_uris must all go to one recipient: Claude, ChatGPT, this computer, VS Code or a single origin'
     : undefined;
 }
 
@@ -359,11 +359,11 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
         },
         {
           // Anyone can register a redirect, and an error goes there with no
-          // user action: an open redirect. Only Claude and this machine
-          // receive errors. Everyone else, and the provider's own error page
-          // (the dashboard login, which sends a signed-in user on to the
-          // dashboard), gets ours, which never shows the description: its
-          // text comes from whoever built the request.
+          // user action: an open redirect. Only Claude, ChatGPT and this
+          // machine receive errors. Everyone else, and the provider's own
+          // error page (the dashboard login, which sends a signed-in user on
+          // to the dashboard), gets ours, which never shows the description:
+          // its text comes from whoever built the request.
           matcher: (ctx: { path?: string }) => ctx.path === AUTHORIZE_PATH,
           handler: createAuthMiddleware(async (ctx) => {
             const returned: unknown = ctx.context.returned;

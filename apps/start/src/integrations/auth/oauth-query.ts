@@ -70,7 +70,7 @@ export function leaveIfOAuthLinkExpired(error: unknown): boolean {
 }
 
 export interface ConsentTarget {
-  kind: 'claude' | 'loopback' | 'other';
+  kind: ReturnType<typeof oauthRedirectKind>;
   host: string;
 }
 
@@ -97,6 +97,7 @@ export function consentTarget(redirectUri: string | null): ConsentTarget {
 const LEAST_TRUSTED_FIRST: ConsentTarget['kind'][] = [
   'other',
   'loopback',
+  'chatgpt',
   'claude',
 ];
 

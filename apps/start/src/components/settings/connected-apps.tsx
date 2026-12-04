@@ -51,14 +51,14 @@ export default function ConnectedApps() {
       </WidgetHead>
       <WidgetBody className="col gap-4">
         <p className="text-muted-foreground text-sm">
-          Apps you allowed to use your Privytics account, such as Claude.
-          Disconnecting one ends its access right away. Resetting your password
-          or turning two-factor authentication on or off disconnects all of
-          them.
+          Apps you allowed to use your Privytics account, such as Claude or
+          ChatGPT. Disconnecting one ends its access right away. Resetting your
+          password or turning two-factor authentication on or off disconnects
+          all of them.
         </p>
         {apps.length === 0 ? (
           <EmptyState
-            description="When you connect Claude or another assistant to Privytics, it shows up here."
+            description="When you connect Claude, ChatGPT or another assistant to Privytics, it shows up here."
             icon={PlugIcon}
             title="No connected apps"
             variant="inline"

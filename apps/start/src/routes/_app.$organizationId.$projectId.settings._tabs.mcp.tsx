@@ -21,6 +21,7 @@ export const Route = createFileRoute(
 
 const TOKEN_PLACEHOLDER = 'BASE64_TOKEN';
 const DOCS_URL = `${BRAND.docsUrl}/claude`;
+const CHATGPT_DOCS_URL = `${BRAND.docsUrl}/chatgpt`;
 
 function Component() {
   const { apiUrl } = useAppContext();
@@ -39,12 +40,12 @@ function Component() {
       <div className="col gap-2">
         <h2 className="font-semibold text-lg">MCP Server</h2>
         <p className="text-muted-foreground text-sm">
-          Connect Claude, Cursor or any other MCP client to your {BRAND.name}{' '}
-          data. You sign in with your {BRAND.name} account and approve the
-          connection, and the assistant sees the projects you see. Most of its
-          tools read (events, sessions, profiles, funnels, retention and more);
-          others create, edit and delete dashboards and reports where you have
-          write access.
+          Connect Claude, ChatGPT, Cursor or any other MCP client to your{' '}
+          {BRAND.name} data. You sign in with your {BRAND.name} account and
+          approve the connection, and the assistant sees the projects you see.
+          Most of its tools read (events, sessions, profiles, funnels, retention
+          and more); others create, edit and delete dashboards and reports where
+          you have write access.
         </p>
       </div>
 
@@ -84,6 +85,27 @@ function Component() {
               Then run <code>/mcp</code> in Claude Code and choose{' '}
               <code>privytics</code> to sign in.
             </p>
+          </section>
+          <section className="col gap-3 p-4">
+            <h3 className="font-medium text-sm">ChatGPT</h3>
+            <p className="text-muted-foreground text-sm">
+              In ChatGPT, open <strong>Plugins</strong>, click the plus button,
+              then <strong>Add custom MCP server</strong>. Paste the server URL
+              above, choose OAuth, select <strong>Create as a plugin</strong>{' '}
+              and sign in. The guide has every step.
+            </p>
+            <a
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'self-start'
+              )}
+              href={CHATGPT_DOCS_URL}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <ExternalLinkIcon className="mr-2 h-4 w-4" />
+              ChatGPT guide
+            </a>
           </section>
           <section className="col gap-3 p-4">
             <h3 className="font-medium text-sm">Cursor, VS Code and others</h3>

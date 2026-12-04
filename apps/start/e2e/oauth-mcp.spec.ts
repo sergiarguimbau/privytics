@@ -35,6 +35,11 @@ const LEGACY_COOKIE = 'session';
 const BETTER_AUTH_COOKIE = 'openpanel.session_token';
 const CONSENT_HEADING =
   'An app on your computer (127.0.0.1) wants to connect to your Privytics account';
+// Never followed: the test stops at the consent page.
+const CHATGPT_REDIRECT_URI =
+  'https://chatgpt.com/connector_platform_oauth_redirect';
+const CHATGPT_CONSENT_HEADING =
+  'ChatGPT wants to connect to your Privytics account';
 
 // A row from before better-auth: keyed by the hash of its cookie, no token.
 // Bun's own Postgres client, since the e2e has no driver and psql may be missing.
@@ -114,11 +119,14 @@ async function newUserClient(request: APIRequestContext): Promise<string> {
   return newUserClientId;
 }
 
-async function registerClient(request: APIRequestContext): Promise<string> {
+async function registerClient(
+  request: APIRequestContext,
+  redirectUri = REDIRECT_URI
+): Promise<string> {
   const response = await request.post(`${apiUrl()}/api/auth/oauth2/register`, {
     data: {
       client_name: 'E2E MCP client',
-      redirect_uris: [REDIRECT_URI],
+      redirect_uris: [redirectUri],
       token_endpoint_auth_method: 'none',
       grant_types: ['authorization_code', 'refresh_token'],
       response_types: ['code'],
@@ -140,11 +148,15 @@ function createPkce() {
   return { verifier, challenge };
 }
 
-function authorizeUrl(clientId: string, challenge: string): string {
+function authorizeUrl(
+  clientId: string,
+  challenge: string,
+  redirectUri: string
+): string {
   const query = new URLSearchParams({
     response_type: 'code',
     client_id: clientId,
-    redirect_uri: REDIRECT_URI,
+    redirect_uri: redirectUri,
     scope: SCOPE,
     state: STATE,
     code_challenge: challenge,
@@ -171,11 +183,12 @@ function captureCallback(page: Page): Promise<URL> {
 async function startAuthorize(
   page: Page,
   request: APIRequestContext,
-  clientId?: string
+  clientId?: string,
+  redirectUri = REDIRECT_URI
 ) {
-  const client = clientId ?? (await registerClient(request));
+  const client = clientId ?? (await registerClient(request, redirectUri));
   const pkce = createPkce();
-  await page.goto(authorizeUrl(client, pkce.challenge));
+  await page.goto(authorizeUrl(client, pkce.challenge, redirectUri));
   await expect(page).toHaveURL(/\/login\?.*sig=/);
   await waitForHydration(page);
   await expect(
@@ -184,23 +197,22 @@ async function startAuthorize(
   return { clientId: client, pkce, search: new URL(page.url()).search };
 }
 
-async function expectConsent(page: Page) {
+async function expectConsent(page: Page, heading = CONSENT_HEADING) {
   await expect(page).toHaveURL(/\/oauth\/consent\?.*sig=/, {
     timeout: 20_000,
   });
   await waitForHydration(page);
-  await expect(
-    page.getByRole('heading', { name: CONSENT_HEADING })
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: heading })).toBeVisible();
 }
 
 async function signInToConsent(
   page: Page,
-  user: { email: string; password: string }
+  user: { email: string; password: string },
+  heading = CONSENT_HEADING
 ) {
   const response = await submitSignIn(page, user);
   expect(response.ok()).toBe(true);
-  await expectConsent(page);
+  await expectConsent(page, heading);
 }
 
 function decodeJwtPayload(token: string): Record<string, unknown> {
@@ -307,6 +319,28 @@ test('an MCP client connects with OAuth, lists the tools and is disconnected fro
   expect(issues.unexpected()).toEqual([]);
 });
 
+test('ChatGPT is named on the consent page, with no warning', async ({
+  page,
+  request,
+  seed,
+}) => {
+  const issues = watchIssues(page);
+  await startAuthorize(page, request, undefined, CHATGPT_REDIRECT_URI);
+  await signInToConsent(page, seed.user, CHATGPT_CONSENT_HEADING);
+  // Enabled once the client's registered redirects are read, which can only
+  // lower the trust shown.
+  await expect(page.getByRole('button', { name: 'Allow' })).toBeEnabled();
+  await expect(
+    page.getByRole('heading', { name: CHATGPT_CONSENT_HEADING })
+  ).toBeVisible();
+  await expect(page.getByText('Check who is asking')).toHaveCount(0);
+  await expect(page.getByText('An app on this computer is asking')).toHaveCount(
+    0
+  );
+  await page.screenshot({ path: `${SHOTS_DIR}/oauth-consent-chatgpt.png` });
+  expect(issues.unexpected()).toEqual([]);
+});
+
 test('Deny sends the client back with access_denied and no code', async ({
   page,
   request,
@@ -328,7 +362,8 @@ test('an expired sign-in link says so and drops the OAuth query', async ({
   request,
   seed,
 }) => {
-  await startAuthorize(page, request);
+  // Never reaches consent, so the shared client spares a registration.
+  await startAuthorize(page, request, await newUserClient(request));
   // Past its expiry, as if the user came back after the 10 minutes. The
   // signature covers `exp`, so the API rejects it like a link that ran out.
   const loginUrl = new URL(page.url());
