@@ -89,6 +89,14 @@ function lastLoginCookie(response: Response): string | undefined {
   return header?.slice('last-auth-provider='.length, header.indexOf(';'));
 }
 
+/** The cookies a response set, as a browser would send them back. */
+function requestCookie(response: Response): string {
+  return response.headers
+    .getSetCookie()
+    .map((cookie) => cookie.slice(0, cookie.indexOf(';')))
+    .join('; ');
+}
+
 function cookieNames(response: Response): string[] {
   return response.headers
     .getSetCookie()
@@ -266,10 +274,7 @@ test('a Clerk password is refused with a reset prompt until the user resets it',
     password: PASSWORD,
     name: 'Clerk',
   });
-  const sessionCookie = signUp.headers
-    .getSetCookie()
-    .map((cookie) => cookie.slice(0, cookie.indexOf(';')))
-    .join('; ');
+  const sessionCookie = requestCookie(signUp);
   await deps.db.account.updateMany({
     where: { user: { email }, provider: 'credential' },
     data: { password: CLERK_BCRYPT_HASH },
@@ -361,6 +366,43 @@ test('a reset link goes to the dashboard and its token sets the new password', a
   expect(signIn.status).toBe(200);
 });
 
+test('a password reset signs out every session of the user', async () => {
+  const email = `${PREFIX}-reset-sessions@openpanel.test`;
+  const auth = authWith();
+  const signUp = await call(auth, '/sign-up/email', {
+    email,
+    password: PASSWORD,
+    name: 'Reset',
+  });
+  const signIn = await call(auth, '/sign-in/email', {
+    email,
+    password: PASSWORD,
+  });
+  const cookies = [signUp, signIn].map(requestCookie);
+  const resolve = (cookie: string) =>
+    auth.api.getSession({ headers: new Headers({ cookie }) });
+  for (const cookie of cookies) {
+    expect(await resolve(cookie)).not.toBeNull();
+  }
+
+  sentEmails.length = 0;
+  await call(auth, '/request-password-reset', {
+    email,
+    redirectTo: `${DASHBOARD_URL}/reset-password`,
+  });
+  const token = new URL(sentEmails[0]?.url ?? '').searchParams.get('token');
+  const reset = await call(auth, '/reset-password', {
+    token,
+    newPassword: 'a brand new password',
+  });
+
+  expect(reset.status).toBe(200);
+  for (const cookie of cookies) {
+    expect(await resolve(cookie)).toBeNull();
+  }
+  expect(await deps.db.session.count({ where: { user: { email } } })).toBe(0);
+});
+
 test('endpoints the dashboard does not use stay unmounted', async () => {
   const auth = authWith();
   for (const path of ['/list-sessions', '/update-user', '/delete-user']) {
@@ -373,6 +415,22 @@ const GOOGLE = {
   clientSecret: 'google-secret',
   redirectUri: 'http://api.test/oauth/google/callback',
 };
+const GITHUB = {
+  clientId: 'github-client',
+  clientSecret: 'github-secret',
+  redirectUri: 'http://api.test/oauth/github/callback',
+};
+/** What a provider hands over that we must not keep. */
+const PROVIDER_TOKENS = {
+  access_token: 'provider-access-token',
+  refresh_token: 'provider-refresh-token',
+};
+const NO_PROVIDER_TOKENS = {
+  accessToken: null,
+  refreshToken: null,
+  idToken: null,
+};
+const NOTHING_KEPT = { image: null, accounts: [NO_PROVIDER_TOKENS] };
 
 function unsignedIdToken(claims: Record<string, unknown>): string {
   const encode = (value: unknown) =>
@@ -380,25 +438,38 @@ function unsignedIdToken(claims: Record<string, unknown>): string {
   return `${encode({ alg: 'none', typ: 'JWT' })}.${encode(claims)}.signature`;
 }
 
-/** Stubs Google's token endpoint so the callback sees this profile. */
+/** Provider endpoint URL to the JSON it answers with. */
+type ProviderResponses = Record<string, unknown>;
+
+/** Answers the provider's endpoints; any other request goes out as usual. */
+function stubProvider(responses: ProviderResponses) {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (
+    input: Request | string | URL,
+    init?: RequestInit
+  ) => {
+    const url = new URL(input instanceof Request ? input.url : String(input));
+    const body = responses[`${url.origin}${url.pathname}`];
+    return body === undefined ? realFetch(input, init) : Response.json(body);
+  }) as typeof fetch;
+  return () => {
+    globalThis.fetch = realFetch;
+  };
+}
+
 interface GoogleProfile {
   sub: string;
   email: string;
   emailVerified?: boolean;
 }
 
-function stubGoogle({ emailVerified = true, ...profile }: GoogleProfile) {
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = (async (
-    input: Request | string | URL,
-    init?: RequestInit
-  ) => {
-    const url = input instanceof Request ? input.url : String(input);
-    if (!url.startsWith('https://oauth2.googleapis.com/token')) {
-      return realFetch(input, init);
-    }
-    return Response.json({
-      access_token: 'access',
+function googleResponses({
+  emailVerified = true,
+  ...profile
+}: GoogleProfile): ProviderResponses {
+  return {
+    'https://oauth2.googleapis.com/token': {
+      ...PROVIDER_TOKENS,
       token_type: 'Bearer',
       expires_in: 3600,
       id_token: unsignedIdToken({
@@ -406,41 +477,65 @@ function stubGoogle({ emailVerified = true, ...profile }: GoogleProfile) {
         email_verified: emailVerified,
         given_name: 'Ada',
         family_name: 'Lovelace',
+        picture: 'https://lh3.googleusercontent.com/a/ada',
         iss: 'https://accounts.google.com',
         aud: GOOGLE.clientId,
         exp: Math.floor(Date.now() / 1000) + 3600,
       }),
-    });
-  }) as typeof fetch;
-  return () => {
-    globalThis.fetch = realFetch;
+    },
   };
 }
 
-/** Starts a Google sign-in, then answers its callback; returns where it lands. */
-async function googleSignIn(
+function githubResponses(profile: {
+  id: number;
+  email: string;
+}): ProviderResponses {
+  return {
+    'https://github.com/login/oauth/access_token': {
+      ...PROVIDER_TOKENS,
+      id_token: 'provider-id-token',
+      token_type: 'bearer',
+      scope: 'user:email',
+    },
+    'https://api.github.com/user': {
+      id: profile.id,
+      login: 'ada',
+      name: 'Ada Lovelace',
+      email: profile.email,
+      avatar_url: 'https://avatars.githubusercontent.com/u/1',
+    },
+    'https://api.github.com/user/emails': [
+      { email: profile.email, primary: true, verified: true },
+    ],
+  };
+}
+
+/** Starts a social sign-in, then answers its callback; returns where it lands. */
+async function socialSignIn(
   auth: ReturnType<typeof authWith>,
-  profile: GoogleProfile,
+  provider: 'google' | 'github',
+  responses: ProviderResponses,
   additionalData?: Record<string, string>
 ): Promise<{ location: URL; response: Response }> {
   const start = await call(auth, '/sign-in/social', {
-    provider: 'google',
+    provider,
     callbackURL: DASHBOARD_URL,
     errorCallbackURL: `${DASHBOARD_URL}/login`,
     additionalData,
   });
   const { url } = (await start.json()) as { url: string };
   const state = new URL(url).searchParams.get('state') ?? '';
-  const cookie = start.headers
-    .getSetCookie()
-    .map((header) => header.slice(0, header.indexOf(';')))
-    .join('; ');
-  const restore = stubGoogle(profile);
+  const restore = stubProvider(responses);
   try {
     const response = await auth.handler(
       new Request(
-        `http://api.test${constants.AUTH_BASE_PATH}/callback/google?code=code&state=${state}`,
-        { headers: { cookie, [constants.TRUSTED_IP_HEADER]: '10.1.0.1' } }
+        `http://api.test${constants.AUTH_BASE_PATH}/callback/${provider}?code=code&state=${state}`,
+        {
+          headers: {
+            cookie: requestCookie(start),
+            [constants.TRUSTED_IP_HEADER]: '10.1.0.1',
+          },
+        }
       )
     );
     return {
@@ -450,6 +545,28 @@ async function googleSignIn(
   } finally {
     restore();
   }
+}
+
+function googleSignIn(
+  auth: ReturnType<typeof authWith>,
+  profile: GoogleProfile,
+  additionalData?: Record<string, string>
+): Promise<{ location: URL; response: Response }> {
+  return socialSignIn(auth, 'google', googleResponses(profile), additionalData);
+}
+
+/** The picture and tokens we hold for this user's provider account. */
+function keptFromProvider(email: string, provider: string) {
+  return deps.db.user.findUniqueOrThrow({
+    where: { email },
+    select: {
+      image: true,
+      accounts: {
+        where: { provider },
+        select: { accessToken: true, refreshToken: true, idToken: true },
+      },
+    },
+  });
 }
 
 test('Google sends the browser to the redirect URI registered at Google', async () => {
@@ -487,7 +604,32 @@ test('a bulk-imported oauth user signing in with Google gets the account linked'
     where: { userId: user.id, provider: 'google' },
   });
   expect(google?.accountId).toBe('google-imported');
+  expect(google).toMatchObject(NO_PROVIDER_TOKENS);
 });
+
+for (const [provider, responses] of [
+  [
+    'google',
+    (email: string) => googleResponses({ sub: 'google-tokens', email }),
+  ],
+  ['github', (email: string) => githubResponses({ id: 4242, email })],
+] as const) {
+  test(`${provider} leaves no tokens or picture behind, at sign-up and at the next sign-in`, async () => {
+    const email = `${PREFIX}-${provider}-tokens@openpanel.test`;
+    const auth = authWith({ google: GOOGLE, github: GITHUB });
+
+    const signUp = await socialSignIn(auth, provider, responses(email));
+    expect(signUp.location.toString()).toBe(`${DASHBOARD_URL}/`);
+    expect(await keptFromProvider(email, provider)).toEqual(NOTHING_KEPT);
+
+    const signIn = await socialSignIn(auth, provider, responses(email));
+    expect(signIn.location.toString()).toBe(`${DASHBOARD_URL}/`);
+    expect(cookieNames(signIn.response)).toContain(
+      constants.AUTH_SESSION_COOKIE
+    );
+    expect(await keptFromProvider(email, provider)).toEqual(NOTHING_KEPT);
+  });
+}
 
 test('a password-only user is not joined by a Google sign-in with the same email', async () => {
   const { location } = await googleSignIn(authWith({ google: GOOGLE }), {
@@ -584,17 +726,12 @@ test('a provider missing any credential cannot start a sign-in', async () => {
 });
 
 test('GitHub asks only for the scope users already granted', async () => {
-  const github = {
-    clientId: 'github-client',
-    clientSecret: 'github-secret',
-    redirectUri: 'http://api.test/oauth/github/callback',
-  };
-  const start = await call(authWith({ github }), '/sign-in/social', {
+  const start = await call(authWith({ github: GITHUB }), '/sign-in/social', {
     provider: 'github',
     callbackURL: DASHBOARD_URL,
   });
   const { url } = (await start.json()) as { url: string };
   const params = new URL(url).searchParams;
   expect(params.get('scope')).toBe('user:email');
-  expect(params.get('redirect_uri')).toBe(github.redirectUri);
+  expect(params.get('redirect_uri')).toBe(GITHUB.redirectUri);
 });

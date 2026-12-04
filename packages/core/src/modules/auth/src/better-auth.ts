@@ -56,6 +56,15 @@ const KEY_MISSING = -2;
 const MAX_PASSWORD_LENGTH = 128;
 /** Accounts imported from Clerk still hold its bcrypt digest. */
 const ARGON2_PREFIX = '$argon2';
+/**
+ * Sign-in needs only the provider's verified identity. Nothing calls Google or
+ * GitHub for the user, so their tokens (and profile picture) are not kept.
+ */
+const NO_PROVIDER_TOKENS = {
+  accessToken: null,
+  refreshToken: null,
+  idToken: null,
+};
 
 /** What the dashboard calls. Everything else better-auth mounts answers 404. */
 const EXPOSED_PATHS = new Set([
@@ -220,6 +229,7 @@ function socialProviders(config: CoreConfig) {
     }) => ({
       firstName: profile.given_name ?? '',
       lastName: profile.family_name ?? '',
+      image: undefined,
     }),
   };
   const githubOptions = {
@@ -233,6 +243,7 @@ function socialProviders(config: CoreConfig) {
     mapProfileToUser: (profile: { name?: string | null; login: string }) => ({
       firstName: profile.name || profile.login,
       lastName: '',
+      image: undefined,
     }),
   };
   return {
@@ -301,6 +312,7 @@ function buildAuth(deps: AuthDeps, secret: string) {
       minPasswordLength: MIN_PASSWORD_LENGTH,
       maxPasswordLength: MAX_PASSWORD_LENGTH,
       resetPasswordTokenExpiresIn: RESET_PASSWORD_TOKEN_SECONDS,
+      revokeSessionsOnPasswordReset: true,
       password: {
         hash: hashPassword,
         verify: ({ hash, password }) => {
@@ -343,6 +355,10 @@ function buildAuth(deps: AuthDeps, secret: string) {
             return { data: { ...user, name: name || user.name } };
           },
         },
+      },
+      account: {
+        create: { before: () => Promise.resolve({ data: NO_PROVIDER_TOKENS }) },
+        update: { before: () => Promise.resolve({ data: NO_PROVIDER_TOKENS }) },
       },
     },
     rateLimit: {

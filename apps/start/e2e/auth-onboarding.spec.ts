@@ -844,6 +844,7 @@ test('two-factor can be disabled with the password', async ({
 
 test('a reset link sets a new password and works only once', async ({
   page,
+  context,
   request,
 }) => {
   test.skip(
@@ -883,6 +884,8 @@ test('a reset link sets a new password and works only once', async ({
   await expect(page).toHaveURL(new RegExp(`/${state.organizationId}$`), {
     timeout: 20_000,
   });
+  // The reset signed out every earlier session.
+  await rememberCookies(context);
 
   const reuse = await authPost(request, '/reset-password', {
     token,
