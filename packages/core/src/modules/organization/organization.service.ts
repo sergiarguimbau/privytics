@@ -742,6 +742,10 @@ export async function deleteFromClickhouse(
     TABLE_NAMES.ai_events,
     TABLE_NAMES.groups,
     TABLE_NAMES.alias,
+    TABLE_NAMES.session_replay_chunks,
+    TABLE_NAMES.gsc_daily,
+    TABLE_NAMES.gsc_pages_daily,
+    TABLE_NAMES.gsc_queries_daily,
   ];
 
   for (const table of tables) {

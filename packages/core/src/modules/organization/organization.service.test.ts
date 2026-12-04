@@ -1382,13 +1382,21 @@ test('runDataRetentionCron keeps 5 years unless the stored status and the state 
   }
 });
 
-test('deleteFromClickhouse also removes ai_events, groups and profile_aliases', async () => {
+test('deleteFromClickhouse also removes ai_events, groups, profile_aliases, replays and Search Console data', async () => {
   chCommand.mockClear();
 
   await subject.deleteFromClickhouse(deps, ['proj_1']);
 
   const queries = chCommandCalls().map(([call]) => call.query);
-  for (const table of ['ai_events', 'groups', 'profile_aliases']) {
+  for (const table of [
+    'ai_events',
+    'groups',
+    'profile_aliases',
+    'session_replay_chunks',
+    'gsc_daily',
+    'gsc_pages_daily',
+    'gsc_queries_daily',
+  ]) {
     expect(queries).toContainEqual(
       expect.stringMatching(new RegExp(`^DELETE FROM ${table}(_replicated)? `))
     );
