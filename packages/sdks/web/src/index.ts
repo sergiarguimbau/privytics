@@ -78,6 +78,7 @@ export class OpenPanel extends OpenPanelBase {
   private debounceTimer: any;
   private pendingRevenues: PendingRevenue[] = [];
   private pendingRevenuesLoaded = false;
+  private replayDecided = false;
 
   constructor(public options: OpenPanelOptions) {
     super({
@@ -104,29 +105,44 @@ export class OpenPanel extends OpenPanelBase {
         this.trackAttributes();
       }
 
-      if (this.options.sessionReplay?.enabled) {
-        const sampleRate = this.options.sessionReplay.sampleRate ?? 1;
-        const sampled = Math.random() < sampleRate;
-        if (sampled) {
-          this.loadReplayModule().then((mod) => {
-            if (!mod) {
-              return;
-            }
-            mod.startReplayRecorder(this.options.sessionReplay!, (chunk) => {
-              // Replay chunks go through send() and are queued when disabled or waitForProfile
-              // until ready() is called (base SDK also queues replay until sessionId is set).
-              this.send({
-                type: 'replay',
-                payload: {
-                  ...chunk,
-                  sessionId: this.sessionId,
-                },
-              });
-            });
-          });
-        }
+      // A site that waits for consent constructs the SDK disabled, so nothing
+      // may be recorded until it calls ready().
+      if (!this.options.disabled) {
+        this.startSessionReplay();
       }
     }
+  }
+
+  ready() {
+    super.ready();
+    this.startSessionReplay();
+  }
+
+  private startSessionReplay() {
+    const replayOptions = this.options.sessionReplay;
+    if (this.isServer() || !replayOptions?.enabled || this.replayDecided) {
+      return;
+    }
+    this.replayDecided = true;
+    const sampleRate = replayOptions.sampleRate ?? 1;
+    if (Math.random() >= sampleRate) {
+      return;
+    }
+    this.loadReplayModule().then((mod) => {
+      if (!mod) {
+        return;
+      }
+      mod.startReplayRecorder(replayOptions, (chunk) => {
+        // The base SDK queues chunks until a tracked event returns the session id.
+        this.send({
+          type: 'replay',
+          payload: {
+            ...chunk,
+            sessionId: this.sessionId,
+          },
+        });
+      });
+    });
   }
 
   /**

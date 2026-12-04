@@ -1,4 +1,12 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  mock,
+  spyOn,
+  test,
+} from 'bun:test';
 import type { TrackHandlerPayload } from '@openpanel/sdk';
 import { JSDOM } from 'jsdom';
 import { OpenPanel, type OpenPanelOptions } from './index';
@@ -19,6 +27,12 @@ const DOM_GLOBALS = [
 let dom: JSDOM;
 let sent: TrackHandlerPayload[];
 
+const startReplayRecorder = mock(() => undefined);
+mock.module('./replay', () => ({
+  startReplayRecorder,
+  stopReplayRecorder: () => undefined,
+}));
+
 function createSdk(options: Omit<OpenPanelOptions, 'clientId'>) {
   return new OpenPanel({
     clientId: 'test-client',
@@ -33,6 +47,11 @@ function createSdk(options: Omit<OpenPanelOptions, 'clientId'>) {
 
 function click(element: Element) {
   element.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+}
+
+// The replay module is loaded with a dynamic import.
+function settle() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 function sentTrackEvents() {
@@ -130,5 +149,45 @@ describe('pending revenue', () => {
         properties: expect.objectContaining({ __revenue: 1999, plan: 'pro' }),
       }),
     ]);
+  });
+});
+
+describe('session replay', () => {
+  beforeEach(() => startReplayRecorder.mockClear());
+
+  test('a disabled SDK records nothing until ready()', async () => {
+    const sdk = createSdk({ disabled: true, sessionReplay: { enabled: true } });
+    await settle();
+    expect(startReplayRecorder).not.toHaveBeenCalled();
+
+    sdk.ready();
+    sdk.ready();
+    await settle();
+    expect(startReplayRecorder).toHaveBeenCalledTimes(1);
+  });
+
+  test('an enabled SDK records from construction', async () => {
+    const sdk = createSdk({ sessionReplay: { enabled: true } });
+    await settle();
+    expect(startReplayRecorder).toHaveBeenCalledTimes(1);
+
+    sdk.ready();
+    await settle();
+    expect(startReplayRecorder).toHaveBeenCalledTimes(1);
+  });
+
+  test('a session left out of the sample stays out after ready()', async () => {
+    const random = spyOn(Math, 'random')
+      .mockReturnValueOnce(0.9)
+      .mockReturnValueOnce(0.1);
+    const sdk = createSdk({
+      disabled: true,
+      sessionReplay: { enabled: true, sampleRate: 0.5 },
+    });
+    sdk.ready();
+    sdk.ready();
+    await settle();
+    expect(startReplayRecorder).not.toHaveBeenCalled();
+    random.mockRestore();
   });
 });
