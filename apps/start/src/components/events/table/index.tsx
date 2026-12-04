@@ -238,7 +238,8 @@ const VirtualizedEventsTable = ({
 };
 
 export const EventsTable = ({ query, showEventListener = false }: Props) => {
-  const { isLoading } = query;
+  // A query still waiting for its column preferences is disabled: pending, not loading.
+  const isLoading = query.isPending;
   const columns = useColumns();
 
   const { openEvent } = useEventDrawer();

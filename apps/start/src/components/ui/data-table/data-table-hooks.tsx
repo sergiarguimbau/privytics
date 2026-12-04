@@ -22,9 +22,17 @@ export const useDataTablePagination = (pageSize = 10) => {
   return { page, setPage, state };
 };
 
+// The server cannot read localStorage, so the first client render must not
+// either, or hydration sees different markup.
+const SSR_SAFE_STORAGE = { initializeWithValue: false } as const;
+
+// null until storage has been read, so callers hold their query until then.
 export const useReadColumnVisibility = (persistentKey: string) => {
-  return useReadLocalStorage<Record<string, boolean>>(
-    `@op:${persistentKey}-column-visibility`
+  return (
+    useReadLocalStorage<Record<string, boolean>>(
+      `@op:${persistentKey}-column-visibility`,
+      SSR_SAFE_STORAGE
+    ) ?? null
   );
 };
 
@@ -46,19 +54,20 @@ export const useDataTableColumnVisibility = <TData,>(
             : true;
       }
       return acc;
-    }, {} as VisibilityState)
+    }, {} as VisibilityState),
+    SSR_SAFE_STORAGE
   );
 
-  // somewhat hack
-  // Set initial column visibility,
-  // otherwise will not useReadColumnVisibility be updated
+  // Persists the defaults on a first visit so useReadColumnVisibility gets a
+  // value; the updater keeps a saved choice, which state does not hold yet.
   useEffect(() => {
-    setColumnVisibility(columnVisibility);
+    setColumnVisibility((stored) => stored);
   }, []);
 
   const [columnOrder, setColumnOrder] = useLocalStorage<string[]>(
     `@op:${persistentKey}-column-order`,
-    columns.map((column) => column.id!)
+    columns.map((column) => column.id!),
+    SSR_SAFE_STORAGE
   );
 
   return { columnVisibility, setColumnVisibility, columnOrder, setColumnOrder };

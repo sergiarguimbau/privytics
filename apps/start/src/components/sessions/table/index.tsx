@@ -28,9 +28,11 @@ import { cn } from '@/utils/cn';
 
 // Custom hook for persistent column visibility
 const usePersistentColumnVisibility = (columns: any[]) => {
+  // The server cannot read localStorage; reading it on the first client
+  // render would make hydration see different markup.
   const [savedVisibility, setSavedVisibility] = useLocalStorage<
     Record<string, boolean>
-  >('@op:sessions-table-column-visibility', {});
+  >('@op:sessions-table-column-visibility', {}, { initializeWithValue: false });
 
   // Create column visibility from saved state, defaulting to true (visible)
   const columnVisibility = useMemo(() => {

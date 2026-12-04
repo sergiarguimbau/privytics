@@ -15,11 +15,8 @@ export const Route = createFileRoute(
 function Component() {
   const { projectId } = Route.useParams();
   const trpc = useTRPC();
-  const [startDate, setStartDate] = useQueryState(
-    'startDate',
-    parseAsIsoDateTime
-  );
-  const [endDate, setEndDate] = useQueryState('endDate', parseAsIsoDateTime);
+  const [startDate] = useQueryState('startDate', parseAsIsoDateTime);
+  const [endDate] = useQueryState('endDate', parseAsIsoDateTime);
   const [eventNames] = useEventQueryNamesFilter();
   const columnVisibility = useReadColumnVisibility('events');
   const query = useInfiniteQuery(
@@ -32,6 +29,7 @@ function Component() {
         columnVisibility: columnVisibility ?? {},
       },
       {
+        enabled: columnVisibility !== null,
         getNextPageParam: (lastPage) => lastPage.meta.next,
       }
     )
