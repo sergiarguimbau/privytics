@@ -6,11 +6,15 @@
 export interface ToolAnnotation {
   title: string;
   readOnlyHint: boolean;
-  destructiveHint?: boolean;
+  destructiveHint: boolean;
   idempotentHint?: boolean;
 }
 
-const read = (title: string): ToolAnnotation => ({ title, readOnlyHint: true });
+const read = (title: string): ToolAnnotation => ({
+  title,
+  readOnlyHint: true,
+  destructiveHint: false,
+});
 
 export const TOOL_ANNOTATIONS: Record<string, ToolAnnotation> = {
   list_projects: read('List projects'),

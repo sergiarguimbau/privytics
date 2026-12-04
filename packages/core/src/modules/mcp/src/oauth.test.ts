@@ -9,7 +9,6 @@ import { testCoreConfig } from '../../../../test/config-fixture';
 import { testServiceDeps } from '../../../../test/service-deps';
 import type { ServiceDeps, Services } from '../../../services';
 import type { McpHttpResult } from '../mcp.service';
-import type { PresentedToken } from './auth';
 
 const API_URL = 'http://localhost:3999';
 const MCP_URL = `${API_URL}/mcp`;
@@ -99,16 +98,14 @@ function accessToken(
 }
 
 function post(
-  token: PresentedToken | string | undefined,
+  token: string | undefined,
   body: unknown,
   scope: ServiceDeps = deps
 ): Promise<McpHttpResult> {
-  const presented =
-    typeof token === 'string' ? { value: token, inQuery: false } : token;
-  return handleStatelessMcpRequest(scope, services, presented, body);
+  return handleStatelessMcpRequest(scope, services, token, body);
 }
 
-function listTools(token: PresentedToken | string) {
+function listTools(token: string) {
   return post(token, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
 }
 
@@ -199,7 +196,8 @@ beforeAll(async () => {
     data: {
       id: CLIENT_ID,
       clientId: CLIENT_ID,
-      redirectUris: ['http://127.0.0.1/callback'],
+      // Not Claude's, so the tag cannot come from the old fixed 'claude'.
+      redirectUris: ['https://chatgpt.com/connector_platform_oauth_redirect'],
     },
   });
   await createUserWithConsent(USER);
@@ -353,14 +351,6 @@ describe('access token verification', () => {
     expect(before).toBeGreaterThan(0);
     expect(jwksFetches).toBe(before);
   });
-
-  test('401s a JWT in the query, valid or not', async () => {
-    const response = await listTools({ value: accessToken(), inQuery: true });
-    expect(response.status).toBe(401);
-    expect(response.headers).toEqual({
-      'www-authenticate': INVALID_TOKEN_CHALLENGE,
-    });
-  });
 });
 
 describe('the user context', () => {
@@ -460,6 +450,24 @@ describe('the user context', () => {
     expect(created.dashboard.dashboard_url).toContain(
       `/${MEMBER_ORG}/${MEMBER_PROJECT}/`
     );
+  });
+
+  test("the token's client reaches create_project, which tags the workspace", async () => {
+    const result = await callTool('create_project', {
+      name: `${PREFIX} via chatgpt`,
+      types: ['website'],
+      domain: 'https://via-chatgpt.test',
+      workspaceName: `${PREFIX} via chatgpt`,
+    });
+    expect(result.isError).toBeUndefined();
+    const { organizationId } = JSON.parse(result.content[0].text) as {
+      organizationId: string;
+    };
+    const organization = await deps.db.organization.findUniqueOrThrow({
+      where: { id: organizationId },
+    });
+    expect(organization.attribution).toMatchObject({ utmSource: 'chatgpt' });
+    await deps.db.organization.delete({ where: { id: organizationId } });
   });
 
   test('a refused call is logged as a failed result', async () => {

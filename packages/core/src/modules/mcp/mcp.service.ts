@@ -12,12 +12,7 @@ import {
   RequestIdSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 import type { ServiceDeps, Services } from '../../services';
-import {
-  extractToken,
-  type McpAuthContext,
-  McpAuthError,
-  type PresentedToken,
-} from './src/auth';
+import { type McpAuthContext, McpAuthError } from './src/auth';
 import {
   authenticateMcpToken,
   bearerChallenge,
@@ -27,7 +22,7 @@ import { createMcpServer } from './src/server';
 import type { McpToolDeps } from './src/tools/shared';
 
 export type { McpAuthContext } from './src/auth';
-export { extractToken, McpAuthError } from './src/auth';
+export { McpAuthError } from './src/auth';
 
 /**
  * Wire constants of the synthetic handshake. They are a contract with clients
@@ -105,7 +100,7 @@ function unauthorized(
 export async function handleStatelessMcpRequest(
   deps: ServiceDeps,
   services: Services,
-  token: PresentedToken | undefined,
+  token: string | undefined,
   body: unknown
 ): Promise<McpHttpResult> {
   let context: McpAuthContext;
@@ -306,9 +301,8 @@ function logToolResult(
 
 export function createMcpService(deps: ServiceDeps, services: () => Services) {
   return {
-    extractToken,
     handleStatelessMcpRequest: (
-      token: PresentedToken | undefined,
+      token: string | undefined,
       body: unknown
     ): Promise<McpHttpResult> =>
       handleStatelessMcpRequest(deps, services(), token, body),

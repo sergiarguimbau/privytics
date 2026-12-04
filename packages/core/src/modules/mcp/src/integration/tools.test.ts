@@ -221,7 +221,7 @@ describe('get_event_property_values', () => {
 });
 
 describe('query_events', () => {
-  it('returns all 8 fixture events', async () => {
+  it('returns all 8 fixture events, with no person identifier by default', async () => {
     const server = makeServer();
     registerEventTools(server as any, TOOLS);
     const res = await server.invoke('query_events', {
@@ -230,6 +230,8 @@ describe('query_events', () => {
       endDate: '2099-01-01',
     });
     expect(rowsOf(res).length).toBe(8);
+    expect(res.columns).not.toContain('profile_id');
+    expect(res.columns).not.toContain('session_id');
   });
 
   it('filters by eventName — only returns purchase events', async () => {
@@ -240,9 +242,11 @@ describe('query_events', () => {
       startDate: '2000-01-01',
       endDate: '2099-01-01',
       eventNames: ['purchase'],
+      fields: ['profile_id', 'session_id'],
     });
     const events = rowsOf(res);
     expect(events.length).toBe(1);
+    expect(events[0].session_id).toEqual(expect.any(String));
     expect(events[0].name).toBe('purchase');
     expect(events[0].profile_id).toBe(FIXTURE.profiles.charlie);
     expect(events[0].revenue).toBe(9900);
@@ -256,6 +260,7 @@ describe('query_events', () => {
       startDate: '2000-01-01',
       endDate: '2099-01-01',
       profileId: FIXTURE.profiles.alice,
+      fields: ['profile_id'],
     });
     const events = rowsOf(res);
     expect(events.length).toBe(3);
@@ -283,7 +288,7 @@ describe('query_events', () => {
 });
 
 describe('query_sessions', () => {
-  it('returns all 3 fixture sessions', async () => {
+  it('returns all 3 fixture sessions, without their profile by default', async () => {
     const server = makeServer();
     registerSessionTools(server as any, TOOLS);
     const res = await server.invoke('query_sessions', {
@@ -292,6 +297,8 @@ describe('query_sessions', () => {
       endDate: '2099-01-01',
     });
     expect(rowsOf(res).length).toBe(3);
+    expect(res.columns).toContain('id');
+    expect(res.columns).not.toContain('profile_id');
   });
 
   it('filters by profileId — charlie has 2 sessions', async () => {
@@ -302,6 +309,7 @@ describe('query_sessions', () => {
       startDate: '2000-01-01',
       endDate: '2099-01-01',
       profileId: FIXTURE.profiles.charlie,
+      fields: ['profile_id'],
     });
     const sessions = rowsOf(res);
     expect(sessions.length).toBe(2);
@@ -318,6 +326,7 @@ describe('query_sessions', () => {
       startDate: '2000-01-01',
       endDate: '2099-01-01',
       browser: 'Chrome',
+      fields: ['profile_id'],
     });
     const sessions = rowsOf(res);
     expect(sessions.length).toBe(1);
@@ -440,11 +449,8 @@ describe('get_profile_sessions', () => {
       projectId: TEST_PROJECT_ID,
       profileId: FIXTURE.profiles.charlie,
     });
-    const sessions = rowsOf(res);
-    expect(sessions.length).toBe(2);
-    expect(
-      sessions.every((s) => s.profile_id === FIXTURE.profiles.charlie)
-    ).toBe(true);
+    expect(res.profileId).toBe(FIXTURE.profiles.charlie);
+    expect(rowsOf(res).length).toBe(2);
   });
 });
 
@@ -738,6 +744,7 @@ describe('a date-only endDate includes that day', () => {
       projectId: TEST_PROJECT_ID,
       startDate: CHARLIE_DAY,
       endDate: CHARLIE_DAY,
+      fields: ['profile_id'],
     });
     const events = rowsOf(res);
     expect(events.length).toBe(5);
@@ -908,6 +915,7 @@ describe('every tool, as a member with write access', () => {
   const USER: Extract<McpAuthContext, { clientType: 'user' }> = {
     clientType: 'user',
     userId: USER_ID,
+    oauthClientId: `${USER_ID}-client`,
     projectId: null,
     organizationId: '',
     canWrite: false,
@@ -1088,7 +1096,13 @@ describe('every tool, as a member with write access', () => {
     await answer('get_profile_metrics', charlie);
     await answer('list_group_types');
     await answer('find_groups');
-    await answer('get_group', { groupId: GROUP_ID });
+    const group = await answer('get_group', { groupId: GROUP_ID });
+    expect(group.members.columns).toEqual([
+      'id',
+      'firstName',
+      'lastName',
+      'lastSeenAt',
+    ]);
     await answer('get_analytics_overview');
     await answer('get_rolling_active_users', { days: 7 });
     await answer('get_weekly_retention_series');

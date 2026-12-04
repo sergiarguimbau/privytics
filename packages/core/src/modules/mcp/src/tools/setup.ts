@@ -18,13 +18,17 @@ import type { CoreConfig } from '../../../../config';
 import { TRPCForbiddenError } from '../../../../rpc/errors';
 import type { ServiceDeps } from '../../../../services';
 import { formatClickhouseDate } from '../../../../shared/ch-dates';
+import { oauthRedirectKind } from '../../../auth/auth.constants';
 import { queryEventsCore } from '../../../event/event.service';
 import {
   isFreeTierBlocked,
   isIngestionWoundDown,
 } from '../../../ingest/ingest.service';
 import { createOnboardingProject } from '../../../onboarding/onboarding.service';
-import { getProjectActivationStatus } from '../../../project/project.service';
+import {
+  FREE_PLAN_PROJECT_LIMIT_MESSAGE,
+  getProjectActivationStatus,
+} from '../../../project/project.service';
 import type { McpAuthContext } from '../auth';
 import { dashboardBaseUrl } from './dashboard-links';
 import {
@@ -37,6 +41,8 @@ import {
 } from './shared';
 
 const SITE_URL = 'https://privytics.com';
+/** Informational only: assistant directories refuse checkout and upgrade links. */
+export const PLANS_URL = `${SITE_URL}/#pricing`;
 const DEFAULT_API_URL = 'https://api.privytics.com';
 /** A self-hosted API_URL with a path is not known here; never our cloud's. */
 const UNKNOWN_API_URL = '<your API_URL>';
@@ -51,10 +57,8 @@ const LOCK_HELD =
   'Another project is being created for your account; retry in a few seconds.';
 const NOT_WORKSPACE_ADMIN =
   'Only workspace owners and admins can add projects to a workspace.';
-const CLIENT_SECRET_NOTE =
-  'Shown only once. Store it in an env var, never commit it.';
-/** Tells workspaces created over MCP apart, to measure the channel. */
-const MCP_ATTRIBUTION = { utmSource: 'claude' } as const;
+const PROJECT_LIMIT_REACHED =
+  'This workspace is on the free plan, which includes one project, and it already has one.';
 
 const RECENT_EVENTS_LIMIT = 5;
 const DAY_MS = 86_400_000;
@@ -123,10 +127,6 @@ export function projectDashboardUrl(
   return `${dashboardBaseUrl(config)}/${organizationId}/${projectId}`;
 }
 
-export function billingUrl(config: CoreConfig, organizationId: string): string {
-  return `${dashboardBaseUrl(config)}/${organizationId}/billing`;
-}
-
 export function installGuideUrl(framework: FrameworkKey): string {
   if (framework === 'rest') {
     return `${SITE_URL}/docs`;
@@ -155,6 +155,28 @@ async function ingestionStatus(
     return 'blocked_wind_down';
   }
   return freeTierBlock === 'free_limit' ? 'blocked_free_limit' : 'accepting';
+}
+
+// Assistant directories refuse tools that return secrets, so the secret only
+// ever comes from the dashboard.
+function newProjectSecretHint(projectUrl: string): string {
+  return `No tool returns a client secret, so nobody can see the secret of this project's client (clientId). For an app or server SDK, create a write client at ${projectUrl}/settings/clients, where the dashboard shows its secret once, and use that client's id and secret in place of clientId, in the install snippets too. Keep the secret in an environment variable, never in source control.`;
+}
+
+function installSecretHint(projectUrl: string): string {
+  return `The client secret is shown only once, in the dashboard, when a client is created; no tool returns it. If you do not have it, create a write client at ${projectUrl}/settings/clients and put that client's id and secret in place of the clientId in these snippets. Keep the secret in an environment variable, never in source control.`;
+}
+
+/** Tells workspaces created over MCP apart by assistant, to measure each channel. */
+function assistantSource(redirectUris: string[]): 'claude' | 'chatgpt' | 'mcp' {
+  const urls = redirectUris.flatMap((uri) => URL.parse(uri) ?? []);
+  if (urls.some((url) => oauthRedirectKind(url) === 'claude')) {
+    return 'claude';
+  }
+  if (urls.some((url) => oauthRedirectKind(url) === 'chatgpt')) {
+    return 'chatgpt';
+  }
+  return 'mcp';
 }
 
 function envVarsOf(snippets: InstallSnippet[]): string[] {
@@ -223,7 +245,7 @@ interface CreateProjectInput {
 
 async function createProject(
   tools: McpToolDeps,
-  userId: string,
+  { userId, oauthClientId }: UserContext,
   input: CreateProjectInput
 ) {
   const { deps } = tools;
@@ -237,6 +259,10 @@ async function createProject(
   }
   // Always explicit: onboarding falls back to `*` for a website without any.
   const cors = input.allowedOrigins ?? (domain ? [new URL(domain).origin] : []);
+  const oauthClient = await deps.db.oauthClient.findUnique({
+    where: { clientId: oauthClientId },
+    select: { redirectUris: true },
+  });
 
   let created: Awaited<ReturnType<typeof createOnboardingProject>>;
   try {
@@ -244,7 +270,9 @@ async function createProject(
       deps,
       {
         ...target,
-        attribution: MCP_ATTRIBUTION,
+        attribution: {
+          utmSource: assistantSource(oauthClient?.redirectUris ?? []),
+        },
         project: name,
         domain: domain ?? null,
         cors,
@@ -255,12 +283,11 @@ async function createProject(
       userId
     );
   } catch (err) {
-    // The free plan's one-project limit.
-    if (err instanceof TRPCForbiddenError && 'organizationId' in target) {
-      return {
-        error: err.message,
-        billingUrl: billingUrl(deps.config, target.organizationId),
-      };
+    const isProjectLimit =
+      err instanceof TRPCForbiddenError &&
+      err.message === FREE_PLAN_PROJECT_LIMIT_MESSAGE;
+    if (isProjectLimit) {
+      return { error: PROJECT_LIMIT_REACHED, plansUrl: PLANS_URL };
     }
     throw err;
   }
@@ -274,19 +301,21 @@ async function createProject(
   const accepting =
     !created.requiresPlan &&
     (await ingestionStatus(deps, projectId)) === 'accepting';
-  const returnsSecret = types.includes('app') || types.includes('backend');
+  const needsSecret = types.includes('app') || types.includes('backend');
+  const dashboardUrl = projectDashboardUrl(
+    deps.config,
+    organizationId,
+    projectId
+  );
   return {
     projectId,
     organizationId,
     clientId: created.id,
-    ...(returnsSecret && {
-      clientSecret: created.secret,
-      clientSecretNote: CLIENT_SECRET_NOTE,
-    }),
+    ...(needsSecret && { secretHint: newProjectSecretHint(dashboardUrl) }),
     allowedOrigins: cors.map((origin) => stripTrailingSlash(origin)),
-    dashboardUrl: projectDashboardUrl(deps.config, organizationId, projectId),
+    dashboardUrl,
     eventsAccepted: accepting,
-    ...(!accepting && { billingUrl: billingUrl(deps.config, organizationId) }),
+    ...(!accepting && { plansUrl: PLANS_URL }),
   };
 }
 
@@ -310,7 +339,7 @@ async function withCreateProjectLock<T>(
   try {
     return await fn();
   } finally {
-    // The TTL frees it anyway; a failed release must not lose the one-time secret.
+    // The TTL frees it anyway; a failed release must not hide the created project.
     await releaseLockScript(redis, [key], [holder]).catch(() => undefined);
   }
 }
@@ -323,7 +352,7 @@ function registerCreateProject(
   const freeEvents = FREE_TIER_EVENTS_LIMIT.toLocaleString('en-US');
   server.tool(
     'create_project',
-    `Creates a project in one of your Privytics workspaces and returns its client id. If you pass workspaceName, or have no workspace yet, it creates a new workspace; only the first workspace you own includes the free plan (${freeEvents} events per month, one project). Fails if you are not an admin of the given workspace or its plan does not allow another project.`,
+    `Creates a project in one of your Privytics workspaces and returns its client id, never a client secret: for an app or backend project it says where the dashboard creates one. If you pass workspaceName, or have no workspace yet, it creates a new workspace; only the first workspace you own includes the free plan (${freeEvents} events per month, one project). Fails if you are not an admin of the given workspace or its plan does not allow another project.`,
     {
       name: z
         .string()
@@ -365,7 +394,7 @@ function registerCreateProject(
     async (input) =>
       withErrorHandling(tools.deps, () =>
         withCreateProjectLock(tools.deps, context.userId, () =>
-          createProject(tools, context.userId, input)
+          createProject(tools, context, input)
         )
       )
   );
@@ -423,15 +452,11 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
           snippets,
           usesSecret,
           envVars: envVarsOf(snippets),
-          ...(usesSecret && {
-            secretHint: `The client secret is shown only once, when a client is created. If it is lost, create a new write client at ${projectUrl}/settings/clients and use that client's id with its secret. Keep the secret in an environment variable, never in source control.`,
-          }),
+          ...(usesSecret && { secretHint: installSecretHint(projectUrl) }),
           guideUrl: installGuideUrl(framework),
           allowedOrigins: project.cors,
           eventsAccepted: accepting,
-          ...(!accepting && {
-            billingUrl: billingUrl(deps.config, project.organizationId),
-          }),
+          ...(!accepting && { plansUrl: PLANS_URL }),
         };
       })
   );
@@ -451,8 +476,7 @@ const BLOCKED_DETAIL: Record<Exclude<IngestionStatus, 'accepting'>, string> = {
 
 function eventsDetail(
   status: EventsStatus,
-  latestEventAt: string | undefined,
-  billing: string
+  latestEventAt: string | undefined
 ): string {
   switch (status) {
     case 'receiving':
@@ -462,7 +486,7 @@ function eventsDetail(
     case 'none_yet':
       return 'No events have arrived yet. Browser events are accepted only from the allowed origins; app and server SDKs send the client secret.';
     default:
-      return `${BLOCKED_DETAIL[status]} Ingestion answers 202 {"blocked":true}, so the SDK reports success while the event is dropped. Billing: ${billing}`;
+      return `${BLOCKED_DETAIL[status]} Ingestion answers 202 {"blocked":true}, so the SDK reports success while the event is dropped. Plans: ${PLANS_URL}`;
   }
 }
 
@@ -504,7 +528,6 @@ function registerCheckEvents(server: McpServer, tools: McpToolDeps) {
           organizationId,
           projectId
         );
-        const billing = billingUrl(deps.config, organizationId);
         const isBlocked = ingestion !== 'accepting';
         const { columns, rows } = table(events, {
           limit: RECENT_EVENTS_LIMIT,
@@ -515,10 +538,10 @@ function registerCheckEvents(server: McpServer, tools: McpToolDeps) {
           firstEventAt: activation.firstEventAt?.toISOString() ?? null,
           latestEvents: { columns, rows },
           allowedOrigins: project.cors,
-          detail: eventsDetail(status, events[0]?.created_at, billing),
+          detail: eventsDetail(status, events[0]?.created_at),
           dashboardUrl: projectUrl,
           settingsUrl: `${projectUrl}/settings/details`,
-          ...(isBlocked && { billingUrl: billing }),
+          ...(isBlocked && { plansUrl: PLANS_URL }),
         };
       })
   );

@@ -71,30 +71,27 @@ function oldFormatToken(clientId: string): string {
   return Buffer.from(`${clientId}:${CLIENT_SECRET}`).toString('base64');
 }
 
-/** Through Elysia's query parsing, which is what picks among repeated keys. */
-function postWithQueryTokens(
-  tokens: string[],
+/** Through Elysia, as a client sends it: the query and headers both reach the route. */
+function postToolsList(
+  path: string,
+  headers: Record<string, string>,
   findClient: (args: { where: { id: string } }) => Promise<unknown>
 ) {
   const { deps } = stubAppDeps();
-  const query = new URLSearchParams(
-    tokens.map((token): [string, string] => ['token', token])
-  );
   return mcpRoutes({
     ...deps,
     db: { client: { findUnique: findClient } } as unknown as AppDeps['db'],
-    redis: { sadd: () => Promise.resolve(1) } as unknown as AppDeps['redis'],
     config: testCoreConfig({ apiPublicUrl: API_URL }),
   }).handle(
-    new Request(`${API_URL}/mcp?${query}`, {
+    new Request(`${API_URL}${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...headers },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     })
   );
 }
 
-test('of a repeated ?token=, the last one authenticates, as the rate limiter assumes', async () => {
+test('a token in the query is ignored; the same token in the header works', async () => {
   // Fresh ids: client lookups and secret checks are cached in Redis.
   const clientId = randomUUID();
   const client = {
@@ -108,17 +105,47 @@ test('of a repeated ?token=, the last one authenticates, as the rate limiter ass
   const findClient = mock(({ where }: { where: { id: string } }) =>
     Promise.resolve(where.id === clientId ? client : null)
   );
-  const valid = oldFormatToken(clientId);
-  const decoy = oldFormatToken(randomUUID());
+  const token = oldFormatToken(clientId);
 
-  const lastValid = await postWithQueryTokens([decoy, valid], findClient);
-  expect(lastValid.status).toBe(200);
-  const listed = (await lastValid.json()) as { result: { tools: unknown[] } };
-  expect(listed.result.tools.length).toBeGreaterThan(0);
-  expect(findClient).toHaveBeenCalledWith(
-    expect.objectContaining({ where: { id: clientId } })
+  const inQuery = await postToolsList(
+    `/mcp?${new URLSearchParams({ token })}`,
+    {},
+    findClient
   );
+  expect(inQuery.status).toBe(401);
+  expect(inQuery.headers.get('www-authenticate')).toBe(
+    `Bearer resource_metadata="${API_URL}/.well-known/oauth-protected-resource/mcp", scope="privytics"`
+  );
+  expect(await inQuery.json()).toEqual({
+    jsonrpc: '2.0',
+    error: { code: -32_001, message: 'Missing authentication token' },
+    id: 1,
+  });
+  expect(findClient).not.toHaveBeenCalled();
 
-  const lastDecoy = await postWithQueryTokens([valid, decoy], findClient);
-  expect(lastDecoy.status).toBe(401);
+  const inHeader = await postToolsList(
+    '/mcp',
+    { authorization: `Bearer ${token}` },
+    findClient
+  );
+  expect(inHeader.status).toBe(200);
+  const listed = (await inHeader.json()) as { result: { tools: unknown[] } };
+  expect(listed.result.tools.length).toBeGreaterThan(0);
+});
+
+test('a header that is not exactly `Bearer <token>` carries no token', async () => {
+  const findClient = mock(() => Promise.resolve(null));
+  const token = oldFormatToken(randomUUID());
+  for (const authorization of [
+    `Basic ${token}`,
+    `Bearer ${token} junk`,
+    `Bearer  ${token}`,
+  ]) {
+    const response = await postToolsList('/mcp', { authorization }, findClient);
+    expect({ authorization, status: response.status }).toEqual({
+      authorization,
+      status: 401,
+    });
+  }
+  expect(findClient).not.toHaveBeenCalled();
 });

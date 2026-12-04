@@ -36,8 +36,7 @@ export interface SeedManifest {
 
 /**
  * The root client's MCP token, `base64(clientId:clientSecret)`, for an
- * `Authorization: Bearer` header. `url` still carries it as `?token=`, which
- * MCP accepts only while `QUERY_TOKEN_GRACE_PERIOD` lasts.
+ * `Authorization: Bearer` header on `url`; MCP ignores a token in the query.
  */
 function mcpEndpoint(
   apiUrl: string | null,
@@ -47,7 +46,7 @@ function mcpEndpoint(
     return null;
   }
   const token = Buffer.from(`${client.id}:${client.secret}`).toString('base64');
-  return { url: `${apiUrl.replace(/\/$/, '')}/mcp?token=${token}`, token };
+  return { url: `${apiUrl.replace(/\/$/, '')}/mcp`, token };
 }
 
 export function buildManifest(input: {
@@ -111,7 +110,7 @@ export function describeManifest(manifest: SeedManifest): string {
     ),
     `Root client: ${manifest.rootClient.id}  secret ${manifest.rootClient.secret}`,
     manifest.mcp
-      ? `MCP (streamable HTTP, root client): ${manifest.mcp.url}`
+      ? `MCP (streamable HTTP, root client): ${manifest.mcp.url} with Authorization: Bearer ${manifest.mcp.token}`
       : 'MCP: set API_URL to get the endpoint',
   ];
   return lines.join('\n');

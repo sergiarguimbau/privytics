@@ -91,7 +91,6 @@ const deps = {
   // suite writes a Json column, so a marker is enough.
   prisma: { DbNull: 'DbNull', JsonNull: 'JsonNull' },
   logger: recordingLogger,
-  redis: { sadd: () => Promise.resolve(1) },
 } as unknown as ServiceDeps;
 
 const services = {
@@ -116,13 +115,8 @@ const READ_CLIENT = {
 // deliver the message for real.
 const realSend = InMemoryTransport.prototype.send;
 
-function post(token: string | undefined, body: unknown, inQuery = false) {
-  return handleStatelessMcpRequest(
-    deps,
-    services,
-    token === undefined ? undefined : { value: token, inQuery },
-    body
-  );
+function post(token: string | undefined, body: unknown) {
+  return handleStatelessMcpRequest(deps, services, token, body);
 }
 
 beforeEach(() => {
@@ -210,22 +204,6 @@ describe('handleStatelessMcpRequest — auth', () => {
 
     expect(res.status).toBe(401);
     expect(mockGetClientByIdCached).not.toHaveBeenCalled();
-  });
-
-  it('still accepts an old token in the URL during the grace period, with a warning', async () => {
-    const res = await post(
-      VALID_TOKEN,
-      { jsonrpc: '2.0', id: 1, method: 'tools/list' },
-      true
-    );
-
-    expect(res.status).toBe(200);
-    expect(logged).toContainEqual({
-      level: 'warn',
-      fields: { clientId: CLIENT_ID },
-      message: 'MCP token in URL (deprecated)',
-    });
-    expect(JSON.stringify(logged)).not.toContain(CLIENT_SECRET);
   });
 });
 

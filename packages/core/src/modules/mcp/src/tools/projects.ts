@@ -11,7 +11,7 @@ import {
 import { countOwnedOrganizations } from '../../../organization/organization.service';
 import { isFreeProjectLimitReached } from '../../../project/project.service';
 import type { McpAuthContext } from '../auth';
-import { billingUrl, projectDashboardUrl } from './setup';
+import { PLANS_URL, projectDashboardUrl } from './setup';
 import { type McpToolDeps, withErrorHandling } from './shared';
 
 const DESCRIPTIONS: Record<McpAuthContext['clientType'], string> = {
@@ -69,7 +69,6 @@ async function listUserProjects(deps: ServiceDeps, userId: string) {
         plan: organization.subscriptionState,
         role: memberRole,
         canCreateProject,
-        billingUrl: billingUrl(config, organization.id),
       };
     })
   );
@@ -104,6 +103,7 @@ async function listUserProjects(deps: ServiceDeps, userId: string) {
       ];
     }),
     newWorkspaceIncludesFreePlan: ownedOrganizations === 0,
+    plansUrl: PLANS_URL,
   };
 }
 

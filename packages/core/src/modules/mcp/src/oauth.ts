@@ -9,12 +9,7 @@ import {
   getProjectAccess,
 } from '../../../shared/access-lookups';
 import { MCP_SCOPE, mcpResourceUrl } from '../../auth/auth.constants';
-import {
-  authenticateToken,
-  type McpAuthContext,
-  McpAuthError,
-  type PresentedToken,
-} from './auth';
+import { authenticateToken, type McpAuthContext, McpAuthError } from './auth';
 import { TOOL_ANNOTATIONS } from './tool-annotations';
 
 /** RFC 9728: clients look under the root and under the resource's path. */
@@ -65,24 +60,17 @@ export function bearerChallenge(
 export async function authenticateMcpToken(
   deps: ServiceDeps,
   services: Services,
-  token: PresentedToken | undefined
+  token: string | undefined
 ): Promise<McpAuthContext> {
   if (!token) {
     throw new McpAuthError('Missing authentication token');
   }
   // `base64(clientId:secret)` never contains a dot, so a dotted token is an
   // access token or nothing, as the rate limiter assumes.
-  if (!token.value.includes('.')) {
-    return authenticateToken(deps, services, token.value, {
-      inQuery: token.inQuery,
-    });
+  if (!token.includes('.')) {
+    return authenticateToken(deps, services, token);
   }
-  if (token.inQuery) {
-    throw new McpAuthError(
-      'Access tokens are accepted in the Authorization header only'
-    );
-  }
-  return authenticateAccessToken(deps, token.value);
+  return authenticateAccessToken(deps, token);
 }
 
 function isTokenRejection(err: unknown): boolean {
@@ -168,6 +156,7 @@ async function authenticateAccessToken(
   return {
     clientType: 'user',
     userId,
+    oauthClientId: clientId,
     organizationId: '',
     projectId: null,
     canWrite: false,

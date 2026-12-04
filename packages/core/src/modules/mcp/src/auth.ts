@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { getCache } from '@openpanel/redis';
 import type { ServiceDeps, Services } from '../../../services';
-import { bearerToken } from '../../../shared/bearer-token';
 import { verifyClientSecret } from '../../../shared/client-secret';
 
 interface McpAuthScope {
@@ -21,28 +20,12 @@ interface McpAuthScope {
 export type McpAuthContext =
   | (McpAuthScope & { clientType: 'read' | 'root' })
   // Privytics: an OAuth access token, which belongs to a user, not a project.
-  | (McpAuthScope & { clientType: 'user'; userId: string });
-
-/** Privytics: where the request carried its token. */
-export interface PresentedToken {
-  value: string;
-  inQuery: boolean;
-}
-
-/**
- * Privytics: `?token=` is deprecated and only accepted for the old token
- * format. Set to false when the grace period ends; the query is then ignored.
- * Ending it also means dropping the query read in `mcpTokenClientId`
- * (`http/rate-limit.ts`, which cannot import this) and the `?token=` URLs in
- * `packages/seed/src/manifest.ts` and `hub.config.ts`.
- */
-export const QUERY_TOKEN_GRACE_PERIOD = true;
-/**
- * Every client seen with `?token=`, kept until the grace period ends. Logs
- * rotate and deploys delete them, so this set is the list of clients to
- * rotate and whose admins to tell.
- */
-export const QUERY_TOKEN_CLIENTS_KEY = 'mcp:query-token-clients';
+  | (McpAuthScope & {
+      clientType: 'user';
+      userId: string;
+      /** The OAuth client the user approved: which assistant is calling. */
+      oauthClientId: string;
+    });
 
 export class McpAuthError extends Error {
   constructor(message: string) {
@@ -54,8 +37,8 @@ export class McpAuthError extends Error {
 /**
  * Authenticate an MCP token.
  *
- * Token format: base64(clientId:clientSecret)
- * Accepted via Authorization: Bearer header, or ?token= during its grace period.
+ * Token format: base64(clientId:clientSecret), in an Authorization: Bearer
+ * header.
  *
  * - write-only clients are rejected (no read access)
  * - read clients get a fixed projectId
@@ -64,8 +47,7 @@ export class McpAuthError extends Error {
 export async function authenticateToken(
   deps: ServiceDeps,
   services: Services,
-  token: string | undefined,
-  { inQuery = false }: { inQuery?: boolean } = {}
+  token: string | undefined
 ): Promise<McpAuthContext> {
   const logger = deps.logger;
   if (!token) {
@@ -156,13 +138,6 @@ export async function authenticateToken(
     throw new McpAuthError('Invalid credentials');
   }
 
-  if (inQuery) {
-    logger.warn({ clientId }, 'MCP token in URL (deprecated)');
-    deps.redis.sadd(QUERY_TOKEN_CLIENTS_KEY, clientId).catch(() => {
-      logger.warn({ clientId }, 'MCP auth: could not record a URL token use');
-    });
-  }
-
   const isRoot = client.type === 'root';
 
   return {
@@ -171,25 +146,4 @@ export async function authenticateToken(
     clientType: isRoot ? 'root' : 'read',
     canWrite: isRoot,
   };
-}
-
-/**
- * Extract the MCP token from a request.
- * Checks the Authorization: Bearer header first, then ?token= while its grace
- * period lasts.
- */
-export function extractToken(
-  query: Record<string, unknown>,
-  authHeader: string | undefined,
-  queryTokenGracePeriod = QUERY_TOKEN_GRACE_PERIOD
-): PresentedToken | undefined {
-  const value = bearerToken(authHeader);
-  if (value) {
-    return { value, inQuery: false };
-  }
-  const queryToken = query.token;
-  if (queryTokenGracePeriod && typeof queryToken === 'string' && queryToken) {
-    return { value: queryToken, inQuery: true };
-  }
-  return undefined;
 }

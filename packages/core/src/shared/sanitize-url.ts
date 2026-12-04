@@ -1,6 +1,6 @@
 // Request URLs are logged as plain strings, so key-based redaction never looks
-// inside them, and some routes take credentials in the query (the MCP endpoint
-// accepts `?token=`). The key list is shared so the logger's redaction and the
+// inside them, and clients still put credentials in the query (old MCP
+// connector URLs carry `?token=`). The key list is shared so the logger's redaction and the
 // URL filter match the same names.
 
 // Lowercased substring match, so 'token' covers accessToken, refresh_token, etc.

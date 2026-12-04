@@ -28,6 +28,7 @@ const CONTEXTS: Record<McpAuthContext['clientType'], McpAuthContext> = {
     organizationId: '',
     clientType: 'user',
     userId: 'user-1',
+    oauthClientId: 'oauth-client-1',
     canWrite: false,
   },
 };
@@ -70,21 +71,30 @@ function dashboardToolNames(context: McpAuthContext): string[] {
 
 describe('tool annotations', () => {
   for (const [label, context] of Object.entries(CONTEXTS)) {
-    it(`gives every ${label} tool a title and an explicit hint`, async () => {
+    // OpenAI's directory review wants all three hints as explicit booleans.
+    it(`gives every ${label} tool a title and three boolean hints`, async () => {
       const tools = await listTools(context);
       expect(tools.length).toBeGreaterThan(0);
       for (const tool of tools) {
-        expect({ name: tool.name, title: tool.title }).toEqual({
+        expect({
+          name: tool.name,
+          title: tool.title,
+          readOnlyHint: tool.annotations?.readOnlyHint,
+          destructiveHint: tool.annotations?.destructiveHint,
+          openWorldHint: tool.annotations?.openWorldHint,
+        }).toEqual({
           name: tool.name,
           title: expect.any(String),
+          readOnlyHint: expect.any(Boolean),
+          destructiveHint: expect.any(Boolean),
+          openWorldHint: false,
         });
-        expect(tool.annotations?.openWorldHint).toBe(false);
-        const hinted =
-          tool.annotations?.readOnlyHint === true ||
-          typeof tool.annotations?.destructiveHint === 'boolean';
-        expect({ name: tool.name, hinted }).toEqual({
+        const readOnlyButDestructive =
+          tool.annotations?.readOnlyHint === true &&
+          tool.annotations.destructiveHint !== false;
+        expect({ name: tool.name, readOnlyButDestructive }).toEqual({
           name: tool.name,
-          hinted: true,
+          readOnlyButDestructive: false,
         });
       }
     });

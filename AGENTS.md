@@ -127,9 +127,9 @@ curl -sS -c cookies.txt -X POST "$API_URL/api/auth/sign-in/email" -H 'content-ty
   -H "origin: $DASHBOARD_URL" -d '{"email":"admin@openpanel.local","password":"openpanel"}'
 curl -sS -b cookies.txt "$API_URL/trpc/organization.list"
 
-# The product's MCP (streamable HTTP; url with token is `.seed.json` → mcp.url)
-curl -sS -X POST "$MCP_URL" -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+# The product's MCP (streamable HTTP; `.seed.json` → mcp.url, with mcp.token as a Bearer header)
+curl -sS -X POST "$MCP_URL" -H "authorization: Bearer $MCP_TOKEN" -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
 Payload shapes for `/track` are in `packages/core/src/modules/ingest/ingest.constants.ts`.

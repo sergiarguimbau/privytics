@@ -10,7 +10,6 @@ import { FREE_TIER_EVENTS_LIMIT } from '@openpanel/payments/prices';
 import { testCoreConfig } from '../../../../../test/config-fixture';
 import { testServiceDeps } from '../../../../../test/service-deps';
 import type { ServiceDeps, Services } from '../../../../services';
-import { FREE_PLAN_PROJECT_LIMIT_MESSAGE } from '../../../project/project.service';
 import type { McpAuthContext } from '../auth';
 
 const PREFIX = 'mcp-setup-test';
@@ -19,6 +18,22 @@ const DASHBOARD = 'https://dash.test';
 const API = 'https://api.test';
 const BOOTSTRAP_TIMEOUT_MS = 30_000;
 const FOR_GUIDES_DIR = `${import.meta.dir}/../../../../../../../apps/public/content/for`;
+const PLANS_URL = 'https://privytics.com/#pricing';
+/** OAuth clients as each assistant registers them, by its callback. */
+const OAUTH_CLIENTS = {
+  claude: {
+    clientId: `${RUN}-claude`,
+    redirectUris: ['https://claude.ai/api/mcp/auth_callback'],
+  },
+  chatgpt: {
+    clientId: `${RUN}-chatgpt`,
+    redirectUris: ['https://chatgpt.com/connector_platform_oauth_redirect'],
+  },
+  other: {
+    clientId: `${RUN}-other`,
+    redirectUris: ['http://127.0.0.1:33418/callback'],
+  },
+};
 
 const user = (label: string) => `${RUN}-${label}`;
 
@@ -39,10 +54,14 @@ interface ToolAnswer {
 
 type UserContext = Extract<McpAuthContext, { clientType: 'user' }>;
 
-function userContext(userId: string): UserContext {
+function userContext(
+  userId: string,
+  oauthClientId = OAUTH_CLIENTS.claude.clientId
+): UserContext {
   return {
     clientType: 'user',
     userId,
+    oauthClientId,
     organizationId: '',
     projectId: null,
     canWrite: false,
@@ -198,6 +217,9 @@ async function cleanUp() {
     },
   });
   await deps.db.user.deleteMany({ where: { id: { startsWith: PREFIX } } });
+  await deps.db.oauthClient.deleteMany({
+    where: { clientId: { startsWith: PREFIX } },
+  });
 }
 
 beforeAll(async () => {
@@ -216,6 +238,11 @@ beforeAll(async () => {
   });
   services = createServices(deps);
   await cleanUp();
+  for (const client of Object.values(OAUTH_CLIENTS)) {
+    await deps.db.oauthClient.create({
+      data: { id: client.clientId, ...client },
+    });
+  }
 }, BOOTSTRAP_TIMEOUT_MS);
 
 afterAll(async () => {
@@ -337,16 +364,19 @@ describe('create_project', () => {
     expect(organizations).toHaveLength(2);
     expect(organizations[1]?.subscriptionPeriodEventsLimit).toBe(0);
     expect(answer.isError).toBe(false);
+    const projectId = organizations[1]?.projects[0]?.id;
     expect(answer.json).toMatchObject({
       organizationId: organizations[1]?.id,
-      clientSecret: expect.any(String),
-      clientSecretNote:
-        'Shown only once. Store it in an env var, never commit it.',
+      secretHint: expect.stringContaining(
+        `${DASHBOARD}/${organizations[1]?.id}/${projectId}/settings/clients`
+      ),
       // A backend has no browser origin to allow.
       allowedOrigins: [],
       eventsAccepted: false,
-      billingUrl: `${DASHBOARD}/${organizations[1]?.id}/billing`,
+      plansUrl: PLANS_URL,
     });
+    // Assistant directories refuse tools that return secrets.
+    expect(answer.json).not.toHaveProperty('clientSecret');
     expect(organizations[1]?.projects[0]?.cors).toEqual([]);
   });
 
@@ -400,8 +430,9 @@ describe('create_project', () => {
     expect(overLimit).toMatchObject({
       isError: true,
       json: {
-        error: FREE_PLAN_PROJECT_LIMIT_MESSAGE,
-        billingUrl: `${DASHBOARD}/${RUN}-team/billing`,
+        error:
+          'This workspace is on the free plan, which includes one project, and it already has one.',
+        plansUrl: PLANS_URL,
       },
     });
   });
@@ -422,7 +453,7 @@ describe('create_project', () => {
     expect(await ownedOrganizations(ivy)).toHaveLength(0);
   });
 
-  test('a workspace whose events are refused says so, with the billing URL', async () => {
+  test('a workspace whose events are refused says so, with the plans page', async () => {
     for (const organizationId of [`${RUN}-winding`, `${RUN}-exceeded`]) {
       const answer = await callAsUser(user('kim'), 'create_project', {
         name: 'Kim backend',
@@ -435,7 +466,7 @@ describe('create_project', () => {
         json: {
           organizationId,
           eventsAccepted: false,
-          billingUrl: `${DASHBOARD}/${organizationId}/billing`,
+          plansUrl: PLANS_URL,
         },
       });
     }
@@ -515,6 +546,36 @@ describe('create_project', () => {
     expect(await ownedOrganizations(dee)).toHaveLength(0);
   });
 
+  test('tags a new workspace with the assistant whose OAuth client asked', async () => {
+    const cases = [
+      [OAUTH_CLIENTS.claude.clientId, 'claude', 'Claude'],
+      [OAUTH_CLIENTS.chatgpt.clientId, 'chatgpt', 'ChatGPT'],
+      [OAUTH_CLIENTS.other.clientId, 'mcp', 'mcp'],
+      [`${RUN}-unregistered`, 'mcp', 'mcp'],
+    ] as const;
+    for (const [
+      index,
+      [oauthClientId, utmSource, referrerName],
+    ] of cases.entries()) {
+      const userId = await createUser(`via-${index}`);
+      const answer = await callTool(
+        userContext(userId, oauthClientId),
+        'create_project',
+        { name: `${RUN} via ${index}`, types: ['backend'] }
+      );
+      const [organization] = await ownedOrganizations(userId);
+      expect({
+        oauthClientId,
+        isError: answer.isError,
+        attribution: organization?.attribution,
+      }).toMatchObject({
+        oauthClientId,
+        isError: false,
+        attribution: { utmSource, referrerName },
+      });
+    }
+  });
+
   test('a stray projectId does not stop it', async () => {
     const scoped = await scopeToProject(deps, userContext('anyone'), {
       name: 'create_project',
@@ -559,7 +620,6 @@ describe('list_projects for a user', () => {
         role: 'owner',
         // Free, and it already has its one project.
         canCreateProject: false,
-        billingUrl: `${DASHBOARD}/${team}/billing`,
       },
     ]);
     expect(answer.json.projects).toEqual([
@@ -576,6 +636,7 @@ describe('list_projects for a user', () => {
       },
     ]);
     expect(answer.json.newWorkspaceIncludesFreePlan).toBe(false);
+    expect(answer.json.plansUrl).toBe(PLANS_URL);
   });
 
   test('an admin of an empty workspace can create; a member never can', async () => {
@@ -688,11 +749,11 @@ describe('get_install_snippet', () => {
     }
   });
 
-  test('a workspace without allowance gets the billing URL', async () => {
+  test('a workspace without allowance gets the plans page', async () => {
     const answer = await snippet(`${spent}-site`, 'python');
     expect(answer.json).toMatchObject({
       eventsAccepted: false,
-      billingUrl: `${DASHBOARD}/${spent}/billing`,
+      plansUrl: PLANS_URL,
     });
   });
 });
@@ -762,7 +823,7 @@ describe('check_events', () => {
     expect(answer.json.detail).toStartWith(
       'Events arrived in the last 24 hours'
     );
-    expect(answer.json.billingUrl).toBeUndefined();
+    expect(answer.json.plansUrl).toBeUndefined();
   });
 
   test('no_recent_events: events before, none in 24 hours', async () => {
@@ -782,21 +843,22 @@ describe('check_events', () => {
     });
   });
 
-  test('blocked_free_limit: explains the dropped 202 and links billing', async () => {
+  test('blocked_free_limit: explains the dropped 202 and links the plans', async () => {
     const answer = await check(`${RUN}-spent-site`);
     expect(answer.json).toMatchObject({
       status: 'blocked_free_limit',
-      billingUrl: `${DASHBOARD}/${RUN}-spent/billing`,
+      plansUrl: PLANS_URL,
     });
     expect(answer.json.detail).toContain('202 {"blocked":true}');
-    expect(answer.json.detail).toContain(`${DASHBOARD}/${RUN}-spent/billing`);
+    expect(answer.json.detail).toContain(PLANS_URL);
+    expect(answer.text).not.toContain('/billing');
   });
 
   test('blocked_wind_down wins over recent events', async () => {
     const answer = await check(`${RUN}-wound-site`);
     expect(answer.json).toMatchObject({
       status: 'blocked_wind_down',
-      billingUrl: `${DASHBOARD}/${RUN}-wound/billing`,
+      plansUrl: PLANS_URL,
     });
     expect(answer.json.detail).toContain('202 {"blocked":true}');
   });

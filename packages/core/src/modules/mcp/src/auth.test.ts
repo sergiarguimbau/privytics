@@ -35,11 +35,7 @@ mock.module('@openpanel/shared/server', () => ({
 
 import type { ServiceDeps, Services } from '../../../services';
 
-const mockSadd = mock(() => Promise.resolve(1));
-const deps = {
-  logger: recordingLogger,
-  redis: { sadd: mockSadd },
-} as unknown as ServiceDeps;
+const deps = { logger: recordingLogger } as unknown as ServiceDeps;
 const services = {
   client: { getClientByIdCached: mockGetClientByIdCached },
 } as unknown as Services;
@@ -48,11 +44,10 @@ let authenticate: (
   token: string | undefined
 ) => ReturnType<typeof import('./auth').authenticateToken>;
 let authenticateToken: typeof import('./auth').authenticateToken;
-let extractToken: typeof import('./auth').extractToken;
 let McpAuthError: typeof import('./auth').McpAuthError;
 
 beforeAll(async () => {
-  ({ authenticateToken, extractToken, McpAuthError } = await import('./auth'));
+  ({ authenticateToken, McpAuthError } = await import('./auth'));
   authenticate = (token) => authenticateToken(deps, services, token);
 });
 
@@ -81,49 +76,6 @@ const baseClient = {
   projectId: 'proj-123',
   organizationId: 'org-456',
 };
-
-describe('extractToken', () => {
-  it('returns token from ?token= query param during the grace period', () => {
-    expect(extractToken({ token: 'abc' }, undefined, true)).toEqual({
-      value: 'abc',
-      inQuery: true,
-    });
-  });
-
-  it('ignores ?token= once the grace period is over', () => {
-    expect(extractToken({ token: 'abc' }, undefined, false)).toBeUndefined();
-    expect(extractToken({ token: 'abc' }, 'Bearer mytoken', false)).toEqual({
-      value: 'mytoken',
-      inQuery: false,
-    });
-  });
-
-  it('returns token from Authorization Bearer header', () => {
-    expect(extractToken({}, 'Bearer mytoken')).toEqual({
-      value: 'mytoken',
-      inQuery: false,
-    });
-  });
-
-  it('ignores the query param when the header carries a token', () => {
-    expect(
-      extractToken({ token: 'from-query' }, 'Bearer from-header', true)
-    ).toEqual({ value: 'from-header', inQuery: false });
-  });
-
-  it('returns undefined when neither is present', () => {
-    expect(extractToken({}, undefined)).toBeUndefined();
-  });
-
-  it('returns undefined for non-Bearer auth header', () => {
-    expect(extractToken({}, 'Basic abc123')).toBeUndefined();
-  });
-
-  it('refuses a header with anything after the token', () => {
-    expect(extractToken({}, 'Bearer a.b.c junk')).toBeUndefined();
-    expect(extractToken({}, 'Bearer  a.b.c')).toBeUndefined();
-  });
-});
 
 describe('authenticateToken', () => {
   it('throws McpAuthError when token is missing', async () => {
@@ -217,30 +169,6 @@ describe('authenticateToken', () => {
     const everything = JSON.stringify(logged);
     expect(everything).not.toContain(VALID_SECRET);
     expect(everything).not.toContain(secretHash);
-  });
-
-  it('warns with the client id, and nothing from the secret, when the token came in the URL', async () => {
-    mockGetClientByIdCached.mockResolvedValue(baseClient);
-    await authenticateToken(deps, services, VALID_TOKEN, { inQuery: true });
-    expect(logged).toContainEqual({
-      level: 'warn',
-      fields: { clientId: VALID_CLIENT_ID },
-      message: 'MCP token in URL (deprecated)',
-    });
-    expect(JSON.stringify(logged)).not.toContain(VALID_SECRET);
-    // Logs rotate before the grace period ends; this set outlives them.
-    expect(mockSadd).toHaveBeenCalledWith(
-      'mcp:query-token-clients',
-      VALID_CLIENT_ID
-    );
-  });
-
-  it('does not warn for a token in the header', async () => {
-    mockGetClientByIdCached.mockResolvedValue(baseClient);
-    mockSadd.mockClear();
-    await authenticate(VALID_TOKEN);
-    expect(logged.map(({ level }) => level)).not.toContain('warn');
-    expect(mockSadd).not.toHaveBeenCalled();
   });
 
   it('returns read client context on success', async () => {

@@ -8,6 +8,7 @@
 // twice throws "Body already used" (caught by the auth contracts).
 
 import { defineRoutes } from '../../http/define';
+import { bearerToken } from '../../shared/bearer-token';
 import {
   MCP_RESOURCE_NAME,
   MCP_SCOPE,
@@ -66,12 +67,9 @@ export const mcpRoutes = defineRoutes((app, deps) => {
       set.headers.allow = 'POST';
       return methodNotAllowedBody;
     })
-    .post('/mcp', async ({ body, ctx, query, request, set }) => {
-      const token = ctx.services.mcp.extractToken(
-        query as Record<string, string>,
-        request.headers.get('authorization') ?? undefined
-      );
-
+    .post('/mcp', async ({ body, ctx, request, set }) => {
+      // Never the query: a token in a URL ends up in logs and browser history.
+      const token = bearerToken(request.headers.get('authorization'));
       const {
         status,
         headers,

@@ -6,15 +6,15 @@
  * `latitude`/`imported_at`/`sdk_*`/`*_version`/`brand`/`model`/`device_id`
  * answer questions nobody asks of a 20-row sample. Tools return the useful
  * subset by default and let the caller opt into the rest via a `fields`
- * argument, rather than paying for every field on every call.
+ * argument, rather than paying for every field on every call. Profile and
+ * session ids are opt-in too: a reader asking about traffic needs no
+ * identifier of a person.
  */
 
 export const EVENT_COLUMNS_DEFAULT = [
   'created_at',
   'name',
   'path',
-  'profile_id',
-  'session_id',
   'country',
   'device',
   'browser',
@@ -27,6 +27,8 @@ export const EVENT_COLUMNS_DEFAULT = [
 ] as const;
 
 export const EVENT_COLUMNS_EXTRA = [
+  'profile_id',
+  'session_id',
   'id',
   'origin',
   'referrer',
@@ -51,7 +53,6 @@ export const SESSION_COLUMNS_DEFAULT = [
   'is_bounce',
   'entry_path',
   'exit_path',
-  'profile_id',
   'country',
   'device',
   'browser',
@@ -61,6 +62,7 @@ export const SESSION_COLUMNS_DEFAULT = [
 ] as const;
 
 export const SESSION_COLUMNS_EXTRA = [
+  'profile_id',
   'ended_at',
   'entry_origin',
   'exit_origin',

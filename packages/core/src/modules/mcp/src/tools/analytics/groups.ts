@@ -27,13 +27,7 @@ const GROUP_COLUMNS = [
   'createdAt',
   'properties',
 ] as const;
-const MEMBER_COLUMNS = [
-  'id',
-  'firstName',
-  'lastName',
-  'email',
-  'lastSeenAt',
-] as const;
+const MEMBER_COLUMNS = ['id', 'firstName', 'lastName', 'lastSeenAt'] as const;
 
 export function registerGroupTools(
   server: McpServer,

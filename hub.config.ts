@@ -29,13 +29,16 @@ function seededDevLogin(w: { dir: string }): string | undefined {
 function seededMcp(w: {
   dir: string;
   url(process: string): string;
-}): Record<string, { url: string }> {
+}): Record<string, { url: string; headers: Record<string, string> }> {
   const token = readSeed(w.dir)?.mcp?.token;
   if (typeof token !== 'string') {
     return {};
   }
   return {
-    openpanel: { url: `${w.url('api')}/mcp?token=${token}` },
+    openpanel: {
+      url: `${w.url('api')}/mcp`,
+      headers: { Authorization: `Bearer ${token}` },
+    },
   };
 }
 

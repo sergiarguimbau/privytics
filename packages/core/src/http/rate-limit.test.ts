@@ -83,32 +83,37 @@ describe('rate-limit buckets', () => {
     ).toBe('ip:unknown');
   });
 
-  test('MCP buckets on the last ?token=, the one auth reads', () => {
-    const decoy = Buffer.from(`${ROTATED_ID}:x`).toString('base64');
-    const request = new Request(
-      `https://api.test/mcp?token=${decoy}&token=${mcpToken}`
-    );
+  test('MCP ignores a token in the query, as auth does', () => {
+    const inQuery = new Request(`https://api.test/mcp?token=${mcpToken}`);
     expect(
-      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
-    ).toBe(`client:${CLIENT_ID}`);
-  });
+      fingerprintFor('mcp-token', {
+        request: inQuery,
+        ipHeaders: DEFAULT_IP_HEADERS,
+      })
+    ).toBe('ip:unknown');
 
-  test('MCP buckets on the token, not on a rotated header', () => {
-    const request = new Request(`https://api.test/mcp?token=${mcpToken}`, {
-      headers: { 'openpanel-client-id': ROTATED_ID },
-    });
-    expect(
-      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
-    ).toBe(`client:${CLIENT_ID}`);
-
-    const bearer = new Request('https://api.test/mcp', {
-      headers: { authorization: `Bearer ${mcpToken}` },
+    const both = new Request(`https://api.test/mcp?token=${mcpToken}`, {
+      headers: {
+        authorization: `Bearer ${Buffer.from(`${ROTATED_ID}:s`).toString('base64')}`,
+      },
     });
     expect(
       fingerprintFor('mcp-token', {
-        request: bearer,
+        request: both,
         ipHeaders: DEFAULT_IP_HEADERS,
       })
+    ).toBe(`client:${ROTATED_ID}`);
+  });
+
+  test('MCP buckets on the token, not on a rotated header', () => {
+    const request = new Request('https://api.test/mcp', {
+      headers: {
+        authorization: `Bearer ${mcpToken}`,
+        'openpanel-client-id': ROTATED_ID,
+      },
+    });
+    expect(
+      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
     ).toBe(`client:${CLIENT_ID}`);
   });
 
@@ -137,34 +142,19 @@ describe('rate-limit buckets', () => {
     ).toBe('ip:unknown');
   });
 
-  test('MCP reads the header before the query', () => {
-    const request = new Request(`https://api.test/mcp?token=${mcpToken}`, {
-      headers: {
-        authorization: `Bearer ${Buffer.from(`${ROTATED_ID}:s`).toString('base64')}`,
-      },
-    });
-    expect(
-      fingerprintFor('mcp-token', { request, ipHeaders: DEFAULT_IP_HEADERS })
-    ).toBe(`client:${ROTATED_ID}`);
-  });
-
   test('MCP ignores a header it would not authenticate', () => {
-    const fingerprint = (authorization: string, url = 'https://api.test/mcp') =>
+    const fingerprint = (authorization: string) =>
       fingerprintFor('mcp-token', {
-        request: new Request(url, { headers: { authorization } }),
+        request: new Request('https://api.test/mcp', {
+          headers: { authorization },
+        }),
         ipHeaders: DEFAULT_IP_HEADERS,
       });
     const jwt = 'eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ1c2VyIn0.c2lnbmF0dXJl';
     // A suffix would otherwise buy a fresh bucket for the same token.
     expect(fingerprint(`Bearer ${jwt} x1`)).toBe('ip:unknown');
-    const rotated = Buffer.from(`${ROTATED_ID}:s`).toString('base64');
-    const withQuery = `https://api.test/mcp?token=${mcpToken}`;
-    expect(fingerprint(`Basic ${rotated}`, withQuery)).toBe(
-      `client:${CLIENT_ID}`
-    );
-    expect(fingerprint(`Bearer  ${rotated}`, withQuery)).toBe(
-      `client:${CLIENT_ID}`
-    );
+    expect(fingerprint(`Basic ${mcpToken}`)).toBe('ip:unknown');
+    expect(fingerprint(`Bearer  ${mcpToken}`)).toBe('ip:unknown');
   });
 
   test('authenticated surfaces bucket on the client they authenticate', () => {
@@ -209,15 +199,13 @@ describe('rate-limit buckets', () => {
       }
       const buckets = (clientId: string) =>
         bucketsFor(limit, {
-          request: new Request(
-            `https://api.test${path}?token=${Buffer.from(`${clientId}:s`).toString('base64')}`,
-            {
-              headers: {
-                'openpanel-client-id': clientId,
-                'cf-connecting-ip': '1.1.1.1',
-              },
-            }
-          ),
+          request: new Request(`https://api.test${path}`, {
+            headers: {
+              authorization: `Bearer ${Buffer.from(`${clientId}:s`).toString('base64')}`,
+              'openpanel-client-id': clientId,
+              'cf-connecting-ip': '1.1.1.1',
+            },
+          }),
           ipHeaders: DEFAULT_IP_HEADERS,
         }).map((bucket) => bucket.key);
 

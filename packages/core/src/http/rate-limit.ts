@@ -53,8 +53,7 @@ export type RateLimitKey = 'client' | 'mcp-token' | 'ip';
 /**
  * Privytics: an OAuth access token is a JWT (two dots, which
  * `base64(clientId:secret)` never has), bucketed on its hash because base64
- * decodes every one to the shared `{"alg"…` prefix. Read from the header only,
- * as MCP reads it.
+ * decodes every one to the shared `{"alg"…` prefix.
  */
 function mcpAccessTokenFingerprint(request: Request): string | undefined {
   const token = bearerToken(request.headers.get('authorization'));
@@ -66,11 +65,8 @@ function mcpAccessTokenFingerprint(request: Request): string | undefined {
 }
 
 function mcpTokenClientId(request: Request): string | undefined {
-  // Privytics: the header first, then the last `token` in the query, as MCP
-  // reads them; a dotted token is no base64(clientId:secret).
-  const token =
-    bearerToken(request.headers.get('authorization')) ??
-    new URL(request.url).searchParams.getAll('token').at(-1);
+  // Privytics: a dotted token is no base64(clientId:secret).
+  const token = bearerToken(request.headers.get('authorization'));
   if (!token || token.includes('.')) {
     return undefined;
   }
