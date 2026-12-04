@@ -50,6 +50,7 @@ export function SiteFooter() {
           <a href="/#pricing">Pricing</a>
           <a href="/docs">Docs</a>
           <a href="/docs/claude">Claude and MCP</a>
+          <a href="/docs/chatgpt">ChatGPT</a>
           <a href="/for">Setup guides</a>
           <a href="/blog">Blog</a>
           <a

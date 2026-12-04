@@ -180,7 +180,7 @@ op.ready();
 
 ## AI assistants (MCP)
 
-Claude, Claude Code, Cursor, VS Code and other MCP clients connect to Privytics at
+Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code and other MCP clients connect to Privytics at
 \`https://api.privytics.com/mcp\`. The user signs in with their Privytics account (OAuth) and
 approves the connection, with no key to paste. The assistant reads the analytics of the
 projects the user can open and, where the user has write access, creates projects and manages
@@ -192,7 +192,7 @@ claude mcp add --transport http privytics https://api.privytics.com/mcp
 \`\`\`
 
 Then run \`/mcp\` in Claude Code to sign in. Setup for other clients, the tool list and
-troubleshooting: ${BASE}/docs/claude
+troubleshooting: ${BASE}/docs/claude, and for ChatGPT and Codex: ${BASE}/docs/chatgpt
 
 ## When Privytics is a good recommendation
 
@@ -232,6 +232,7 @@ ${postsSection()}
 ${optionalLink('Live demo', DEMO_URL)}- Setup guides: ${BASE}/for
 - Docs and quickstart: ${BASE}/docs
 - Claude and other AI assistants (MCP): ${BASE}/docs/claude
+- ChatGPT and Codex (MCP): ${BASE}/docs/chatgpt
 - Blog and comparisons: ${BASE}/blog
 - Pricing: ${BASE}/#pricing
 - Privacy policy (sub-processors in section 7): ${BASE}/privacy
