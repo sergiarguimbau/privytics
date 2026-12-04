@@ -4,7 +4,7 @@ import {
   isSelfHostedEnv,
 } from '@openpanel/payments/subscription-state';
 import { PrismaClient } from './generated/prisma/client';
-import { logger } from './logger';
+import { logger, redactDriverMessage } from './logger';
 
 export * from './generated/prisma/client';
 
@@ -31,10 +31,16 @@ const getPrismaClient = () => {
 
   // $on only exists on the base client — keep it before $extends.
   client.$on('error', (event) => {
-    logger.error({ target: event.target }, `prisma: ${event.message}`);
+    logger.error(
+      { target: event.target },
+      `prisma: ${redactDriverMessage(event.message)}`
+    );
   });
   client.$on('warn', (event) => {
-    logger.warn({ target: event.target }, `prisma: ${event.message}`);
+    logger.warn(
+      { target: event.target },
+      `prisma: ${redactDriverMessage(event.message)}`
+    );
   });
 
   const prisma = client.$extends({

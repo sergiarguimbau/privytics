@@ -42,6 +42,38 @@ const SENSITIVE_KEY_PATTERNS = [
 
 const MAX_REDACT_DEPTH = 5;
 
+/** Room for the error and its code; anything longer is a dump of the input. */
+const MAX_DRIVER_MESSAGE_LENGTH = 500;
+const REDACTED = '[REDACTED]';
+// A quote opens only after a non-word character, so "can't" stays readable.
+// An unterminated quote (the driver cut the message) runs to the end.
+const QUOTED_VALUE = /(?<!\w)(['"])(?:\\[\s\S]|(?!\1)[\s\S])*(?:\1|$)/g;
+// Names of schema objects are what makes the error debuggable, not personal data.
+const SCHEMA_NAME_BEFORE =
+  /\b(?:relation|constraint|table|column|index|identifier|function|database)\s+$/i;
+const SCHEMA_KEYWORD_LOOKBACK = 20;
+// Postgres echoes the row: `Key (email)=(a@b.co)`, `Failing row contains (...)`.
+// All that follows goes too, so a value the cap cut off is not left behind.
+const ROW_DETAIL = /(\)=|row contains )\([\s\S]*/;
+// ClickHouse also echoes values unquoted: `Cannot parse uuid a@b.co: ...`.
+const EMAIL_ADDRESS = /[^\s@'"`(),;:]+@[^\s@'"`(),;:]+/g;
+
+/** A driver error message without the values it quotes from the query. */
+export function redactDriverMessage(message: string): string {
+  // Capped first: these patterns rescan from every position of a long input.
+  return message
+    .slice(0, MAX_DRIVER_MESSAGE_LENGTH)
+    .replace(QUOTED_VALUE, (quoted, _quote, offset: number, text: string) =>
+      SCHEMA_NAME_BEFORE.test(
+        text.slice(Math.max(0, offset - SCHEMA_KEYWORD_LOOKBACK), offset)
+      )
+        ? quoted
+        : REDACTED
+    )
+    .replace(ROW_DETAIL, `$1(${REDACTED})`)
+    .replace(EMAIL_ADDRESS, REDACTED);
+}
+
 function redactSensitive(value: unknown, depth = 0): unknown {
   if (value instanceof Error) {
     return {

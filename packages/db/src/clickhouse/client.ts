@@ -6,7 +6,7 @@ import type {
 import { ClickHouseLogLevel, createClient } from '@clickhouse/client';
 import type { NodeClickHouseClientConfigOptions } from '@clickhouse/client/dist/config';
 import { getSafeJson } from '@openpanel/shared';
-import { createLogger } from '../logger';
+import { createLogger, redactDriverMessage } from '../logger';
 import {
   nodeLabel,
   RoundRobinPicker,
@@ -45,7 +45,14 @@ class CustomLogger implements Logger {
     logger.warn({ args }, message);
   }
   error({ message, args, err }: ErrorLogParams) {
-    logger.error({ err, args }, message);
+    // Not under `err`: pino's error serializer overwrites `type` with `Object`.
+    const error = {
+      name: err.name,
+      code: 'code' in err ? err.code : undefined,
+      type: 'type' in err ? err.type : undefined,
+      message: redactDriverMessage(err.message),
+    };
+    logger.error({ error, args }, message);
   }
 }
 
