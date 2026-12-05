@@ -15,12 +15,12 @@ const BASE = 'https://privytics.com';
 // the home or /for copy materially changes, DOCS_UPDATED when /docs or
 // /docs/claude or /docs/chatgpt does, and each legal date together with that document's "Last
 // updated" line in app/legal/content.json.
-const SITE_UPDATED = new Date('2026-12-04T00:00:00Z');
-const PRIVACY_UPDATED = new Date('2026-12-04T00:00:00Z');
+const SITE_UPDATED = new Date('2026-12-05T00:00:00Z');
+const PRIVACY_UPDATED = new Date('2026-12-05T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
-const DPA_UPDATED = new Date('2026-12-04T00:00:00Z');
+const DPA_UPDATED = new Date('2026-12-05T00:00:00Z');
 const COOKIE_UPDATED = new Date('2026-11-17T00:00:00Z');
-const DOCS_UPDATED = new Date('2026-12-04T00:00:00Z');
+const DOCS_UPDATED = new Date('2026-12-05T00:00:00Z');
 
 // Keep in sync with the routes under apps/public/app.
 // /blog has no lastModified: it changes whenever a post does.
