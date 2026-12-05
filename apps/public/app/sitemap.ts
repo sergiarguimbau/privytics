@@ -12,8 +12,8 @@ const BASE = 'https://privytics.com';
 // that stamps "now" on every URL tells crawlers that everything changed on
 // every deploy, and once Google proves lastmod dishonest it ignores it
 // site-wide, taking the blog's real dates down too. Bump SITE_UPDATED when
-// the home or /for copy materially changes, DOCS_UPDATED when /docs or
-// /docs/claude or /docs/chatgpt does, and each legal date together with that document's "Last
+// the home or /for copy materially changes, DOCS_UPDATED when /docs or any
+// page under it does, and each legal date together with that document's "Last
 // updated" line in app/legal/content.json.
 const SITE_UPDATED = new Date('2026-12-05T00:00:00Z');
 const PRIVACY_UPDATED = new Date('2026-12-05T00:00:00Z');
@@ -29,6 +29,8 @@ const ROUTES: { path: string; priority: number; lastModified?: Date }[] = [
   { path: '/docs', priority: 0.8, lastModified: DOCS_UPDATED },
   { path: '/docs/claude', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/docs/chatgpt', priority: 0.7, lastModified: DOCS_UPDATED },
+  { path: '/docs/cursor', priority: 0.7, lastModified: DOCS_UPDATED },
+  { path: '/docs/mcp', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/blog', priority: 0.8 },
   { path: '/for', priority: 0.8, lastModified: SITE_UPDATED },
   { path: '/privacy', priority: 0.5, lastModified: PRIVACY_UPDATED },

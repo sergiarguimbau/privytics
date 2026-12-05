@@ -4,9 +4,9 @@ import { pageMetadata } from '../../page-metadata';
 
 export const metadata = pageMetadata({
   path: '/docs/claude',
-  title: 'Connect Claude and other AI assistants over MCP',
+  title: 'Connect Claude and Claude Code over MCP',
   description:
-    'Connect Claude, Claude Code, Cursor, VS Code or OpenCode to Privytics over MCP. Ask questions about your analytics, set up tracking and build dashboards.',
+    'Connect Claude and Claude Code to Privytics over MCP. Sign in with your account, ask questions about your analytics, set up tracking and build dashboards.',
 });
 
 export default function Page() {

@@ -10,3 +10,5 @@ export const DOCS_MD: string = content.docs;
 // The assistant pages share everything after their own connect steps.
 export const CLAUDE_DOCS_MD = `${content.claude}\n\n${content.mcp}`;
 export const CHATGPT_DOCS_MD = `${content.chatgpt}\n\n${content.mcp}`;
+export const CURSOR_DOCS_MD = `${content.cursor}\n\n${content.mcp}`;
+export const MCP_CLIENTS_DOCS_MD = `${content.mcpClients}\n\n${content.mcp}`;
