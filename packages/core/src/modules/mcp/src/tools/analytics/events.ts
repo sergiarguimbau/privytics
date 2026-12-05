@@ -22,7 +22,7 @@ export function registerEventTools(
 ) {
   server.tool(
     'query_events',
-    `Query raw analytics events with optional filters. Returns individual event records as a columnar table. Defaults to the last 30 days and the ${DEFAULT_EVENT_LIMIT} most relevant events, with a commonly-useful field set. Pass \`fields\` to add columns such as profile_id, session_id, origin or city.`,
+    `Query the raw analytics events Privytics stored for a project, with optional filters. Returns individual event records as a columnar table. Defaults to the last 30 days and the ${DEFAULT_EVENT_LIMIT} most relevant events, with a commonly-useful field set. Pass \`fields\` to add columns such as profile_id, session_id, origin or city.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

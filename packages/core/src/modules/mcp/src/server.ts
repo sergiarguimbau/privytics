@@ -49,7 +49,11 @@ function annotateTools(server: McpServer): void {
     }
     const { title, ...hints } = annotations;
     const tool = register(name, ...rest);
-    tool.update({ title, annotations: { ...hints, openWorldHint: false } });
+    // Directories read the display name from annotations.title.
+    tool.update({
+      title,
+      annotations: { title, ...hints, openWorldHint: false },
+    });
     return tool;
   }) as McpServer['tool'];
 }

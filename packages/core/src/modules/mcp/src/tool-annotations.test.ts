@@ -89,12 +89,14 @@ describe('tool annotations', () => {
         expect({
           name: tool.name,
           title: tool.title,
+          annotationTitle: tool.annotations?.title,
           readOnlyHint: tool.annotations?.readOnlyHint,
           destructiveHint: tool.annotations?.destructiveHint,
           openWorldHint: tool.annotations?.openWorldHint,
         }).toEqual({
           name: tool.name,
           title: expect.any(String),
+          annotationTitle: tool.title,
           readOnlyHint: expect.any(Boolean),
           destructiveHint: expect.any(Boolean),
           openWorldHint: false,
