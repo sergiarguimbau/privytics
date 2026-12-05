@@ -290,7 +290,10 @@ jobs:
             echo "::error::api/worker never became healthy"
             exit 1
           fi
-          if ! docker compose logs --no-color op-api | grep -q 'migrations have been successfully applied\|No pending migrations to apply'; then
+          # Read the whole log first: under pipefail, `grep -q` exiting at the
+          # first match makes `docker compose logs` fail with SIGPIPE.
+          api_log="$(docker compose logs --no-color op-api)"
+          if ! grep -q 'migrations have been successfully applied\|No pending migrations to apply' <<<"$api_log"; then
             docker compose logs --no-color --tail=80 op-api || true
             echo "::error::op-api never reported a successful 'prisma migrate deploy'"
             exit 1
