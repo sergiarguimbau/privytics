@@ -103,9 +103,9 @@ publish:
   engine docs the assistant's `search_docs` tool reads.
 - The self-hosting env-var link in the AI chat empty state.
 
-The MCP settings tab links our own `${BRAND.docsUrl}/claude` (`/docs/claude`,
-which also is the connector's documentation in the protected-resource
-metadata). Keep it when upstream changes that screen.
+The MCP settings tab links our own guides (`${BRAND.docsUrl}/chatgpt`,
+`/cursor` and `/mcp`; `/docs/mcp` is also the server's documentation in the
+protected-resource metadata). Keep them when upstream changes that screen.
 
 One safeguard when linking out: following upstream docs verbatim leaves the
 default `apiUrl`, which sends events to OpenPanel's host. The note in

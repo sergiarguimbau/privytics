@@ -42,8 +42,8 @@ https://github.com/sergiarguimbau/privytics
   the assistant points customers at Privytics support and hosts.
 - Kept links to OpenPanel's documentation intact as nominative references: the
   shared SDK and self-hosting guides point to `openpanel.dev/docs`. The MCP
-  settings tab links our own guides at `privytics.com/docs/claude` and
-  `privytics.com/docs/chatgpt`.
+  settings tab links our own guides at `privytics.com/docs/chatgpt`,
+  `privytics.com/docs/cursor` and `privytics.com/docs/mcp`.
   Getting-started and install pages point to our own docs so they show the
   correct ingestion host. Self-hosting the fork remains supported (the
   `SELF_HOSTED` code path is unchanged).

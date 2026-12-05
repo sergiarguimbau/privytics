@@ -20,8 +20,9 @@ export const Route = createFileRoute(
 });
 
 const TOKEN_PLACEHOLDER = 'BASE64_TOKEN';
-const DOCS_URL = `${BRAND.docsUrl}/claude`;
+const MCP_DOCS_URL = `${BRAND.docsUrl}/mcp`;
 const CHATGPT_DOCS_URL = `${BRAND.docsUrl}/chatgpt`;
+const CURSOR_DOCS_URL = `${BRAND.docsUrl}/cursor`;
 
 function Component() {
   const { apiUrl } = useAppContext();
@@ -113,6 +114,26 @@ function Component() {
               Add the server URL above as a remote (HTTP) MCP server. The client
               opens your browser to sign in.
             </p>
+            <div className="row flex-wrap gap-2">
+              <a
+                className={buttonVariants({ variant: 'outline' })}
+                href={CURSOR_DOCS_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <ExternalLinkIcon className="mr-2 h-4 w-4" />
+                Cursor guide
+              </a>
+              <a
+                className={buttonVariants({ variant: 'outline' })}
+                href={MCP_DOCS_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <ExternalLinkIcon className="mr-2 h-4 w-4" />
+                VS Code, OpenCode and others
+              </a>
+            </div>
           </section>
         </div>
       </div>
@@ -148,7 +169,7 @@ function Component() {
 
       <a
         className={cn(buttonVariants({ variant: 'outline' }), 'self-start')}
-        href={DOCS_URL}
+        href={MCP_DOCS_URL}
         rel="noreferrer"
         target="_blank"
       >
