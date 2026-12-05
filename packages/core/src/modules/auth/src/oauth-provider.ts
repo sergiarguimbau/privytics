@@ -54,15 +54,17 @@ const UNSERVED_METADATA = [
 const PUBLIC_CLIENT_AUTH_METHOD = 'none';
 const LOOPBACK_RECIPIENT: ReturnType<typeof oauthRedirectKind> = 'loopback';
 /**
- * VS Code registers both of its redirect pages next to loopback: the pages
- * hand the code on to VS Code, so the set is one recipient. The consent page
- * still names vscode.dev, the least trusted of them.
+ * VS Code and the Cursor desktop app register their web redirect pages next
+ * to loopback: the pages hand the code on to the desktop app, so the set is
+ * one recipient. The consent page still names the web page's host, the least
+ * trusted of them.
  */
-const VSCODE_REDIRECTS = new Set([
-  'https://vscode.dev/redirect',
-  'https://insiders.vscode.dev/redirect',
+const DESKTOP_APP_REDIRECTS = new Map([
+  ['https://vscode.dev/redirect', 'vscode'],
+  ['https://insiders.vscode.dev/redirect', 'vscode'],
+  ['https://www.cursor.com/agents/mcp/oauth/callback', 'cursor'],
 ]);
-const VSCODE_RECIPIENT = 'vscode';
+const DESKTOP_APP_RECIPIENTS = new Set(DESKTOP_APP_REDIRECTS.values());
 
 /** What an MCP client calls under the auth base path; admin and client CRUD stay hidden. */
 export const OAUTH_EXPOSED_PATHS = [
@@ -153,18 +155,22 @@ function redirectRecipientProblem(redirectUris: unknown): string | undefined {
     }
     recipients.add(redirectRecipient(new URL(uri)));
   }
-  if (recipients.has(VSCODE_RECIPIENT)) {
+  const hasDesktopApp = [...recipients].some((recipient) =>
+    DESKTOP_APP_RECIPIENTS.has(recipient)
+  );
+  if (hasDesktopApp) {
     recipients.delete(LOOPBACK_RECIPIENT);
   }
   return recipients.size > 1
-    ? 'redirect_uris must all go to one recipient: Claude, ChatGPT, this computer, VS Code or a single origin'
+    ? 'redirect_uris must all go to one recipient: Claude, ChatGPT, this computer, VS Code, Cursor or a single origin'
     : undefined;
 }
 
 /** Every loopback host and port is this machine; `origin` is "null" for a custom scheme. */
 function redirectRecipient(url: URL): string {
-  if (VSCODE_REDIRECTS.has(`${url.origin}${url.pathname}`)) {
-    return VSCODE_RECIPIENT;
+  const desktopApp = DESKTOP_APP_REDIRECTS.get(`${url.origin}${url.pathname}`);
+  if (desktopApp) {
+    return desktopApp;
   }
   const kind = oauthRedirectKind(url);
   return kind === 'other' ? `${url.protocol}//${url.host}` : kind;

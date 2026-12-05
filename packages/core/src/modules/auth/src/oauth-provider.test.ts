@@ -36,11 +36,15 @@ const SCOPE = 'privytics offline_access';
 /** What our 401 challenge and resource metadata ask for. */
 const MCP_SCOPE_ONLY = 'privytics';
 const VSCODE_LOOPBACK_REDIRECT = 'http://127.0.0.1:33418/';
+const CURSOR_WEB_REDIRECT = 'https://www.cursor.com/agents/mcp/oauth/callback';
 /**
  * What the clients the docs name send to the registration endpoint, without
  * their `client_name`, so the clean-up finds the rows. Claude Code's and VS
  * Code's are copied from Claude Code 2.1 and VS Code 1.140. OpenAI does not
- * publish ChatGPT's, so it is tried with and without a client secret.
+ * publish ChatGPT's, so it is tried with and without a client secret. The
+ * Cursor desktop app registers its web and loopback callbacks together, as
+ * docs.grok.com/build/agents-window/mcp says; older versions used a custom
+ * scheme.
  */
 const DOCUMENTED_CLIENTS = {
   claude: {
@@ -67,6 +71,12 @@ const DOCUMENTED_CLIENTS = {
     token_endpoint_auth_method: 'client_secret_post',
   },
   cursor: {
+    redirect_uris: [CURSOR_WEB_REDIRECT, 'http://localhost:8787/callback'],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+  },
+  cursorCustomScheme: {
     redirect_uris: ['cursor://anysphere.cursor-mcp/oauth/callback'],
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code'],
@@ -797,6 +807,9 @@ describe('one client, one recipient', () => {
       [CHATGPT_REDIRECT, LOOPBACK_REDIRECT],
       [CHATGPT_REDIRECT, CLAUDE_REDIRECT],
       [CHATGPT_CONNECTOR_REDIRECT, 'https://vscode.dev/redirect'],
+      [CURSOR_WEB_REDIRECT, 'https://vscode.dev/redirect'],
+      [CURSOR_WEB_REDIRECT, 'https://www.cursor.com/elsewhere'],
+      [CURSOR_WEB_REDIRECT, CLAUDE_REDIRECT],
       [CHATGPT_REDIRECT, 'https://chatgpt.com/elsewhere'],
       ['someapp://localhost/callback', 'otherapp://localhost/callback'],
       [`${UNTRUSTED_REDIRECT}#fragment`],
@@ -864,6 +877,23 @@ describe('one client, one recipient', () => {
       VSCODE_LOOPBACK_REDIRECT,
       undefined,
       MCP_SCOPE_ONLY
+    );
+    expect(jwtClaims(connection.accessToken).aud).toBe(MCP_URL);
+    expect((await refresh(connection)).status).toBe(200);
+  });
+
+  test("Cursor's web callback gets a code and a refresh token", async () => {
+    const registered = await ensureStatus(
+      await register(DOCUMENTED_CLIENTS.cursor),
+      201
+    );
+    const { client_id: clientId } = (await registered.json()) as {
+      client_id: string;
+    };
+    const connection = await connect(
+      await createUser(),
+      clientId,
+      CURSOR_WEB_REDIRECT
     );
     expect(jwtClaims(connection.accessToken).aud).toBe(MCP_URL);
     expect((await refresh(connection)).status).toBe(200);
