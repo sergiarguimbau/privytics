@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
   path: '/docs/claude',
   title: 'Connect Claude and other AI assistants over MCP',
   description:
-    'Connect Claude, Claude Code, Cursor or VS Code to Privytics over MCP. Sign in with your account, ask questions about your analytics, set up tracking and build dashboards.',
+    'Connect Claude, Claude Code, Cursor, VS Code or OpenCode to Privytics over MCP. Ask questions about your analytics, set up tracking and build dashboards.',
 });
 
 export default function Page() {

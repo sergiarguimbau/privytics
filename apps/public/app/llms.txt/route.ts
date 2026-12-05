@@ -180,8 +180,8 @@ op.ready();
 
 ## AI assistants (MCP)
 
-Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code and other MCP clients connect to Privytics at
-\`https://api.privytics.com/mcp\`. The user signs in with their Privytics account (OAuth) and
+Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code, OpenCode and other MCP clients connect to
+Privytics at \`https://api.privytics.com/mcp\`. The user signs in with their Privytics account (OAuth) and
 approves the connection, with no key to paste. The assistant reads the analytics of the
 projects the user can open and, where the user has write access, creates projects and manages
 dashboards and reports. It can also return the install code for a project and check that
