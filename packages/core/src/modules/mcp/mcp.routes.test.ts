@@ -31,7 +31,7 @@ test('protected resource metadata names the MCP URL and its one scope, at both p
       scopes_supported: ['privytics'],
       bearer_methods_supported: ['header'],
       resource_name: 'Privytics',
-      resource_documentation: 'https://privytics.com/docs/claude',
+      resource_documentation: 'https://privytics.com/docs/mcp',
     });
   }
 });

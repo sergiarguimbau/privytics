@@ -20,7 +20,7 @@ const METHOD_NOT_ALLOWED = 405;
 const NOT_FOUND = 404;
 const JSONRPC_METHOD_NOT_FOUND = -32_601;
 const PROTECTED_RESOURCE_CACHE_CONTROL = 'public, max-age=300';
-const RESOURCE_DOCUMENTATION = 'https://privytics.com/docs/claude';
+const RESOURCE_DOCUMENTATION = 'https://privytics.com/docs/mcp';
 
 /**
  * A stateless MCP server speaks POST only. Without these the other methods
