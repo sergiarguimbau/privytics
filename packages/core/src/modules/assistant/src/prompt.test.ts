@@ -5,6 +5,7 @@ const base = {
   projectName: 'Acme',
   timezone: 'UTC',
   now: new Date('2026-10-19T12:00:00Z'),
+  searchConsole: false,
 };
 
 describe('buildSystemPrompt', () => {
@@ -26,6 +27,21 @@ describe('buildSystemPrompt', () => {
     const prompt = buildSystemPrompt({ ...base, selfHosted: true });
     expect(prompt).toContain('self-hosted OpenPanel install');
     expect(prompt).toContain('There is no billing');
+  });
+
+  test('Search Console pages are offered only where it can be connected', () => {
+    const without = buildSystemPrompt({ ...base, selfHosted: false });
+    expect(without).not.toContain('- seo:');
+    expect(without).not.toContain('- settingsGsc:');
+    expect(without).toContain('- pages:');
+
+    const withGsc = buildSystemPrompt({
+      ...base,
+      selfHosted: false,
+      searchConsole: true,
+    });
+    expect(withGsc).toContain('- seo:');
+    expect(withGsc).toContain('- settingsGsc:');
   });
 
   test('the launch hint lands at the end', () => {

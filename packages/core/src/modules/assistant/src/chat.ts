@@ -11,6 +11,7 @@ import {
 import type { HttpCtx } from '../../../context';
 import type { ServiceDeps } from '../../../services';
 import { withAiContext } from '../../ai/ai.service';
+import { getConfiguredProviders } from '../../auth/auth.service';
 import {
   CHAT_MODELS,
   type ChatRequest,
@@ -198,6 +199,7 @@ export async function runChat(
               projectName: input.projectName,
               timezone: input.timezone,
               selfHosted: config.selfHosted,
+              searchConsole: getConfiguredProviders(config).gsc,
               hint: request.hint,
             }),
             messages: modelMessages,

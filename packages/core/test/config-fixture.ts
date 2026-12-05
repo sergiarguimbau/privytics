@@ -167,3 +167,18 @@ export function testCoreConfig(
     ...overrides,
   };
 }
+
+/** The same config with a Search Console OAuth client, so the gsc tools exist. */
+export function withSearchConsole(config: CoreConfig): CoreConfig {
+  return {
+    ...config,
+    auth: {
+      ...config.auth,
+      googleGsc: {
+        clientId: 'gsc-client',
+        clientSecret: 'gsc-secret',
+        redirectUri: 'https://api.example/gsc/callback',
+      },
+    },
+  };
+}

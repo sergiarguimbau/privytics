@@ -1,3 +1,4 @@
+import { getConfiguredProviders } from '../../../auth/auth.service';
 import type { ChatToolContext } from '../context';
 import { analyticsTools } from './analytics';
 import { billingTools } from './billing';
@@ -14,6 +15,7 @@ import { trackingToolApproval, trackingTools } from './tracking';
 
 /** One tool set per turn; every tool closes over the checked context. */
 export function createChatTools(ctx: ChatToolContext) {
+  const searchConsole = getConfiguredProviders(ctx.config).gsc;
   return {
     ...discoveryTools(ctx),
     ...analyticsTools(ctx),
@@ -21,12 +23,12 @@ export function createChatTools(ctx: ChatToolContext) {
     ...searchTools(ctx),
     ...entityTools(ctx),
     ...referenceTools(ctx),
-    ...seoTools(ctx),
+    ...(searchConsole ? seoTools(ctx) : {}),
     ...trackingTools(ctx),
     ...billingTools(ctx),
     ...dashboardTools(ctx),
     ...docsTools(ctx),
-    ...clientTools(),
+    ...clientTools(searchConsole),
   };
 }
 

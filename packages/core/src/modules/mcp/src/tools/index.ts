@@ -1,4 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { getConfiguredProviders } from '../../../auth/auth.service';
 import { registerActiveUserTools } from './analytics/active-users';
 import { registerEngagementTools } from './analytics/engagement';
 import { registerEventNameTools } from './analytics/event-names';
@@ -59,6 +60,10 @@ export function registerAllTools(server: McpServer, tools: McpToolDeps): void {
   registerEngagementTools(server, tools);
   registerUserFlowTools(server, tools);
 
+  // Without its OAuth client no project can connect Search Console.
+  if (!getConfiguredProviders(tools.deps.config).gsc) {
+    return;
+  }
   registerGscOverviewTools(server, tools);
   registerGscPageTools(server, tools);
   registerGscQueryTools(server, tools);

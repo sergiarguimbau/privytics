@@ -1,4 +1,5 @@
 import type { IServiceDashboards } from '@openpanel/core';
+import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import {
   BellIcon,
@@ -31,6 +32,7 @@ import {
 import { useChatLaunch } from '@/components/chat/chat-launch';
 import { ProjectLink } from '@/components/links';
 import { useAppParams } from '@/hooks/use-app-params';
+import { useTRPC } from '@/integrations/trpc/react';
 import { cn } from '@/utils/cn';
 
 interface SidebarProjectMenuProps {
@@ -40,6 +42,9 @@ interface SidebarProjectMenuProps {
 export default function SidebarProjectMenu({
   dashboards,
 }: SidebarProjectMenuProps) {
+  const trpc = useTRPC();
+  const { data: providers } = useQuery(trpc.auth.providers.queryOptions());
+
   return (
     <>
       <SidebarReportLink />
@@ -58,7 +63,9 @@ export default function SidebarProjectMenu({
       />
       <SidebarLink exact={false} href={'/ai'} icon={BotIcon} label="AI" />
       <SidebarLink href={'/pages'} icon={LayersIcon} label="Pages" />
-      <SidebarLink href={'/seo'} icon={SearchIcon} label="SEO" />
+      {providers?.gsc && (
+        <SidebarLink href={'/seo'} icon={SearchIcon} label="SEO" />
+      )}
       <SidebarLink href={'/realtime'} icon={Globe2Icon} label="Realtime" />
       <SidebarLink href={'/events'} icon={GanttChartIcon} label="Events" />
       <SidebarLink href={'/sessions'} icon={UsersIcon} label="Sessions" />

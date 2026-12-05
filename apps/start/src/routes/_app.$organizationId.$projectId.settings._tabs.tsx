@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import {
   createFileRoute,
   Outlet,
@@ -7,6 +8,7 @@ import {
 import FullPageLoadingState from '@/components/full-page-loading-state';
 import { PageHeader } from '@/components/page-header';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useTRPC } from '@/integrations/trpc/react';
 import { createProjectTitle, PAGE_TITLES } from '@/utils/title';
 
 export const Route = createFileRoute(
@@ -37,6 +39,8 @@ function ProjectDashboard() {
   const router = useRouter();
   const location = useLocation();
   const tab = location.pathname.split('/').pop();
+  const trpc = useTRPC();
+  const { data: providers } = useQuery(trpc.auth.providers.queryOptions());
 
   const settingsTabs = [
     { id: 'details', label: 'Details' },
@@ -46,7 +50,7 @@ function ProjectDashboard() {
     { id: 'mcp', label: 'MCP' },
     { id: 'widgets', label: 'Widgets' },
     { id: 'imports', label: 'Imports' },
-    { id: 'gsc', label: 'Google Search' },
+    ...(providers?.gsc ? [{ id: 'gsc', label: 'Google Search' }] : []),
     { id: 'ai', label: 'AI' },
   ];
 

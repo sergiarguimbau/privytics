@@ -2,7 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import {
+  testCoreConfig,
+  withSearchConsole,
+} from '../../../../test/config-fixture';
 import type { ServiceDeps, Services } from '../../../services';
+import type { CoreConfig } from '../../../config';
 import type { McpAuthContext } from './auth';
 import { createMcpServer } from './server';
 import { TOOL_ANNOTATIONS } from './tool-annotations';
@@ -33,18 +38,23 @@ const CONTEXTS: Record<McpAuthContext['clientType'], McpAuthContext> = {
   },
 };
 
-// Registration reads only the context; no handler runs in this file.
-function toolsFor(context: McpAuthContext): McpToolDeps {
+const SEARCH_CONSOLE_CONFIG = withSearchConsole(testCoreConfig());
+
+// Registration reads only the context and the config; no handler runs here.
+function toolsFor(
+  context: McpAuthContext,
+  config = SEARCH_CONSOLE_CONFIG
+): McpToolDeps {
   return {
     context,
-    deps: {} as ServiceDeps,
+    deps: { config } as ServiceDeps,
     services: {} as Services,
     dbJsonNull: null,
   };
 }
 
-async function listTools(context: McpAuthContext) {
-  const server = createMcpServer(toolsFor(context));
+async function listTools(context: McpAuthContext, config?: CoreConfig) {
+  const server = createMcpServer(toolsFor(context, config));
   const client = new Client({ name: 'annotations-test', version: '0' });
   const [clientTransport, serverTransport] =
     InMemoryTransport.createLinkedPair();
@@ -100,8 +110,18 @@ describe('tool annotations', () => {
     });
   }
 
+  it('lists no Search Console tool where it cannot be connected', async () => {
+    for (const context of Object.values(CONTEXTS)) {
+      const names = (await listTools(context, testCoreConfig())).map(
+        (tool) => tool.name
+      );
+      expect(names.length).toBeGreaterThan(0);
+      expect(names.filter((name) => name.startsWith('gsc_'))).toEqual([]);
+    }
+  });
+
   it('has no entry without a registered tool', async () => {
-    const lists = await Promise.all(Object.values(CONTEXTS).map(listTools));
+    const lists = await Promise.all(Object.values(CONTEXTS).map((context) => listTools(context)));
     const registered = new Set(lists.flat().map((tool) => tool.name));
     const orphans = Object.keys(TOOL_ANNOTATIONS).filter(
       (name) => !registered.has(name)

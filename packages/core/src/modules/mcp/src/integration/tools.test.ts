@@ -28,7 +28,10 @@ import { randomUUID } from 'node:crypto';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { encrypt } from '@openpanel/shared/server';
-import { testCoreConfig } from '../../../../../test/config-fixture';
+import {
+  testCoreConfig,
+  withSearchConsole,
+} from '../../../../../test/config-fixture';
 import {
   pinFixtureClock,
   releaseFixtureClock,
@@ -112,7 +115,9 @@ beforeAll(async () => {
   const { testServiceDeps } = await import('../../../../../test/service-deps');
   const { createServices } = await import('../../../../services');
   const deps = await testServiceDeps({
-    config: testCoreConfig({ encryptionKey: TEST_ENCRYPTION_KEY }),
+    config: withSearchConsole(
+      testCoreConfig({ encryptionKey: TEST_ENCRYPTION_KEY })
+    ),
   });
   TOOLS = {
     context: CTX,

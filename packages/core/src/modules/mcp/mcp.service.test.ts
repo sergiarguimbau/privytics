@@ -25,6 +25,10 @@ import {
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js';
+import {
+  testCoreConfig,
+  withSearchConsole,
+} from '../../../test/config-fixture';
 import type { ServiceDeps, Services } from '../../services';
 
 const actualRedis = await import('@openpanel/redis');
@@ -86,7 +90,7 @@ const deps = {
     gscConnection: { findUnique: mockFindGscConnection },
   },
   ch: { query: mockChQuery },
-  config: { dashboardUrl: DASHBOARD_URL },
+  config: withSearchConsole(testCoreConfig({ dashboardUrl: DASHBOARD_URL })),
   // The tool runtime is handed `Prisma.DbNull` off the scope; nothing in this
   // suite writes a Json column, so a marker is enough.
   prisma: { DbNull: 'DbNull', JsonNull: 'JsonNull' },

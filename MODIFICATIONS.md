@@ -115,6 +115,10 @@ https://github.com/sergiarguimbau/privytics
   `ready()` (`packages/sdks/web/src/index.ts`).
 - Database driver errors are logged without the values they quote
   (`packages/db/src/logger.ts`).
+- Without a Search Console OAuth client (`GSC_GOOGLE_REDIRECT_URI` and the
+  Google client), the dashboard hides the SEO page link and the Google Search
+  settings tab, and neither the MCP server nor the assistant offers Search
+  Console tools or pages.
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 

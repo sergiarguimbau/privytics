@@ -22,7 +22,6 @@ const SIDEBAR_LINKS: { label: string; path: string }[] = [
   { label: 'Dashboards', path: '/dashboards' },
   { label: 'Insights', path: '/insights' },
   { label: 'Pages', path: '/pages' },
-  { label: 'SEO', path: '/seo' },
   { label: 'Realtime', path: '/realtime' },
   { label: 'Events', path: '/events' },
   { label: 'Sessions', path: '/sessions' },

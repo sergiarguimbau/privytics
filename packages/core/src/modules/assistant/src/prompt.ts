@@ -2,12 +2,23 @@ import {
   CHAT_DIALOGS,
   CHAT_ROUTES,
   type ChatLaunchHint,
+  type ChatRouteKey,
 } from '../assistant.constants';
 
 const DATE_LENGTH = 10;
+const SEARCH_CONSOLE_ROUTES = new Set<ChatRouteKey>(['seo', 'settingsGsc']);
 
-function routeCatalog(): string {
-  return Object.entries(CHAT_ROUTES)
+type ChatRoute = (typeof CHAT_ROUTES)[ChatRouteKey];
+
+/** The dashboard hides the Search Console pages when it cannot connect one. */
+export function chatRoutes(searchConsole: boolean): [ChatRouteKey, ChatRoute][] {
+  return (Object.entries(CHAT_ROUTES) as [ChatRouteKey, ChatRoute][]).filter(
+    ([key]) => searchConsole || !SEARCH_CONSOLE_ROUTES.has(key)
+  );
+}
+
+function routeCatalog(searchConsole: boolean): string {
+  return chatRoutes(searchConsole)
     .map(([key, route]) => `- ${key}: ${route.label}. ${route.description}`)
     .join('\n');
 }
@@ -37,6 +48,8 @@ export interface SystemPromptInput {
   timezone: string;
   /** True on a self-hosted install, false on Privytics. */
   selfHosted: boolean;
+  /** Whether this instance can connect Google Search Console. */
+  searchConsole: boolean;
   hint?: ChatLaunchHint;
   now?: Date;
 }
@@ -80,7 +93,7 @@ ${PRODUCT_KNOWLEDGE}
 - Revenue in rows from the query and breakdown tools is already in currency units; a revenue sum in a chart summary is in cents, as the summary says. The dashboard shows currency units.
 
 # Dashboard routes (for navigate; it offers a link, it does not move the user)
-${routeCatalog()}
+${routeCatalog(input.searchConsole)}
 
 # Dialogs (for open_dialog; it offers a button, the user opens it)
 ${dialogCatalog()}
