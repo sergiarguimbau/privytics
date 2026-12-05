@@ -88,3 +88,7 @@
 # The cost of the default is one conditional request per page load that returns
 # 304 (~200 bytes), served from the nearest Cloudflare PoP. That is a cheap
 # price for deploys that are always coherent.
+
+# --- OpenAI plugin domain verification: the portal reads it as plain text.
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8
