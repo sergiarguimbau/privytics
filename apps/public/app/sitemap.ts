@@ -16,7 +16,7 @@ const BASE = 'https://privytics.com';
 // page under it does, and each legal date together with that document's "Last
 // updated" line in app/legal/content.json.
 const SITE_UPDATED = new Date('2026-12-05T00:00:00Z');
-const PRIVACY_UPDATED = new Date('2026-12-05T00:00:00Z');
+const PRIVACY_UPDATED = new Date('2026-12-07T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
 const DPA_UPDATED = new Date('2026-12-05T00:00:00Z');
 const COOKIE_UPDATED = new Date('2026-11-17T00:00:00Z');
