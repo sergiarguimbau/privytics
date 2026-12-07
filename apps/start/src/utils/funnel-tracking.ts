@@ -11,6 +11,9 @@ import { op } from '@/utils/op';
  * onboarding_project_created → onboarding_connect_viewed →
  * onboarding_first_event_verified | onboarding_skipped →
  * onboarding_dashboard_opened. Everything else explains the gaps.
+ * Signing up to connect an assistant never reaches onboarding: the API counts
+ * auth_signup_succeeded (via: 'assistant') and oauth_consent_approved |
+ * oauth_consent_denied, then mcp_tool_called for each tool call.
  */
 export type FunnelEvent =
   | 'auth_page_viewed'

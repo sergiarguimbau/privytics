@@ -3,8 +3,13 @@
 
 import { mcp } from '@better-auth/mcp';
 import { oauthProviderAuthServerMetadata } from '@better-auth/oauth-provider';
+import type { OpenPanel } from '@openpanel/sdk';
 import { APIError, type BetterAuthPlugin } from 'better-auth';
-import { createAuthMiddleware } from 'better-auth/api';
+import {
+  createAuthMiddleware,
+  getOAuthState,
+  getSessionFromCtx,
+} from 'better-auth/api';
 import { jwt } from 'better-auth/plugins';
 import type { Db } from '../../../context';
 import type { Logger } from '../../../logger';
@@ -15,6 +20,12 @@ import {
   mcpResourceUrl,
   oauthRedirectKind,
 } from '../auth.constants';
+import {
+  clientIdOf,
+  signUpProvider,
+  trackAssistantSignUp,
+  trackConsentAnswer,
+} from './oauth-tracking';
 
 const OFFLINE_ACCESS_SCOPE = 'offline_access';
 const ACCESS_TOKEN_SECONDS = 60 * 60;
@@ -25,6 +36,7 @@ const AUTHORIZE_PATH = '/oauth2/authorize';
 const REGISTER_PATH = '/oauth2/register';
 const TOKEN_PATH = '/oauth2/token';
 const PUBLIC_CLIENT_PATH = '/oauth2/public-client';
+const CONSENT_PATH = '/oauth2/consent';
 const MAX_REGISTRATION_BYTES = 16 * 1024;
 const MAX_REDIRECT_URIS = 5;
 const MAX_CLIENT_NAME_LENGTH = 100;
@@ -83,6 +95,8 @@ interface OAuthProviderDeps {
   logger: Logger;
   apiPublicUrl: string;
   dashboardUrl: string;
+  /** Our own analytics; null where this deployment does not track itself. */
+  selfTracking: Pick<OpenPanel, 'track'> | null;
 }
 
 /**
@@ -230,6 +244,23 @@ function grantOwnerOf(
     : undefined;
 }
 
+/**
+ * The authorize request a sign-in or sign-up continues: the signed query an
+ * email form sends, or the one a social sign-in kept in its OAuth state.
+ */
+async function authorizeQueryOf(
+  ctx: { body?: unknown } | null | undefined
+): Promise<string | null> {
+  if (isRecord(ctx?.body) && typeof ctx.body.oauth_query === 'string') {
+    return ctx.body.oauth_query;
+  }
+  const state: unknown = await getOAuthState().catch(() => null);
+  const serverContext = isRecord(state) ? state.serverContext : null;
+  return isRecord(serverContext) && typeof serverContext.query === 'string'
+    ? serverContext.query
+    : null;
+}
+
 function isRedirectBody(value: unknown): value is { url: string } {
   return (
     isRecord(value) && value.redirect === true && typeof value.url === 'string'
@@ -265,6 +296,29 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
       options: {
         databaseHooks: {
           user: {
+            create: {
+              // A sign-up made to connect an assistant never reaches
+              // onboarding, which counts the others.
+              after: async (
+                user: { id: string },
+                ctx?: { path?: string; body?: unknown } | null
+              ) => {
+                const { selfTracking } = deps;
+                const authorizeQuery = selfTracking
+                  ? await authorizeQueryOf(ctx)
+                  : null;
+                if (!(selfTracking && authorizeQuery)) {
+                  return;
+                }
+                trackAssistantSignUp(deps.db, selfTracking, {
+                  userId: user.id,
+                  provider: signUpProvider(ctx?.path),
+                  clientId: clientIdOf(authorizeQuery),
+                }).catch((err: unknown) => {
+                  deps.logger.warn({ err }, 'Assistant sign-up event not sent');
+                });
+              },
+            },
             update: {
               before: async (data, ctx) => {
                 const user = ctx?.context.session?.user as
@@ -323,6 +377,29 @@ function guardPlugin(deps: OAuthProviderDeps, resource: string) {
         },
       ],
       after: [
+        {
+          // Only an answer the provider accepted: a failed or expired one
+          // returns an error instead of a redirect.
+          matcher: (ctx: { path?: string }) => ctx.path === CONSENT_PATH,
+          handler: createAuthMiddleware(async (ctx) => {
+            const { selfTracking } = deps;
+            if (!(selfTracking && isRedirectBody(ctx.context.returned))) {
+              return;
+            }
+            const body = isRecord(ctx.body) ? ctx.body : {};
+            const session = await getSessionFromCtx(ctx);
+            if (!(session && typeof body.oauth_query === 'string')) {
+              return;
+            }
+            trackConsentAnswer(deps.db, selfTracking, {
+              userId: session.user.id,
+              accepted: body.accept === true,
+              clientId: clientIdOf(body.oauth_query),
+            }).catch((err: unknown) => {
+              deps.logger.warn({ err }, 'OAuth consent event not sent');
+            });
+          }),
+        },
         {
           // The provider never re-checks the consent, so a code redeemed or a
           // refresh token rotated after a disconnect would still be granted.

@@ -45,12 +45,16 @@ export function SignUpEmailForm({
         )
       ),
     onSuccess(data) {
-      trackFunnel('auth_signup_succeeded', {
-        provider: 'email',
-        hasInvite: Boolean(inviteId),
-      });
+      const continueUrl = oauthContinueUrl(data);
+      // Signing up to connect an assistant is counted by the API, on the account.
+      if (!continueUrl) {
+        trackFunnel('auth_signup_succeeded', {
+          provider: 'email',
+          hasInvite: Boolean(inviteId),
+        });
+      }
       toast.success('Successfully signed up');
-      window.location.href = oauthContinueUrl(data) ?? '/';
+      window.location.href = continueUrl ?? '/';
     },
     onError(error) {
       trackFunnel('auth_signup_failed', {

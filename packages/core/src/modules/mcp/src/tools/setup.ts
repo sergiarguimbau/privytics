@@ -18,7 +18,7 @@ import type { CoreConfig } from '../../../../config';
 import { TRPCForbiddenError } from '../../../../rpc/errors';
 import type { ServiceDeps } from '../../../../services';
 import { formatClickhouseDate } from '../../../../shared/ch-dates';
-import { oauthRedirectKind } from '../../../auth/auth.constants';
+import { assistantSource } from '../../../auth/auth.constants';
 import { queryEventsCore } from '../../../event/event.service';
 import {
   isFreeTierBlocked,
@@ -165,18 +165,6 @@ function newProjectSecretHint(projectUrl: string): string {
 
 function installSecretHint(projectUrl: string): string {
   return `The client secret is shown only once, in the dashboard, when a client is created; no tool returns it. If you do not have it, create a write client at ${projectUrl}/settings/clients and put that client's id and secret in place of the clientId in these snippets. Keep the secret in an environment variable, never in source control.`;
-}
-
-/** Tells workspaces created over MCP apart by assistant, to measure each channel. */
-function assistantSource(redirectUris: string[]): 'claude' | 'chatgpt' | 'mcp' {
-  const urls = redirectUris.flatMap((uri) => URL.parse(uri) ?? []);
-  if (urls.some((url) => oauthRedirectKind(url) === 'claude')) {
-    return 'claude';
-  }
-  if (urls.some((url) => oauthRedirectKind(url) === 'chatgpt')) {
-    return 'chatgpt';
-  }
-  return 'mcp';
 }
 
 function envVarsOf(snippets: InstallSnippet[]): string[] {

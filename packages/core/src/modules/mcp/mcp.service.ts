@@ -20,6 +20,7 @@ import {
 } from './src/oauth';
 import { createMcpServer } from './src/server';
 import type { McpToolDeps } from './src/tools/shared';
+import { trackToolCall } from './src/usage';
 
 export type { McpAuthContext } from './src/auth';
 export { McpAuthError } from './src/auth';
@@ -143,7 +144,7 @@ export async function handleStatelessMcpRequest(
     if (typeof scoped === 'string') {
       logToolCall(deps, message, context);
       const refusal = toolError(body.id, scoped);
-      logToolResult(deps, message, refusal, start);
+      recordToolResult(deps, context, message, refusal, start);
       return { status: 200, body: refusal };
     }
     context = scoped;
@@ -157,7 +158,7 @@ export async function handleStatelessMcpRequest(
     message,
     isInitializeRequest
   );
-  logToolResult(deps, message, response, start);
+  recordToolResult(deps, context, message, response, start);
 
   return { status: 200, body: response };
 }
@@ -277,8 +278,9 @@ function logToolCall(
   );
 }
 
-function logToolResult(
+function recordToolResult(
   deps: ServiceDeps,
+  context: McpAuthContext,
   message: JSONRPCMessage,
   response: unknown,
   start: number
@@ -289,14 +291,16 @@ function logToolResult(
   const { name } = (('params' in message && message.params) ?? {}) as {
     name?: string;
   };
+  // A JSON-RPC error (params the SDK rejects) failed as much as a tool error.
   const isError =
     isRecord(response) &&
-    isRecord(response.result) &&
-    response.result.isError === true;
-  deps.logger.info(
-    { tool: name, durationMs: Date.now() - start, isError },
-    'MCP tool result'
-  );
+    ('error' in response ||
+      (isRecord(response.result) && response.result.isError === true));
+  const durationMs = Date.now() - start;
+  deps.logger.info({ tool: name, durationMs, isError }, 'MCP tool result');
+  if (typeof name === 'string') {
+    trackToolCall(deps, context, { tool: name, isError, durationMs });
+  }
 }
 
 export function createMcpService(deps: ServiceDeps, services: () => Services) {

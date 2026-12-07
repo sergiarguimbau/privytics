@@ -19,6 +19,7 @@ import type { CoreConfig } from '../../../config';
 import type { Db, RedisClient } from '../../../context';
 import type { Logger } from '../../../logger';
 import type { ISetCookie } from '../../../shared/cookie';
+import { selfTrackingClient } from '../../ai/src/self-tracking';
 import { connectUserToOrganization } from '../../organization/organization.service';
 import { INVITE_HEADER, PASSWORD_RESET_REQUIRED } from '../auth.constants';
 import { cookieOptions } from './constants';
@@ -398,6 +399,7 @@ function buildAuth(deps: AuthDeps, secret: string) {
             logger,
             apiPublicUrl,
             dashboardUrl: config.dashboardUrl,
+            selfTracking: selfTrackingClient(config),
           })
         : []),
     ],

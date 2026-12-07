@@ -136,3 +136,17 @@ export function oauthRedirectKind(
   }
   return isLoopbackHttpUrl(url) ? 'loopback' : 'other';
 }
+
+/** Which assistant an OAuth client is, by where its codes go, to measure each channel. */
+export function assistantSource(
+  redirectUris: string[]
+): 'claude' | 'chatgpt' | 'mcp' {
+  const urls = redirectUris.flatMap((uri) => URL.parse(uri) ?? []);
+  if (urls.some((url) => oauthRedirectKind(url) === 'claude')) {
+    return 'claude';
+  }
+  if (urls.some((url) => oauthRedirectKind(url) === 'chatgpt')) {
+    return 'chatgpt';
+  }
+  return 'mcp';
+}

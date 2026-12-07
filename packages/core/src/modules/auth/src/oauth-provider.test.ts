@@ -116,7 +116,7 @@ function nextIp(): string {
   return `10.${RUN_OCTETS}.${ipCounter}`;
 }
 
-function authAt(apiPublicUrl: string | undefined) {
+function authAt(apiPublicUrl: string | undefined, selfTrackingUrl?: string) {
   const config = testCoreConfig({ dashboardUrl: DASHBOARD_URL });
   const instance = betterAuth.createAuth({
     db: deps.db,
@@ -125,6 +125,13 @@ function authAt(apiPublicUrl: string | undefined) {
     config: {
       ...config,
       apiPublicUrl,
+      ...(selfTrackingUrl && {
+        selfTracking: {
+          clientId: 'self-tracking-test',
+          clientSecret: 'self-tracking-test',
+          apiUrl: selfTrackingUrl,
+        },
+      }),
       auth: {
         ...config.auth,
         secret: 'test-auth-secret-at-least-32-characters',
@@ -1073,6 +1080,86 @@ describe('sign-up', () => {
     );
     expect(jwtClaims(connection.accessToken).sub).toBe(connection.userId);
     expect(await consentCount(connection.userId, clientId)).toBe(1);
+  });
+});
+
+describe('own analytics', () => {
+  interface TrackedEvent {
+    name: string;
+    profileId?: string;
+    properties?: Record<string, unknown>;
+  }
+  const TRACKING_WAIT_MS = 3000;
+
+  async function trackedEvents(
+    collected: TrackedEvent[],
+    count: number
+  ): Promise<TrackedEvent[]> {
+    const deadline = Date.now() + TRACKING_WAIT_MS;
+    while (collected.length < count && Date.now() < deadline) {
+      await Bun.sleep(20);
+    }
+    return collected;
+  }
+
+  test('a sign-up made to connect Claude and the answer are counted on the account', async () => {
+    const collected: TrackedEvent[] = [];
+    const collector = Bun.serve({
+      port: 0,
+      async fetch(request) {
+        const body = (await request.json()) as { payload: TrackedEvent };
+        collected.push(body.payload);
+        return Response.json({});
+      },
+    });
+    const dashboardAuth = auth;
+    auth = authAt(API_URL, `http://localhost:${collector.port}`);
+    try {
+      userCounter += 1;
+      const email = `${PREFIX}-${userCounter}@openpanel.test`;
+      const clientId = await registerClient(CLAUDE_REDIRECT);
+      const connection = await connect(
+        email,
+        clientId,
+        CLAUDE_REDIRECT,
+        (oauthQuery) =>
+          post('/sign-up/email', {
+            email,
+            password: PASSWORD,
+            name: 'Ada Lovelace',
+            firstName: 'Ada',
+            lastName: 'Lovelace',
+            oauth_query: oauthQuery,
+          })
+      );
+      const events = await trackedEvents(collected, 2);
+      const assistant = { assistant: 'claude', client: CLIENT_NAME };
+      expect(events).toEqual([
+        {
+          name: 'auth_signup_succeeded',
+          profileId: connection.userId,
+          properties: { provider: 'email', via: 'assistant', ...assistant },
+        },
+        {
+          name: 'oauth_consent_approved',
+          profileId: connection.userId,
+          properties: assistant,
+        },
+      ]);
+
+      collected.length = 0;
+      await connect(
+        email,
+        await registerClient(CLAUDE_REDIRECT),
+        CLAUDE_REDIRECT
+      );
+      expect(
+        (await trackedEvents(collected, 1)).map((event) => event.name)
+      ).toEqual(['oauth_consent_approved']);
+    } finally {
+      auth = dashboardAuth;
+      collector.stop(true);
+    }
   });
 });
 
