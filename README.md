@@ -1,5 +1,7 @@
 # Privytics
 
+[![mcptry](https://mcptry.com/badge/com.privytics/mcp)](https://mcptry.com/servers/com.privytics/mcp)
+
 The source for [Privytics](https://privytics.com), a managed, EU-hosted,
 privacy-first product-analytics service.
 
