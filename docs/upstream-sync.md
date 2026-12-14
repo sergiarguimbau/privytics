@@ -107,6 +107,16 @@ The MCP settings tab links our own guides (`${BRAND.docsUrl}/chatgpt`,
 `/cursor` and `/mcp`; `/docs/mcp` is also the server's documentation in the
 protected-resource metadata). Keep them when upstream changes that screen.
 
+**Keep our bounce rule** when upstream changes the session buffer, the importer
+or the seed: `isBouncedSession` and its limits live in
+`packages/core/src/modules/session/session.constants.ts`, and
+`privytics.com/docs/metrics` publishes them. `sessions.is_bounce` is stored, so
+changing the rule also means recalculating past sessions from their
+`screen_view_count`, `duration` and `revenue`. Touch only closed sessions
+(`ended_at` more than 2 hours ago): the next event of a live one cancels its row
+with the old value, and the sums go wrong. Run it again 2 hours after the
+deploy for the sessions that were open at that moment.
+
 One safeguard when linking out: following upstream docs verbatim leaves the
 default `apiUrl`, which sends events to OpenPanel's host. The note in
 `apps/start/src/components/onboarding/install-manual.tsx` covers the install

@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { countTimeBuckets } from '../../../../../shared/time-buckets';
 import { getAnalyticsOverviewCore } from '../../../../overview/overview.service';
+import { BOUNCE_DEFINITION } from '../../../../session/session.constants';
 import {
   MAX_SERIES_POINTS,
   type McpToolDeps,
@@ -111,6 +112,7 @@ export function registerOverviewTools(
         if (includeSeries === false) {
           return {
             summary: result.summary,
+            bounce_definition: BOUNCE_DEFINITION,
             startDate,
             endDate,
           };
@@ -118,6 +120,7 @@ export function registerOverviewTools(
 
         return {
           summary: result.summary,
+          bounce_definition: BOUNCE_DEFINITION,
           interval: fitted.interval,
           startDate,
           endDate,

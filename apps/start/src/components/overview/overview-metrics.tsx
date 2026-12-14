@@ -1,4 +1,5 @@
 import type { IInterval } from '@openpanel/core/modules/report/report.constants';
+import { BOUNCE_DEFINITION } from '@openpanel/core/modules/session/session.constants';
 import { useQuery } from '@tanstack/react-query';
 import { curveMonotoneX } from '@visx/curve';
 import { DollarSignIcon, RotateCwIcon } from 'lucide-react';
@@ -22,6 +23,7 @@ import { Skeleton } from '../skeleton';
 import { Button } from '../ui/button';
 import { OverviewLiveHistogram } from './overview-live-histogram';
 import { OverviewMetricCard } from './overview-metric-card';
+import { BRAND } from '@/brand';
 import { useOverviewOptions } from '@/components/overview/useOverviewOptions';
 import { useEventQueryFilters } from '@/hooks/use-event-query-filters';
 import { useTRPC } from '@/integrations/trpc/react';
@@ -34,6 +36,7 @@ interface OverviewMetricsProps {
   shareId?: string;
 }
 
+const METRICS_DOCS_URL = `${BRAND.docsUrl}/metrics`;
 // Softer than --chart-8's electric emerald, still clearly "green = money".
 const REVENUE_COLOR = 'oklch(0.68 0.11 158)';
 // Bump alpha (0.2 → 0.4) so the bklit hover highlight — which inherits the
@@ -167,6 +170,19 @@ export default function OverviewMetrics({
             </button>
           )}
         </div>
+        {activeMetric.key === 'bounce_rate' && (
+          <p className="mt-1 text-muted-foreground text-xs">
+            {BOUNCE_DEFINITION}{' '}
+            <a
+              className="underline"
+              href={METRICS_DOCS_URL}
+              rel="noopener"
+              target="_blank"
+            >
+              How we measure it
+            </a>
+          </p>
+        )}
         <div className="h-[190px] w-full">
           {overviewQuery.isLoading && <Skeleton className="h-full w-full" />}
           {overviewQuery.isError && (

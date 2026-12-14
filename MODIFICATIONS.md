@@ -115,6 +115,11 @@ https://github.com/sergiarguimbau/privytics
   `ready()` (`packages/sdks/web/src/index.ts`).
 - Database driver errors are logged without the values they quote
   (`packages/db/src/logger.ts`).
+- A bounce is a session with fewer than 2 page views, less than 10 seconds
+  between its first and last event, and no revenue, after Google Analytics 4's
+  engaged session. Upstream counts every session with fewer than 2 page views,
+  however long it lasts
+  (`packages/core/src/modules/session/session.constants.ts`).
 - Without a Search Console OAuth client (`GSC_GOOGLE_REDIRECT_URI` and the
   Google client), the dashboard hides the SEO page link and the Google Search
   settings tab, and neither the MCP server nor the assistant offers Search

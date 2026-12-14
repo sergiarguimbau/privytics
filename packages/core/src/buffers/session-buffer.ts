@@ -2,6 +2,7 @@ import { getRedisCache, type Redis } from '@openpanel/redis';
 import { DateTime, getSafeJson } from '@openpanel/shared';
 import type { CoreConfig } from '../config';
 import type { IServiceCreateEventPayload } from '../modules/event/event.service';
+import { isBouncedSession } from '../modules/session/session.constants';
 import type { IClickhouseSession } from '../modules/session/session.service';
 import { TABLE_NAMES } from '../shared/ch-tables';
 import { BaseBuffer, type BufferDeps } from './base-buffer';
@@ -309,9 +310,11 @@ export class SessionBuffer extends BaseBuffer {
       current.event_count += 1;
     }
 
-    if (current.screen_view_count > 1) {
-      current.is_bounce = false;
-    }
+    current.is_bounce = isBouncedSession({
+      screenViewCount: current.screen_view_count,
+      durationMs: current.duration,
+      revenue: current.revenue ?? 0,
+    });
 
     if (payload.profileId && payload.profileId !== payload.deviceId) {
       current.profile_id = payload.profileId;
@@ -336,21 +339,28 @@ export class SessionBuffer extends BaseBuffer {
     // the deviceId so each anonymous device shows up as a unique visitor in
     // the dashboard. Matches what `createEvent` does for the events table.
     const profileId = payload.profileId || payload.deviceId;
+    const screenViewCount = payload.name === 'screen_view' ? 1 : 0;
+    const duration = payload.duration ?? 0;
+    const revenue = payload.name === 'revenue' ? (payload.revenue ?? 0) : 0;
     return {
       id: payload.sessionId,
       project_id: payload.projectId,
       device_id: payload.deviceId,
       profile_id: profileId,
-      is_bounce: true,
+      is_bounce: isBouncedSession({
+        screenViewCount,
+        durationMs: duration,
+        revenue,
+      }),
       created_at: createdAt,
       ended_at: createdAt,
       event_count: payload.name === 'screen_view' ? 0 : 1,
-      screen_view_count: payload.name === 'screen_view' ? 1 : 0,
+      screen_view_count: screenViewCount,
       entry_path: payload.path ?? '',
       entry_origin: payload.origin ?? '',
       exit_path: payload.path ?? '',
       exit_origin: payload.origin ?? '',
-      revenue: payload.name === 'revenue' ? (payload.revenue ?? 0) : 0,
+      revenue,
       referrer: payload.referrer ?? '',
       referrer_name: payload.referrerName ?? '',
       referrer_type: payload.referrerType ?? '',
@@ -366,7 +376,7 @@ export class SessionBuffer extends BaseBuffer {
       city: payload.city ?? '',
       longitude: payload.longitude ?? null,
       latitude: payload.latitude ?? null,
-      duration: payload.duration ?? 0,
+      duration,
       utm_medium: pickUtm(payload, 'utm_medium'),
       utm_source: pickUtm(payload, 'utm_source'),
       utm_campaign: pickUtm(payload, 'utm_campaign'),

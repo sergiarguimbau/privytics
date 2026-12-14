@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { getSettingsForProject } from '../../../../organization/organization.service';
+import { BOUNCE_DEFINITION } from '../../../../session/session.constants';
 import {
   type McpToolDeps,
   projectIdSchema,
@@ -96,6 +97,7 @@ export function registerPagePerformanceTools(
 
         return {
           seo_thresholds: SEO_THRESHOLDS,
+          bounce_definition: BOUNCE_DEFINITION,
           // Only sessions and pageviews roll up: bounce_rate and avg_duration
           // are ratios, and summing them would produce a confident lie.
           ...table(sorted, {

@@ -43,6 +43,10 @@ export const ID_NAMESPACE = '6f5f2b0e-3f7c-4a3e-9c1e-2d0b4a6e8c11';
 export const SESSION_START_OFFSET_MS = 100;
 export const SESSION_END_OFFSET_MS = 1000;
 
+/** What makes a session engaged, so not a bounce (mirrors the core's session.constants.ts). */
+export const ENGAGED_SESSION_MIN_SCREEN_VIEWS = 2;
+export const ENGAGED_SESSION_MIN_DURATION_MS = 10_000;
+
 /** Returning-visitor pool per project; evicted visitors never come back. */
 export const VISITOR_POOL_SIZE = 20_000;
 

@@ -21,6 +21,8 @@ import { sessionReferrer } from './data/referrers';
 import type { Referrer, Visitor } from './model';
 import type { Rng } from './rng';
 import {
+  ENGAGED_SESSION_MIN_DURATION_MS,
+  ENGAGED_SESSION_MIN_SCREEN_VIEWS,
   SESSION_END_OFFSET_MS,
   SESSION_START_OFFSET_MS,
 } from './seed.constants';
@@ -220,9 +222,10 @@ function extendSession(
   } else {
     session.event_count += 1;
   }
-  if (session.screen_view_count > 1) {
-    session.is_bounce = false;
-  }
+  session.is_bounce =
+    session.screen_view_count < ENGAGED_SESSION_MIN_SCREEN_VIEWS &&
+    session.duration < ENGAGED_SESSION_MIN_DURATION_MS &&
+    session.revenue <= 0;
   if (payload.profileId && payload.profileId !== deviceId) {
     session.profile_id = payload.profileId;
   }

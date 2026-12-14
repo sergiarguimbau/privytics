@@ -300,6 +300,63 @@ describe('SessionBuffer', () => {
     expect(blob.duration).toBeGreaterThanOrEqual(0);
   });
 
+  describe('bounce', () => {
+    const start = new Date('2026-12-13T16:00:00.000Z');
+    const isBounceAfter = async (
+      events: (Partial<IServiceCreateEventPayload> & { atMs: number })[]
+    ) => {
+      for (const { atMs, ...event } of events) {
+        await sessionBuffer.ingest(
+          makePayload({
+            ...event,
+            createdAt: new Date(start.getTime() + atMs),
+          })
+        );
+      }
+      const [session] = await sessionBuffer.getExistingSessions(projectId, [
+        deviceId,
+      ]);
+      return session?.is_bounce;
+    };
+
+    it('is a single page left within 10 seconds, whatever events it sent', async () => {
+      expect(await isBounceAfter([{ atMs: 0 }])).toBe(true);
+      expect(await isBounceAfter([{ name: 'browse_away', atMs: 9999 }])).toBe(
+        true
+      );
+    });
+
+    it('is not a single page used for 10 seconds or more', async () => {
+      expect(
+        await isBounceAfter([
+          { atMs: 0 },
+          { name: 'dialog_opened', atMs: 10_000 },
+        ])
+      ).toBe(false);
+    });
+
+    it('is not a session that never sends a page view but stays active', async () => {
+      expect(
+        await isBounceAfter([
+          { name: 'app_opened', atMs: 0 },
+          { name: 'land_conquered', atMs: 60_000 },
+        ])
+      ).toBe(false);
+    });
+
+    it('is not a second page view, however quick', async () => {
+      expect(
+        await isBounceAfter([{ atMs: 0 }, { path: '/pricing', atMs: 500 }])
+      ).toBe(false);
+    });
+
+    it('is not a session with revenue', async () => {
+      expect(
+        await isBounceAfter([{ name: 'revenue', revenue: 990, atMs: 0 }])
+      ).toBe(false);
+    });
+  });
+
   it('cleanup() removes blob, wallclock entry, and profile pointer', async () => {
     await sessionBuffer.ingest(
       makePayload({ profileId: 'profile-X', deviceId: 'device-Y' })

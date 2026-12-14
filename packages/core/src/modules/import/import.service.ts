@@ -14,6 +14,10 @@ import {
 import { getReplicatedTableName, TABLE_NAMES } from '../../shared/ch-tables';
 import type { IClickhouseEvent } from '../event/event.service';
 import type { IClickhouseProfile } from '../profile/profile.service';
+import {
+  ENGAGED_SESSION_MIN_DURATION_MS,
+  ENGAGED_SESSION_MIN_SCREEN_VIEWS,
+} from '../session/session.constants';
 import type { IImportConfig } from './import.constants';
 
 const DEFAULT_BATCH_SIZE = 5000;
@@ -549,11 +553,8 @@ export async function backfillSessionsToProduction(
         any(e.device_id) as device_id,
         argMin(e.created_at, e.created_at) as created_at,
         argMax(e.created_at, e.created_at) as ended_at,
-        if(
-          argMaxIf(e.properties['__bounce'], e.created_at, e.name = 'session_end') = '',
-          if(countIf(e.name = 'screen_view') > 1, false, true),
-          argMaxIf(e.properties['__bounce'], e.created_at, e.name = 'session_end') = 'true'
-        ) as is_bounce,
+        countIf(e.name = 'screen_view') < {minScreenViews:UInt32}
+          AND sumIf(e.duration, e.name = 'session_end') < {minDurationMs:UInt32} as is_bounce,
         argMinIf(e.origin, e.created_at, e.name = 'session_start') as entry_origin,
         argMinIf(e.path, e.created_at, e.name = 'session_start') as entry_path,
         argMaxIf(e.origin, e.created_at, e.name = 'session_end' OR e.name = 'screen_view') as exit_origin,
@@ -594,7 +595,13 @@ export async function backfillSessionsToProduction(
 
     await ch.command({
       query: sessionsInsertQuery,
-      query_params: { importId, lastSessionId, maxSessionId },
+      query_params: {
+        importId,
+        lastSessionId,
+        maxSessionId,
+        minScreenViews: ENGAGED_SESSION_MIN_SCREEN_VIEWS,
+        minDurationMs: ENGAGED_SESSION_MIN_DURATION_MS,
+      },
       clickhouse_settings: {
         wait_end_of_query: 1,
         send_progress_in_http_headers: 1,

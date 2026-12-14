@@ -16,6 +16,7 @@ import {
 } from '../../../overview/overview.service';
 import { getTopPagesCore } from '../../../overview/pages.service';
 import type { IReportInput } from '../../../report/report.constants';
+import { BOUNCE_DEFINITION } from '../../../session/session.constants';
 import { querySessionsCore } from '../../../session/session.service';
 import type { ChatToolContext } from '../context';
 import {
@@ -134,7 +135,8 @@ export function analyticsTools(ctx: ChatToolContext) {
   return {
     get_overview: tool({
       description:
-        'Headline metrics for a period with the previous period for comparison: unique visitors, sessions, pageviews, bounce rate, session duration. Renders a visitors-and-sessions chart with the previous period overlaid. Start here for "how are we doing" questions; one call covers both periods.',
+        'Headline metrics for a period with the previous period for comparison: unique visitors, sessions, pageviews, bounce rate, session duration. Renders a visitors-and-sessions chart with the previous period overlaid. Start here for "how are we doing" questions; one call covers both periods. ' +
+        BOUNCE_DEFINITION,
       inputSchema: z.object({
         ...zOptionalRange,
         interval: z

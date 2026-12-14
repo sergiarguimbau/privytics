@@ -9,6 +9,10 @@ import type {
 } from './clickhouse-rows';
 import { type GenerateConfig, generate, planDays } from './generator';
 import { projectIdFor } from './ids';
+import {
+  ENGAGED_SESSION_MIN_DURATION_MS,
+  ENGAGED_SESSION_MIN_SCREEN_VIEWS,
+} from './seed.constants';
 import type { RowSink, SinkCounts } from './sink';
 
 class MemorySink implements RowSink {
@@ -130,7 +134,11 @@ describe('generate', () => {
       expect(session.screen_view_count + session.event_count).toBe(
         events.length - 2
       );
-      expect(session.is_bounce).toBe(session.screen_view_count <= 1);
+      expect(session.is_bounce).toBe(
+        session.screen_view_count < ENGAGED_SESSION_MIN_SCREEN_VIEWS &&
+          session.duration < ENGAGED_SESSION_MIN_DURATION_MS &&
+          session.revenue <= 0
+      );
       expect(session.duration).toBeGreaterThanOrEqual(0);
       for (const event of events) {
         expect(event.project_id).toBe(session.project_id);
