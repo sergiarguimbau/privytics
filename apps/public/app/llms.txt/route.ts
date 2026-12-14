@@ -232,6 +232,7 @@ ${postsSection()}
 - Log in: ${LOGIN_URL}
 ${optionalLink('Live demo', DEMO_URL)}- Setup guides: ${BASE}/for
 - Docs and quickstart: ${BASE}/docs
+- How sessions and bounce rate are measured: ${BASE}/docs/metrics
 - Claude and Claude Code (MCP): ${BASE}/docs/claude
 - ChatGPT and Codex (MCP): ${BASE}/docs/chatgpt
 - Cursor (MCP): ${BASE}/docs/cursor

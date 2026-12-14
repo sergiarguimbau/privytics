@@ -20,13 +20,14 @@ const PRIVACY_UPDATED = new Date('2026-12-07T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
 const DPA_UPDATED = new Date('2026-12-05T00:00:00Z');
 const COOKIE_UPDATED = new Date('2026-11-17T00:00:00Z');
-const DOCS_UPDATED = new Date('2026-12-05T00:00:00Z');
+const DOCS_UPDATED = new Date('2026-12-14T00:00:00Z');
 
 // Keep in sync with the routes under apps/public/app.
 // /blog has no lastModified: it changes whenever a post does.
 const ROUTES: { path: string; priority: number; lastModified?: Date }[] = [
   { path: '', priority: 1, lastModified: SITE_UPDATED },
   { path: '/docs', priority: 0.8, lastModified: DOCS_UPDATED },
+  { path: '/docs/metrics', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/docs/claude', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/docs/chatgpt', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/docs/cursor', priority: 0.7, lastModified: DOCS_UPDATED },
