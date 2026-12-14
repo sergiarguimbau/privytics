@@ -65,6 +65,25 @@ function ScrollDepth() {
   return null;
 }
 
+/**
+ * One `browse_away` event each time the page is hidden or closed. A visitor who
+ * only reads sends nothing else, so without it the visit would last 0 seconds.
+ */
+function BrowseAway() {
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        window.op('track', 'browse_away');
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () =>
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  return null;
+}
+
 export function Analytics() {
   if (!CLIENT_ID) {
     return null;
@@ -81,6 +100,7 @@ export function Analytics() {
         trackScreenViews
       />
       <ScrollDepth />
+      <BrowseAway />
     </>
   );
 }
