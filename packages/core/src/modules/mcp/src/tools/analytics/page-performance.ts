@@ -39,14 +39,14 @@ export function registerPagePerformanceTools(
 ) {
   server.tool(
     'get_page_performance',
-    `Get per-page performance metrics including bounce rate, avg session duration (minutes), sessions, and pageviews. Returns the top ${DEFAULT_PERFORMANCE_LIMIT} pages. The response includes \`seo_thresholds\`.`,
+    `Returns how visitors engage with each page: sessions, page views, bounce rate in percent and avg_duration, the average minutes until the next page view, where the last page of a visit counts as 0. It is about engagement, not loading speed. Use it to find pages that hold or lose visitors, sorting by any of those figures or searching by path or title. For a plain traffic ranking use get_top_pages, and for pages that lead to a goal use get_page_conversions. It looks at the ${PAGE_SCAN_LIMIT} pages with the most sessions and shows ${DEFAULT_PERFORMANCE_LIMIT} by default. The same path on two domains gives two rows. The response defines a bounce and gives reference thresholds in \`seo_thresholds\`.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
       search: z
         .string()
         .optional()
-        .describe('Filter pages by path or title (partial match)'),
+        .describe('Filter pages by path, title or domain (partial match, case-sensitive)'),
       sortBy: z
         .enum(['sessions', 'pageviews', 'bounce_rate', 'avg_duration'])
         .default('sessions')

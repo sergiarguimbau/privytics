@@ -73,7 +73,7 @@ export function registerOverviewTools(
 ) {
   server.tool(
     'get_analytics_overview',
-    'Get key analytics metrics for a date range: unique visitors, total pageviews, sessions, bounce rate, average session duration, and views per session. Includes a time-series breakdown by interval. The interval is automatically coarsened if the requested one would produce an unreadably long series, and the response says so when that happens.',
+    `Returns a project's headline figures for a date range: unique visitors, sessions, page views, bounce rate, average session duration in seconds, views per session and revenue in cents, as totals and as a series by hour, day, week or month. Use it to see how much traffic a project gets and how it changes over time. To break it down use get_top_pages, get_top_referrers, get_country_breakdown or get_device_breakdown, and for DAU, WAU or MAU use get_rolling_active_users. An anonymous visitor counts once per day, so someone who comes back another day is counted again. The response states how a bounce is defined. An interval that would give more than ${MAX_SERIES_POINTS} points is replaced by a coarser one, with a note.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

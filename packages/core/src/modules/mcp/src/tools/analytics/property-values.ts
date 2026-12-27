@@ -67,7 +67,7 @@ export function registerPropertyValueTools(
 ) {
   server.tool(
     'list_event_properties',
-    'Lists the event columns and custom property keys available for filters and breakdowns. Returns `columns` (top-level event columns like `path`, `country`, `device`; use the bare name in filters) and `properties` (custom JSON keys; use prefixed as `properties.<key>` in filters). Dotted sub-keys are rolled up to their root and ranked by prominence, so `properties.__query.utm_source` appears as `__query`; you can still filter on the exact full key.',
+    'Lists what the events of a project can be filtered or broken down by. `columns` are built-in fields such as path, country and device; `properties` are custom keys, written as `properties.<key>` in report filters and breakdowns and without the prefix in query_events. Nested keys are grouped under their root, so `__query.utm_source` shows as `__query`; filters take the full key. Use it to find what a create_report breakdown or a query_events filter can use. Without eventName, a project with many events or keys may miss some. To see the values of a key use get_event_property_values with the full key, and for the event names use list_event_names.',
     {
       projectId: projectIdSchema(context),
       eventName: z
@@ -112,7 +112,7 @@ export function registerPropertyValueTools(
 
   server.tool(
     'get_event_property_values',
-    `Lists the distinct values seen for an event property, most recent first. Returns up to ${DEFAULT_VALUE_LIMIT} distinct values by default.`,
+    `Lists the distinct values that a custom property of one event has had, roughly newest first, such as every plan seen on subscription_created. Use it to find the exact value to filter by. It returns values without counts, ${DEFAULT_VALUE_LIMIT} by default. For the property keys use list_event_properties. Built-in fields such as country or browser are not properties: get_country_breakdown and get_device_breakdown rank those. An unknown event or key returns an empty list, not an error.`,
     {
       projectId: projectIdSchema(context),
       eventName: z
@@ -123,7 +123,7 @@ export function registerPropertyValueTools(
       propertyKey: z
         .string()
         .describe(
-          'The property key to get values for (e.g. "plan", "country", "status"). A leading "properties." is ignored.'
+          'The property key to get values for (e.g. "plan", "status"). A leading "properties." is ignored.'
         )
         .transform((key) => key.replace(PROPERTIES_PREFIX, '')),
       limit: zLimit(DEFAULT_VALUE_LIMIT, MAX_VALUE_LIMIT),

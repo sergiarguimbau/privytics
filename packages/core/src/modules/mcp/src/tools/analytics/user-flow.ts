@@ -21,7 +21,7 @@ export function registerUserFlowTools(
 ) {
   server.tool(
     'get_user_flow',
-    'Map user navigation flows as a graph of nodes and links (a Sankey diagram). Shows what events/pages users visit in sequence. Use mode "after" to see what happens after an event, "before" to see what leads up to it, or "between" to map paths from one event to another. Wide flows are trimmed to the highest-volume nodes.',
+    'Maps the paths visitors take around an event as a graph (a Sankey diagram): nodes are the events at each step, with every page view shown as screen_view, and each link has the number of sessions that went from one to the next. Mode "after" shows what follows startEvent until an event repeats, "before" shows what leads to it, and "between" shows the paths that reach endEvent within `steps` events; only "between" needs endEvent. Use it to discover what people really do; when the steps are already known, get_funnel gives their conversion rates. Only the three largest branches of each node are kept, so the links do not add up to all sessions. Defaults to the last 30 days.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -57,8 +57,10 @@ export function registerUserFlowTools(
       include: z
         .array(z.string())
         .optional()
-        .describe('If set, only show these event names in the flow'),
-      limit: zLimit(DEFAULT_FLOW_NODES, MAX_FLOW_NODES),
+        .describe('If set, only these events plus startEvent and endEvent are shown, and exclude is ignored'),
+      limit: zLimit(DEFAULT_FLOW_NODES, MAX_FLOW_NODES).describe(
+        `Max nodes to return, largest first (default ${DEFAULT_FLOW_NODES}, max ${MAX_FLOW_NODES})`
+      ),
     },
     async ({
       projectId: inputProjectId,

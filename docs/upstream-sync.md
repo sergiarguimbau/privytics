@@ -109,6 +109,12 @@ protected-resource metadata), and it and the onboarding card open our listings i
 Claude's and ChatGPT's directories (`mcp-connect.tsx`). Keep them when upstream
 changes those screens.
 
+**Keep our MCP tool descriptions** (`packages/core/src/modules/mcp/src/tools`)
+when upstream changes the same lines: they were checked against each query, and
+directories rate them. Each says what the tool returns, when to use it, which
+sibling covers the next case, and its limits. If upstream changes what a tool
+does, change its text too.
+
 **Keep our bounce rule** when upstream changes the session buffer, the importer
 or the seed: `isBouncedSession` and its limits live in
 `packages/core/src/modules/session/session.constants.ts`, and

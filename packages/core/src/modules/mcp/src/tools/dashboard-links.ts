@@ -42,7 +42,7 @@ export function registerDashboardLinkTools(
 ) {
   server.tool(
     'get_dashboard_urls',
-    'Returns dashboard URLs for the project and, when given, a profile, session, dashboard or report.',
+    'Builds links to a project\'s pages in the Privytics web dashboard: overview, realtime, events, sessions, profiles, pages, insights, dashboards and a new report. Pass a profile, session, dashboard or report id to add a direct link to it. Use it when someone wants to open a view in the browser; it returns URLs only, not the data behind them. The ids are not checked, so a wrong one still gives a link, and opening a link requires signing in to Privytics with access to the project.',
     {
       projectId: projectIdSchema(context),
       profileId: z

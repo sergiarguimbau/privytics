@@ -16,7 +16,7 @@ export function registerFunnelTools(
 ) {
   server.tool(
     'get_funnel',
-    'Analyze a conversion funnel between 2 or more events. Returns step-by-step conversion rates and drop-off percentages. For example, analyze sign-up flows, checkout funnels, or onboarding sequences.',
+    'Measures how many visits get through an ordered list of 2 to 10 events, such as a sign-up or a checkout, with the conversion from the first step and the share lost between each step and the next. Use it when the steps are known; to discover what people do before or after an event use get_user_flow, and to compare pages by one goal use get_page_conversions. It counts sessions, or people across visits with groupBy "profile_id", and the result labels either count `users`. All steps have to happen within `windowHours`, 24 by default, and other events may happen between them. Names are case-sensitive, and a wrong one counts 0; list_event_names has the common ones. Defaults to the last 30 days.',
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

@@ -62,7 +62,7 @@ export function registerTrafficTools(
 ) {
   server.tool(
     'get_top_referrers',
-    `Get the top traffic sources driving visitors to the site, broken down by referrer name and type. Returns the top ${DEFAULT_BREAKDOWN_LIMIT} sources by sessions; the long tail is aggregated into a trailing "(other)" row so totals still add up. A null name means direct traffic.`,
+    `Ranks the traffic sources of a site by sessions, with page views and revenue in cents (revenue sent from a server is not included), grouped by referrer name, type or full URL, or by UTM source, medium or campaign. Use it to see which sites and campaigns send visitors. For the location of the visitors use get_country_breakdown, and to look at individual visits from one source use query_sessions. A null name means direct traffic when grouping by referrer name, direct or unrecognised sites when grouping by type, and no tag when grouping by UTM. Defaults to the last 30 days and the top ${DEFAULT_BREAKDOWN_LIMIT}; the rest, up to 1,000 values in all, are added up in a final "(other)" row.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -108,7 +108,7 @@ export function registerTrafficTools(
 
   server.tool(
     'get_country_breakdown',
-    `Get visitor counts broken down by country, region, or city. Returns the top ${DEFAULT_BREAKDOWN_LIMIT} by sessions with the tail aggregated into a trailing "(other)" row.`,
+    `Ranks the countries, regions or cities of a site's visitors by sessions, with page views and revenue in cents (revenue sent from a server is not included). Use it to see where in the world the audience is. For the sites and campaigns that send visitors use get_top_referrers, and for their devices use get_device_breakdown. The counts are sessions, not unique people. Defaults to countries, the last 30 days and the top ${DEFAULT_BREAKDOWN_LIMIT}; the rest, up to 1,000 values in all, are added up in a final "(other)" row.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -145,7 +145,7 @@ export function registerTrafficTools(
 
   server.tool(
     'get_device_breakdown',
-    'Get visitor counts broken down by device type, browser, or operating system.',
+    `Ranks the device types, browsers or operating systems of a site's visitors by sessions, with page views and revenue in cents (revenue sent from a server is not included). Use it to see what people browse with. Each call covers one dimension. For their location use get_country_breakdown, and for traffic sources use get_top_referrers. The counts are sessions, not unique people. Defaults to device types, the last 30 days and the top ${DEFAULT_BREAKDOWN_LIMIT}; the rest, up to 1,000 values in all, are added up in a final "(other)" row.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,

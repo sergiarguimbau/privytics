@@ -156,7 +156,7 @@ export function registerReportTools(
 ) {
   server.tool(
     'list_dashboards',
-    'List all dashboards for a project. Returns dashboard IDs and names.',
+    'Lists every dashboard in a project, newest first, with its id, name and link. Use it to find the dashboardId the other dashboard and report tools ask for. For the charts inside one use list_reports, and for their full settings use get_dashboard. A project without dashboards returns an empty list.',
     {
       projectId: projectIdSchema(context),
     },
@@ -183,7 +183,7 @@ export function registerReportTools(
 
   server.tool(
     'list_reports',
-    'List all reports in a dashboard. Returns report IDs, names, chart types, and the events/metrics they track. A report link is the returned `report_url_template` with the report `id` substituted.',
+    'Lists the reports in one dashboard: id, name, chart type, date range, interval, metric, the series it plots and its breakdowns. Use it to find the reportId for get_report_data, which returns the figures. For filters, layout and the rest of each config use get_dashboard, and for the dashboards themselves use list_dashboards. A report link is the returned `report_url_template` with the report `id` in place of {id}. Fails if the dashboard is not in the project.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID to list reports for'),
@@ -237,7 +237,7 @@ export function registerReportTools(
 
   server.tool(
     'get_report_data',
-    'Execute a saved report and return its data. Works for all chart types: linear/bar/area/pie/map (time-series or breakdowns), metric (aggregate numbers), and funnel (conversion steps). Time-series results come back as a `series` summary table plus a `data` block pivoted to date × series for the highest-volume series.',
+    'Runs a saved report over the date range saved in it and returns the figures. Most chart types give a `series` table with the sum, average, min and max of each series over its intervals, plus a `data` table with the latest values of the top series by date; metric reports return totals and funnel reports return steps. Retention, conversion and sankey reports return only the event counts behind them; get_retention_cohort, get_funnel and get_user_flow answer those questions. Use it for a chart that already exists. For other dates use a tool that takes a date range, such as get_analytics_overview. list_reports has the ids.',
     {
       projectId: projectIdSchema(context),
       reportId: z.string().describe('The report ID to execute'),
@@ -249,7 +249,7 @@ export function registerReportTools(
         .max(MAX_PLOTTED_SERIES)
         .optional()
         .describe(
-          `How many of the top series get per-date values in the \`data\` block (default ${DEFAULT_PLOTTED_SERIES}, max ${MAX_PLOTTED_SERIES}). Every series appears in the summary table regardless.`
+          `How many of the top series get per-date values in the \`data\` block (default ${DEFAULT_PLOTTED_SERIES}, max ${MAX_PLOTTED_SERIES}). The \`series\` table is limited by seriesLimit instead.`
         ),
     },
     async ({ projectId: inputProjectId, reportId, seriesLimit, plotSeries }) =>

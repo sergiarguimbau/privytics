@@ -23,7 +23,7 @@ export function registerSessionTools(
 ) {
   server.tool(
     'query_sessions',
-    `Query user sessions with optional filters. Each session represents a single visit with duration, entry/exit pages, bounce status, and attribution data. Defaults to the last 30 days and ${DEFAULT_SESSION_LIMIT} sessions. A session link is the returned \`session_url_template\` with the session \`id\` substituted.`,
+    `Returns individual visits (sessions) that Privytics stored for a project, newest first, with duration in milliseconds, revenue in cents, page views, entry and exit page, bounce flag, country, device and referrer. Use it to look at examples of visits from one source, place or device. For totals use get_analytics_overview or the breakdown tools, since this returns at most ${MAX_SESSION_LIMIT} sessions; for one person's visits without a date limit use get_profile_sessions; for single actions use query_events. Defaults to the last 30 days and ${DEFAULT_SESSION_LIMIT} sessions. Filters match exactly and are combined with AND. A session link is the returned \`session_url_template\` with the session \`id\` in place of {id}.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -43,7 +43,7 @@ export function registerSessionTools(
       referrerType: z
         .string()
         .optional()
-        .describe('Filter by referrer type (search, social, email, direct)'),
+        .describe('Filter by referrer type (e.g. search, social, email, ai). Direct visits and unrecognised sites have no type and cannot be filtered this way.'),
       profileId: z
         .string()
         .optional()

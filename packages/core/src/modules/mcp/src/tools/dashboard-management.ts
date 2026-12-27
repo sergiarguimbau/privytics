@@ -23,8 +23,19 @@ import {
   withErrorHandling,
 } from './shared';
 
+const CUSTOM_DATE_DESCRIPTION =
+  'in YYYY-MM-DD format. Required when range is "custom" and ignored otherwise.';
+
 const reportSchema = zReport
   .omit({ projectId: true, limit: true, offset: true })
+  .extend({
+    startDate: zReport.shape.startDate.describe(
+      `First day, ${CUSTOM_DATE_DESCRIPTION}`
+    ),
+    endDate: zReport.shape.endDate.describe(
+      `Last day, ${CUSTOM_DATE_DESCRIPTION}`
+    ),
+  })
   .strict()
   .superRefine((report, ctx) => {
     if (report.range !== 'custom') {
@@ -323,7 +334,7 @@ function registerDashboardReadTools(
 ) {
   server.tool(
     'get_dashboard',
-    'Get a dashboard, all of its reports, and their saved layouts.',
+    'Returns one dashboard with the saved configuration, grid layout and link of every report in it. Use it to see how the charts are set up, or to get the current config that update_report replaces. It returns settings, not results: get_report_data runs a report, and list_reports gives a shorter list, which also suits very large dashboards. Filters saved on the dashboard itself are not included. A report without a saved position has a null layout. Fails if the dashboard is not in the project; list_dashboards has the ids.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID to retrieve'),
@@ -371,7 +382,7 @@ function registerDashboardWriteTools(
 ) {
   server.tool(
     'create_dashboard',
-    'Create a dashboard in the resolved project.',
+    'Creates an empty dashboard in a project and returns its id and link. Use it to start a new board; create_report then adds charts to it, one per call. Everyone with access to the project can see it. Names do not have to be unique, so calling it twice makes two dashboards: list_dashboards shows the existing ones, and update_dashboard renames one. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       name: z.string().describe('The dashboard name'),
@@ -409,7 +420,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'update_dashboard',
-    'Rename a dashboard after verifying it belongs to the resolved project.',
+    'Renames a dashboard. Only the name changes: its reports, layout, id and links stay the same, and the old name is not kept. To change what a chart shows use update_report, and to move or resize one use update_report_layout. Fails if the dashboard is not in the project; list_dashboards has the ids. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID to update'),
@@ -438,7 +449,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'delete_dashboard',
-    'Delete a dashboard. Deletion fails when reports exist unless forceDelete is true; forced deletion removes the reports first.',
+    'Permanently deletes a dashboard and its public share link; it cannot be undone. If the dashboard still has reports the call fails and nothing is deleted, unless forceDelete is true, which deletes those reports too. The recorded analytics data is not affected. To remove a single chart use delete_report, and to only clear chart positions use reset_dashboard_layout. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID to delete'),
@@ -515,11 +526,11 @@ function registerDashboardWriteTools(
 
   server.tool(
     'create_report',
-    'Create a saved chart report in a dashboard using the canonical report configuration shape.',
+    'Saves a new chart in an existing dashboard and returns its id, stored config and link, not its figures: get_report_data returns those. `series` holds the events to plot, with names as in list_event_names; a segment of "event" counts every occurrence and "user" counts unique users per interval. The rest is optional and defaults to a daily line chart of the last 30 days. A sankey chart also needs `options` with its mode, and a retention chart needs two series named "*", each with its event in an "is" filter on name. Custom properties are written as `properties.<key>` in filters and breakdowns. To copy a chart use duplicate_report, and to edit one use update_report. Every call adds another report. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z.string().describe('The dashboard ID for the new report'),
-      report: reportSchema.describe('The saved report configuration'),
+      report: reportSchema.describe('The configuration of the new report'),
     },
     async ({ projectId: inputProjectId, dashboardId, report }) =>
       withErrorHandling(deps, async () => {
@@ -547,11 +558,11 @@ function registerDashboardWriteTools(
 
   server.tool(
     'update_report',
-    'Update a saved chart report after verifying it belongs to the resolved project.',
+    'Replaces the configuration of a saved report. `report` is the complete new config, not a patch: a field left out goes back to its default. get_dashboard returns the current config. The report keeps its id, dashboard, position and links, but the previous config is not kept; duplicate_report makes a copy to try changes on. To only move or resize the chart use update_report_layout. Fails if the report is not in the project. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       reportId: z.string().uuid().describe('The report ID to update'),
-      report: reportSchema.describe('The complete saved report configuration'),
+      report: reportSchema.describe('The complete new configuration, which replaces the saved one'),
     },
     async ({ projectId: inputProjectId, reportId, report }) =>
       withErrorHandling(deps, async () => {
@@ -576,7 +587,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'delete_report',
-    'Delete a saved chart report after verifying it belongs to the resolved project.',
+    'Permanently deletes one report, with its saved position and public share link; it cannot be undone. The dashboard, its other reports and the recorded analytics data stay. To delete a whole dashboard use delete_dashboard, and to change a chart instead of removing it use update_report. Fails if the report is not in the project; list_reports has the ids. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       reportId: z.string().uuid().describe('The report ID to delete'),
@@ -602,7 +613,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'duplicate_report',
-    'Duplicate a saved report in its existing dashboard.',
+    'Copies a report inside the same dashboard under the name "Copy of" plus the original name, and returns the new report with its own id. The original is not changed. The copy has the same chart config, without the saved position, the table view setting or the share link. Use it to try a variant of a chart, editing the copy with update_report. For a chart in another dashboard, or a new one from scratch, use create_report. Every call makes another copy. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       reportId: z.string().uuid().describe('The report ID to duplicate'),
@@ -648,7 +659,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'update_report_layout',
-    'Save or update the grid layout for a report in the resolved project.',
+    'Moves or resizes one report on its dashboard, replacing its saved position, and returns the new layout. The grid has 24 columns: x and y are the position from the top left, w and h the size, so x 12 with w 12 fills the right half. No other report\'s saved position changes; on the page, empty rows close up and overlapping charts move down. get_dashboard has the current layouts. To put a whole dashboard back to the default grid use reset_dashboard_layout, and to change what the chart shows use update_report. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       reportId: z
@@ -674,7 +685,7 @@ function registerDashboardWriteTools(
 
   server.tool(
     'reset_dashboard_layout',
-    'Delete all saved report layouts in a dashboard after binding it to the resolved project.',
+    'Clears the saved position and size of every report in a dashboard, which puts them back in the default two-column grid. The reports and their settings stay, but the previous arrangement cannot be recovered. Use it to tidy up a whole dashboard; to move or resize one chart use update_report_layout. Returns how many saved layouts were cleared and the dashboard link. Fails if the dashboard is not in the project. Needs write access to the project.',
     {
       projectId: projectIdSchema(context),
       dashboardId: z

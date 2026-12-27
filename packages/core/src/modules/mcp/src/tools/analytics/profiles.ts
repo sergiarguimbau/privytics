@@ -39,14 +39,14 @@ export function registerProfileTools(
 ) {
   server.tool(
     'find_profiles',
-    `Search and filter user profiles. Supports filtering by name, email, location, inactivity, session count, and whether they performed a specific event. Defaults to the ${DEFAULT_PROFILE_LIMIT} most recently created profiles. A profile link is the returned \`profile_url_template\` with the profile \`id\` substituted.`,
+    `Finds the people (profiles) of a project by name, email, location, device, days without activity, number of sessions or an event they have performed. Filters are combined with AND; without any it returns the ${DEFAULT_PROFILE_LIMIT} newest profiles. Each row has the id, name, email, and created and last seen dates; is_external is false for anonymous visitors. Use it to get the profileId for get_profile, get_profile_sessions and get_profile_metrics. To count active or lapsed users instead of listing them, use get_rolling_active_users or get_user_last_seen_distribution. A profile link is the returned \`profile_url_template\` with the profile \`id\` in place of {id}.`,
     {
       projectId: projectIdSchema(context),
       name: z
         .string()
         .optional()
         .describe(
-          'Partial match against first name or last name (e.g. "Carl")'
+          'Partial match on first name, last name, email or profile ID, ignoring case (e.g. "Carl")'
         ),
       email: z.string().optional().describe('Partial email match'),
       country: z
@@ -113,7 +113,7 @@ export function registerProfileTools(
 
   server.tool(
     'get_profile',
-    'Get a specific user profile by ID along with their most recent events.',
+    `Returns one person's profile: name, email, stored properties such as country and device, created and last seen dates and a dashboard link, plus their latest events, newest first (${DEFAULT_EVENT_LIMIT} by default). Use it to see who someone is and what they did last. For lifetime totals use get_profile_metrics, and for visits use get_profile_sessions. It takes an exact profile id, and an unknown one returns an error; find_profiles searches by name or email.`,
     {
       projectId: projectIdSchema(context),
       profileId: z.string().describe('The profile ID to look up'),
@@ -152,7 +152,7 @@ export function registerProfileTools(
 
   server.tool(
     'get_profile_sessions',
-    'Get sessions for a specific user profile, ordered by most recent first. Each session includes duration, entry/exit pages, device info, and referrer.',
+    `Lists one person's visits, newest first and without a date limit, with duration in milliseconds, page views, entry and exit page, country, device and referrer (${DEFAULT_SESSION_LIMIT} by default). Use it to follow how a known user comes back. To filter visits by date or source, or across people, use query_sessions; for totals use get_profile_metrics. Visits from before the person was first identified belong to a separate anonymous profile. An unknown profile id returns an empty table, not an error; find_profiles has the ids.`,
     {
       projectId: projectIdSchema(context),
       profileId: z.string().describe('The profile ID to fetch sessions for'),

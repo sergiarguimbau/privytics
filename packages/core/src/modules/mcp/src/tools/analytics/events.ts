@@ -22,7 +22,7 @@ export function registerEventTools(
 ) {
   server.tool(
     'query_events',
-    `Query the raw analytics events Privytics stored for a project, with optional filters. Returns individual event records as a columnar table. Defaults to the last 30 days and the ${DEFAULT_EVENT_LIMIT} most relevant events, with a commonly-useful field set. Pass \`fields\` to add columns such as profile_id, session_id, origin or city.`,
+    `Returns individual raw events that Privytics stored for a project, newest first, one row per event with its time, name, path, country, device, referrer, revenue in cents and properties. Use it to check what was recorded or to look at examples. For totals and trends use get_analytics_overview or the breakdown tools, since this returns at most ${MAX_EVENT_LIMIT} events; for whole visits use query_sessions. Defaults to the last 30 days and ${DEFAULT_EVENT_LIMIT} events. Filters match exactly and are combined with AND. Person and session ids come only when asked for in \`fields\`.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -66,7 +66,7 @@ export function registerEventTools(
       properties: z
         .record(z.string(), z.string())
         .optional()
-        .describe('Filter by custom event properties (key-value pairs)'),
+        .describe('Filter by custom event properties, as key and exact value. Keys go without the "properties." prefix (e.g. plan, __query.utm_source).'),
       fields: z
         .array(z.enum(EVENT_COLUMNS_EXTRA))
         .optional()

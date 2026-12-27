@@ -53,9 +53,7 @@ export function projectIdSchema(context: McpAuthContext) {
   return context.projectId === null || context.clientType === 'user'
     ? z
         .string()
-        .describe(
-          'Project ID to query (required for organization-level access)'
-        )
+        .describe('Project ID, as returned by list_projects')
     : z.string().optional();
 }
 
@@ -86,7 +84,7 @@ export const zDateRange = {
   startDate: zIsoDate()
     .optional()
     .describe(
-      'Start date in YYYY-MM-DD format (e.g. 2024-01-01). Defaults to 30 days ago.'
+      'Start date in YYYY-MM-DD format (e.g. 2024-01-01). Defaults to 30 days before endDate.'
     ),
   endDate: zIsoDate()
     .optional()
@@ -134,7 +132,7 @@ export function zLimit(defaultLimit: number, max: number) {
     .max(max)
     .optional()
     .describe(
-      `Max rows to return (default ${defaultLimit}, max ${max}). Results are ranked, so the default covers the meaningful head of the distribution.`
+      `Max rows to return (default ${defaultLimit}, max ${max})`
     );
 }
 

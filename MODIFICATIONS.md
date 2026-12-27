@@ -103,6 +103,9 @@ https://github.com/sergiarguimbau/privytics
   The install
   snippets moved to `packages/shared/src/install-snippets.ts`, so the dashboard
   and the MCP serve the same code.
+- Every MCP tool has our own description, checked against the query it runs: what
+  it returns and in which unit, when to use it, which other tool covers the next
+  case, and its limits (`packages/core/src/modules/mcp/src/tools`).
 - A password reset signs out every session of the user
   (`revokeSessionsOnPasswordReset` in
   `packages/core/src/modules/auth/src/better-auth.ts`). Google and GitHub

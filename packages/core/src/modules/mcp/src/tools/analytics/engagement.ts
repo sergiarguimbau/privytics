@@ -18,7 +18,7 @@ export function registerEngagementTools(
 ) {
   server.tool(
     'get_user_last_seen_distribution',
-    'Summarises how recently users were last active, in buckets of 0-7, 8-14, 15-30, 31-60 and 60+ days since last seen. With includeDistribution it also returns the per-day histogram.',
+    'Counts users by how long ago they were last active: 0-7, 8-14, 15-30, 31-60 and over 60 days. Use it to size the active, lapsing and lost user base as of today. It covers the whole history of the project and only identified users, not anonymous visitors. With includeDistribution it adds the count for each day. To list the people who stopped coming use find_profiles with inactiveDays, which also returns anonymous visitors, and for active users over time use get_rolling_active_users.',
     {
       projectId: projectIdSchema(context),
       includeDistribution: z
@@ -26,7 +26,7 @@ export function registerEngagementTools(
         .default(false)
         .optional()
         .describe(
-          'Include the raw per-day histogram (one row per distinct "days since last seen"). Off by default: the bucketed summary answers the question in a fraction of the size.'
+          'Also return the number of users for each distinct count of days since last seen. Off by default.'
         ),
     },
     async ({ projectId: inputProjectId, includeDistribution }) =>

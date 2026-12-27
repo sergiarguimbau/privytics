@@ -15,9 +15,9 @@ import { PLANS_URL, projectDashboardUrl } from './setup';
 import { type McpToolDeps, withErrorHandling } from './shared';
 
 const DESCRIPTIONS: Record<McpAuthContext['clientType'], string> = {
-  root: 'Lists the projects in your organization with their id, name, domain, types and event count.',
+  root: 'Lists the projects in your organization, most events first, with their id, name, domain, types and event count. The ids are the projectId the other tools ask for.',
   read: 'Returns the single project this client has access to.',
-  user: 'Lists your workspaces and the projects you can access in each, with plan state and whether events have arrived.',
+  user: 'Lists the workspaces you belong to and every project you can open, most events first. The ids are the projectId and organizationId the other tools ask for. Each project comes with its domain, your access (read or write), allowed origins, first event date and dashboard link; each workspace with its billing status, your role and whether you can add a project to it. To see whether a project is receiving events now, use check_events.',
 };
 
 /** Privytics: every project the user can open, across their workspaces. */

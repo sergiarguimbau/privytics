@@ -21,7 +21,7 @@ export function registerPageConversionTools(
 ) {
   server.tool(
     'get_page_conversions',
-    `Find which pages drive the most conversions. Given a conversion event (e.g. "sign_up", "purchase"), returns pages ranked by how many unique visitors went on to convert within a configurable time window after the page view. Includes total_visitors and conversion_rate per page. Defaults to the top ${DEFAULT_CONVERSION_LIMIT} pages.`,
+    `Ranks pages by how many unique users performed a conversion event, such as sign_up, within \`windowHours\` after viewing them. Each row has those users, the sessions that viewed the page (total_visitors) and conversion_rate, the users as a percentage of those sessions. Use it to see which pages come before a goal. A conversion counts for every page seen in that window before it, so the rows overlap and do not prove cause. Pages seen anonymously do not count when the conversion was sent with a user id. For a fixed sequence of steps use get_funnel, and for traffic alone use get_top_pages. Defaults to the last 30 days and the top ${DEFAULT_CONVERSION_LIMIT} pages.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -37,7 +37,7 @@ export function registerPageConversionTools(
         .default(24)
         .optional()
         .describe(
-          'How many hours after a page view a conversion still counts (default: 24). Use 1 for same-session, 168 for 7-day window.'
+          'How many hours after a page view a conversion still counts (default: 24). Use 1 for roughly the same visit, 168 for 7 days.'
         ),
       limit: zLimit(DEFAULT_CONVERSION_LIMIT, MAX_CONVERSION_LIMIT),
     },

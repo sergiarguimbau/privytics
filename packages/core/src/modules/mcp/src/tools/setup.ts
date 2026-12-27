@@ -340,7 +340,7 @@ function registerCreateProject(
   const freeEvents = FREE_TIER_EVENTS_LIMIT.toLocaleString('en-US');
   server.tool(
     'create_project',
-    `Creates a project in one of your Privytics workspaces and returns its client id, never a client secret: for an app or backend project it says where the dashboard creates one. If you pass workspaceName, or have no workspace yet, it creates a new workspace; only the first workspace you own includes the free plan (${freeEvents} events per month, one project). Fails if you are not an admin of the given workspace or its plan does not allow another project.`,
+    `Creates a project in one of your Privytics workspaces and returns its client id, never a client secret: for an app or backend project it says where the dashboard creates one. Use it when the site or app has no project yet; list_projects shows the existing ones, and get_install_snippet returns the tracking code for the new one. If you pass workspaceName, or have no workspace yet, it creates a new workspace, whose owner gets our onboarding emails; only the first workspace you own includes the free plan (${freeEvents} events per month, one project). Fails if you are not an admin of the given workspace or its plan does not allow another project.`,
     {
       name: z
         .string()
@@ -370,7 +370,7 @@ function registerCreateProject(
       organizationId: z
         .string()
         .optional()
-        .describe('Workspace to add the project to'),
+        .describe('Workspace to add the project to, as returned by list_projects. If you already belong to one, pass either this or workspaceName.'),
       workspaceName: z
         .string()
         .trim()
@@ -392,7 +392,7 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
   const { context, deps } = tools;
   server.tool(
     'get_install_snippet',
-    "Returns install code for a framework, preconfigured with the project's client id and Privytics' ingestion URL, plus the setup guide URL.",
+    "Returns install code for one framework, already filled in with the project's client id and the ingestion URL, plus the names of the environment variables the code reads, the accepted browser origins and a setup guide link. Use it to add tracking to an existing project; create_project makes a new one, and check_events shows whether events arrive afterwards. It only returns text and installs nothing. It never returns a client secret: when the framework needs one, the answer says where the dashboard creates it. Fails if the project has no client for sending events.",
     {
       projectId: projectIdSchema(context),
       framework: z.enum(FRAMEWORK_KEYS).describe('Framework or platform'),
@@ -482,7 +482,7 @@ function registerCheckEvents(server: McpServer, tools: McpToolDeps) {
   const { context, deps } = tools;
   server.tool(
     'check_events',
-    'Reports whether a project is receiving events: status, the five most recent events from the last 24 hours, and the browser origins the project accepts.',
+    'Tells whether a project is receiving events: a status with an explanation, the date of the first event when known, the five latest events from the last 24 hours and the browser origins it accepts. Use it after installing an SDK or when data looks missing. The status is receiving, no_recent_events, none_yet, blocked_free_limit (the workspace has no event allowance left) or blocked_wind_down (ingestion suspended). To search or filter events use query_events, and for traffic figures use get_analytics_overview.',
     { projectId: projectIdSchema(context) },
     async ({ projectId: inputProjectId }) =>
       withErrorHandling(deps, async () => {

@@ -18,7 +18,7 @@ import {
 const DEFAULT_PAGE_LIMIT = 25;
 const MAX_PAGE_LIMIT = 500;
 const ENTRY_EXIT_PAGEVIEWS =
-  'Pageviews across the entire sessions that entered or exited on this path, including views of other pages. This is not the number of views of the path itself, which get_top_pages and get_page_performance report.';
+  'The pageviews of a row, and its revenue in cents, cover the entire sessions that started or ended on that page, including views of other pages but not revenue sent from a server. For the views of the page itself use get_top_pages or get_page_performance.';
 
 type PageRow = {
   origin: string;
@@ -58,7 +58,7 @@ export function registerPageTools(
 ) {
   server.tool(
     'get_top_pages',
-    `Get the most visited pages ranked by sessions, with pageview counts for each path. Defaults to the top ${DEFAULT_PAGE_LIMIT} pages.`,
+    `Ranks the pages of a site by the sessions that viewed them, with the page views of each. Use it to see which pages get the most traffic. For bounce rate, time on page or a search by path use get_page_performance; for where visits start or end use get_entry_exit_pages; for pages that lead to a goal use get_page_conversions. Defaults to the last 30 days and the top ${DEFAULT_PAGE_LIMIT} pages, with a note when there are more. The same path on two domains gives two rows, told apart by origin. The revenue column stays at 0, because revenue is not tied to a page.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
@@ -81,7 +81,7 @@ export function registerPageTools(
 
   server.tool(
     'get_entry_exit_pages',
-    `Get the most common entry pages (first page in a session) or exit pages (last page in a session). ${ENTRY_EXIT_PAGEVIEWS} Defaults to the top ${DEFAULT_PAGE_LIMIT} pages.`,
+    `Ranks the pages where visits start (mode "entry") or end (mode "exit") by number of sessions. Use it to find the main landing pages and the places where people leave. ${ENTRY_EXIT_PAGEVIEWS} Defaults to the last 30 days and the top ${DEFAULT_PAGE_LIMIT} pages, with a note when there are more.`,
     {
       projectId: projectIdSchema(context),
       ...zDateRange,
