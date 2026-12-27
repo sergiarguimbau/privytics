@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SIGNUP_URL } from '../../links';
+import { MarkdownLink } from '../../markdown-link';
 import { ORGANIZATION } from '../../structured-data';
 import { SiteFooter } from '../../site-footer';
 import { extractFaq } from '../faq';
@@ -156,7 +157,9 @@ export default async function BlogPost({ params }: Params) {
             ? ` · facts checked ${formatDate(post.updated)}`
             : ''}
         </p>
-        <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
+        <Markdown components={{ a: MarkdownLink }} remarkPlugins={[remarkGfm]}>
+          {post.body}
+        </Markdown>
 
         <aside className="post-cta">
           <h2>Try Privytics free</h2>

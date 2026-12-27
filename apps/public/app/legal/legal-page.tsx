@@ -1,4 +1,5 @@
 import Markdown from 'react-markdown';
+import { MarkdownLink } from '../markdown-link';
 import { SiteFooter } from '../site-footer';
 import remarkGfm from 'remark-gfm';
 
@@ -15,7 +16,9 @@ export function LegalPage({ content }: { content: string }) {
         </a>
       </header>
       <main className="legal-prose">
-        <Markdown remarkPlugins={[remarkGfm]}>{content}</Markdown>
+        <Markdown components={{ a: MarkdownLink }} remarkPlugins={[remarkGfm]}>
+          {content}
+        </Markdown>
       </main>
       <SiteFooter />
     </div>

@@ -708,7 +708,9 @@ export default function Page() {
               >
                 Log in
               </a>
-              <a href={SOURCE_URL}>Source code</a>
+              <a href={SOURCE_URL} rel="noopener" target="_blank">
+                Source code
+              </a>
             </div>
             <div className="footer-col">
               <h4>Analytics for</h4>
