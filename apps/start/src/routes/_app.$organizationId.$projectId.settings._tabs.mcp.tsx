@@ -3,6 +3,7 @@ import { ExternalLinkIcon, PlusIcon } from 'lucide-react';
 import { BRAND } from '@/brand';
 import CopyInput from '@/components/forms/copy-input';
 import {
+  chatgptPluginUrl,
   claudeCodeCommand,
   claudeConnectorUrl,
   mcpServerUrl,
@@ -27,6 +28,7 @@ const CURSOR_DOCS_URL = `${BRAND.docsUrl}/cursor`;
 function Component() {
   const { apiUrl } = useAppContext();
   const serverUrl = mcpServerUrl(apiUrl);
+  const chatgptUrl = chatgptPluginUrl(serverUrl);
   const headerConfig = JSON.stringify(
     {
       url: serverUrl,
@@ -58,8 +60,8 @@ function Component() {
           <section className="col gap-3 p-4">
             <h3 className="font-medium text-sm">Claude (web and Desktop)</h3>
             <p className="text-muted-foreground text-sm">
-              Opens Claude with {BRAND.name} filled in as a custom connector.
-              Add it, then click <strong>Connect</strong> and sign in.
+              Opens {BRAND.name} in Claude. Connect it, then sign in and approve
+              the connection.
             </p>
             <a
               className={cn(
@@ -89,24 +91,43 @@ function Component() {
           </section>
           <section className="col gap-3 p-4">
             <h3 className="font-medium text-sm">ChatGPT</h3>
-            <p className="text-muted-foreground text-sm">
-              In ChatGPT, open <strong>Plugins</strong>, click the plus button,
-              then <strong>Add custom MCP server</strong>. Paste the server URL
-              above, choose OAuth, select <strong>Create as a plugin</strong>{' '}
-              and sign in. The guide has every step.
-            </p>
-            <a
-              className={cn(
-                buttonVariants({ variant: 'outline' }),
-                'self-start'
+            {chatgptUrl ? (
+              <p className="text-muted-foreground text-sm">
+                Opens {BRAND.name} in ChatGPT's plugin directory. Click{' '}
+                <strong>Connect</strong>, then sign in and approve the
+                connection.
+              </p>
+            ) : (
+              <p className="text-muted-foreground text-sm">
+                In ChatGPT, open <strong>Plugins</strong>, click the plus
+                button, then <strong>Add custom MCP server</strong>. Paste the
+                server URL above, choose OAuth, select{' '}
+                <strong>Create as a plugin</strong> and sign in. The guide has
+                every step.
+              </p>
+            )}
+            <div className="row flex-wrap gap-2">
+              {chatgptUrl && (
+                <a
+                  className={buttonVariants({ variant: 'outline' })}
+                  href={chatgptUrl}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <ExternalLinkIcon className="mr-2 h-4 w-4" />
+                  Add to ChatGPT
+                </a>
               )}
-              href={CHATGPT_DOCS_URL}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <ExternalLinkIcon className="mr-2 h-4 w-4" />
-              ChatGPT guide
-            </a>
+              <a
+                className={buttonVariants({ variant: 'outline' })}
+                href={CHATGPT_DOCS_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <ExternalLinkIcon className="mr-2 h-4 w-4" />
+                ChatGPT guide
+              </a>
+            </div>
           </section>
           <section className="col gap-3 p-4">
             <h3 className="font-medium text-sm">Cursor, VS Code and others</h3>

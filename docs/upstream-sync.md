@@ -105,7 +105,9 @@ publish:
 
 The MCP settings tab links our own guides (`${BRAND.docsUrl}/chatgpt`,
 `/cursor` and `/mcp`; `/docs/mcp` is also the server's documentation in the
-protected-resource metadata). Keep them when upstream changes that screen.
+protected-resource metadata), and it and the onboarding card open our listings in
+Claude's and ChatGPT's directories (`mcp-connect.tsx`). Keep them when upstream
+changes those screens.
 
 **Keep our bounce rule** when upstream changes the session buffer, the importer
 or the seed: `isBouncedSession` and its limits live in

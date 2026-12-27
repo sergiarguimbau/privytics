@@ -16,21 +16,36 @@ import { trackFunnel } from '@/utils/funnel-tracking';
 const SERVER_NAME = 'privytics';
 const PANEL = 'mcp';
 const CLAUDE_CONNECTORS_URL = 'https://claude.ai/customize/connectors';
+// The assistants' directories list this server and no other.
+const LISTED_SERVER_URL = 'https://api.privytics.com/mcp';
+const CLAUDE_LISTING_URL = 'https://claude.ai/directory/privytics';
+const CHATGPT_LISTING_URL =
+  'https://chatgpt.com/plugins/plugin_asdk_app_6b13719997748191bdff6164cc8d1d84';
 
 /** What every client is given. Never with a query: tokens only travel in a header. */
 export function mcpServerUrl(apiUrl: string): string {
   return `${apiUrl}/mcp`;
 }
 
-// Until the listing in Claude's directory, this opens Claude's "add custom
-// connector" dialog with our name and URL filled in. Claude signs in with OAuth.
+/**
+ * Our listing in Claude's directory. Any other server (self-hosted, local) gets
+ * Claude's "add custom connector" dialog with the name and URL filled in.
+ */
 export function claudeConnectorUrl(serverUrl: string): string {
+  if (serverUrl === LISTED_SERVER_URL) {
+    return CLAUDE_LISTING_URL;
+  }
   const query = new URLSearchParams({
     modal: 'add-custom-connector',
     connectorName: BRAND.name,
     connectorUrl: serverUrl,
   });
   return `${CLAUDE_CONNECTORS_URL}?${query}`;
+}
+
+/** Our plugin in ChatGPT's directory; null for a server it does not list. */
+export function chatgptPluginUrl(serverUrl: string): string | null {
+  return serverUrl === LISTED_SERVER_URL ? CHATGPT_LISTING_URL : null;
 }
 
 export function claudeCodeCommand(serverUrl: string): string {
@@ -53,6 +68,7 @@ export function McpConnect({
   mcpToken,
 }: Props) {
   const serverUrl = mcpServerUrl(apiUrl);
+  const chatgptUrl = chatgptPluginUrl(serverUrl);
 
   const track = (host: string, kind: string) =>
     trackFunnel('onboarding_mcp_connect_clicked', { projectId, host, kind });
@@ -129,9 +145,31 @@ export function McpConnect({
                 Copy command
               </Button>
             </li>
+            {chatgptUrl && (
+              <li className="row items-center justify-between gap-3 py-2.5">
+                <div className="col">
+                  <span className="font-medium text-sm">ChatGPT</span>
+                  <span className="text-muted-foreground text-xs">
+                    Also adds it to Codex
+                  </span>
+                </div>
+                <a
+                  className={cn(
+                    buttonVariants({ variant: 'outline', size: 'sm' })
+                  )}
+                  href={chatgptUrl}
+                  onClick={() => track('chatgpt', 'plugin')}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <ExternalLinkIcon className="mr-1.5 size-3.5" />
+                  Add to ChatGPT
+                </a>
+              </li>
+            )}
           </ul>
           <CopyInput
-            label="ChatGPT, Cursor, VS Code and others: server URL"
+            label={`${chatgptUrl ? '' : 'ChatGPT, '}Cursor, VS Code and others: server URL`}
             onCopy={() => track('other', 'url')}
             value={serverUrl}
           />

@@ -33,11 +33,20 @@ export function PublicPageCard({
           <div className="col max-w-sm gap-1 p-6 text-muted-foreground text-sm">
             <p>
               Powered by{' '}
-              <a className="font-medium" href="https://privytics.com">
+              <a
+                className="font-medium"
+                href="https://privytics.com"
+                rel="noopener"
+                target="_blank"
+              >
                 Privytics
               </a>
               {' · '}
-              <a href="https://app.privytics.com/onboarding">
+              <a
+                href="https://app.privytics.com/onboarding"
+                rel="noopener"
+                target="_blank"
+              >
                 Try it for free today!
               </a>
             </p>
