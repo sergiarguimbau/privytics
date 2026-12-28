@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import zlib from 'node:zlib';
 import * as tar from 'tar';
 
@@ -102,7 +103,23 @@ export async function downloadDb(
   });
 }
 
+/** The community mirror answers 503 now and then. */
+const ATTEMPTS = 4;
+const RETRY_AFTER_MS = 5000;
+
+async function downloadWithRetries(db: string, dest: string): Promise<void> {
+  for (let attempt = 1; attempt < ATTEMPTS; attempt++) {
+    try {
+      return await downloadDb(db, dest);
+    } catch (error) {
+      console.warn(`${error}. Trying again.`);
+      await sleep(RETRY_AFTER_MS * attempt);
+    }
+  }
+  await downloadDb(db, dest);
+}
+
 /** Download every database in parallel; they are independent. */
 export async function downloadDatabases(dest: string): Promise<void> {
-  await Promise.all(DATABASES.map((db) => downloadDb(db, dest)));
+  await Promise.all(DATABASES.map((db) => downloadWithRetries(db, dest)));
 }
