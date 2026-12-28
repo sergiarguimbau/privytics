@@ -106,7 +106,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 // (signup -> project created -> first event -> report) can be measured.
 function OpIdentify() {
   const context = useRouteContext({ strict: false });
-  const user = context.session?.user;
+  // Every visitor of the public demo has the same user, who is nobody.
+  const user = context.isDemo ? undefined : context.session?.user;
 
   useEffect(() => {
     if (user?.id) {

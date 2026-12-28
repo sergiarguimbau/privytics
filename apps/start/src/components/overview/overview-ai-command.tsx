@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Input } from '../ui/input';
 import { applyFilterCommandToUrl } from './filter-command-url';
 import { useOverviewOptions } from './useOverviewOptions';
+import { useAppContext } from '@/hooks/use-app-context';
 import { useAppParams } from '@/hooks/use-app-params';
 import {
   useEventQueryFilters,
@@ -17,19 +18,23 @@ import { cn } from '@/utils/cn';
 /**
  * Privytics: AI is paid-only and the server refuses the command for free,
  * paused and unfinished plans, so the bar is not offered there. Off the org
- * routes (a public share) there is no org, and no command either.
+ * routes (a public share) there is no org, and no command either. Nor in the
+ * public demo, where anyone could spend our AI budget.
  */
 export function useOverviewAICommandEnabled(): boolean {
+  const { isDemo } = useAppContext();
   const { organizationId } = useAppParams();
   const trpc = useTRPC();
   const { data: organization } = useQuery(
     trpc.organization.get.queryOptions(
       { organizationId },
-      { enabled: Boolean(organizationId) }
+      { enabled: Boolean(organizationId) && !isDemo }
     )
   );
   return Boolean(
-    organization && !isChatBlockedState(organization.subscriptionState)
+    !isDemo &&
+      organization &&
+      !isChatBlockedState(organization.subscriptionState)
   );
 }
 

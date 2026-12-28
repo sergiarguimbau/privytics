@@ -31,6 +31,7 @@ import {
 } from './sidebar-link';
 import { useChatLaunch } from '@/components/chat/chat-launch';
 import { ProjectLink } from '@/components/links';
+import { useAppContext } from '@/hooks/use-app-context';
 import { useAppParams } from '@/hooks/use-app-params';
 import { useTRPC } from '@/integrations/trpc/react';
 import { cn } from '@/utils/cn';
@@ -44,11 +45,14 @@ export default function SidebarProjectMenu({
 }: SidebarProjectMenuProps) {
   const trpc = useTRPC();
   const { data: providers } = useQuery(trpc.auth.providers.queryOptions());
+  // The public demo leaves out the chat, the settings and the pages its sample
+  // shop has nothing to show on.
+  const { isDemo } = useAppContext();
 
   return (
     <>
       <SidebarReportLink />
-      <SidebarChatButton />
+      {!isDemo && <SidebarChatButton />}
       <SidebarSectionLabel>Analytics</SidebarSectionLabel>
       <SidebarLink href={'/'} icon={WallpaperIcon} label="Overview" />
       <SidebarLink
@@ -61,7 +65,9 @@ export default function SidebarProjectMenu({
         icon={TrendingUpDownIcon}
         label="Insights"
       />
-      <SidebarLink exact={false} href={'/ai'} icon={BotIcon} label="AI" />
+      {!isDemo && (
+        <SidebarLink exact={false} href={'/ai'} icon={BotIcon} label="AI" />
+      )}
       <SidebarLink href={'/pages'} icon={LayersIcon} label="Pages" />
       {providers?.gsc && (
         <SidebarLink href={'/seo'} icon={SearchIcon} label="SEO" />
@@ -70,6 +76,14 @@ export default function SidebarProjectMenu({
       <SidebarLink href={'/events'} icon={GanttChartIcon} label="Events" />
       <SidebarLink href={'/sessions'} icon={UsersIcon} label="Sessions" />
       <SidebarLink href={'/profiles'} icon={UserCircleIcon} label="Profiles" />
+      {!isDemo && <SidebarManageLinks />}
+    </>
+  );
+}
+
+function SidebarManageLinks() {
+  return (
+    <>
       <SidebarLink href={'/groups'} icon={Building2Icon} label="Groups" />
       <SidebarLink href={'/cohorts'} icon={TargetIcon} label="Cohorts" />
       <SidebarSectionLabel>Manage</SidebarSectionLabel>

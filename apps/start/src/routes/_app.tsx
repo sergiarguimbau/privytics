@@ -7,6 +7,7 @@ import {
 import { ConstructionIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { useChatLaunch } from '@/components/chat/chat-launch';
+import { DemoBanner } from '@/components/demo-banner';
 import { EmptyState } from '@/components/empty-state';
 import { EventDrawer } from '@/components/events/event-drawer';
 import { Sidebar } from '@/components/sidebar';
@@ -25,7 +26,7 @@ export const Route = createFileRoute('/_app')({
 });
 
 function AppLayout() {
-  const { isMaintenance } = useAppContext();
+  const { isDemo, isMaintenance } = useAppContext();
   useChatShortcut();
 
   if (isMaintenance) {
@@ -54,6 +55,7 @@ function AppLayout() {
       <div className="w-full min-w-0 flex-1 lg:pl-72">
         <div className="fixed top-0 z-10 block h-16 w-full border-b bg-background lg:hidden" />
         <div className="block h-16 lg:hidden" />
+        {isDemo && <DemoBanner />}
         <Outlet />
       </div>
       <EventDrawer />

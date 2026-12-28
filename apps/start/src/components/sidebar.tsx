@@ -13,6 +13,7 @@ import SidebarOrganizationMenu, {
 } from './sidebar-organization-menu';
 import SidebarProjectMenu from './sidebar-project-menu';
 import { Button } from './ui/button';
+import { useAppContext } from '@/hooks/use-app-context';
 import { useTRPC } from '@/integrations/trpc/react';
 import { cn } from '@/utils/cn';
 
@@ -79,6 +80,7 @@ export function SidebarContainer({
 }: SidebarContainerProps) {
   const [active, setActive] = useState(false);
   const location = useLocation();
+  const { isDemo } = useAppContext();
 
   useEffect(() => {
     setActive(false);
@@ -116,11 +118,15 @@ export function SidebarContainer({
           <Link to="/">
             <LogoSquare className="max-h-8" />
           </Link>
-          <ProjectSelector
-            align="start"
-            organizations={organizations}
-            projects={projects}
-          />
+          {isDemo ? (
+            <span className="truncate font-medium">{projects[0]?.name}</span>
+          ) : (
+            <ProjectSelector
+              align="start"
+              organizations={organizations}
+              projects={projects}
+            />
+          )}
         </div>
         <div className="hide-scrollbar flex flex-1 flex-col gap-0.5 overflow-auto px-3 pb-4">
           {children}
@@ -128,7 +134,9 @@ export function SidebarContainer({
         <div className="relative shrink-0">
           <div className="pointer-events-none absolute right-0 bottom-full left-0 h-8 bg-gradient-to-t from-card to-card/0" />
           <div className="flex items-center gap-0.5 border-border border-t px-3 py-2">
-            <FeedbackButton className={cn(SIDEBAR_FOOTER_BUTTON, 'px-2')} />
+            {!isDemo && (
+              <FeedbackButton className={cn(SIDEBAR_FOOTER_BUTTON, 'px-2')} />
+            )}
             <a
               className={cn(SIDEBAR_FOOTER_BUTTON, 'px-2')}
               href="https://privytics.com/docs"
@@ -139,7 +147,9 @@ export function SidebarContainer({
               Docs
             </a>
             <div className="flex-1" />
-            <ProfileToggle className={cn(SIDEBAR_FOOTER_BUTTON, 'size-8')} />
+            {!isDemo && (
+              <ProfileToggle className={cn(SIDEBAR_FOOTER_BUTTON, 'size-8')} />
+            )}
           </div>
         </div>
       </div>

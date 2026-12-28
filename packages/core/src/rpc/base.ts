@@ -47,7 +47,7 @@ export interface TrpcContext extends Omit<HttpCtx, 'session'> {
    * back to its shared `unknown` bucket (fail-closed).
    */
   readonly remoteAddress: string | undefined;
-  /** `DEMO_USER_ID` is set; `enforceAccess` bans mutations in demo mode. */
+  /** `DEMO_USER_ID` is set; `refuseDemoMutations` bans every mutation then. */
   readonly demoMode: boolean;
 }
 
@@ -69,6 +69,9 @@ const t = initTRPC
       };
     },
   });
+
+const DEMO_READ_ONLY_MESSAGE =
+  'This is a demo, so nothing can be changed. Create a free account to do this with your own data.';
 
 export const createTRPCRouter = t.router;
 export const middleware = t.middleware;
@@ -117,10 +120,23 @@ const mapCallerErrors = t.middleware(async ({ next }) => {
   throw new TRPCError({ code: failure.trpc, message: failure.message });
 });
 
+/**
+ * The public demo is look-only. This sits on the bare procedure, not on the
+ * signed-in one, because every visitor there has the demo user's session and
+ * the public mutations would be open to them too.
+ */
+const refuseDemoMutations = t.middleware(({ ctx, next, type }) => {
+  if (type === 'mutation' && ctx.demoMode) {
+    throw new TRPCForbiddenError(DEMO_READ_ONLY_MESSAGE);
+  }
+  return next();
+});
+
 /** The bare procedure. It authenticates NOTHING; prefer the builders below. */
 export const procedure = t.procedure
   .use(stopWhenCancelled)
-  .use(mapCallerErrors);
+  .use(mapCallerErrors)
+  .use(refuseDemoMutations);
 
 // Authentication runs before input parsing: tRPC runs `.use` middleware ahead
 // of the `.input` parser, so an anonymous caller gets UNAUTHORIZED whatever it
@@ -159,12 +175,6 @@ const enforceAccess = t.middleware(
     const sessionId = ctx.session?.session?.id ?? null;
     return runWithAlsSession(sessionId, async () => {
       const rawInput = await getRawInput();
-      if (type === 'mutation' && ctx.demoMode) {
-        throw new TRPCForbiddenError(
-          'You are not allowed to do this in demo mode'
-        );
-      }
-
       if (has('projectId', rawInput)) {
         // Fails closed: any procedure with a top-level projectId needs write
         // access to mutate, including ones added later.

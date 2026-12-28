@@ -22,5 +22,21 @@
       "head_sampling_rate": 1,
       "invocation_logs": true
     }
+  },
+  // The public demo: a second Worker, built with `CLOUDFLARE_ENV=demo bun run
+  // build`. Its API answers every visitor as DEMO_USER_ID and refuses changes.
+  // `routes` must stay here: without it the demo takes over the real address.
+  "env": {
+    "demo": {
+      "name": "privytics-demo",
+      "routes": [{ "pattern": "demo.privytics.com", "custom_domain": true }],
+      "vars": {
+        "API_URL": "https://api.privytics.com/demo",
+        "DASHBOARD_URL": "https://demo.privytics.com",
+        "DEMO_USER_ID": "demo-visitor",
+        "NODE_ENV": "production",
+        "APP_VERSION": "1.0.0"
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 import { FolderPlusIcon, PlusIcon } from 'lucide-react';
 import { EmptyState } from '@/components/empty-state';
 import FullPageLoadingState from '@/components/full-page-loading-state';
@@ -20,11 +20,23 @@ import { createOrganizationTitle, PAGE_TITLES } from '@/utils/title';
 export const Route = createFileRoute('/_app/$organizationId/')({
   component: OrganizationPage,
   loader: async ({ context, params }) => {
-    await context.queryClient.prefetchQuery(
-      context.trpc.project.list.queryOptions({
-        organizationId: params.organizationId,
-      })
-    );
+    const projectList = context.trpc.project.list.queryOptions({
+      organizationId: params.organizationId,
+    });
+    await context.queryClient.prefetchQuery(projectList);
+    // The public demo has one project, so there is nothing to pick from.
+    const demoProject =
+      context.isDemo &&
+      context.queryClient.getQueryData(projectList.queryKey)?.[0];
+    if (demoProject) {
+      throw redirect({
+        to: '/$organizationId/$projectId',
+        params: {
+          organizationId: params.organizationId,
+          projectId: demoProject.id,
+        },
+      });
+    }
   },
   pendingComponent: FullPageLoadingState,
   head: () => {

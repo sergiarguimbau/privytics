@@ -391,3 +391,16 @@ test('a BadRequestError from below the transport answers BAD_REQUEST with its me
     message: 'Pick a shorter range.',
   });
 });
+
+test('the public demo refuses every mutation, signed-in or not, and still answers queries', async () => {
+  const router = createTRPCRouter({
+    read: procedure.query(() => 'data'),
+    change: procedure.mutation(() => 'changed'),
+  });
+  const demo = router.createCaller(await build({ demoMode: true }).trpcCtx);
+  const real = router.createCaller(await build().trpcCtx);
+
+  expect(await demo.read()).toBe('data');
+  expect(demo.change()).rejects.toThrow('This is a demo');
+  expect(await real.change()).toBe('changed');
+});

@@ -47,6 +47,12 @@ https://github.com/sergiarguimbau/privytics
   Getting-started and install pages point to our own docs so they show the
   correct ingestion host. Self-hosting the fork remains supported (the
   `SELF_HOSTED` code path is unchanged).
+- Visits from automated browsers are not counted: the web SDK sends nothing
+  while `navigator.webdriver` is on, and the ingest treats `HeadlessChrome` as
+  a bot. On localhost both still count, so an automated test can check an
+  installation.
+- Demo mode (`DEMO_USER_ID`) refuses every mutation, not only the signed-in
+  ones, and the dashboard shows a notice and hides what a visitor cannot use.
 - Added a permanent free tier and Privytics pricing: 10,000 events a month for
   a user's first organization, hard-capped at ingestion, with session replay
   and the AI chat on paid plans only.
