@@ -197,7 +197,9 @@ If ports 80 or 443 are already in use on this server, see $GUIDE
 On your own computer, use another port: run this again with PRIVYTICS_URL=http://localhost:8080"
 
   url="$(sed -n 's/^PRIVYTICS_URL=//p' .env)"
-  if ! wait_until_reachable "$url"; then
+  if grep -q '^TRUSTED_PROXIES=' .env; then
+    echo "Your own web server must send $url to http://$(sed -n 's/^HTTP_BIND=//p' .env). Examples: $GUIDE"
+  elif ! wait_until_reachable "$url"; then
     echo "Privytics is running, but $url does not answer yet."
     echo "Check that the domain points to this server and that ports 80 and 443 are open."
   fi
