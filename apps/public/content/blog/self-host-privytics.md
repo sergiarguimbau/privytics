@@ -140,6 +140,8 @@ for volume in clickhouse postgres; do
 done
 ```
 
+Docker then warns that two volumes "already exist". That is expected.
+
 **Never run `docker compose down -v`.** The `-v` deletes your data.
 
 ## What is different from the hosted service
