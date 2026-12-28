@@ -93,6 +93,11 @@ export function Chart({ series }: Props) {
                         <div className="font-semibold text-lg tabular-nums">
                           {number.short(value)}
                         </div>
+                        {isHovered && slice && (
+                          <div className="w-full truncate text-xs">
+                            {slice.names.join(' › ')}
+                          </div>
+                        )}
                         <div className="w-full truncate text-muted-foreground text-xs">
                           {isHovered && slice ? `${slice.share}%` : 'Total'}
                         </div>

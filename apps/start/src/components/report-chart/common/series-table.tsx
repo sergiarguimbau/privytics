@@ -32,6 +32,8 @@ interface Props {
 }
 
 const BREAKDOWN_COLUMN_WIDTH = 140;
+// The sum also shows the change from the previous period.
+const SUM_COLUMN_WIDTH = 160;
 
 /** One row per series: its breakdown values, the summary metrics and a heat-shaded cell per period. */
 export function SeriesTable({
@@ -100,6 +102,7 @@ export function SeriesTable({
         ({ key, header }): ReportColumn<SeriesRow> => ({
           id: key,
           header,
+          width: key === 'sum' ? SUM_COLUMN_WIDTH : undefined,
           value: (row) => row.serie.metrics[key],
           render: (row) => {
             const previous = row.serie.metrics.previous?.[key];
