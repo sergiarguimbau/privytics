@@ -1,5 +1,6 @@
 import type {
   OpenPanelOptions as OpenPanelBaseOptions,
+  TrackHandlerPayload,
   TrackProperties,
 } from '@openpanel/sdk';
 import { OpenPanel as OpenPanelBase } from '@openpanel/sdk';
@@ -62,6 +63,21 @@ export type OpenPanelOptions = OpenPanelBaseOptions & {
   sessionReplay?: SessionReplayOptions;
 };
 
+const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
+
+/**
+ * A browser driven by a program says so in `navigator.webdriver`, and its visits
+ * are not people. On localhost they still count, so that an automated test can
+ * check that an installation works.
+ */
+function isAutomatedBrowser() {
+  return (
+    typeof navigator !== 'undefined' &&
+    navigator.webdriver === true &&
+    !LOCAL_HOSTNAMES.includes(window.location.hostname)
+  );
+}
+
 function toCamelCase(str: string) {
   return str.replace(/([-_][a-z])/gi, ($1) =>
     $1.toUpperCase().replace('-', '').replace('_', '')
@@ -116,6 +132,13 @@ export class OpenPanel extends OpenPanelBase {
   ready() {
     super.ready();
     this.startSessionReplay();
+  }
+
+  async send(payload: TrackHandlerPayload) {
+    if (isAutomatedBrowser()) {
+      return;
+    }
+    return super.send(payload);
   }
 
   private startSessionReplay() {

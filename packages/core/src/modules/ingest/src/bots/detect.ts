@@ -20,6 +20,14 @@ export interface BotMatch {
   type: string;
 }
 
+// Matomo files headless Chrome under browsers, so the crawler list generated
+// from it never matches one that gives its own name.
+const HEADLESS_CHROME_TOKEN = 'HeadlessChrome';
+const HEADLESS_CHROME: BotMatch = {
+  name: 'Headless Chrome',
+  type: 'Automated browser',
+};
+
 // Pure, synchronous bot detection against the generated `bots.ts` list.
 // Exported (and unwrapped from the cache) so it can be tested without Redis.
 // The list itself decides what counts as a bot; legitimate runtime/client
@@ -27,6 +35,10 @@ export interface BotMatch {
 // generation time (see scripts/get-bots.ts), so backend traffic is only
 // flagged when its user agent explicitly identifies itself as a bot.
 export function detectBot(ua: string): BotMatch | null {
+  if (ua.includes(HEADLESS_CHROME_TOKEN)) {
+    return HEADLESS_CHROME;
+  }
+
   // Check simple string patterns first (fast)
   for (const bot of includesBots) {
     if (ua.includes(bot.includes)) {

@@ -40,6 +40,7 @@ describe('detectBot', () => {
       // Heuristic patterns (case-sensitive, as upstream defines them).
       'some-crawler/1.0',
       'a-scraper-bot',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.0.0 Safari/537.36',
     ];
 
     for (const ua of realBots) {

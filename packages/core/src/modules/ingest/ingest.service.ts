@@ -999,6 +999,12 @@ function isTrackBody(request: {
   return 'type' in request.body;
 }
 
+const LOCAL_ORIGIN = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/;
+
+function isLocalOrigin(origin: string | undefined): boolean {
+  return origin !== undefined && LOCAL_ORIGIN.test(origin);
+}
+
 export type BotVerdict = { name: string; type: string } | null;
 
 /**
@@ -1007,6 +1013,9 @@ export type BotVerdict = { name: string; type: string } | null;
  * stronger signal of legitimate first-party traffic than the user agent, so
  * never treat them as bots — bot detection is for public/frontend
  * (origin-authenticated) traffic.
+ *
+ * Nor is a page on localhost checked: a site in development is often opened by
+ * an automated browser, to test that its events arrive.
  */
 export async function checkIngestBot(
   deps: ServiceDeps,
@@ -1017,7 +1026,10 @@ export async function checkIngestBot(
     body: unknown;
   }
 ): Promise<BotVerdict> {
-  if (request.clientSecretAuth) {
+  if (
+    request.clientSecretAuth ||
+    isLocalOrigin(headerValue(request.headers, 'origin'))
+  ) {
     return null;
   }
 

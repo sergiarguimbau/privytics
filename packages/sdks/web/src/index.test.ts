@@ -152,6 +152,32 @@ describe('pending revenue', () => {
   });
 });
 
+describe('automated browsers', () => {
+  const visit = async (url: string, webdriver: boolean) => {
+    dom.reconfigure({ url });
+    const own = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: { webdriver },
+    });
+    createSdk({}).track('signup');
+    await settle();
+    if (own) {
+      Object.defineProperty(globalThis, 'navigator', own);
+    }
+    return sentTrackEvents().length;
+  };
+
+  test('are not counted on a public site', async () => {
+    expect(await visit(PAGE_URL, true)).toBe(0);
+  });
+
+  test('are counted on localhost, and people everywhere', async () => {
+    expect(await visit('http://localhost:3000/', true)).toBe(1);
+    expect(await visit(PAGE_URL, false)).toBe(2);
+  });
+});
+
 describe('session replay', () => {
   beforeEach(() => startReplayRecorder.mockClear());
 

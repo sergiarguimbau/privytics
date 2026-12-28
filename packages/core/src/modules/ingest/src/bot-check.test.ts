@@ -75,6 +75,19 @@ describe('checkIngestBot', () => {
     expect(bot).toEqual({ name: 'Googlebot', type: 'Search bot' });
   });
 
+  it('lets an automated browser test a site on localhost', async () => {
+    isBot.mockResolvedValue({ name: 'Headless Chrome', type: 'Automated' });
+    const from = (origin: string) =>
+      checkIngestBot(deps, {
+        ...baseRequest,
+        headers: { ...baseRequest.headers, origin },
+      });
+
+    expect(await from('http://localhost:3000')).toBeNull();
+    expect(createBotEvent).not.toHaveBeenCalled();
+    expect(await from('https://localhost.example.com')).not.toBeNull();
+  });
+
   it('passes legitimate public traffic through untouched', async () => {
     isBot.mockResolvedValue(null);
 
