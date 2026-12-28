@@ -248,7 +248,6 @@ export default function Page() {
               >
                 Start for free
               </a>
-              {/* No demo exists yet: point at pricing until DEMO_URL is set. */}
               {DEMO_URL ? (
                 <a
                   className="btn btn-ghost btn-lg"

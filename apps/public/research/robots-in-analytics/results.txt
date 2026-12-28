@@ -1,4 +1,5 @@
 Robots study, 28 December 2026. Runs w1 and w2: the full set. w3: the page with the check, plus Chrome started from a terminal (c/cli, and c/cli-guard on the page with the check).
+w4 and w5: Privytics alone, the 12 kinds without the check, after its filter learned both signals.
 Columns: case, visitors, visits, page views, bounces, seconds.
 Cases that begin with "with-" ran on the page with the check. A kind that a tool does not list was not counted.
 
@@ -138,6 +139,18 @@ cli-guard/guard/a  5    1
 
 [privytics]
 cli	1	1	1	1	0
+
+=== run /w4/b, Privytics only
+[privytics]
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+old-chrome	10	10	10	10	0
+
+=== run /w5/b, Privytics only
+[privytics]
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+old-chrome	10	10	10	10	0
 
 === a second, fresh Matomo 6.0.1
 Ten visits per kind and run. w1m0: before its list of cloud addresses was loaded. w1m2 and w1m3: after

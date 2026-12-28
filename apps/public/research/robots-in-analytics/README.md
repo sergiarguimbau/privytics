@@ -2,7 +2,7 @@
 
 The test behind https://privytics.com/blog/robots-in-analytics, run on 28 December 2026.
 
-Ten visits of each kind of robot, sent to one page that reports to Umami 3.5.1, Plausible Community Edition 3.2.2, Matomo 6.0.1, GoatCounter 2.7.0 and Privytics (commit bee34c1f). All are self-hosted on one computer with their default filters.
+Ten visits of each kind of robot, sent to one page that reports to Umami 3.5.1, Plausible Community Edition 3.2.2, Matomo 6.0.1, GoatCounter 2.7.0 and Privytics. All are self-hosted on one computer with their default filters.
 
 - `robots.cjs`: the robots, as a Playwright script that drives the installed Chrome.
 - `results.txt`: what each tool stored, for every run.
@@ -13,6 +13,8 @@ It uses the bench of [the study next to it](../same-visits-five-analytics-tools)
 IP_BLOCK=21 node robots.cjs my-run
 sh ../same-visits-five-analytics-tools/read.sh /my-run/b
 ```
+
+Privytics was measured twice that day. Runs w1 to w3 used commit bee34c1f, which checked only the list of crawler names. We then added the two checks that the article describes (`HeadlessChrome` in the name, and `navigator.webdriver`), and runs w4 and w5 measured Privytics again. The article shows the second measurement. The other four tools did not change in between.
 
 Use another `IP_BLOCK` for each run. A tool takes the same address and browser within half an hour for the same visitor.
 

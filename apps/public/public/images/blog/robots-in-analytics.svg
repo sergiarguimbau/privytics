@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 418" width="560" height="418" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
   <title id="title">Robot visits counted as people, of 120 sent</title>
-  <desc id="desc">Of 120 robot visits, Privytics counted 60 as people, Umami 50, Matomo 50, Plausible Community Edition 30 and GoatCounter 30.</desc>
+  <desc id="desc">Of 120 robot visits, Umami counted 50 as people, Matomo 50, Plausible Community Edition 30, GoatCounter 30 and Privytics 30.</desc>
 
   <rect width="560" height="418" rx="12" fill="#f5f9f9"/>
   <text x="28" y="42" font-size="21" font-weight="600" fill="#0f1719">Robot visits counted as people</text>
   <text x="28" y="70" font-size="18" fill="#5d6d73">120 sent to each tool, 28 December 2026</text>
 
-  <text x="28" y="112" font-size="18" fill="#33454b">Privytics (ours)</text>
-  <path d="M28 122 H468 Q472 122 472 126 V140 Q472 144 468 144 H28 Z" fill="#c2761b"/>
-  <text x="482" y="140" font-size="19" font-weight="600" fill="#0f1719">60</text>
-  <text x="28" y="174" font-size="18" fill="#33454b">Umami</text>
+  <text x="28" y="112" font-size="18" fill="#33454b">Umami</text>
+  <path d="M28 122 H394 Q398 122 398 126 V140 Q398 144 394 144 H28 Z" fill="#0c6b69"/>
+  <text x="408" y="140" font-size="19" font-weight="600" fill="#0f1719">50</text>
+  <text x="28" y="174" font-size="18" fill="#33454b">Matomo</text>
   <path d="M28 184 H394 Q398 184 398 188 V202 Q398 206 394 206 H28 Z" fill="#0c6b69"/>
   <text x="408" y="202" font-size="19" font-weight="600" fill="#0f1719">50</text>
-  <text x="28" y="236" font-size="18" fill="#33454b">Matomo</text>
-  <path d="M28 246 H394 Q398 246 398 250 V264 Q398 268 394 268 H28 Z" fill="#0c6b69"/>
-  <text x="408" y="264" font-size="19" font-weight="600" fill="#0f1719">50</text>
-  <text x="28" y="298" font-size="18" fill="#33454b">Plausible Community Edition</text>
+  <text x="28" y="236" font-size="18" fill="#33454b">Plausible Community Edition</text>
+  <path d="M28 246 H246 Q250 246 250 250 V264 Q250 268 246 268 H28 Z" fill="#0c6b69"/>
+  <text x="260" y="264" font-size="19" font-weight="600" fill="#0f1719">30</text>
+  <text x="28" y="298" font-size="18" fill="#33454b">GoatCounter</text>
   <path d="M28 308 H246 Q250 308 250 312 V326 Q250 330 246 330 H28 Z" fill="#0c6b69"/>
   <text x="260" y="326" font-size="19" font-weight="600" fill="#0f1719">30</text>
-  <text x="28" y="360" font-size="18" fill="#33454b">GoatCounter</text>
-  <path d="M28 370 H246 Q250 370 250 374 V388 Q250 392 246 392 H28 Z" fill="#0c6b69"/>
+  <text x="28" y="360" font-size="18" fill="#33454b">Privytics (ours)</text>
+  <path d="M28 370 H246 Q250 370 250 374 V388 Q250 392 246 392 H28 Z" fill="#c2761b"/>
   <text x="260" y="388" font-size="19" font-weight="600" fill="#0f1719">30</text>
 </svg>

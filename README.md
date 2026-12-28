@@ -15,6 +15,7 @@ sponsored by OpenPanel**. "OpenPanel" is a trademark of its respective owner and
 is used here only to describe the origin of this software.
 
 - Website: <https://privytics.com>
+- Live demo, no account needed: <https://demo.privytics.com>
 - Docs: <https://privytics.com/docs>
 - Upstream engine: <https://github.com/Openpanel-dev/openpanel>
 - Upstream docs: <https://openpanel.dev/docs>

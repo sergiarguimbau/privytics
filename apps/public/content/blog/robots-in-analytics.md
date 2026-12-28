@@ -1,32 +1,34 @@
 ---
 slug: robots-in-analytics
-title: "We sent robots to five analytics tools. Ours was fooled the most"
-description: "120 robot visits to Umami, Plausible, Matomo, GoatCounter and our own Privytics: which were counted as people, why, and how to check your site."
+title: "We sent 120 robots to five analytics tools. 30 fooled every one"
+description: "Umami, Plausible, Matomo, GoatCounter and Privytics met the same 120 robots. Which ones they counted as people, why, and how to check your own site."
 date: 2027-02-16
 updated: 2026-12-28
 tag: Research
 ---
 
-We sent 120 robot visits to a page watched by five analytics tools, all on 28 December 2026. Privytics, the tool we make, counted 60 of them as people. Umami counted 50, Matomo 50 (40 once its nightly update has run), Plausible Community Edition and GoatCounter 30. Half of the sixty we let in would have been caught by two simple checks that other tools have and ours did not.
+We sent 120 robot visits to a page watched by five analytics tools, all on 28 December 2026. Sixty used the names of known crawlers, such as Googlebot, and no tool counted them. The other sixty were plain Chrome, some better disguised than others, and there the tools part ways: Plausible Community Edition, GoatCounter and Privytics counted 30 as people, Umami and Matomo 50.
 
-The other half got past all five, until Matomo loaded its list of cloud addresses and stopped ten of them.
+Those last 30 are the interesting ones. They got past all five, until Matomo loaded its list of cloud addresses and stopped ten of them.
+
+We make Privytics, and we used this test to improve its robot filter. Its numbers here are from the same day, after that change.
 
 ## What we sent and who counted it
 
-Each robot was a real Chrome driven by a program. It opened one page for four seconds and left. We sent ten of each kind, every one with its own IP address, which our test set-up added, and ran the whole set twice with the same result.
+Each robot was a real Chrome driven by a program. It opened one page for four seconds and left. We sent ten of each kind, every one with its own IP address, which our test set-up added, and ran the set twice with the same result.
 
-![Robot visits counted as people, of 120 sent. Privytics 60, Umami 50, Matomo 50, Plausible Community Edition 30, GoatCounter 30.](/images/blog/robots-in-analytics.svg)
+![Robot visits counted as people, of 120 sent. Umami 50, Matomo 50, Plausible Community Edition 30, GoatCounter 30, Privytics 30.](/images/blog/robots-in-analytics.svg)
 
-| Robot, 10 visits each | Privytics | Umami | Matomo | Plausible CE | GoatCounter |
+| Robot, 10 visits each | Umami | Matomo | Plausible CE | GoatCounter | Privytics |
 | --- | --- | --- | --- | --- | --- |
-| Chrome without a window, under its own name | 10 | 0 | 0 | 0 | 0 |
-| The same, with an ordinary Chrome name | 10 | 10 | 10 | 0 | 0 |
-| Chrome with a window | 10 | 10 | 10 | 0 | 0 |
+| Chrome without a window, under its own name | 0 | 0 | 0 | 0 | 0 |
+| The same, with an ordinary Chrome name | 10 | 10 | 0 | 0 | 0 |
+| Chrome with a window | 10 | 10 | 0 | 0 | 0 |
 | No window, ordinary name, automation flag off | 10 | 10 | 10 | 10 | 10 |
 | The same, claiming to be Chrome 79 from 2019 | 10 | 10 | 10 | 10 | 10 |
-| With a window, flag off, from an Amazon server address | 10 | 10 | 10 ¹ | 10 | 10 |
+| With a window, flag off, from an Amazon server address | 10 | 10 ¹ | 10 | 10 | 10 |
 | Six crawler names, such as Googlebot and GPTBot (60 visits) | 0 | 0 | 0 | 0 | 0 |
-| **Counted as people, of 120** | **60** | **50** | **50 ¹** | **30** | **30** |
+| **Counted as people, of 120** | **50** | **50 ¹** | **30** | **30** | **30** |
 
 ¹ 0 and 40 after a new Matomo's first night, when it loads its list of cloud addresses.
 
@@ -48,11 +50,13 @@ We read the code of each tool to see what it checks:
 | GoatCounter | [Yes](https://github.com/arp242/isbot/blob/v1.0.0/user_agent.go) | [Yes](https://github.com/arp242/goatcounter/blob/v2.7.0/public/count.js) | Has a list, seldom used ² |
 | Matomo | [Yes](https://github.com/matomo-org/matomo/blob/6.0.1/plugins/TrackingSpamPrevention/BrowserDetection.php) | No | Yes, updated daily |
 | Umami | [Yes](https://github.com/umami-software/umami/blob/v3.5.1/src/app/api/send/route.ts), with the isbot library | No | No |
-| Privytics | No | No | Makes a note, still counts |
+| Privytics | [Yes](https://github.com/sergiarguimbau/privytics/blob/privytics/packages/core/src/modules/ingest/src/bots/detect.ts) | [Yes](https://github.com/sergiarguimbau/privytics/blob/privytics/packages/sdks/web/src/index.ts), with the script tag ³ | Makes a note, still counts |
 
 ² An ordinary browser name ends [its check](https://github.com/arp242/isbot/blob/v1.0.0/isbot.go) before the address is looked at.
 
-On 28 December 2026 Privytics did not check either signal. Our [crawler list of 803 entries](https://github.com/sergiarguimbau/privytics/tree/privytics/packages/core/src/modules/ingest/src/bots) comes from Matomo's open source one, which files headless Chrome under browsers and not under crawlers. Matomo has a second check for it and we had none. Our browser report even lists those visits as "Chrome Headless", and counts them.
+³ The npm packages come from OpenPanel, the project we build on, and do not ask for the flag yet. With those, use the check further down.
+
+A list of crawler names does not always cover the first signal. The [803 entries that Privytics uses](https://github.com/sergiarguimbau/privytics/tree/privytics/packages/core/src/modules/ingest/src/bots) come from Matomo's open source list, which files headless Chrome under browsers and not under crawlers. So the word needs a check of its own, in Matomo as in Privytics.
 
 ## Why hidden automation gets past everybody
 
@@ -74,13 +78,13 @@ Blocking addresses has a cost, says the same Plausible page: some VPN users shar
 google-chrome --headless --timeout=5000 --dump-dom "https://your-site.example/?robot-test"
 ```
 
-If the visit shows up in your dashboard some minutes later, your tool does not check the name. On our bench it showed up only in Privytics.
+If the visit shows up in your dashboard some minutes later, your tool does not check the name. All five in this test do.
 
 Do not expect your server log to match. Cloudflare says that [60% of the requests for web pages](https://blog.cloudflare.com/radar-2026-year-in-review/) on its network in 2026 came from bots, and many of those never load an analytics script.
 
 ## A filter you can add today
 
-You can check both signals before your analytics loads. Put this first in the page:
+If your tool misses one of the two signals, you can check both before it starts. Put this first in the page:
 
 ```html
 <script>
@@ -88,7 +92,7 @@ You can check both signals before your analytics loads. Put this first in the pa
 </script>
 ```
 
-In Privytics, add `disabled: window.isRobot` to the options of `op('init', { ... })`. For a tool that you install with one script tag, load the tag only when the answer is no:
+Then load the tool's script only when the answer is no:
 
 ```html
 <script>
@@ -101,7 +105,9 @@ In Privytics, add `disabled: window.isRobot` to the options of `op('init', { ...
 </script>
 ```
 
-We ran the first three kinds of robot again on a page with this check. Privytics went from 30 of 30 to none, and Umami and Matomo from 20 to none. Ten visits with the flag off were still counted, as they were before. Your own automated tests will vanish from the numbers as well, which is usually what you want.
+We ran the first three kinds of robot again on a page with this check. Umami and Matomo went from 20 of 30 to none. Ten visits with the flag off were still counted, as they were before.
+
+Plausible, GoatCounter and Privytics with its script tag need no extra check for these three. If you installed Privytics from npm, pass the answer as an option instead: `disabled: window.isRobot`. Your own automated tests vanish from the numbers as well, which is usually what you want. Privytics still counts them on `localhost`, so a test can check that the installation works.
 
 ## What this test cannot tell you
 
@@ -115,4 +121,4 @@ It [excludes known bots](https://support.google.com/analytics/answer/9888366) by
 
 ### Do robots cost me money?
 
-They can, if your plan is priced by events or page views and the robots run your tracking script. Each visit in our test used at least one page view. The filter above stops the ones that admit to being robots.
+They can, if your plan is priced by events or page views and the robots run your tracking script. Each visit that got through in our test used at least one page view. The filter above stops the ones that admit to being robots.
