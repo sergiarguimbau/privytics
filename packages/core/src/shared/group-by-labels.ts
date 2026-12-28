@@ -1,3 +1,9 @@
+import { BadRequestError } from './errors';
+
+// Every group is padded to every date, so a breakdown with a value per visit
+// grows without end: 40,000 groups over a year blocked the process for minutes.
+const MAX_POINTS = 2_000_000;
+
 export interface ISerieDataItem {
   label_0: string | null | undefined;
   label_1?: string | null | undefined;
@@ -39,7 +45,10 @@ function rowLabels(row: ISerieDataItem): string[] {
   return labels;
 }
 
-export function groupByLabels(data: ISerieDataItem[]): GroupedResult[] {
+export function groupByLabels(
+  data: ISerieDataItem[],
+  maxPoints = MAX_POINTS
+): GroupedResult[] {
   const groupedMap = new Map<string, GroupedResult>();
   const timestamps = new Set<string>();
   data.forEach((row) => {
@@ -62,6 +71,12 @@ export function groupByLabels(data: ISerieDataItem[]): GroupedResult[] {
       total_count: row.total_count,
     });
   });
+
+  if (groupedMap.size * timestamps.size > maxPoints) {
+    throw new BadRequestError(
+      'This breakdown has too many different values for this period. Choose a shorter period or another breakdown.'
+    );
+  }
 
   const result = Array.from(groupedMap.values()).map((group) => ({
     ...group,

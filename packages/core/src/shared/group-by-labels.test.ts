@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { BadRequestError } from './errors';
 import { groupByLabels } from './group-by-labels';
 
 const DATE = '2026-09-01 00:00:00';
@@ -53,4 +54,18 @@ test('a fill row without an event label forms no group but pads the dates', () =
     DATE,
     '2026-09-02 00:00:00',
   ]);
+});
+
+test('refuses a breakdown with too many values for the period', () => {
+  const rows = ['A', 'B', 'C'].flatMap((label) =>
+    [DATE, '2026-09-02 00:00:00'].map((date) => ({
+      label_0: 'screen_view',
+      label_1: label,
+      count: 1,
+      date,
+    }))
+  );
+
+  expect(groupByLabels(rows, 6)).toHaveLength(3);
+  expect(() => groupByLabels(rows, 5)).toThrow(BadRequestError);
 });

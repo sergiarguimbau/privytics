@@ -18,6 +18,9 @@ export function ReportChartError() {
       <div className="font-medium text-muted-foreground text-sm">
         There was an error loading this chart.
       </div>
+      <div className="mt-1 text-center text-muted-foreground text-xs">
+        A shorter period or another breakdown may help.
+      </div>
     </div>
   );
 }

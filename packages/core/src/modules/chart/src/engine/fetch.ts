@@ -106,6 +106,13 @@ function readableLabels(row: ISerieDataItem): ISerieDataItem {
   return { ...row, ...labels };
 }
 
+// Anyone can open the public demo, and it runs in a small container.
+const DEMO_MAX_POINTS = 400_000;
+
+function maxChartPoints(deps: ServiceDeps): number | undefined {
+  return deps.config.demoUserId ? DEMO_MAX_POINTS : undefined;
+}
+
 /**
  * One ConcreteSeries per label group. `name[0]` is the event name, `name[1+]`
  * the breakdown values the row was grouped on.
@@ -117,6 +124,7 @@ function expandGroupedRows({
   definition,
   definitionIndex,
   seriesId,
+  maxPoints,
 }: {
   rows: ISerieDataItem[];
   breakdowns: IChartBreakdown[];
@@ -124,8 +132,9 @@ function expandGroupedRows({
   definition: SeriesDefinition;
   definitionIndex: number;
   seriesId: (nameParts: string[]) => string;
+  maxPoints: number | undefined;
 }): ConcreteSeries[] {
-  return groupByLabels(rows.map(readableLabels)).map((grouped) => {
+  return groupByLabels(rows.map(readableLabels), maxPoints).map((grouped) => {
     const hasBreakdownParts = breakdowns.length > 0 && grouped.name.length > 1;
     const breakdownValue = hasBreakdownParts
       ? grouped.name.slice(1).join(' - ')
@@ -306,6 +315,7 @@ export async function fetch(
         event,
         definition,
         definitionIndex: index,
+        maxPoints: maxChartPoints(deps),
         seriesId: (nameParts) => `${placeholder.id}-${nameParts.join('-')}`,
       });
     }
@@ -365,6 +375,7 @@ export async function fetchAggregate(
         event,
         definition,
         definitionIndex: index,
+        maxPoints: maxChartPoints(deps),
         seriesId: (nameParts) =>
           `${event.name}-${nameParts.join('-')}-${index}`,
       });
