@@ -124,6 +124,11 @@ function verificationStep(input: AiPromptInput, number: number): string[] {
   const lines = [
     `${number}. Make one event reach Privytics: start the app and open a screen, or send a test request. The Privytics dashboard is open and shows the first event as soon as it arrives.`,
   ];
+  if (targetsWebsite(input)) {
+    lines.push(
+      '   Browser events are only accepted from the domains allowed in the project. If a request to /track is refused with 401, tell me the address the app runs on (a preview URL, for example) so I can add it in Project settings, under Allowed domains.'
+    );
+  }
   if (needsSecret(input) && input.context.clientSecret) {
     lines.push(
       '   Test request:',

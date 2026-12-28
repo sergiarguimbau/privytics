@@ -20,6 +20,10 @@ const DESCRIPTIONS: Record<McpAuthContext['clientType'], string> = {
   user: 'Lists the workspaces you belong to and every project you can open, most events first. The ids are the projectId and organizationId the other tools ask for. Each project comes with its domain, your access (read or write), allowed origins, first event date and dashboard link; each workspace with its billing status, your role and whether you can add a project to it. To see whether a project is receiving events now, use check_events.',
 };
 
+// Someone who signed up while connecting an assistant lands here with nothing.
+const NO_PROJECT_NEXT_STEP =
+  'There is no project yet. create_project makes one from a name and a site address, get_install_snippet returns the code for its framework, and check_events confirms that events arrive.';
+
 /** Privytics: every project the user can open, across their workspaces. */
 async function listUserProjects(deps: ServiceDeps, userId: string) {
   const { db, config } = deps;
@@ -73,9 +77,8 @@ async function listUserProjects(deps: ServiceDeps, userId: string) {
     })
   );
   const memberOf = new Map(members.map((m) => [m.organization.id, m]));
-  return {
-    organizations,
-    projects: projects.flatMap(({ cors, firstEventAt, ...project }) => {
+  const visibleProjects = projects.flatMap(
+    ({ cors, firstEventAt, ...project }) => {
       const member = memberOf.get(project.organizationId);
       const access =
         member &&
@@ -101,7 +104,16 @@ async function listUserProjects(deps: ServiceDeps, userId: string) {
           ),
         },
       ];
-    }),
+    }
+  );
+  // An invited member without access needs an admin, not a second workspace.
+  const canStartProject =
+    organizations.length === 0 || organizations.some((o) => o.canCreateProject);
+  return {
+    organizations,
+    projects: visibleProjects,
+    ...(visibleProjects.length === 0 &&
+      canStartProject && { nextStep: NO_PROJECT_NEXT_STEP }),
     newWorkspaceIncludesFreePlan: ownedOrganizations === 0,
     plansUrl: PLANS_URL,
   };

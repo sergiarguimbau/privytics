@@ -10,6 +10,7 @@ import { FREE_TIER_EVENTS_LIMIT } from '@openpanel/payments/prices';
 import { testCoreConfig } from '../../../../../test/config-fixture';
 import { testServiceDeps } from '../../../../../test/service-deps';
 import type { ServiceDeps, Services } from '../../../../services';
+import { LOCAL_DEV_ORIGIN } from '../../../onboarding/onboarding.constants';
 import type { McpAuthContext } from '../auth';
 
 const PREFIX = 'mcp-setup-test';
@@ -306,12 +307,13 @@ describe('create_project', () => {
     );
     expect(organization?.attribution).toMatchObject({ utmSource: 'claude' });
     // Explicit, never the `*` onboarding gives a website without origins.
-    expect(organization?.projects[0]?.cors).toEqual(['http://localhost:3000']);
+    const origins = ['http://localhost:3000', LOCAL_DEV_ORIGIN];
+    expect(organization?.projects[0]?.cors).toEqual(origins);
     expect(answer.json).toEqual({
       projectId: organization?.projects[0]?.id,
       organizationId: organization?.id,
       clientId: expect.any(String),
-      allowedOrigins: ['http://localhost:3000'],
+      allowedOrigins: origins,
       dashboardUrl: `${DASHBOARD}/${organization?.id}/${organization?.projects[0]?.id}`,
       eventsAccepted: true,
     });
@@ -636,6 +638,7 @@ describe('list_projects for a user', () => {
       },
     ]);
     expect(answer.json.newWorkspaceIncludesFreePlan).toBe(false);
+    expect(answer.json).not.toHaveProperty('nextStep');
     expect(answer.json.plansUrl).toBe(PLANS_URL);
   });
 
@@ -645,10 +648,12 @@ describe('list_projects for a user', () => {
       { id: `${RUN}-empty`, role: 'admin', canCreateProject: true },
     ]);
     expect(asAdmin.json.newWorkspaceIncludesFreePlan).toBe(true);
+    expect(asAdmin.json.nextStep).toContain('create_project');
     const asMember = await callAsUser(user('fay'), 'list_projects');
     expect(asMember.json.organizations).toMatchObject([
       { id: `${RUN}-empty`, role: 'member', canCreateProject: false },
     ]);
+    expect(asMember.json).not.toHaveProperty('nextStep');
   });
 });
 

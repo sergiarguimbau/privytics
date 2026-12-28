@@ -38,6 +38,17 @@ describe('isOriginAllowed', () => {
     expect(isOriginAllowed(['*.foo.com:8080'], 'https://a.foo.com:3000')).toBe(
       false
     );
+    expect(isOriginAllowed(['*.foo.com:8080'], 'https://a.foo.com')).toBe(
+      false
+    );
+  });
+
+  it('counts the default port, which a URL leaves out, as any port', () => {
+    const entry = ['http://localhost:*'];
+    expect(isOriginAllowed(entry, 'http://localhost')).toBe(true);
+    expect(isOriginAllowed(entry, 'https://localhost')).toBe(true);
+    expect(isOriginAllowed(entry, 'http://localhost.evil.com')).toBe(false);
+    expect(isOriginAllowed(entry, 'http://localhost.evil.com:80')).toBe(false);
   });
 
   it('treats regex syntax in an entry as literal text', () => {

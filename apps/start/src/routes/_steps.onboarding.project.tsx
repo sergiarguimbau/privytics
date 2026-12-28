@@ -1,5 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { zOnboardingProject } from '@openpanel/core/modules/onboarding/onboarding.constants';
+import {
+  LOCAL_DEV_ORIGIN,
+  zOnboardingProject,
+} from '@openpanel/core/modules/onboarding/onboarding.constants';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, redirect, useNavigate } from '@tanstack/react-router';
 import {
@@ -144,7 +147,11 @@ function Component() {
             input.backend && 'backend',
           ].filter((type): type is string => Boolean(type)),
           hasDomain: Boolean(input.domain),
-          extraDomains: Math.max(0, (input.cors ?? []).length - 1),
+          extraDomains: Math.max(
+            0,
+            (input.cors ?? []).filter((origin) => origin !== LOCAL_DEV_ORIGIN)
+              .length - 1
+          ),
           createdWorkspace: Boolean(input.organization),
           secondsOnStep: secondsOnStep(),
         });
@@ -438,7 +445,7 @@ function Component() {
         <div className="col gap-3 pb-10">
           <InputWithLabel
             error={form.formState.errors.domain?.message}
-            hint="Browser events are only accepted from this domain. Not live yet? Use your dev server, like localhost:3000."
+            hint="Browser events are only accepted from this domain and from localhost, so you can test before you publish."
             inputMode="url"
             label="Website URL"
             placeholder="acme.com"
@@ -463,7 +470,7 @@ function Component() {
                 return;
               }
               if (cors.length === 0) {
-                form.setValue('cors', [value]);
+                form.setValue('cors', [value, LOCAL_DEV_ORIGIN]);
               }
             }}
           />
@@ -478,7 +485,7 @@ function Component() {
               }}
               type="button"
             >
-              Also track other domains (staging, localhost…)
+              Also track other domains (staging, previews…)
             </button>
           )}
           <AnimateHeight open={showCorsInput}>

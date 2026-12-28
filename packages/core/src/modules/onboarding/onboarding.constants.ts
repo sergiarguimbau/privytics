@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { zTimezone } from '../organization/organization.constants';
 
+// Allowed next to the site's own origin: the install is first tried on a dev
+// server, and a refused event looks like a broken product.
+export const LOCAL_DEV_ORIGIN = 'http://localhost:*';
+
 // Set by openpanel.dev on the first visit, readable by the dashboard because
 // both share the registrable domain. The value is URL-encoded JSON matching
 // `zOrganizationAttribution`.

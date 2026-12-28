@@ -24,6 +24,7 @@ import {
   isFreeTierBlocked,
   isIngestionWoundDown,
 } from '../../../ingest/ingest.service';
+import { LOCAL_DEV_ORIGIN } from '../../../onboarding/onboarding.constants';
 import { createOnboardingProject } from '../../../onboarding/onboarding.service';
 import {
   FREE_PLAN_PROJECT_LIMIT_MESSAGE,
@@ -246,7 +247,9 @@ async function createProject(
     return target;
   }
   // Always explicit: onboarding falls back to `*` for a website without any.
-  const cors = input.allowedOrigins ?? (domain ? [new URL(domain).origin] : []);
+  const cors =
+    input.allowedOrigins ??
+    (domain ? [new URL(domain).origin, LOCAL_DEV_ORIGIN] : []);
   const oauthClient = await deps.db.oauthClient.findUnique({
     where: { clientId: oauthClientId },
     select: { redirectUris: true },
@@ -365,7 +368,7 @@ function registerCreateProject(
         .max(MAX_ALLOWED_ORIGINS)
         .optional()
         .describe(
-          "Browser origins whose events are accepted. Defaults to the domain's origin."
+          "Browser origins whose events are accepted. Defaults to the domain's origin and localhost."
         ),
       organizationId: z
         .string()

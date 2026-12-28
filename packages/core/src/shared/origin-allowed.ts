@@ -58,8 +58,10 @@ export function isOriginAllowed(
     }
     // A wildcard entry without a port allows any port, as `*.foo.com` always
     // has for a dev server on `app.foo.com:3000`.
+    // A URL drops its default port, and `localhost:*` means that one too.
+    const hostWithPort = DOMAIN_PORT.test(host) ? host : `${host}:`;
     const comparedHost = cleanedDomain.includes(':')
-      ? host
+      ? hostWithPort
       : host.replace(DOMAIN_PORT, '');
     return matchesWildcard(cleanedDomain, comparedHost);
   });
