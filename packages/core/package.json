@@ -34,7 +34,7 @@
     "@google-cloud/storage": "7.22.0",
     "@hyperdx/node-opentelemetry": "catalog:",
     "@maxmind/geoip2-node": "6.1.0",
-    "@modelcontextprotocol/sdk": "1.27.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@node-rs/argon2": "2.0.2",
     "@openpanel/ai": "workspace:*",
     "@openpanel/db": "workspace:*",
