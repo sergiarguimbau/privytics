@@ -91,7 +91,7 @@ check_first_install() {
   ! docker volume inspect privytics-server_postgres >/dev/null 2>&1 || fail "Privytics is already installed on this server, but not in $dir.
 If it is in another folder, run this again with PRIVYTICS_DIR set to that folder, as the user who installed it.
 If $dir/.env was lost, put it back from your copy.
-To start over and delete all its data: docker compose -p privytics-server down --volumes"
+To start over and delete all its data: docker compose -p privytics-server down --volumes; docker volume rm -f privytics-server_postgres privytics-server_clickhouse"
 }
 
 new_settings() {
