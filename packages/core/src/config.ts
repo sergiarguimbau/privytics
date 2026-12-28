@@ -251,6 +251,8 @@ export interface CoreConfig {
    * the OAuth authorization server for MCP and is its issuer.
    */
   apiPublicUrl: string | undefined;
+  /** API_URL as set, path included, without a trailing slash. */
+  apiUrl: string | undefined;
   /** Set on the demo deployment only: every session resolves to this user. */
   demoUserId: string | undefined;
   /** CLICKHOUSE_CLUSTER. Must agree with what `migrate:deploy` created. */

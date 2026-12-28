@@ -47,6 +47,15 @@ export const parseCookieDomain = (config: CoreConfig, url: string) => {
     };
   }
 
+  // Dashboard and API on one host (a self-hosted install) need no shared parent
+  // domain. On an address such as me.duckdns.org browsers would refuse it.
+  if (config.apiUrl && new URL(config.apiUrl).hostname === hostname) {
+    return {
+      domain: undefined,
+      secure: domain.protocol === 'https:',
+    };
+  }
+
   const parts = hostname.split('.');
 
   if (parts.length >= 3) {

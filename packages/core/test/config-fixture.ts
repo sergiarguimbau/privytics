@@ -14,6 +14,7 @@ export function testCoreConfig(
     selfHosted: false,
     dashboardUrl: '',
     apiPublicUrl: undefined,
+    apiUrl: undefined,
     demoUserId: undefined,
     clickhouseClustered: true,
     adminAuth: undefined,

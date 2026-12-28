@@ -794,6 +794,12 @@ function deriveApiPublicUrl(raw: RawEnv): string | undefined {
   return isOriginRoot && isSecure ? url.origin : undefined;
 }
 
+function deriveApiUrl(raw: RawEnv): string | undefined {
+  return raw.API_URL && URL.canParse(raw.API_URL)
+    ? raw.API_URL.replace(/\/$/, '')
+    : undefined;
+}
+
 function deriveDashboardOrigins(raw: RawEnv): string[] {
   return [deriveDashboardUrl(raw), ...splitTokens(raw.API_CORS_ORIGINS)].filter(
     Boolean
@@ -869,6 +875,7 @@ function deriveCoreConfig(raw: RawEnv): CoreConfig {
     selfHosted: raw.SELF_HOSTED,
     dashboardUrl: deriveDashboardUrl(raw),
     apiPublicUrl: deriveApiPublicUrl(raw),
+    apiUrl: deriveApiUrl(raw),
     demoUserId: raw.DEMO_USER_ID,
     // The same rule packages/db/scripts/migrate-code.ts applies when it creates
     // the schema: `<table>_replicated ON CLUSTER` exists only when the operator

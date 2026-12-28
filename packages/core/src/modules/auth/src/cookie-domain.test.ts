@@ -22,6 +22,19 @@ describe('parseCookieDomain', () => {
     });
   });
 
+  it('keeps the cookie on the host when the API is on it too', () => {
+    const parseWithApi = (apiUrl: string, url: string) =>
+      parseCookieDomain(testCoreConfig({ apiUrl }), url);
+
+    // Browsers refuse a cookie for all of duckdns.org.
+    expect(
+      parseWithApi('https://me.duckdns.org/api', 'https://me.duckdns.org')
+    ).toEqual({ domain: undefined, secure: true });
+    expect(
+      parseWithApi('https://api.example.com', 'https://app.example.com')
+    ).toEqual({ domain: '.example.com', secure: true });
+  });
+
   describe('localhost and IP addresses', () => {
     it('should return undefined domain for localhost', () => {
       expect(parse('http://localhost:3000')).toEqual({
