@@ -54,7 +54,7 @@ We read the code of each tool to see what it checks:
 
 ² An ordinary browser name ends [its check](https://github.com/arp242/isbot/blob/v1.0.0/isbot.go) before the address is looked at.
 
-³ The npm packages come from OpenPanel, the project we build on, and do not ask for the flag yet. With those, use the check further down.
+³ This also covers our Next.js and Astro guides, which load the same script. If you bundle the `@openpanel/web` package yourself, it does not ask for the flag yet: use the check further down.
 
 A list of crawler names does not always cover the first signal. The [803 entries that Privytics uses](https://github.com/sergiarguimbau/privytics/tree/privytics/packages/core/src/modules/ingest/src/bots) come from Matomo's open source list, which files headless Chrome under browsers and not under crawlers. So the word needs a check of its own, in Matomo as in Privytics.
 
@@ -107,7 +107,7 @@ Then load the tool's script only when the answer is no:
 
 We ran the first three kinds of robot again on a page with this check. Umami and Matomo went from 20 of 30 to none. Ten visits with the flag off were still counted, as they were before.
 
-Plausible, GoatCounter and Privytics with its script tag need no extra check for these three. If you installed Privytics from npm, pass the answer as an option instead: `disabled: window.isRobot`. Your own automated tests vanish from the numbers as well, which is usually what you want. Privytics still counts them on `localhost`, so a test can check that the installation works.
+Plausible, GoatCounter and Privytics with its script tag need no extra check for these three. If your own code calls `new OpenPanel({ ... })` in the browser, add `disabled: window.isRobot` to its options instead. Your own automated tests vanish from the numbers as well, which is usually what you want. Privytics still counts them on `localhost`, so a test can check that the installation works.
 
 ## What this test cannot tell you
 
