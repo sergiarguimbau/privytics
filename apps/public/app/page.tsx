@@ -167,7 +167,7 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] =
     },
     {
       q: 'Can I self-host Privytics?',
-      a: 'Yes. Privytics is open source (AGPL-3.0), so you can run it on your own server for free, with no event limit. You build it from our public code, and our support covers the hosted service only.',
+      a: 'Yes. Privytics is open source (AGPL-3.0), so you can run it on your own server for free, with no event limit. One command installs it. Our support covers the hosted service only.',
       link: {
         href: '/blog/self-host-privytics',
         label: 'How to self-host Privytics →',

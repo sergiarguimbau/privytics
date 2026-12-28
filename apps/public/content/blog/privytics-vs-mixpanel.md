@@ -20,7 +20,7 @@ Pick Mixpanel if you stay under 2M events a month or want A/B tests and feature 
 | Account groups     | ✓             | Paid add-on    |
 | A/B tests, flags   | ✗             | ✓              |
 
-¹ For signed-in users you identify. ² On Free, cohorts can be built but not saved. ³ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both have funnels and user flows. Prices excl. VAT.
+¹ For signed-in users you identify. ² On Free, cohorts can be built but not saved. ³ Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. Both have funnels and user flows. Prices excl. VAT.
 
 | Events/month | Privytics | Mixpanel |
 |--------------|-----------|----------|
@@ -82,4 +82,4 @@ Yes: [React Native](/for/react-native), [Swift](/for/swift) and [Kotlin](/for/ko
 
 ### Can I self-host Mixpanel or Privytics?
 
-Privytics, yes: it is open source (AGPL-3.0) and free to run on your own server. You [build it from source](/blog/self-host-privytics), and our support covers only the hosted service. Mixpanel is cloud only. Privytics is built on the OpenPanel engine, but is independent and not affiliated with OpenPanel.
+Privytics, yes: it is open source (AGPL-3.0) and free to run on your own server. You [install it with one command](/blog/self-host-privytics), and our support covers only the hosted service. Mixpanel is cloud only. Privytics is built on the OpenPanel engine, but is independent and not affiliated with OpenPanel.

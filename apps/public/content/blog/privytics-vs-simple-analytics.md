@@ -23,7 +23,7 @@ Both tools are cookieless. Simple Analytics is web analytics; Privytics adds pro
 | Free history       | 12 months     | 30 days               |
 | Mobile SDKs        | ✓             | ✗ ⁴                   |
 
-¹ 1 user, 5 websites, unlimited page views under fair use. ² For signed-in users you identify. ³ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ⁴ Apps can send events through its API. Prices excl. VAT.
+¹ 1 user, 5 websites, unlimited page views under fair use. ² For signed-in users you identify. ³ Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ⁴ Apps can send events through its API. Prices excl. VAT.
 
 ## Price by volume
 

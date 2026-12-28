@@ -47,7 +47,7 @@ What sets each one apart:
 - You want a bigger free allowance: Umami Cloud (100k events) or PostHog (1M events, with cookies by default). More in [free analytics with no credit card](/blog/free-analytics-no-credit-card).
 - You need ecommerce or site-search reports: Matomo.
 - You need feature flags, experiments or surveys: PostHog.
-- You want to host it yourself from a ready-made image: Umami, Plausible's Community Edition, Matomo or OpenPanel. You can [self-host Privytics](/blog/self-host-privytics) too, but you build it from source.
+- You want to host it yourself on a small server: Umami needs only a database. You can [self-host Privytics](/blog/self-host-privytics) too, with one command, but it runs more services.
 
 ## When Privytics fits
 

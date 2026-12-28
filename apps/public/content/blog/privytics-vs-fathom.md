@@ -22,7 +22,7 @@ Pick Fathom for simple, cookieless traffic stats; it has a 7-day trial and no fr
 | Sites              | 1 free, more paid     | 50+             |
 | History            | 12 mo free, 5 yr paid | Unlimited ⁴     |
 
-¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ³ EU visitors' IP addresses are removed on EU servers; the anonymised data is stored in the US. ⁴ While you are a customer. Both set no cookies and track custom events and revenue. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ³ EU visitors' IP addresses are removed on EU servers; the anonymised data is stored in the US. ⁴ While you are a customer. Both set no cookies and track custom events and revenue. Prices excl. VAT.
 
 ## Price by volume
 

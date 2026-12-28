@@ -23,7 +23,7 @@ Pick Google Analytics 4 if you run Google Ads or need free analytics at high vol
 | Google Ads         | ✗                     | ✓                   |
 
 ¹ For signed-in users you identify.
-² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics).
+² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free.
 ³ Free GA4 properties. Limits explorations and funnel reports only; large and XL properties get 2 months.
 
 Both include funnels. Prices excl. VAT.

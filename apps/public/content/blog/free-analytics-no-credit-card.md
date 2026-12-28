@@ -51,7 +51,7 @@ A trial ends; a free plan does not. These tools have no free plan, so after the 
 - You need more free volume: Umami, Mixpanel, PostHog and Amplitude give 10 to 200 times more events.
 - You want simple web analytics for several sites and can show a badge: Simple Analytics.
 - Your marketing runs on Google Ads: linked to Ads, GA4 sends key events as conversions and builds remarketing audiences.
-- You want to self-host from a ready-made image: Umami, Plausible's Community Edition, Matomo or OpenPanel. You can [self-host Privytics](/blog/self-host-privytics) too, but you build it from source.
+- You want to host it yourself on a small server: Umami needs only a database. You can [self-host Privytics](/blog/self-host-privytics) too, with one command, but it runs more services.
 
 For a closer look at each tool, see [the best Google Analytics alternatives](/blog/best-google-analytics-alternatives-2026).
 

@@ -20,7 +20,7 @@ Pick Umami if you want a lower price, a bigger free plan or a lighter tool to ho
 | History        | 12 mo free, 5 yr paid | 6 mo free, 2 to 5 yr paid |
 | Over the limit | No extra charge       | Per-event fee ²           |
 
-¹ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ² On Pro and Business. Both set no cookies. Both include funnels and retention on every plan, free included; in Privytics, retention is for signed-in users you identify. Prices excl. VAT.
+¹ Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ² On Pro and Business. Both set no cookies. Both include funnels and retention on every plan, free included; in Privytics, retention is for signed-in users you identify. Prices excl. VAT.
 
 Monthly cost by volume:
 
@@ -34,7 +34,7 @@ Privytics gives two months free on yearly billing. Umami prices from [umami.is/p
 
 ## When Umami is the better choice
 
-- **You want simpler self-hosting.** Umami (MIT) has ready-made Docker images and needs only a PostgreSQL database. Privytics has to be built from source and runs more services.
+- **You want simpler self-hosting.** Umami (MIT) has ready-made Docker images and needs only a PostgreSQL database. Privytics installs with one command too, but runs more services and needs a bigger server.
 - **Your site fits the free plan.** Hobby covers 100k events a month, one website and 6 months of history.
 - **You want a lower price per event.** Pro is $20 for 1M events and covers up to 20 websites.
 

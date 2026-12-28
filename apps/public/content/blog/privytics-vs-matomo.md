@@ -22,7 +22,7 @@ Pick Matomo if you need a full Google Analytics replacement, with ecommerce repo
 | Ecommerce reports  | ✗ ⁵                   | ✓                |
 | History            | 12 mo free, 5 yr paid | 24 mo raw ⁶      |
 
-¹ Cookieless is an opt-in setting. ² Included in Cloud; paid plugins when self-hosted. ³ For signed-in users you identify. ⁴ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ⁵ Revenue tracking is included on every Privytics plan. ⁶ Reports are kept forever. Prices excl. VAT.
+¹ Cookieless is an opt-in setting. ² Included in Cloud; paid plugins when self-hosted. ³ For signed-in users you identify. ⁴ Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ⁵ Revenue tracking is included on every Privytics plan. ⁶ Reports are kept forever. Prices excl. VAT.
 
 Both store analytics data in the EU. Matomo is run by InnoCraft, a New Zealand company, and Privytics is operated from Spain.
 
@@ -39,7 +39,7 @@ Both give two months free on yearly billing. Prices excl. VAT.
 ## When Matomo is the better choice
 
 - You need ecommerce and site-search reports.
-- You want to self-host on an ordinary PHP and MySQL server. Matomo's free core (GPL) runs on one; Privytics has to be built from source and runs more services.
+- You want to self-host on an ordinary PHP and MySQL server. Matomo's free core (GPL) runs on one; Privytics needs Docker and runs more services.
 - You are leaving Google Analytics and want to bring your history: Matomo has a Google Analytics importer.
 - You need a security certification: Matomo is ISO 27001:2022 certified.
 - You manage many sites: Cloud Business includes 30 websites and 30 team members.

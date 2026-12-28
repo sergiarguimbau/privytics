@@ -21,7 +21,7 @@ PostHog does more: it is an all-in-one suite with product analytics, feature fla
 | History                    | 12 mo free, 5 yr paid | 1 yr free, 2 yr paid ³ |
 | Feature flags, experiments | ✗                     | ✓                      |
 
-Both have funnels, retention and cohorts; in Privytics, retention and cohorts are [for signed-in users you identify](/blog/funnels-retention-cohorts-without-cookies). ¹ Unless you turn on its cookieless mode. ² Without support from either company: PostHog has a one-step Docker script, and Privytics is open source (AGPL-3.0) and [built from source](/blog/self-host-privytics). ³ Longer on PostHog's paid packages, from $250/mo. Prices excl. VAT.
+Both have funnels, retention and cohorts; in Privytics, retention and cohorts are [for signed-in users you identify](/blog/funnels-retention-cohorts-without-cookies). ¹ Unless you turn on its cookieless mode. ² Without support from either company: PostHog has a one-step Docker script, and so does Privytics, which is [open source](/blog/self-host-privytics) (AGPL-3.0). ³ Longer on PostHog's paid packages, from $250/mo. Prices excl. VAT.
 
 ## Price at volume
 

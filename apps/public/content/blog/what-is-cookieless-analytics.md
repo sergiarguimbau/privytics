@@ -59,7 +59,7 @@ These five set no cookies by default:
 | Umami Cloud      | 100k events/mo   | $20/mo | ✓         | ✓ ¹                |
 | Privytics        | 10k events/mo    | €10/mo | ✓ ²       | ✓ ³                |
 
-¹ Umami links logged-in users with `umami.identify()`. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ³ For signed-in users you identify. Prices excl. VAT.
+¹ Umami links logged-in users with `umami.identify()`. ² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ³ For signed-in users you identify. Prices excl. VAT.
 
 Matomo and PostHog can also run without cookies, but only once you turn that on. Our [roundup of cookieless analytics tools](/blog/best-cookieless-analytics-tools-2026) compares them all in more detail.
 
@@ -67,7 +67,7 @@ Matomo and PostHog can also run without cookies, but only once you turn that on.
 
 - **Traffic stats only.** Plausible, Fathom or Simple Analytics show visitors, pages and sources on a simple dashboard.
 - **A bigger free plan.** Umami Cloud is free up to 100k events a month, ten times our free plan.
-- **Self-hosting from a ready-made image.** Umami and Plausible's Community Edition both offer one. You can self-host Privytics too, but you build it from source.
+- **Self-hosting on a small server.** Umami needs only a database. You can [self-host Privytics](/blog/self-host-privytics) too, but it runs more services.
 - **Long anonymous journeys.** If people visit over several days before signing up, a cookie-based tool links those visits for anyone who accepts cookies.
 - **Ad remarketing.** Google Analytics linked to Google Ads brings remarketing audiences and Ads conversions.
 

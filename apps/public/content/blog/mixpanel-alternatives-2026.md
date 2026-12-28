@@ -87,4 +87,4 @@ Yes: calling `identify()` links events to your own user IDs. That is personal da
 
 ### Can I self-host a Mixpanel alternative?
 
-Yes: Matomo, Aptabase and Privytics can all run on your own server. Matomo then charges for funnels and cohorts. Privytics is free to run, but you [build it from source](/blog/self-host-privytics) and our support covers only the hosted service. PostHog calls self-hosting officially unsupported.
+Yes: Matomo, Aptabase and Privytics can all run on your own server. Matomo then charges for funnels and cohorts. Privytics is free to run and [installs with one command](/blog/self-host-privytics), but our support covers only the hosted service. PostHog calls self-hosting officially unsupported.

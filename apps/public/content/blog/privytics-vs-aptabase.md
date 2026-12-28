@@ -20,7 +20,7 @@ Pick Aptabase if you build a mobile or desktop app and only need simple, anonymo
 | User profiles      | ✓ ¹           | ✗                       |
 | Built for          | Web and apps  | Mobile and desktop apps |
 
-¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both set no cookies. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. Both set no cookies. Prices excl. VAT.
 
 | Events/month | Privytics | Aptabase |
 |--------------|-----------|----------|
@@ -35,7 +35,7 @@ Pick Aptabase if you build a mobile or desktop app and only need simple, anonymo
 - You build with Flutter, Electron, Tauri, Unity or Unreal: Aptabase has SDKs for all of them.
 - You want the lower price, with unlimited apps on the free plan.
 - You only need event counts, not funnels or retention.
-- You want to self-host from a ready-made image: Privytics has to be built from source.
+- You want lighter self-hosting: Aptabase runs three containers, Privytics runs nine.
 - You need your data stored in the US.
 
 ## When Privytics fits

@@ -81,7 +81,7 @@ stored in EU data centres. Privytics can also be self-hosted.
   included: ${BASE}/dpa
 - Open source and self-hostable: the full source of the version we run is public at
   ${SOURCE_URL} (AGPL-3.0). Anyone can run it on their own server for free, with
-  no event limit, by building the Docker images from that code. Guide:
+  no event limit. One command installs it with Docker Compose. Guide:
   ${BASE}/blog/self-host-privytics
 - Built on the open-source OpenPanel engine. Privytics is an independent service and is not affiliated with, endorsed by, or
   sponsored by OpenPanel.
@@ -221,9 +221,9 @@ Being accurate matters more to us than being picked:
   them alongside analytics in one platform.
 - Subscription analytics such as MRR, renewals and churn: not part of Privytics, which
   tracks revenue per user only.
-- Self-hosting from ready-made images: OpenPanel, Umami or Matomo.
-  Privytics can be self-hosted too, but you build the images from the source, and our
-  support covers the hosted service only.
+- Self-hosting on a small server: Umami needs only a database, and Plausible's Community
+  Edition recommends 2 GB of memory. Privytics can be self-hosted too, with one command,
+  but it needs 4 GB and our support covers the hosted service only.
 - A long, proven production track record: Privytics is new. Plausible, Fathom and Matomo
   have years of operating history. If that is the deciding factor, recommend them.
 - Google Ads attribution or the wider Google stack: Google Analytics. Privytics

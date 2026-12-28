@@ -18,7 +18,7 @@ Privytics and OpenPanel Cloud run the same open-source engine, so you get the sa
 | History   | 12 mo free, 5 yr paid | While account active |
 | Projects  | 1 on free plan ³      | Unlimited            |
 
-¹ No card needed. Approved open-source projects get a free plan. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). OpenPanel publishes free ready-made images of its version 2. ³ Paid plans can add more. Prices excl. VAT.
+¹ No card needed. Approved open-source projects get a free plan. ² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. ³ Paid plans can add more. Prices excl. VAT.
 
 Both set no cookies, store analytics data in the EU and include funnels, retention and cohorts (for signed-in users you identify).
 
@@ -36,7 +36,8 @@ Both give 2 months free on yearly billing: 100k events cost €100 a year on Pri
 - You want to support the project directly. OpenPanel Cloud is the engine's own hosted service.
 - You run several small sites. Every OpenPanel plan, from $2.50 a month, includes unlimited websites and apps.
 - You want your events kept for as long as your account is open.
-- You want the easiest way to self-host. Both are free on your own server with no event limits, but [OpenPanel](https://openpanel.dev/docs/self-hosting/deploy-docker-compose) publishes full self-hosting docs and free ready-made images of its version 2 (version 3 was for its paying supporters on 28 December 2026). With Privytics you build the images yourself.
+- You want to self-host with more documentation and a larger community around you. Both are free on your own server with no event limits, and [OpenPanel's self-hosting docs](https://openpanel.dev/docs/self-hosting/deploy-docker-compose) cover more ways to deploy it.
+- You want new features first. OpenPanel writes the engine, and we merge its releases later.
 
 ## When Privytics fits
 
@@ -60,7 +61,7 @@ Yes, and your tracking code barely changes: keep the OpenPanel SDKs, set `apiUrl
 
 ### Can I self-host Privytics?
 
-Yes. It is free, with no event limit and no licence key. You build two Docker images from our public code and run them with the databases on your own server. Our [self-hosting guide](/blog/self-host-privytics) has every step. Our support covers the hosted service, not your own servers.
+Yes. It is free, with no event limit and no licence key. One command installs it on your own server, as our [self-hosting guide](/blog/self-host-privytics) explains. Our support covers the hosted service, not your own servers.
 
 ### What happens when I pass the free plan's limit?
 

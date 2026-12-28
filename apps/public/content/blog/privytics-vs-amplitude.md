@@ -22,7 +22,7 @@ Pick Amplitude if you want a much bigger free plan (2M events a month) or advanc
 | History            | 12 mo free, 5 yr paid | 1 yr free, 2 yr Plus           |
 | Experiments        | ✗                     | ✓                              |
 
-¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both include funnels on every plan. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you can [self-host it](/blog/self-host-privytics) for free. Both include funnels on every plan. Prices excl. VAT.
 
 ## Price by volume
 
