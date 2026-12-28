@@ -1,4 +1,4 @@
-# Dashboard image. The build runs on bun; the runtime deliberately stays Node.
+# Dashboard image. Bun installs, Node builds and runs it.
 #
 # Almost nothing of this image is ours: 84.5% is `node:${NODE_VERSION}-slim` (the Node runtime alone is 53%) and the
 # application `.output` is 9 MB, so the only cuts available are the two apt ones below.
@@ -48,13 +48,20 @@ COPY apps/public/public/op1-replay.js ./apps/start/public/op1-replay.js
 # dashboard from Cloudflare Workers, which is what vite.config.ts builds by
 # default, and CI does not build this image. It is kept working so self-hosting
 # from this fork still works. The op1 scripts copied above are the Privytics
-# builds shipped in apps/public. (The old NODE_OPTIONS heap bump is gone: the
-# build now runs on bun, where that V8 flag does not apply.)
+# builds shipped in apps/public.
+#
+# Vite runs on Node here: on bun the server bundle needs more memory than an
+# 8 GB machine has, and Node needs its default heap ceiling raised for it.
 #
 # No codegen step: the build succeeds with `packages/db/src/generated` absent, because every `@openpanel/db` import in
 # apps/start is `import type` and the `@openpanel/core` imports are all `*.constants` subpaths.
+FROM node:${NODE_VERSION}-slim AS node
+
 FROM install AS build
 
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+
+ENV NODE_OPTIONS=--max-old-space-size=4096
 ENV NITRO=1
 ENV SELF_HOSTED=1
 
