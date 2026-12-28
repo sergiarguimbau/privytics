@@ -2,9 +2,9 @@ import type { Framework } from '@openpanel/sdk-info';
 import {
   curlSnippet,
   getInstallSnippets,
-  SCRIPT_URL,
   type SnippetContext,
   scriptTagSnippet,
+  scriptUrlOf,
   usesClientSecret,
 } from './install-snippets';
 
@@ -32,11 +32,11 @@ const TYPE_LABELS: Record<ProjectType, string> = {
 
 // What to install per platform when the agent has to pick itself. Kept to
 // the packages we publish so it cannot invent one.
-const PACKAGES_BY_TYPE: Record<ProjectType, string[]> = {
+const packagesByType = (scriptUrl: string): Record<ProjectType, string[]> => ({
   website: [
-    `Next.js: @openpanel/nextjs (render <OpenPanelComponent clientId="…" scriptUrl="${SCRIPT_URL}" /> in the root layout)`,
+    `Next.js: @openpanel/nextjs (render <OpenPanelComponent clientId="…" scriptUrl="${scriptUrl}" /> in the root layout)`,
     'Nuxt: @openpanel/nuxt (add the module and an `openpanel` block to nuxt.config)',
-    `Astro: @openpanel/astro (render <OpenPanelComponent scriptUrl="${SCRIPT_URL}" /> in the layout head)`,
+    `Astro: @openpanel/astro (render <OpenPanelComponent scriptUrl="${scriptUrl}" /> in the layout head)`,
     'React, Vue, Svelte, Remix or any other browser app: @openpanel/web (one shared `new OpenPanel({ clientId })` instance)',
     'Plain HTML or no build step: the script tag at the end of this prompt',
   ],
@@ -50,7 +50,7 @@ const PACKAGES_BY_TYPE: Record<ProjectType, string[]> = {
     'Python: pip install openpanel; Ruby: gem openpanel-sdk; Rust: cargo add openpanel-sdk',
     `Anything else: POST to the track API (${TRACK_API_URL})`,
   ],
-};
+});
 
 function describeTarget(input: AiPromptInput): string {
   const types = input.projectTypes.map((type) => TYPE_LABELS[type]);
@@ -87,7 +87,7 @@ function contextLines(input: AiPromptInput): string[] {
   }
   if (targetsWebsite(input)) {
     lines.push(
-      `- Script URL: ${SCRIPT_URL} (always pass it as the \`scriptUrl\` option of @openpanel/nextjs and @openpanel/astro, and load the plain script tag from it; the SDK default is not this service)`
+      `- Script URL: ${scriptUrlOf(input.context)} (always pass it as the \`scriptUrl\` option of @openpanel/nextjs and @openpanel/astro, and load the plain script tag from it; the SDK default is not this service)`
     );
   }
   lines.push(
@@ -112,7 +112,8 @@ function installSteps(input: AiPromptInput): string[] {
         `${index + 1}. ${snippet.title}${index === 0 ? ' (use the package manager this repository already uses)' : ''}:\n${indent(snippet.code)}`
     );
   }
-  const packages = input.projectTypes.flatMap((type) => PACKAGES_BY_TYPE[type]);
+  const packagesOf = packagesByType(scriptUrlOf(input.context));
+  const packages = input.projectTypes.flatMap((type) => packagesOf[type]);
   return [
     '1. Detect the framework from this repository and pick the matching OpenPanel SDK package (Privytics uses the OpenPanel SDKs):',
     ...packages.map((line) => `   - ${line}`),

@@ -8,7 +8,12 @@ import {
   Tailwind,
 } from '@react-email/components';
 import type React from 'react';
+import { IS_SELF_HOSTED } from '../self-hosted';
 import { Footer } from './footer';
+
+const LOGO_URL = IS_SELF_HOSTED
+  ? `${process.env.DASHBOARD_URL}/logo192.png`
+  : 'https://privytics.com/logo.png';
 
 type Props = {
   children: React.ReactNode;
@@ -51,7 +56,7 @@ export function Layout({ children, unsubscribeUrl }: Props) {
               <Img
                 alt="Privytics"
                 height="80"
-                src={'https://privytics.com/logo.png'}
+                src={LOGO_URL}
                 style={{ borderRadius: 4 }}
                 width="80"
               />

@@ -52,6 +52,14 @@ export function claudeCodeCommand(serverUrl: string): string {
   return `claude mcp add --transport http ${SERVER_NAME} ${serverUrl}`;
 }
 
+/**
+ * Assistants can sign in only when the API is at the root of its address. A
+ * self-hosted install serves it under /api, so there they need a token.
+ */
+export function canSignInOverMcp(apiUrl: string): boolean {
+  return new URL(apiUrl).pathname === '/';
+}
+
 interface Props {
   projectId: string;
   organizationId: string;
@@ -69,6 +77,7 @@ export function McpConnect({
 }: Props) {
   const serverUrl = mcpServerUrl(apiUrl);
   const chatgptUrl = chatgptPluginUrl(serverUrl);
+  const canSignIn = canSignInOverMcp(apiUrl);
 
   const track = (host: string, kind: string) =>
     trackFunnel('onboarding_mcp_connect_clicked', { projectId, host, kind });
@@ -96,96 +105,106 @@ export function McpConnect({
               </span>
             </span>
             <span className="font-normal text-muted-foreground text-sm">
-              Connect Claude, ChatGPT, Cursor or another assistant over MCP and
-              ask it questions instead of building reports.
+              Connect {canSignIn ? 'Claude, ChatGPT' : 'Claude Code'}, Cursor or
+              another assistant over MCP and ask it questions instead of
+              building reports.
             </span>
           </span>
         </AccordionTrigger>
         <AccordionContent className="col gap-4 px-5 pb-5">
-          <ul className="col divide-y">
-            <li className="row items-center justify-between gap-3 py-2.5">
-              <div className="col">
-                <span className="font-medium text-sm">Claude</span>
-                <span className="text-muted-foreground text-xs">
-                  Web and Desktop
-                </span>
-              </div>
-              <a
-                className={cn(
-                  buttonVariants({ variant: 'outline', size: 'sm' })
-                )}
-                href={claudeConnectorUrl(serverUrl)}
-                onClick={() => track('claude', 'connector')}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <ExternalLinkIcon className="mr-1.5 size-3.5" />
-                Add to Claude
-              </a>
-            </li>
-            <li className="row items-center justify-between gap-3 py-2.5">
-              <div className="col">
-                <span className="font-medium text-sm">Claude Code</span>
-                <span className="text-muted-foreground text-xs">
-                  One command, then /mcp
-                </span>
-              </div>
-              <Button
-                icon={CopyIcon}
-                onClick={() => {
-                  track('claude-code', 'command');
-                  clipboard(
-                    claudeCodeCommand(serverUrl),
-                    'Run it in your terminal, then /mcp in Claude Code to sign in'
-                  );
-                }}
-                size="sm"
-                variant="outline"
-              >
-                Copy command
-              </Button>
-            </li>
-            {chatgptUrl && (
+          {canSignIn && (
+            <ul className="col divide-y">
               <li className="row items-center justify-between gap-3 py-2.5">
                 <div className="col">
-                  <span className="font-medium text-sm">ChatGPT</span>
+                  <span className="font-medium text-sm">Claude</span>
                   <span className="text-muted-foreground text-xs">
-                    Also adds it to Codex
+                    Web and Desktop
                   </span>
                 </div>
                 <a
                   className={cn(
                     buttonVariants({ variant: 'outline', size: 'sm' })
                   )}
-                  href={chatgptUrl}
-                  onClick={() => track('chatgpt', 'plugin')}
+                  href={claudeConnectorUrl(serverUrl)}
+                  onClick={() => track('claude', 'connector')}
                   rel="noreferrer"
                   target="_blank"
                 >
                   <ExternalLinkIcon className="mr-1.5 size-3.5" />
-                  Add to ChatGPT
+                  Add to Claude
                 </a>
               </li>
-            )}
-          </ul>
+              <li className="row items-center justify-between gap-3 py-2.5">
+                <div className="col">
+                  <span className="font-medium text-sm">Claude Code</span>
+                  <span className="text-muted-foreground text-xs">
+                    One command, then /mcp
+                  </span>
+                </div>
+                <Button
+                  icon={CopyIcon}
+                  onClick={() => {
+                    track('claude-code', 'command');
+                    clipboard(
+                      claudeCodeCommand(serverUrl),
+                      'Run it in your terminal, then /mcp in Claude Code to sign in'
+                    );
+                  }}
+                  size="sm"
+                  variant="outline"
+                >
+                  Copy command
+                </Button>
+              </li>
+              {chatgptUrl && (
+                <li className="row items-center justify-between gap-3 py-2.5">
+                  <div className="col">
+                    <span className="font-medium text-sm">ChatGPT</span>
+                    <span className="text-muted-foreground text-xs">
+                      Also adds it to Codex
+                    </span>
+                  </div>
+                  <a
+                    className={cn(
+                      buttonVariants({ variant: 'outline', size: 'sm' })
+                    )}
+                    href={chatgptUrl}
+                    onClick={() => track('chatgpt', 'plugin')}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <ExternalLinkIcon className="mr-1.5 size-3.5" />
+                    Add to ChatGPT
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
           <CopyInput
-            label={`${chatgptUrl ? '' : 'ChatGPT, '}Cursor, VS Code and others: server URL`}
+            label={
+              canSignIn
+                ? `${chatgptUrl ? '' : 'ChatGPT, '}Cursor, VS Code and others: server URL`
+                : 'Server URL'
+            }
             onCopy={() => track('other', 'url')}
             value={serverUrl}
           />
-          <p className="text-muted-foreground text-sm">
-            You sign in to {BRAND.name} and approve the connection in your
-            browser.
-          </p>
-          <details className="text-sm">
+          {canSignIn && (
+            <p className="text-muted-foreground text-sm">
+              You sign in to {BRAND.name} and approve the connection in your
+              browser.
+            </p>
+          )}
+          <details className="text-sm" open={!canSignIn}>
             <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
-              Advanced: API token
+              {canSignIn ? 'Advanced: API token' : 'API token'}
             </summary>
             <div className="col gap-3 pt-3">
               {mcpToken ? (
                 <>
                   <p className="text-muted-foreground">
-                    For clients that cannot sign in. Send it as an{' '}
+                    {canSignIn && 'For clients that cannot sign in. '}
+                    Send it as an{' '}
                     <code>Authorization: Bearer</code> header; it only reads
                     this project.
                   </p>

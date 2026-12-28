@@ -17,7 +17,7 @@ export const Route = createFileRoute(
 function Component() {
   const { projectId } = useAppParams();
   const trpc = useTRPC();
-  const { apiUrl } = useAppContext();
+  const { apiUrl, scriptUrl } = useAppContext();
   const { data: project } = useQuery(
     trpc.project.getProjectWithClients.queryOptions({ projectId })
   );
@@ -58,6 +58,7 @@ function Component() {
           // apiUrl is OpenPanel's cloud, so a snippet without it would send a
           // Privytics customer's events to OpenPanel's API host.
           apiUrl,
+          scriptUrl,
         }}
         defaultMethod="manual"
         projectId={project.id}

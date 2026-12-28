@@ -4,6 +4,7 @@ import { createTransport } from 'nodemailer';
 import { Resend } from 'resend';
 import type { z } from 'zod';
 import { type TemplateKey, type Templates, templates } from './emails';
+import { IS_SELF_HOSTED } from './self-hosted';
 import { getUnsubscribeUrl } from './unsubscribe';
 
 /** a***@example.com: enough to correlate a log line without exposing the address. */
@@ -20,7 +21,6 @@ export * from './unsubscribe';
 const FROM = process.env.EMAIL_SENDER ?? 'hello@privytics.com';
 // The sending domain has no mailbox, and several templates invite a reply.
 // A self-hosted install's replies are for its own operator, not for us.
-const IS_SELF_HOSTED = ['true', '1'].includes(process.env.SELF_HOSTED ?? '');
 const REPLY_TO = IS_SELF_HOSTED ? undefined : 'support@privytics.com';
 
 export type EmailData<T extends TemplateKey> = z.infer<Templates[T]['schema']>;

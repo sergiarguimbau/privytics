@@ -169,27 +169,29 @@ function Component() {
 
       <SignUpEmailForm inviteId={inviteId} />
 
-      <p className="text-center text-muted-foreground text-xs leading-relaxed">
-        By creating an account you agree to the{' '}
-        <a
-          className="underline hover:text-foreground"
-          href="https://privytics.com/terms"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Terms of Service
-        </a>{' '}
-        and{' '}
-        <a
-          className="underline hover:text-foreground"
-          href="https://privytics.com/privacy"
-          rel="noreferrer"
-          target="_blank"
-        >
-          Privacy Policy
-        </a>
-        .
-      </p>
+      {!isSelfHosted && (
+        <p className="text-center text-muted-foreground text-xs leading-relaxed">
+          By creating an account you agree to the{' '}
+          <a
+            className="underline hover:text-foreground"
+            href="https://privytics.com/terms"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a
+            className="underline hover:text-foreground"
+            href="https://privytics.com/privacy"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Privacy Policy
+          </a>
+          .
+        </p>
+      )}
 
       <p className="text-center text-muted-foreground text-sm">
         Already have an account?{' '}

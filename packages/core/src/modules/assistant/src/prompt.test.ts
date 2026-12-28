@@ -20,13 +20,15 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toContain('You are the Privytics assistant');
     expect(prompt).not.toContain('hello@openpanel.dev');
     expect(prompt).not.toContain('api.openpanel.dev');
-    expect(prompt).not.toContain('self-hosted OpenPanel install');
+    expect(prompt).not.toContain('self-hosted Privytics install');
   });
 
   test('self-hosters are told they own the stack', () => {
     const prompt = buildSystemPrompt({ ...base, selfHosted: true });
-    expect(prompt).toContain('self-hosted OpenPanel install');
+    expect(prompt).toContain('self-hosted Privytics install');
     expect(prompt).toContain('There is no billing');
+    expect(prompt).not.toContain('hello@openpanel.dev');
+    expect(prompt).not.toContain('https://privytics.com/op1.js');
   });
 
   test('Search Console pages are offered only where it can be connected', () => {

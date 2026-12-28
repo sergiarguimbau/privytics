@@ -4,8 +4,8 @@ import { useId, useState } from 'react';
 import { FrameworkPicker, frameworksFor } from './framework-picker';
 import {
   getInstallSnippets,
-  SCRIPT_URL,
   type SnippetContext,
+  scriptUrlOf,
   usesClientSecret,
 } from './install-snippets';
 import Syntax from '@/components/syntax';
@@ -26,8 +26,9 @@ export function InstallManual({ projectId, projectTypes, context }: Props) {
   const frameworkLabelId = useId();
   const snippets = getInstallSnippets(framework, context);
   const secretMissing = usesClientSecret(framework) && !context.clientSecret;
+  const scriptUrl = scriptUrlOf(context);
   const loadsScript = snippets.some((snippet) =>
-    snippet.code.includes(SCRIPT_URL)
+    snippet.code.includes(scriptUrl)
   );
 
   const select = (next: Framework | null) => {
@@ -96,7 +97,7 @@ export function InstallManual({ projectId, projectTypes, context }: Props) {
           Privytics runs the open-source OpenPanel engine and uses its SDKs.
           Independent service, not affiliated with OpenPanel. Always set apiUrl
           to {context.apiUrl}
-          {loadsScript && `, and load the script from ${SCRIPT_URL}`}.
+          {loadsScript && `, and load the script from ${scriptUrl}`}.
         </p>
         <a
           className="row items-center gap-1.5 self-start text-sm underline hover:text-foreground"

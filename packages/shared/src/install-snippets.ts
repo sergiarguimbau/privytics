@@ -16,6 +16,8 @@ export interface SnippetContext {
   clientSecret: string | null;
   /** Ingestion host. Always set on Privytics: the published SDKs default to OpenPanel's host. */
   apiUrl: string | null;
+  /** Where op1.js is loaded from. A self-hosted install serves its own copy. */
+  scriptUrl?: string;
 }
 
 export interface InstallSnippet {
@@ -32,6 +34,13 @@ export const SCRIPT_URL = 'https://privytics.com/op1.js';
 const secretOf = (context: SnippetContext) =>
   context.clientSecret ?? SECRET_PLACEHOLDER;
 
+export const scriptUrlOf = (context: SnippetContext) =>
+  context.scriptUrl ?? SCRIPT_URL;
+
+/** The copy of op1.js that a self-hosted dashboard serves. */
+export const selfHostedScriptUrl = (dashboardUrl: string) =>
+  `${dashboardUrl}/op1.js`;
+
 const apiUrlLine = (context: SnippetContext, indent: string) =>
   context.apiUrl ? `\n${indent}apiUrl: '${context.apiUrl}',` : '';
 
@@ -45,7 +54,7 @@ export function scriptTagSnippet(context: SnippetContext): string {
     trackAttributes: true,
   });
 </script>
-<script src="${SCRIPT_URL}" defer async></script>`;
+<script src="${scriptUrlOf(context)}" defer async></script>`;
 }
 
 function webSdkSnippets(context: SnippetContext): InstallSnippet[] {
@@ -125,7 +134,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <OpenPanelComponent${context.apiUrl ? `\n          apiUrl="${context.apiUrl}"` : ''}
-          scriptUrl="${SCRIPT_URL}"
+          scriptUrl="${scriptUrlOf(context)}"
           clientId="${context.clientId}"
           trackScreenViews={true}
           trackOutgoingLinks={true}
@@ -174,7 +183,7 @@ import { OpenPanelComponent } from '@openpanel/astro';
 <html>
   <head>
     <OpenPanelComponent${context.apiUrl ? `\n      apiUrl="${context.apiUrl}"` : ''}
-      scriptUrl="${SCRIPT_URL}"
+      scriptUrl="${scriptUrlOf(context)}"
       clientId="${context.clientId}"
       trackScreenViews={true}
       trackOutgoingLinks={true}

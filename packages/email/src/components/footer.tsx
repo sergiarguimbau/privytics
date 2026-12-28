@@ -1,4 +1,5 @@
 import { Hr, Link, Section, Text } from '@react-email/components';
+import { IS_SELF_HOSTED } from '../self-hosted';
 
 export function Footer({ unsubscribeUrl }: { unsubscribeUrl?: string }) {
   return (
@@ -14,11 +15,15 @@ export function Footer({ unsubscribeUrl }: { unsubscribeUrl?: string }) {
           </Link>
         </Text>
 
-        <Text className="text-[#707070] text-[14px]">
-          Questions? Email us at{' '}
-          <Link href="mailto:support@privytics.com">support@privytics.com</Link>
-          .
-        </Text>
+        {!IS_SELF_HOSTED && (
+          <Text className="text-[#707070] text-[14px]">
+            Questions? Email us at{' '}
+            <Link href="mailto:support@privytics.com">
+              support@privytics.com
+            </Link>
+            .
+          </Text>
+        )}
 
         {unsubscribeUrl && (
           <Link

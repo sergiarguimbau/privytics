@@ -10,6 +10,7 @@ import {
   getInstallSnippets,
   type InstallSnippet,
   type SnippetFramework,
+  selfHostedScriptUrl,
   usesClientSecret,
 } from '@openpanel/shared/install-snippets';
 import { z } from 'zod';
@@ -427,12 +428,17 @@ function registerInstallSnippet(server: McpServer, tools: McpToolDeps) {
         }
         const apiUrl =
           deps.config.apiPublicUrl ??
-          (deps.config.selfHosted ? UNKNOWN_API_URL : DEFAULT_API_URL);
+          (deps.config.selfHosted
+            ? (deps.config.apiUrl ?? UNKNOWN_API_URL)
+            : DEFAULT_API_URL);
         const target = { key: framework, type: FRAMEWORK_TYPES[framework] };
         const snippets = getInstallSnippets(target, {
           clientId: client.id,
           clientSecret: null,
           apiUrl,
+          scriptUrl: deps.config.selfHosted
+            ? selfHostedScriptUrl(dashboardBaseUrl(deps.config))
+            : undefined,
         });
         const usesSecret = usesClientSecret(target);
         const accepting = status === 'accepting';

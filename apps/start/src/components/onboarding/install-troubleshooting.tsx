@@ -22,6 +22,8 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { handleError, useTRPC } from '@/integrations/trpc/react';
+import { BRAND } from '@/brand';
+import { useAppContext } from '@/hooks/use-app-context';
 import { cn } from '@/utils/cn';
 import { trackFunnel } from '@/utils/funnel-tracking';
 
@@ -85,6 +87,7 @@ export function InstallTroubleshooting({
   project: IServiceProjectWithClients;
   context: SnippetContext;
 }) {
+  const { isSelfHosted } = useAppContext();
   const trpc = useTRPC();
   const queryClient = useQueryClient();
   const updateProject = useMutation(
@@ -205,20 +208,37 @@ export function InstallTroubleshooting({
         />
       </li>
       <li className="text-muted-foreground">
-        Still stuck? Write to{' '}
-        <a
-          className="underline"
-          href="mailto:support@privytics.com"
-          onClick={() =>
-            trackFunnel('onboarding_support_link_clicked', {
-              projectId: project.id,
-              target: 'email',
-            })
-          }
-        >
-          support@privytics.com
-        </a>
-        . We answer quickly.
+        {isSelfHosted ? (
+          <>
+            Still stuck?{' '}
+            <a
+              className="underline"
+              href={`${BRAND.sourceUrl}/issues`}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Open an issue on GitHub
+            </a>
+            .
+          </>
+        ) : (
+          <>
+            Still stuck? Write to{' '}
+            <a
+              className="underline"
+              href="mailto:support@privytics.com"
+              onClick={() =>
+                trackFunnel('onboarding_support_link_clicked', {
+                  projectId: project.id,
+                  target: 'email',
+                })
+              }
+            >
+              support@privytics.com
+            </a>
+            . We answer quickly.
+          </>
+        )}
       </li>
     </ol>
   );

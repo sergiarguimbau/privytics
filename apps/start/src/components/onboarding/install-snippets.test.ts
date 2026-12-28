@@ -1,7 +1,11 @@
 import { frameworks } from '@openpanel/sdk-info';
 import { describe, expect, it } from 'vitest';
 import { buildAiInstallPrompt } from './ai-install-prompt';
-import { getInstallSnippets, SCRIPT_URL } from './install-snippets';
+import {
+  getInstallSnippets,
+  SCRIPT_URL,
+  selfHostedScriptUrl,
+} from './install-snippets';
 
 const context = {
   clientId: 'client-1',
@@ -38,6 +42,29 @@ describe('install snippets', () => {
         .map((snippet) => snippet.code)
         .join('\n');
       expect(code).toContain(`scriptUrl="${SCRIPT_URL}"`);
+    }
+  });
+
+  it('a self-hosted install loads its own copy of the script', () => {
+    const selfHosted = {
+      ...context,
+      apiUrl: 'https://analytics.example.com/api',
+      scriptUrl: selfHostedScriptUrl('https://analytics.example.com'),
+    };
+    const prompt = buildAiInstallPrompt({
+      projectName: 'Acme',
+      projectTypes: ['website'],
+      framework: null,
+      context: selfHosted,
+    });
+    const codes = ['html', 'nextjs', 'astro'].map((key) =>
+      getInstallSnippets(framework(key), selfHosted)
+        .map((snippet) => snippet.code)
+        .join('\n')
+    );
+    for (const text of [prompt, ...codes]) {
+      expect(text).toContain('https://analytics.example.com/op1.js');
+      expect(text).not.toContain('privytics.com');
     }
   });
 });

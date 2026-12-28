@@ -84,7 +84,7 @@ export const Route = createFileRoute('/_steps/onboarding/$projectId/connect')({
 function Component() {
   const { projectId } = Route.useParams();
   const trpc = useTRPC();
-  const { apiUrl } = useAppContext();
+  const { apiUrl, scriptUrl } = useAppContext();
   const { data: project } = useQuery(
     trpc.project.getProjectWithClients.queryOptions({ projectId })
   );
@@ -140,6 +140,7 @@ function Component() {
     clientSecret: hasSecret ? secret : null,
     // Privytics: always set, the published SDKs default to OpenPanel's host.
     apiUrl,
+    scriptUrl,
   };
   const dashboard = {
     to: '/$organizationId/$projectId',
