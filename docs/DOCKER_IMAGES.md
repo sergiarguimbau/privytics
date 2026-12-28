@@ -159,3 +159,7 @@ the full three-line start command then reached `/healthz/ready` 200 in 8 s.
 not stop on a failed line: a broken migration step leaves the api booting and
 every probe green, which is exactly how an image whose start command could not
 find the Prisma CLI shipped unnoticed.
+
+Privytics replaced that script with `.github/smoke/self-hosting.sh`, which runs
+our installer and sends a visit through it. Its start command uses `set -e`, so a
+failed migration stops the api instead of leaving it green.

@@ -15,6 +15,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 async function main(): Promise<void> {
+  // The images we publish leave the databases out: MaxMind's licence does not
+  // let us hand them on, so each install downloads its own (GEO_DB_DIR).
+  if (process.env.SKIP_GEO_DOWNLOAD) {
+    console.log('SKIP_GEO_DOWNLOAD set: no geo databases');
+    return;
+  }
+
   const dest = path.resolve(__dirname, '../');
 
   if (!fs.existsSync(dest)) {

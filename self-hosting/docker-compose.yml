@@ -1,0 +1,314 @@
+# Privytics on your own server.
+#
+# install.sh writes the .env file this needs and starts everything:
+#   curl -fsSL https://github.com/sergiarguimbau/privytics/releases/latest/download/install.sh | sh
+#
+# An update replaces this file, so keep your own changes in
+# docker-compose.override.yml next to it. Needs Docker Compose 2.23.1 or newer.
+name: privytics-server
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-app: &app
+  image: ghcr.io/sergiarguimbau/privytics-api:${PRIVYTICS_VERSION:-1}
+  restart: unless-stopped
+  logging: *logging
+  env_file: .env
+
+x-app-environment: &app-environment
+  NODE_ENV: production
+  SELF_HOSTED: "true"
+  AUTOMATIC_MIGRATIONS: "true"
+  DASHBOARD_URL: ${PRIVYTICS_URL:?set PRIVYTICS_URL in .env}
+  API_URL: ${PRIVYTICS_URL}/api
+  DATABASE_URL: postgresql://privytics:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/privytics?schema=public
+  DATABASE_URL_DIRECT: postgresql://privytics:${POSTGRES_PASSWORD}@postgres:5432/privytics?schema=public
+  CLICKHOUSE_URL: http://clickhouse:8123/openpanel
+  REDIS_URL: redis://redis:6379
+  KAFKA_BROKERS: redpanda:9092
+  KAFKA_EVENTS_TOPIC_PARTITIONS: "24"
+  GEO_DB_DIR: /geo
+  # Limits on sign-in attempts go by the address the proxy below writes here.
+  TRUSTED_IP_HEADER_ORDER: x-real-ip
+
+services:
+  # The only service open to the outside. Gets the HTTPS certificate by itself.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports:
+      - "${HTTP_BIND:-80}:80"
+      - "${HTTPS_BIND:-443}:443"
+      - "${HTTPS_BIND:-443}:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-${PRIVYTICS_URL}}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32}
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - proxy-data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+      dashboard:
+        condition: service_healthy
+
+  dashboard:
+    <<: *app
+    image: ghcr.io/sergiarguimbau/privytics-dashboard:${PRIVYTICS_VERSION:-1}
+    environment:
+      <<: *app-environment
+      # Pages are first rendered on the server, which reaches the API directly.
+      API_URL_SSR: http://api:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/api/healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 1m
+
+  api:
+    <<: *app
+    environment: *app-environment
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        cd /app/packages/db && prisma migrate deploy
+        cd /app/apps/api && exec bun run start
+    volumes:
+      - geo:/geo:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      redpanda:
+        condition: service_healthy
+      geo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      # The first start creates every table.
+      start_period: 5m
+
+  # Same image as the API: reads the event log and runs the scheduled jobs.
+  worker:
+    <<: *app
+    environment:
+      <<: *app-environment
+      ROLE: worker
+    volumes:
+      - geo:/geo:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/healthz/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 2m
+
+  # Downloads MaxMind's GeoLite2 databases (country and city of a visit) and
+  # refreshes them every week. Its licence does not let us ship them in the
+  # image. Healthy after the first try, even a failed one: without the databases
+  # everything works, only the countries are missing.
+  geo:
+    <<: *app
+    user: root
+    working_dir: /app/packages/core
+    environment:
+      GEO_DB_DIR: /geo
+    command:
+      - sh
+      - -c
+      - |
+        trap exit TERM
+        while true; do
+          timeout 300 bun scripts/refresh.ts && pause=604800 || pause=3600
+          touch /tmp/tried
+          sleep $$pause & wait $$!
+        done
+    volumes:
+      - geo:/geo
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/tried"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 6m
+
+  # Accounts, projects, dashboards and settings.
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: privytics
+      POSTGRES_DB: privytics
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U privytics -d privytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 1m
+
+  # Events, sessions and profiles.
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.10.2.65
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      CLICKHOUSE_DB: openpanel
+      # No password: only the services in this file can reach it.
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    configs:
+      - source: clickhouse-server
+        target: /etc/clickhouse-server/config.d/privytics.xml
+      - source: clickhouse-users
+        target: /etc/clickhouse-server/users.d/privytics.xml
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 1m
+
+  # Queues and short-lived state.
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    logging: *logging
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 1m
+
+  # Event log between the API and the worker (Kafka protocol). A 48-hour buffer.
+  redpanda:
+    image: redpandadata/redpanda:v25.1.4
+    restart: unless-stopped
+    logging: *logging
+    command:
+      - redpanda
+      - start
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://redpanda:9092
+      - --rpc-addr=0.0.0.0:33145
+      - --advertise-rpc-addr=redpanda:33145
+      - --smp=1
+      - --memory=1G
+      - --default-log-level=warn
+    configs:
+      - source: redpanda
+        target: /etc/redpanda/.bootstrap.yaml
+    volumes:
+      - redpanda:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health", "--exit-when-healthy"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 1m
+
+volumes:
+  postgres:
+  clickhouse:
+  redis:
+  redpanda:
+  geo:
+  proxy-data:
+
+# Compose does not notice a change in these texts. After changing one, rename it
+# too (caddyfile-2), here and in its service, or running installs keep the old one.
+configs:
+  caddyfile:
+    content: |
+      {
+        servers {
+          trusted_proxies static {$$TRUSTED_PROXIES}
+          trusted_proxies_strict
+        }
+      }
+
+      {$$SITE_ADDRESS} {
+        encode zstd gzip
+        handle_path /api/* {
+          reverse_proxy api:3000 {
+            header_up X-Real-IP {client_ip}
+          }
+        }
+        handle {
+          reverse_proxy dashboard:3000
+        }
+      }
+
+  clickhouse-server:
+    content: |
+      <clickhouse>
+        <logger>
+          <level>warning</level>
+          <console>true</console>
+        </logger>
+        <!-- ClickHouse's own logs would soon take more disk than the events. -->
+        <query_thread_log remove="remove"/>
+        <query_log remove="remove"/>
+        <text_log remove="remove"/>
+        <trace_log remove="remove"/>
+        <metric_log remove="remove"/>
+        <asynchronous_metric_log remove="remove"/>
+        <session_log remove="remove"/>
+        <part_log remove="remove"/>
+        <listen_host>0.0.0.0</listen_host>
+      </clickhouse>
+
+  clickhouse-users:
+    content: |
+      <clickhouse>
+        <profiles>
+          <default>
+            <log_queries>0</log_queries>
+            <log_query_threads>0</log_query_threads>
+          </default>
+        </profiles>
+      </clickhouse>
+
+  # Read once, when the volume is empty. Do not change the partition count on a
+  # running install: it would break the order of each visitor's events.
+  redpanda:
+    content: |
+      default_topic_partitions: 24
+      default_topic_replications: 1
+      auto_create_topics_enabled: true
+      log_compression_type: lz4
+      log_retention_ms: 172800000

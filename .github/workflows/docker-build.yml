@@ -1,22 +1,23 @@
 name: Docker Build and Push
 
-# Builds one image: api. The worker is the same image run with ROLE=worker
-# (apps/api/Dockerfile), so ops deploys it twice, once per role.
+# Builds the two images people self-host Privytics with: privytics-api (the
+# worker is the same image run with ROLE=worker) and privytics-dashboard.
+# self-hosting/docker-compose.yml uses them. Our own servers do not: they build
+# the api on the spot and serve the dashboard from Cloudflare Workers.
 #
-# Upstream also builds a `dashboard` image, because self-hosted OpenPanel serves
-# the dashboard from a container. We serve it from Cloudflare Workers, so that
-# image would never be pulled by anything. Its build is deliberately left out,
-# and so is upstream's main-only release machinery (debounce, version tags,
-# GitHub releases, self-hosting CLI binaries), which is OpenPanel's own release
-# process, not ours. If a future upstream sync reintroduces any of it, drop it
-# again. Should self-hosting the dashboard ever become a goal,
-# apps/start/Dockerfile is still there.
+# Pushing a tag such as v1.2.3 publishes 1.2.3, 1.2, 1 and latest; a manual run
+# only publishes <branch>-<sha>. A tag also leaves a draft release with the two
+# files the installer downloads, for a person to publish (CONTRIBUTING.md). Upstream's main-only release machinery (debounce, version
+# tags, CLI binaries) is OpenPanel's own release process, not ours. If a future
+# upstream sync reintroduces any of it, drop it again.
 
 on:
-  # Images are built on demand (at deploy time, or after an upstream sync),
-  # not on every commit, so day-to-day development does not trigger noisy,
-  # slow CI runs. Trigger from the Actions tab or the gh CLI when you deploy.
+  # Not on every commit, so day-to-day development does not trigger slow runs.
   workflow_dispatch:
+  # Ours start at 1.x. OpenPanel's tags start at 2.x, so one that is pushed here
+  # by mistake publishes nothing. Widen this for our own 2.0.0.
+  push:
+    tags: ["v1.[0-9]+.[0-9]+"]
 
 # Read-only by default; the jobs that push images widen it themselves.
 permissions:
@@ -28,8 +29,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Build and push branded images into this fork's own GHCR namespace.
-  repo_owner: ${{ github.repository_owner }}
+  # ghcr.io/sergiarguimbau/privytics-api and ghcr.io/sergiarguimbau/privytics-dashboard
+  image_prefix: ghcr.io/${{ github.repository_owner }}/privytics
 
 # Shape of a run: `check`, `test` and `build` start together; `smoke` boots
 # what `build` produced, and `merge` tags the image once everything is green.
@@ -172,12 +173,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [api]
+        app: [api, dashboard]
         platform: [linux/amd64, linux/arm64]
         include:
           - app: api
             dockerfile: apps/api/Dockerfile
-            build_args: DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy
+            # MaxMind's licence does not let us hand its databases on.
+            build_args: |
+              DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy
+              SKIP_GEO_DOWNLOAD=1
+          - app: dashboard
+            dockerfile: apps/start/Dockerfile
+            build_args: ""
     runs-on: ${{ matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
@@ -201,7 +208,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # The layer cache lives in the registry, next to the image, not in the
+      # The layer cache lives in the registry, in a package of its own, not in the
       # Actions cache: the install layers alone are ~1 GB per build, which
       # kept the 10 GB Actions cache full and evicting, and exporting them
       # there took longer than the build itself. zstd because that 1 GB is
@@ -215,9 +222,13 @@ jobs:
           context: .
           file: ${{ matrix.dockerfile }}
           platforms: ${{ matrix.platform }}
-          cache-from: type=registry,ref=ghcr.io/${{ env.repo_owner }}/${{ matrix.app }}:buildcache-${{ env.PLATFORM_PAIR }}
-          cache-to: type=registry,ref=ghcr.io/${{ env.repo_owner }}/${{ matrix.app }}:buildcache-${{ env.PLATFORM_PAIR }},mode=max,image-manifest=true,oci-mediatypes=true,compression=zstd
-          outputs: type=image,name=ghcr.io/${{ env.repo_owner }}/${{ matrix.app }},push-by-digest=true,name-canonical=true,push=true
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+          cache-from: type=registry,ref=${{ env.image_prefix }}-buildcache:${{ matrix.app }}-${{ env.PLATFORM_PAIR }}
+          cache-to: type=registry,ref=${{ env.image_prefix }}-buildcache:${{ matrix.app }}-${{ env.PLATFORM_PAIR }},mode=max,image-manifest=true,oci-mediatypes=true,compression=zstd
+          outputs: type=image,name=${{ env.image_prefix }}-${{ matrix.app }},push-by-digest=true,name-canonical=true,push=true
           build-args: ${{ matrix.build_args }}
 
       - name: Export digest
@@ -234,16 +245,16 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Boots the api image this run produced, in both roles, and asserts it
-  # actually serves traffic. Gates `merge`, so a broken image never gets a
-  # pullable tag.
+  # Installs what this run built with the installer people use, on a clean
+  # machine, and sends a visit through it. Gates `merge`, so a broken image never
+  # gets a pullable tag.
   smoke:
     permissions:
       packages: read
       contents: read
     needs: [build]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -257,55 +268,28 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # build pushed by digest but has not tagged anything yet, so pull the
-      # exact amd64 digest this run produced.
-      - name: Download amd64 digest
+      - name: Download amd64 digests
         uses: actions/download-artifact@v8
         with:
-          name: digests-api-linux-amd64
-          path: /tmp/smoke-digest
+          path: /tmp/smoke-digests
+          pattern: digests-*-linux-amd64
 
-      - name: Resolve image
+      # build pushed by digest and tagged nothing, so the tag the installer asks
+      # for is given here, only on this machine.
+      - name: Pull the images of this run
         run: |
           set -euo pipefail
-          digest="$(ls /tmp/smoke-digest | head -1)"
-          if [ -z "$digest" ]; then
-            echo "::error::no digest artifact for api"
-            exit 1
-          fi
-          image="ghcr.io/${{ env.repo_owner }}/api@sha256:${digest}"
-          echo "api -> $image"
-          echo "OP_API_IMAGE=$image" >> "$GITHUB_ENV"
+          for app in api dashboard; do
+            digest="$(ls "/tmp/smoke-digests/digests-$app-linux-amd64")"
+            image="$image_prefix-$app"
+            docker pull --quiet "$image@sha256:$digest"
+            docker tag "$image@sha256:$digest" "$image:1"
+          done
 
-      # .github/smoke/smoke.sh also boots and asserts a dashboard image, which
-      # we do not build, so start only the api and worker services. --wait
-      # gates on their compose healthchecks (/healthcheck and /healthz/ready).
-      - name: Smoke test the api and worker
-        working-directory: .github/smoke
-        run: |
-          set -euo pipefail
-          if ! docker compose up -d --wait --wait-timeout 420 op-api op-worker; then
-            docker compose ps || true
-            docker compose logs --no-color --tail=200 op-api op-worker op-rp || true
-            echo "::error::api/worker never became healthy"
-            exit 1
-          fi
-          # Read the whole log first: under pipefail, `grep -q` exiting at the
-          # first match makes `docker compose logs` fail with SIGPIPE.
-          api_log="$(docker compose logs --no-color op-api)"
-          if ! grep -q 'migrations have been successfully applied\|No pending migrations to apply' <<<"$api_log"; then
-            docker compose logs --no-color --tail=80 op-api || true
-            echo "::error::op-api never reported a successful 'prisma migrate deploy'"
-            exit 1
-          fi
-          echo "smoke passed"
+      - name: Install it and send a visit
+        run: .github/smoke/self-hosting.sh
 
-      - name: Tear down
-        if: always()
-        run: docker compose -f .github/smoke/docker-compose.yml down -v || true
-
-  # Tags `<branch>-<sha>` on every green run. Production pins the digest, so a
-  # tag never reaches production by itself.
+  # Gives the images their public tags once everything is green.
   merge:
     permissions:
       packages: write
@@ -315,7 +299,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [api]
+        app: [api, dashboard]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -326,13 +310,16 @@ jobs:
           pattern: digests-${{ matrix.app }}-*
           merge-multiple: true
 
-      - name: Generate tags
-        id: tags
+      - name: Choose the tags
         run: |
-          BRANCH_NAME=$(echo "${{ github.ref_name }}" | sed 's/\//-/g')
-          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-4)
-          echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
-          echo "short_sha=$SHORT_SHA" >> $GITHUB_OUTPUT
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            tags="$version ${version%.*} ${version%%.*} latest"
+          else
+            tags="${GITHUB_REF_NAME//\//-}-${GITHUB_SHA::8}"
+          fi
+          echo "TAGS=$tags" >> "$GITHUB_ENV"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -347,6 +334,38 @@ jobs:
       - name: Create manifest list and push
         working-directory: /tmp/digests
         run: |
+          set -euo pipefail
+          image="$image_prefix-${{ matrix.app }}"
           docker buildx imagetools create \
-            -t ghcr.io/${{ env.repo_owner }}/${{ matrix.app }}:${{ steps.tags.outputs.branch_name }}-${{ steps.tags.outputs.short_sha }} \
-            $(printf 'ghcr.io/${{ env.repo_owner }}/${{ matrix.app }}@sha256:%s ' *)
+            --annotation "index:org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --annotation "index:org.opencontainers.image.description=Privytics ${{ matrix.app }}: web and product analytics without cookies" \
+            --annotation "index:org.opencontainers.image.licenses=AGPL-3.0-only" \
+            $(printf -- "-t $image:%s " $TAGS) \
+            $(printf "$image@sha256:%s " *)
+
+  # `releases/latest` is what people install from, so nothing changes for them
+  # until a person publishes this draft.
+  release:
+    needs: [merge]
+    if: ${{ !cancelled() && needs.merge.result == 'success' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Pinned to this version, so new images never run with an older file.
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          sed -i "s/{PRIVYTICS_VERSION:-1}/{PRIVYTICS_VERSION:-$version}/" self-hosting/docker-compose.yml
+          [ "$(grep -c "PRIVYTICS_VERSION:-$version}" self-hosting/docker-compose.yml)" = 2 ]
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$version" --notes "" \
+            self-hosting/install.sh self-hosting/docker-compose.yml

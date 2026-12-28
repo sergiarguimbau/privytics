@@ -62,6 +62,11 @@ FROM toolchain AS build
 ARG DATABASE_URL
 ENV DATABASE_URL=$DATABASE_URL
 
+# Set for an image that other people will download: it leaves out MaxMind's geo databases, whose licence does not let
+# us hand them on. The install then downloads its own copy into GEO_DB_DIR (self-hosting/docker-compose.yml).
+ARG SKIP_GEO_DOWNLOAD
+ENV SKIP_GEO_DOWNLOAD=$SKIP_GEO_DOWNLOAD
+
 RUN bun run codegen
 
 # PROD-DEPS — the node_modules that ships, and the only place anything is deleted. Derived from `build` so the

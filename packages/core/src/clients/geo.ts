@@ -87,22 +87,26 @@ export async function getGeoStatus(): Promise<{
   };
 }
 
-let readerPromise: Promise<ReaderModel | null> | null = null;
-let asnReaderPromise: Promise<ReaderModel | null> | null = null;
+/**
+ * `scripts/refresh.ts` replaces the files while the process runs, and on a new
+ * self-hosted install it may only succeed after the process has started.
+ */
+const RELOAD_AFTER_MS = 60 * 60 * 1000;
 
-function getReader(): Promise<ReaderModel | null> {
-  if (!readerPromise) {
-    readerPromise = loadDatabase('GeoLite2-City.mmdb');
-  }
-  return readerPromise;
+function createReader(filename: string) {
+  let reader: Promise<ReaderModel | null> | null = null;
+  let loadedAt = 0;
+  return () => {
+    if (!reader || Date.now() - loadedAt > RELOAD_AFTER_MS) {
+      loadedAt = Date.now();
+      reader = loadDatabase(filename);
+    }
+    return reader;
+  };
 }
 
-function getAsnReader(): Promise<ReaderModel | null> {
-  if (!asnReaderPromise) {
-    asnReaderPromise = loadDatabase('GeoLite2-ASN.mmdb');
-  }
-  return asnReaderPromise;
-}
+const getReader = createReader('GeoLite2-City.mmdb');
+const getAsnReader = createReader('GeoLite2-ASN.mmdb');
 
 export interface GeoLocation {
   country: string | undefined;

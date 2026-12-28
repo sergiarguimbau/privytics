@@ -24,8 +24,9 @@ https://github.com/sergiarguimbau/privytics
   Privytics hosts: the web install snippet, tracking script (`op1.js`), SDK and
   proxy defaults, dashboard and share-page URLs, support and sender emails,
   notification bot identity, the API error page, health check, and outbound
-  user agents. The install snippet now always sends events to our ingestion
-  host so no data is routed to OpenPanel.
+  user agents. The install snippet always sets `apiUrl`: our ingestion host on
+  the hosted service, the install's own address when self-hosted. No data is
+  routed to OpenPanel.
 - Removed OpenPanel's own promotional surfaces from the app: the "Support
   OpenPanel" sponsorship prompt, the OpenPanel Cloud and competitor-comparison
   links, and OpenPanel's social links and company address in email templates.
@@ -45,8 +46,7 @@ https://github.com/sergiarguimbau/privytics
   settings tab links our own guides at `privytics.com/docs/chatgpt`,
   `privytics.com/docs/cursor` and `privytics.com/docs/mcp`.
   Getting-started and install pages point to our own docs so they show the
-  correct ingestion host. Self-hosting the fork remains supported (the
-  `SELF_HOSTED` code path is unchanged).
+  correct ingestion host. Self-hosting the fork remains supported.
 - Visits from automated browsers are not counted: the web SDK sends nothing
   while `navigator.webdriver` is on, and the ingest treats `HeadlessChrome` as
   a bot. On localhost both still count, so an automated test can check an
@@ -133,6 +133,21 @@ https://github.com/sergiarguimbau/privytics
   Google client), the dashboard hides the SEO page link and the Google Search
   settings tab, and neither the MCP server nor the assistant offers Search
   Console tools or pages.
+- Our own self-hosting install: `self-hosting/install.sh` and
+  `self-hosting/docker-compose.yml`, with images published at
+  `ghcr.io/sergiarguimbau/privytics-api` and `privytics-dashboard`. Those images
+  do not contain MaxMind's GeoLite2 databases, because their licence does not
+  let us hand them on: each install downloads its own copy
+  (`SKIP_GEO_DOWNLOAD` in `apps/api/Dockerfile`), and the API reads them again
+  every hour. OpenPanel's installer in `self-hosting/cli` is unchanged.
+- Self-hosted dashboards give install snippets that load `op1.js` from the
+  install itself, not from privytics.com (`selfHostedScriptUrl` in
+  `packages/shared/src/install-snippets.ts`). Their emails and sign-up page do
+  not point to our support or our terms, and their MCP pages show the token
+  route, because sign-in needs the API at the root of a domain.
+- When the API and the dashboard share a host, the session cookie stays on that
+  host instead of its parent domain
+  (`packages/core/src/modules/auth/src/cookie-domain.ts`).
 - Deployment and operations configuration is maintained in a separate,
   arm's-length repository.
 
