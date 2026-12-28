@@ -475,7 +475,7 @@ function eventsDetail(
     case 'no_recent_events':
       return 'The project has received events before, but none in the last 24 hours.';
     case 'none_yet':
-      return 'No events have arrived yet. Browser events are accepted only from the allowed origins; app and server SDKs send the client secret.';
+      return 'No events have arrived yet. Browser events are accepted only from the allowed origins; app and server SDKs send the client secret. Visits from automated or headless browsers count only on localhost and 127.0.0.1.';
     default:
       return `${BLOCKED_DETAIL[status]} Ingestion answers 202 {"blocked":true}, so the SDK reports success while the event is dropped. Plans: ${PLANS_URL}`;
   }

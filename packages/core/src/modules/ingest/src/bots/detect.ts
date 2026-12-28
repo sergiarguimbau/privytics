@@ -35,10 +35,6 @@ const HEADLESS_CHROME: BotMatch = {
 // generation time (see scripts/get-bots.ts), so backend traffic is only
 // flagged when its user agent explicitly identifies itself as a bot.
 export function detectBot(ua: string): BotMatch | null {
-  if (ua.includes(HEADLESS_CHROME_TOKEN)) {
-    return HEADLESS_CHROME;
-  }
-
   // Check simple string patterns first (fast)
   for (const bot of includesBots) {
     if (ua.includes(bot.includes)) {
@@ -59,7 +55,8 @@ export function detectBot(ua: string): BotMatch | null {
     }
   }
 
-  return null;
+  // Last, so a crawler that runs headless Chrome keeps its own name.
+  return ua.includes(HEADLESS_CHROME_TOKEN) ? HEADLESS_CHROME : null;
 }
 
 export const isBot = cacheable('is-bot', detectBot, 60 * 5);
