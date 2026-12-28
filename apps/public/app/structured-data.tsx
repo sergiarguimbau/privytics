@@ -21,7 +21,14 @@ export const ORGANIZATION = {
   email: 'hello@privytics.com',
   description:
     'Managed, privacy-first product analytics: cookieless, hosted in the EU and built on the open-source OpenPanel engine.',
-  sameAs: [SOURCE_URL],
+  // Our own profiles elsewhere, so a search engine can tell the brand from the
+  // similarly named ones.
+  sameAs: [
+    SOURCE_URL,
+    'https://claude.ai/directory/privytics',
+    'https://chatgpt.com/plugins/plugin_asdk_app_6b13719997748191bdff6164cc8d1d84',
+    'https://mcptry.com/servers/com.privytics/mcp',
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress:
@@ -108,6 +115,7 @@ export function StructuredData({
         '@id': 'https://privytics.com/#website',
         url: 'https://privytics.com',
         name: 'Privytics',
+        alternateName: ['Privytics Analytics', 'privytics.com'],
         publisher: { '@id': 'https://privytics.com/#organization' },
       },
       {

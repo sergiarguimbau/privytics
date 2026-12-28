@@ -1,3 +1,7 @@
 /pricing /#pricing 301
 /blog/gdpr-session-replay-consent /blog/cookieless-analytics-gdpr-cookie-banner 301
 /blog/best-privacy-first-analytics-tools /blog/best-cookieless-analytics-tools-2026 301
+/login https://app.privytics.com/login 302
+/sign-up https://app.privytics.com/onboarding 302
+/signup https://app.privytics.com/onboarding 302
+/register https://app.privytics.com/onboarding 302

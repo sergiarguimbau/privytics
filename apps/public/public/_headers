@@ -20,6 +20,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 
+# --- The pages.dev copy stays out of search engines --------------------------
+https://privytics.pages.dev/*
+  X-Robots-Tag: noindex
+
+
 # --- Build output: safe to cache forever ------------------------------------
 #
 # These filenames contain a content hash (chunks/264db70q2w4pf.js, and the build

@@ -10,5 +10,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <LegalPage content={CURSOR_DOCS_MD} />;
+  return <LegalPage content={CURSOR_DOCS_MD} signupLocation="docs-cursor" />;
 }

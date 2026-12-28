@@ -3,7 +3,7 @@ slug: mixpanel-alternatives-2026
 title: "Mixpanel Alternatives in 2026: A Shortlist by Use Case"
 description: "Mixpanel alternatives compared on free plans, cost at scale, cookies and data location: PostHog, Amplitude, Matomo, Aptabase and Privytics."
 date: 2026-07-29
-updated: 2026-11-27
+updated: 2026-12-28
 tag: Comparison
 ---
 
@@ -21,7 +21,7 @@ We make Privytics, one of the tools below. Where another tool fits better, we sa
 
 |              | Free plan        | From        | Cookies | Data stored in   |
 |--------------|------------------|-------------|---------|------------------|
-| Mixpanel     | 1M events/mo     | $140/mo     | Yes     | US (EU option) ¹ |
+| Mixpanel     | 1M events/mo     | $50/mo      | Yes     | US (EU option) ¹ |
 | Amplitude    | 2M events/mo     | Not listed  | Yes ²   | US (EU option)   |
 | Aptabase     | 20k events/mo    | $10/mo      | None    | Germany or US    |
 | Matomo Cloud | ✗ (21-day trial) | €22/mo      | Yes ³   | Germany          |
@@ -34,16 +34,16 @@ We make Privytics, one of the tools below. Where another tool fits better, we sa
 
 |              | 100k | 1M   | 10M           |
 |--------------|------|------|---------------|
-| Mixpanel     | Free | Free | $1,176 ¹      |
+| Mixpanel     | Free | Free | $720 ¹        |
 | Amplitude    | Free | Free | Not listed    |
 | Aptabase     | $10  | $20  | $140          |
 | Matomo Cloud | €38  | €172 | Contact sales |
 | PostHog      | Free | Free | ~$325 ²       |
 | Privytics    | €10  | €40  | €200          |
 
-Monthly prices. Matomo counts hits (any page view, event, download, outlink or site search); the others count events. ¹ $840 a month on yearly billing. ² Anonymous events; about $1,080 if they are tied to identified users. Prices excl. VAT.
+Monthly prices. Matomo counts hits (any page view, event, download, outlink or site search); the others count events. ¹ $576 a month on yearly billing. ² Anonymous events; about $1,080 if they are tied to identified users. Prices excl. VAT.
 
-Mixpanel is free up to 1M; above that Privytics costs less. Mixpanel's free plan has unlimited seats, but you can only build cohorts on it, not save them. Aptabase costs less than Privytics at every volume here.
+Mixpanel costs nothing up to 2M events a month (1M on the Free plan, 2M on Growth); from about 5M Privytics costs less. Mixpanel's free plan has unlimited seats, but you can only build cohorts on it, not save them. Aptabase costs less than Privytics at every volume here.
 
 ## The shortlist
 

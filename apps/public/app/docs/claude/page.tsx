@@ -10,5 +10,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <LegalPage content={CLAUDE_DOCS_MD} />;
+  return <LegalPage content={CLAUDE_DOCS_MD} signupLocation="docs-claude" />;
 }

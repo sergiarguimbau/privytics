@@ -3,16 +3,16 @@ slug: privytics-vs-mixpanel
 title: "Privytics vs Mixpanel: Pricing, Cookies and EU Data Residency"
 description: "Privytics vs Mixpanel: prices from 100k to 10M events, cookies, where your data is stored, and when Mixpanel is the better choice."
 date: 2026-07-19
-updated: 2026-11-27
+updated: 2026-12-28
 tag: Comparison
 ---
 
-Pick Mixpanel if you stay under 1M events a month or want A/B tests and feature flags next to your reports. Pick Privytics if you want product analytics without cookies, a fixed monthly price and your data stored in Germany. Mixpanel is free up to 1M events a month; above that Privytics costs less.
+Pick Mixpanel if you stay under 2M events a month or want A/B tests and feature flags next to your reports. Pick Privytics if you want product analytics without cookies, a fixed monthly price and your data stored in Germany. Mixpanel costs nothing up to 2M events a month; from about 5M Privytics costs less.
 
 |                    | Privytics     | Mixpanel       |
 |--------------------|---------------|----------------|
 | Free plan          | 10k events/mo | 1M events/mo   |
-| From               | €10/mo        | $140/mo        |
+| First paid step    | €10 (100k)    | $50 (2.5M)     |
 | Cookies            | None          | Yes            |
 | Data stored in     | Germany       | US (EU option) |
 | Retention, cohorts | ✓ ¹           | ✓ ²            |
@@ -26,14 +26,15 @@ Pick Mixpanel if you stay under 1M events a month or want A/B tests and feature 
 |--------------|-----------|----------|
 | 100k         | €10       | Free     |
 | 1M           | €40       | Free     |
-| 2M           | €100      | $259     |
-| 10M          | €200      | $1,176   |
+| 2M           | €100      | Free ⁴   |
+| 5M           | €100      | $281     |
+| 10M          | €200      | $720     |
 
-Mixpanel billed monthly. Billed yearly: $185 at 2M, $840 at 10M ([Mixpanel pricing](https://mixpanel.com/pricing/)). Prices excl. VAT.
+⁴ On the Growth plan, which starts at $0; the Free plan stops at 1M. Mixpanel billed monthly. Billed yearly: $225 a month at 5M, $576 at 10M ([Mixpanel pricing](https://mixpanel.com/pricing/)). Prices excl. VAT.
 
 ## When Mixpanel is the better choice
 
-- You stay under 1M events a month: the free plan covers you, with unlimited seats.
+- You stay under 2M events a month: you pay nothing. The Free plan covers 1M with unlimited seats, and Growth starts at $0 up to 2M.
 - You want A/B tests and feature flags in the same tool as your reports.
 - You want to recognise anonymous visitors who come back on another day. Mixpanel's cookie does that; Privytics counts them as new visitors unless they sign in.
 - Your site needs a consent banner for other tags anyway, so going cookieless gains you less.
@@ -42,7 +43,7 @@ Comparing more tools? See our [Mixpanel alternatives](/blog/mixpanel-alternative
 
 ## When Privytics fits
 
-- You are past 1M events a month and want a predictable bill: a traffic spike inside your tier never changes it.
+- You send 5M events a month or more and want a predictable bill: a traffic spike inside your tier never changes it.
 - You would rather not show a consent banner just for analytics.
 - You sell to businesses: groups for accounts and teams are included on every plan, free included.
 - You want long history: 12 months on the free plan, 5 years on paid plans. Mixpanel keeps 2 years by default.

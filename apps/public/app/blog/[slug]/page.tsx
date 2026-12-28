@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { SIGNUP_URL } from '../../links';
 import { MarkdownLink } from '../../markdown-link';
 import { ORGANIZATION } from '../../structured-data';
+import { SignupStrip } from '../../signup-strip';
 import { SiteFooter } from '../../site-footer';
 import { extractFaq } from '../faq';
 import { getAllPosts, getPost } from '../posts';
@@ -157,6 +158,7 @@ export default async function BlogPost({ params }: Params) {
             ? ` · facts checked ${formatDate(post.updated)}`
             : ''}
         </p>
+        <SignupStrip location="blog-top" />
         <Markdown components={{ a: MarkdownLink }} remarkPlugins={[remarkGfm]}>
           {post.body}
         </Markdown>

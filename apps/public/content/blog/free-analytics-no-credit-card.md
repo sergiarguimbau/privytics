@@ -17,7 +17,7 @@ We make Privytics, so we also say where the others beat it.
 |--------------------|------------------------|---------|-----------------|-------------|
 | Amplitude          | 2M events/mo           | Yes ¹   | 1 year          | Not listed  |
 | Google Analytics 4 | ✓                      | Yes     | 2 or 14 mo ²    | On quote ⁴  |
-| Mixpanel           | 1M events/mo           | Yes     | 2 years         | $140/mo     |
+| Mixpanel           | 1M events/mo           | Yes     | 2 years         | $50/mo      |
 | PostHog            | 1M events/mo           | Yes ¹   | 1 year          | Pay per use |
 | Privytics          | 10k events/mo          | None    | 12 months       | €10/mo      |
 | Simple Analytics   | Unlimited page views ³ | None    | 30 days         | €20/mo      |

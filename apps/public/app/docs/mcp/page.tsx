@@ -4,11 +4,11 @@ import { pageMetadata } from '../../page-metadata';
 
 export const metadata = pageMetadata({
   path: '/docs/mcp',
-  title: 'Connect VS Code, OpenCode and other MCP clients',
+  title: 'Analytics MCP server for Claude, ChatGPT, Cursor and VS Code',
   description:
-    'Connect VS Code, OpenCode or any MCP client to Privytics. Sign in with your account or use an API token, ask about your analytics and build dashboards.',
+    'Ask Claude, ChatGPT or Cursor about your traffic, funnels and users, or let them install tracking for you. Sign in with your account, no key to copy. Free plan.',
 });
 
 export default function Page() {
-  return <LegalPage content={MCP_CLIENTS_DOCS_MD} />;
+  return <LegalPage content={MCP_CLIENTS_DOCS_MD} signupLocation="docs-mcp" />;
 }
