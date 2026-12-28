@@ -60,13 +60,15 @@ export default function SidebarProjectMenu({
         icon={LayoutPanelTopIcon}
         label="Dashboards"
       />
-      <SidebarLink
-        href={'/insights'}
-        icon={TrendingUpDownIcon}
-        label="Insights"
-      />
       {!isDemo && (
-        <SidebarLink exact={false} href={'/ai'} icon={BotIcon} label="AI" />
+        <>
+          <SidebarLink
+            href={'/insights'}
+            icon={TrendingUpDownIcon}
+            label="Insights"
+          />
+          <SidebarLink exact={false} href={'/ai'} icon={BotIcon} label="AI" />
+        </>
       )}
       <SidebarLink href={'/pages'} icon={LayersIcon} label="Pages" />
       {providers?.gsc && (

@@ -66,9 +66,10 @@ function AppLayout() {
 /** ⌘J / Ctrl+J opens the chat for the current project. */
 function useChatShortcut() {
   const launchChat = useChatLaunch();
+  const { isDemo } = useAppContext();
   const { organizationId, projectId } = useParams({ strict: false });
   useEffect(() => {
-    if (!(organizationId && projectId)) {
+    if (isDemo || !(organizationId && projectId)) {
       return;
     }
     const handler = (event: KeyboardEvent) => {
@@ -79,5 +80,5 @@ function useChatShortcut() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [launchChat, organizationId, projectId]);
+  }, [isDemo, launchChat, organizationId, projectId]);
 }

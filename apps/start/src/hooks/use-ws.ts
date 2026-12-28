@@ -44,7 +44,8 @@ export default function useWS<T>(
     setBaseUrl(`${ws}${path}`);
   }, [path, baseUrl, ws]);
 
-  useWebSocket(baseUrl, {
+  // The public demo serves queries only, no live connection.
+  useWebSocket(context.isDemo ? null : baseUrl, {
     shouldReconnect: () => true,
     onMessage(event) {
       try {
