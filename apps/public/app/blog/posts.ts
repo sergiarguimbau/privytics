@@ -47,7 +47,11 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   return { data, body: match[2] };
 }
 
-export function getAllPosts(): Post[] {
+// Articles dated later than this are written but not out yet. The build sets it
+// (scripts/build.mjs); to read them locally: `SITE_DATE=2099-01-01 npm run dev`.
+const SITE_DATE = process.env.SITE_DATE ?? new Date().toISOString().slice(0, 10);
+
+function readPosts(): Post[] {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
   }
@@ -70,6 +74,37 @@ export function getAllPosts(): Post[] {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+const BLOG_LINK = /\[([^\]]+)\]\(\/blog\/([^)#\s]+)[^)]*\)/g;
+
+export function getAllPosts(): Post[] {
+  const posts = readPosts();
+  const scheduled = new Set(
+    posts.filter((post) => post.date > SITE_DATE).map((post) => post.slug)
+  );
+  return posts
+    .filter((post) => !scheduled.has(post.slug))
+    .map((post) => ({
+      ...post,
+      // An article can link to a scheduled one: plain text until it is out.
+      body: post.body.replace(BLOG_LINK, (link, text, slug) =>
+        scheduled.has(slug) ? text : link
+      ),
+    }));
+}
+
 export function getPost(slug: string): Post | undefined {
   return getAllPosts().find((post) => post.slug === slug);
+}
+
+/** An article written ahead of its date was last checked before it came out. */
+export function lastModified({ date, updated }: PostMeta): string {
+  return updated && updated > date ? updated : date;
+}
+
+/** The picture social networks show: scripts/share-images.mjs draws it. */
+export function shareImage(slug: string): string {
+  const own = `/images/blog/share/${slug}.png`;
+  return fs.existsSync(path.join(process.cwd(), 'public', own))
+    ? own
+    : '/og.png';
 }

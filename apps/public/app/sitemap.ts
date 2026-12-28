@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { getAllPosts } from './blog/posts';
+import {
+  getAllPosts,
+  lastModified as postLastModified,
+} from './blog/posts';
 import { getAllEntries } from './for/entries';
 
 // Built entirely from content on disk, so it is fully known at build time.
@@ -53,9 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const posts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${BASE}/blog/${post.slug}`,
-    ...(post.updated || post.date
-      ? { lastModified: new Date(`${post.updated || post.date}T00:00:00Z`) }
-      : {}),
+    lastModified: new Date(`${postLastModified(post)}T00:00:00Z`),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));

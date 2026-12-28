@@ -16,7 +16,7 @@ export function GET() {
   const articles = posts
     .map((post) => {
       const updated =
-        post.updated && post.updated !== post.date
+        post.updated && post.updated > post.date
           ? ` (updated ${post.updated})`
           : '';
       return `# ${post.title}

@@ -13,6 +13,8 @@ const nextConfig = {
   // here. Cache-Control for the tracker lives in `public/_headers` instead,
   // which Cloudflare Pages reads natively.
   output: 'export',
+  // Set by scripts/build.mjs, which compares several builds.
+  generateBuildId: () => process.env.BUILD_ID ?? null,
 };
 
 export default nextConfig;
