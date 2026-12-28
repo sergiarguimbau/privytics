@@ -23,7 +23,7 @@
     },
     {
       "title": "Your data stays in one place you can point at",
-      "body": "Event data is stored in Germany, and Privytics is a managed build of the open-source OpenPanel engine (AGPL-3.0). If you later want to run it yourself, the engine is public. Privytics is an independent product and is not affiliated with, endorsed by or sponsored by OpenPanel."
+      "body": "Event data is stored in the EU, and Privytics is built on the open-source OpenPanel engine and is open source itself (AGPL-3.0). If you later want to run it on your own server, the code is public and free to use. Privytics is an independent product and is not affiliated with, endorsed by or sponsored by OpenPanel."
     }
   ],
   "steps": [

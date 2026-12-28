@@ -13,7 +13,7 @@ Vercel Web Analytics costs less than Privytics up to roughly 3 to 4 million even
 |--------------------|-----------------------|-----------------|
 | Free plan          | 10k events/mo         | 50k events/mo ¹ |
 | From               | €10/mo                | $20/mo + usage  |
-| Data stored in     | Germany               | Not documented  |
+| Data stored in     | EU                    | Not documented  |
 | Funnels            | ✓                     | ✗               |
 | Retention, cohorts | ✓ ²                   | ✗               |
 | History            | 12 mo free, 5 yr paid | 1 to 24 mo ³    |
@@ -23,7 +23,7 @@ Vercel Web Analytics costs less than Privytics up to roughly 3 to 4 million even
 ² For signed-in users you identify.
 ³ 1 month on Hobby, 12 on Pro, 24 with the Plus add-on.
 
-Both set no cookies. Neither can be self-hosted, but Privytics runs on OpenPanel, an open-source engine you can host yourself. Prices excl. VAT.
+Both set no cookies. Privytics is open source (AGPL-3.0, built on the OpenPanel engine) and [can be self-hosted](/blog/self-host-privytics); Vercel Web Analytics cannot. Prices excl. VAT.
 
 | Events/month | Privytics | Vercel Pro usage |
 |--------------|-----------|------------------|
@@ -32,7 +32,7 @@ Both set no cookies. Neither can be self-hosted, but Privytics runs on OpenPanel
 | 5M           | €100      | $150             |
 | 10M          | €200      | $300             |
 
-Vercel figures exclude the $20/mo Pro fee, whose $20 credit may cover part of them. After 1M, Privytics' next tier is €100, so Vercel stays cheaper at 2M ($60). Prices excl. VAT.
+Vercel figures exclude the $20/mo Pro fee, whose $20 credit may cover part of them. After 1M, Privytics' next tier is €100, so Vercel stays cheaper at 2M ($60). Privytics gives two months free on yearly billing. Prices excl. VAT.
 
 ## When Vercel Web Analytics is the better choice
 
@@ -46,7 +46,7 @@ Vercel figures exclude the $20/mo Pro fee, whose $20 credit may cover part of th
 - You need funnels, or retention and cohorts for your signed-in users.
 - You want custom events on every plan, free included.
 - You want one tool for any site or app, with SDKs for web, mobile and server.
-- You want a clear answer on location: analytics data is stored in EU data centres in Germany.
+- You want a clear answer on location: analytics data is stored in EU data centres.
 - You pass 5 million events a month: fixed tiers cost less, and a traffic spike inside your tier never changes the bill.
 
 ## What Vercel's plans include

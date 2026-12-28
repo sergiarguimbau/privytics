@@ -7,20 +7,20 @@ updated: 2026-12-28
 tag: Comparison
 ---
 
-Pick Mixpanel if you stay under 2M events a month or want A/B tests and feature flags next to your reports. Pick Privytics if you want product analytics without cookies, a fixed monthly price and your data stored in Germany. Mixpanel costs nothing up to 2M events a month; from about 5M Privytics costs less.
+Pick Mixpanel if you stay under 2M events a month or want A/B tests and feature flags next to your reports. Pick Privytics if you want product analytics without cookies, a fixed monthly price and your data always stored in the EU. Mixpanel costs nothing up to 2M events a month; from about 5M Privytics costs less.
 
 |                    | Privytics     | Mixpanel       |
 |--------------------|---------------|----------------|
 | Free plan          | 10k events/mo | 1M events/mo   |
 | First paid step    | €10 (100k)    | $50 (2.5M)     |
 | Cookies            | None          | Yes            |
-| Data stored in     | Germany       | US (EU option) |
+| Data stored in     | EU            | US (EU option) |
 | Retention, cohorts | ✓ ¹           | ✓ ²            |
-| Self-host          | ✗ ³           | ✗              |
+| Self-host          | ✓ ³           | ✗              |
 | Account groups     | ✓             | Paid add-on    |
 | A/B tests, flags   | ✗             | ✓              |
 
-¹ For signed-in users you identify. ² On Free, cohorts can be built but not saved. ³ The engine (OpenPanel) is open source. Both have funnels and user flows. Prices excl. VAT.
+¹ For signed-in users you identify. ² On Free, cohorts can be built but not saved. ³ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both have funnels and user flows. Prices excl. VAT.
 
 | Events/month | Privytics | Mixpanel |
 |--------------|-----------|----------|
@@ -30,7 +30,7 @@ Pick Mixpanel if you stay under 2M events a month or want A/B tests and feature 
 | 5M           | €100      | $281     |
 | 10M          | €200      | $720     |
 
-⁴ On the Growth plan, which starts at $0; the Free plan stops at 1M. Mixpanel billed monthly. Billed yearly: $225 a month at 5M, $576 at 10M ([Mixpanel pricing](https://mixpanel.com/pricing/)). Prices excl. VAT.
+⁴ On the Growth plan, which starts at $0; the Free plan stops at 1M. Both billed monthly. Billed yearly, Mixpanel costs $225 a month at 5M and $576 at 10M ([Mixpanel pricing](https://mixpanel.com/pricing/)), and Privytics gives two months free. Prices excl. VAT.
 
 ## When Mixpanel is the better choice
 
@@ -48,7 +48,7 @@ Comparing more tools? See our [Mixpanel alternatives](/blog/mixpanel-alternative
 - You sell to businesses: groups for accounts and teams are included on every plan, free included.
 - You want long history: 12 months on the free plan, 5 years on paid plans. Mixpanel keeps 2 years by default.
 
-## No cookies, and data stored in Germany
+## No cookies, and data stored in the EU
 
 Mixpanel's JavaScript SDK sets a cookie that lasts a year by default. In the EU, storing data on the visitor's device is what usually triggers a consent banner.
 
@@ -56,7 +56,7 @@ Privytics sets no cookies and stores nothing on your visitors' devices, so anony
 
 Rules differ by country, and any other tag that stores data on the device brings the banner back. Our [cookie banner guide](/blog/cookieless-analytics-gdpr-cookie-banner) covers the details.
 
-Analytics data is stored in EU data centres in Germany, with no region to choose. Mixpanel stores data in the US by default. EU storage is available on every plan, but you pick it when you create a project and cannot change it afterwards.
+Analytics data is stored in EU data centres, with no region to choose. Mixpanel stores data in the US by default. EU storage is available on every plan, but you pick it when you create a project and cannot change it afterwards.
 
 ## Anonymous by default, identified when you choose
 
@@ -82,4 +82,4 @@ Yes: [React Native](/for/react-native), [Swift](/for/swift) and [Kotlin](/for/ko
 
 ### Can I self-host Mixpanel or Privytics?
 
-Mixpanel is cloud only; Privytics is managed, but its engine, OpenPanel, is open source (AGPL-3.0) and you can self-host it with your exported data. Privytics is independent and not affiliated with OpenPanel.
+Privytics, yes: it is open source (AGPL-3.0) and free to run on your own server. You [build it from source](/blog/self-host-privytics), and our support covers only the hosted service. Mixpanel is cloud only. Privytics is built on the OpenPanel engine, but is independent and not affiliated with OpenPanel.

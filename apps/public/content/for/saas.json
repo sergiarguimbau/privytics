@@ -6,7 +6,7 @@
   "title": "SaaS analytics: activation, retention and churn signals",
   "description": "Product analytics for SaaS teams: funnels from signup to activation, retention cohorts by signup week, and a per-user event timeline. Cookieless and EU-hosted.",
   "tagline": "Signup to activation to paid, with a timeline for every account. Hosted in the EU.",
-  "intro": "Privytics is product analytics for SaaS teams that need to see what happens after the signup form. You track anonymous events with the web SDK, call identify() with your own user id once someone logs in, and from then on funnels, retention cohorts and the per-user timeline all resolve to real accounts. Event data is stored in Germany, and the anonymous layer sets no cookies.",
+  "intro": "Privytics is product analytics for SaaS teams that need to see what happens after the signup form. You track anonymous events with the web SDK, call identify() with your own user id once someone logs in, and from then on funnels, retention cohorts and the per-user timeline all resolve to real accounts. Event data is stored in the EU, and the anonymous layer sets no cookies.",
   "why": [
     {
       "title": "Your user id is the join key, not a device",

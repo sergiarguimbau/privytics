@@ -82,7 +82,7 @@
   ],
   "omitted": [
     "CONFIRMED: the script host in step one. https://privytics.com/op1.js is correct and needs no change. The tracker file exists at apps/public/public/op1.js and is served as a static asset by this marketing site itself, so the URL resolves as soon as privytics.com is deployed. The earlier HTTP 522 reflected only the pending deploy, not a wrong URL. https://api.privytics.com/op1.js returns 404 and is not the alternative.",
-    "Data residency wording. Analytics event data is stored in Germany (EU), which is what the title and description mean by EU hosting. No infrastructure vendor is named anywhere on the page: hosting is described by location only.",
+    "Data residency wording. Analytics event data is stored in the EU, which is what the title and description mean by EU hosting. No infrastructure vendor is named anywhere on the page: hosting is described by location only.",
     "Session replay setup. The SDK does expose a sessionReplay options object (enabled, sampleRate, maskAllInputs, maskAllText, unmaskTextSelector, blockSelector, blockClass, ignoreSelector, flushIntervalMs, maxEventsPerChunk, maxPayloadBytes, scriptUrl), but the docs page shows no complete script-tag example, so no snippet was written rather than guessing the shape. Replay is opt-in per project.",
     "clientSecret. A real init option but documented as server-side only, so it has no place in a browser snippet.",
     "The filter and disabled init options, and the trackHashChanges web option. All real and verified in source, but cut to keep the page to the core setup path.",

@@ -3,10 +3,10 @@
   "kind": "sdk",
   "name": "Kotlin (Android)",
   "category": "Mobile",
-  "title": "Android Kotlin analytics, cookieless and hosted in Germany",
-  "description": "Add product analytics to your Android app with the OpenPanel Kotlin SDK and Privytics. Cookieless by default, event data stored in Germany, setup in a few lines.",
+  "title": "Android Kotlin analytics, cookieless and hosted in the EU",
+  "description": "Add product analytics to your Android app with the OpenPanel Kotlin SDK and Privytics. Cookieless by default, event data stored in the EU, setup in a few lines.",
   "tagline": "Track Android events with the OpenPanel Kotlin SDK, pointed at EU-hosted Privytics.",
-  "intro": "Privytics is managed product analytics for Android apps, built on the open-source OpenPanel engine, with event data stored in Germany. You add the OpenPanel Kotlin SDK, point apiUrl at Privytics, and call track from anywhere in your app. Initialisation is a single call and the SDK is documented as thread-safe, so you can call it from any thread without wrapping it yourself.",
+  "intro": "Privytics is managed product analytics for Android apps, built on the open-source OpenPanel engine, with event data stored in the EU. You add the OpenPanel Kotlin SDK, point apiUrl at Privytics, and call track from anywhere in your app. Initialisation is a single call and the SDK is documented as thread-safe, so you can call it from any thread without wrapping it yourself.",
   "why": [
     {
       "title": "Nothing is written to the device",
@@ -70,7 +70,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "In EU data centres in Germany. Privytics is a managed service built on the open-source OpenPanel engine, which is AGPL-3.0, but Privytics is independent and not affiliated with or endorsed by OpenPanel."
+      "a": "In EU data centres. Privytics is a managed service built on the open-source OpenPanel engine, which is AGPL-3.0, but Privytics is independent and not affiliated with or endorsed by OpenPanel."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/kotlin",

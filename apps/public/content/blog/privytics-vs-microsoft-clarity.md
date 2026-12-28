@@ -22,12 +22,12 @@ Clarity is Microsoft's free tool for session recordings and heatmaps. Privytics 
 | Free plan          | 10k events/mo | ✓ (no limit)      |
 | From               | €10/mo        | Free only         |
 | Cookies            | None          | Yes (7)           |
-| Data stored in     | Germany       | Not stated        |
+| Data stored in     | EU            | Not stated        |
 | Retention, cohorts | ✓ ¹           | ✗                 |
 | Vendor's GDPR role | Processor     | Controller        |
 | Ad profiling       | None          | Yes               |
 
-¹ For signed-in users you identify. Both have funnels. Neither offers self-hosting, though Privytics runs on the open-source OpenPanel engine. Prices excl. VAT.
+¹ For signed-in users you identify. Both have funnels. Privytics is open source (AGPL-3.0, built on the OpenPanel engine) and [can be self-hosted](/blog/self-host-privytics); Clarity cannot. Prices excl. VAT.
 
 ## When Clarity is the better choice
 
@@ -40,7 +40,7 @@ Clarity is Microsoft's free tool for session recordings and heatmaps. Privytics 
 - **You want to drop the cookie banner** for your analytics.
 - **You want a vendor that works only for you**, as your processor.
 - **You measure users over time.** Retention and cohorts are built in; Clarity has neither.
-- **Data location matters to you.** Analytics data is stored in EU data centres in Germany.
+- **Data location matters to you.** Analytics data is stored in EU data centres.
 
 ## Who controls the data
 

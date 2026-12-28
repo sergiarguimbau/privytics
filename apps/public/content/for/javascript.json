@@ -4,9 +4,9 @@
   "name": "JavaScript",
   "category": "Web",
   "title": "JavaScript analytics, cookieless and EU-hosted by default",
-  "description": "Add product analytics to any JavaScript site with the @openpanel/web SDK. Cookieless by default, event data stored in Germany, and setup takes a few lines.",
+  "description": "Add product analytics to any JavaScript site with the @openpanel/web SDK. Cookieless by default, event data stored in the EU, and setup takes a few lines.",
   "tagline": "Cookieless JavaScript analytics, EU-hosted, running in a few lines of code.",
-  "intro": "Privytics tracks page views, custom events and user profiles in any JavaScript application, whether it is a plain HTML page or a bundled single page app. You install the @openpanel/web package, point it at the Privytics ingestion API with apiUrl, and call op.track() wherever something interesting happens. Event data is stored in Germany, and the tracker sets no cookies.",
+  "intro": "Privytics tracks page views, custom events and user profiles in any JavaScript application, whether it is a plain HTML page or a bundled single page app. You install the @openpanel/web package, point it at the Privytics ingestion API with apiUrl, and call op.track() wherever something interesting happens. Event data is stored in the EU, and the tracker sets no cookies.",
   "why": [
     {
       "title": "No cookies, nothing stored on the device",

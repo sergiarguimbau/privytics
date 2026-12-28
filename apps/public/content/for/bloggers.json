@@ -6,7 +6,7 @@
   "title": "Analytics for bloggers and publishers, no cookie banner",
   "description": "Privytics is cookieless, EU-hosted analytics for bloggers, publishers, and newsletters. See your top posts, referrers, and live readers without adding a cookie banner. Free for 10,000 events a month, no card.",
   "tagline": "Cookieless traffic analytics for content sites. No consent banner for anonymous readers, free to start, data stored in the EU.",
-  "intro": "You want to know which posts land, where readers come from, and how many people are on the site right now. You do not want a cookie banner in front of your writing, and you do not want your readers' behavior sold to an ad network. That is exactly why a lot of bloggers leave Google Analytics.\n\nPrivytics is managed, cookieless analytics built on the open-source OpenPanel engine and hosted in Germany. Add one script and you get top posts, referrers, and live readers automatically, with no consent popup for anonymous visitors. If you monetize with a membership, a course, or a paid newsletter, the same tool tracks signups and subscribes so you can see which posts actually convert. Start free with 10,000 events a month and no card.",
+  "intro": "You want to know which posts land, where readers come from, and how many people are on the site right now. You do not want a cookie banner in front of your writing, and you do not want your readers' behavior sold to an ad network. That is exactly why a lot of bloggers leave Google Analytics.\n\nPrivytics is managed, cookieless analytics built on the open-source OpenPanel engine and hosted in the EU. Add one script and you get top posts, referrers, and live readers automatically, with no consent popup for anonymous visitors. If you monetize with a membership, a course, or a paid newsletter, the same tool tracks signups and subscribes so you can see which posts actually convert. Start free with 10,000 events a month and no card.",
   "why": [
     {
       "title": "No cookie banner for your analytics",
@@ -18,7 +18,7 @@
     },
     {
       "title": "Your reader data is stored in the EU and is yours",
-      "body": "Data is stored in Germany, not shipped off to an ad network. You can pull everything back out through the REST API whenever you want, and Privytics runs on the open-source OpenPanel engine, so there is no black box."
+      "body": "Data is stored in the EU, not shipped off to an ad network. You can pull everything back out through the REST API whenever you want, and Privytics runs on the open-source OpenPanel engine, so there is no black box."
     },
     {
       "title": "See which posts and sources actually convert",
@@ -62,7 +62,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In the EU. Your analytics event data is stored in Germany, and your reader data is never sold or handed to an ad network. You own it and can export everything through the REST API at any time. The engine is the open-source OpenPanel, so nothing about the tracking is hidden."
+      "a": "Your analytics event data is stored in the EU. Your reader data is never sold or handed to an ad network. You own it and can export everything through the REST API at any time. The engine is the open-source OpenPanel, so nothing about the tracking is hidden."
     },
     {
       "q": "Can I track subscribes and signups?",
@@ -74,7 +74,7 @@
     }
   ],
   "sourcesUsed": [
-    "Privytics product brief: cookieless daily-rotating salted-hash visitor id, no cookies or device storage, no consent banner for anonymous tracking; free tier of 10,000 events/month with no card and 12-month retention; paid tier adds session replay and 5-year retention; event data stored in Germany (EU); product analytics feature set (custom events, funnels, retention, cohorts, dashboards, per-user Profiles, REST API); multi-tenancy where one account holds many projects; independent European service, operated from Spain.",
+    "Privytics product brief: cookieless daily-rotating salted-hash visitor id, no cookies or device storage, no consent banner for anonymous tracking; free tier of 10,000 events/month with no card and 12-month retention; paid tier adds session replay and 5-year retention; event data stored in the EU; product analytics feature set (custom events, funnels, retention, cohorts, dashboards, per-user Profiles, REST API); multi-tenancy where one account holds many projects; independent European service, operated from Spain.",
     "OpenPanel open-source engine as the feature basis for pageviews, top pages, top referrers, real-time/live readers, and the window.op tracking API, confirmed against existing audience pages /Users/sergi/Documents/dev/openpanel-main-2026/apps/public/content/for/saas.json and /Users/sergi/Documents/dev/openpanel-main-2026/apps/public/content/for/startups.json.",
     "Platform reference: OpenPanel/Privytics WordPress and Ghost install guides, which inject the same browser script through theme or code-injection settings (named in step 1, steps not inlined)."
   ],
@@ -86,6 +86,6 @@
     "Simplified 'top posts' to mean top pages grouped by URL path. Clean, stable post URLs give the cleanest report; sites with messy or duplicated paths will see them split.",
     "No white-label: Privytics does not serve the dashboard under your own blog's domain or branding. I left this out of the main copy since it is a niche need, but it rules Privytics out for anyone needing a client-facing rebranded report.",
     "'Lighter than GA' is framed on the single cookieless script and the absence of a consent-management layer, not a measured byte-for-byte comparison.",
-    "Operating entity: independent European service, operated from Spain, with analytics event data stored in Germany. The copy speaks to shipped features rather than track record; Privytics is a newer service than Google Analytics, which has been operating for years."
+    "Operating entity: independent European service, operated from Spain, with analytics event data stored in the EU. The copy speaks to shipped features rather than track record; Privytics is a newer service than Google Analytics, which has been operating for years."
   ]
 }

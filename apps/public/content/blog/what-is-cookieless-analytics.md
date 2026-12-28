@@ -57,9 +57,9 @@ These five set no cookies by default:
 | Plausible        | ✗ (30-day trial) | $9/mo  | ✓         | ✗                  |
 | Simple Analytics | ✓ (badge)        | €20/mo | ✗         | ✗                  |
 | Umami Cloud      | 100k events/mo   | $20/mo | ✓         | ✓ ¹                |
-| Privytics        | 10k events/mo    | €10/mo | ✗ ²       | ✓ ³                |
+| Privytics        | 10k events/mo    | €10/mo | ✓ ²       | ✓ ³                |
 
-¹ Umami links logged-in users with `umami.identify()`. ² The engine (OpenPanel) is open source. ³ For signed-in users you identify. Prices excl. VAT.
+¹ Umami links logged-in users with `umami.identify()`. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ³ For signed-in users you identify. Prices excl. VAT.
 
 Matomo and PostHog can also run without cookies, but only once you turn that on. Our [roundup of cookieless analytics tools](/blog/best-cookieless-analytics-tools-2026) compares them all in more detail.
 
@@ -67,7 +67,7 @@ Matomo and PostHog can also run without cookies, but only once you turn that on.
 
 - **Traffic stats only.** Plausible, Fathom or Simple Analytics show visitors, pages and sources on a simple dashboard.
 - **A bigger free plan.** Umami Cloud is free up to 100k events a month, ten times our free plan.
-- **Hosting it yourself.** Umami is free to self-host, and Plausible offers a Community Edition.
+- **Self-hosting from a ready-made image.** Umami and Plausible's Community Edition both offer one. You can self-host Privytics too, but you build it from source.
 - **Long anonymous journeys.** If people visit over several days before signing up, a cookie-based tool links those visits for anyone who accepts cookies.
 - **Ad remarketing.** Google Analytics linked to Google Ads brings remarketing audiences and Ads conversions.
 
@@ -76,7 +76,7 @@ Matomo and PostHog can also run without cookies, but only once you turn that on.
 - **More than page counts.** You want [product analytics](/blog/product-analytics-vs-web-analytics) without cookies: custom events, funnels and revenue.
 - **A free plan to start.** 10,000 events a month for one project, with 12 months of history, no credit card and no time limit. Past that, new events pause until next month and nothing is charged.
 - **A predictable bill.** Paid plans are fixed monthly tiers from €10 for 100,000 events, so a traffic spike inside your tier never changes the bill.
-- **Data in Germany.** Analytics data is stored in EU data centres in Germany, with a [DPA](/dpa) on every plan, free included.
+- **Data in the EU.** That is where analytics data is stored, with a [DPA](/dpa) on every plan, free included.
 
 ## FAQ
 

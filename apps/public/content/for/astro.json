@@ -4,7 +4,7 @@
   "name": "Astro",
   "category": "Web",
   "title": "Astro analytics with Privytics, cookieless and EU-hosted",
-  "description": "Add analytics to your Astro site with the @openpanel/astro component. Cookieless by default, event data stored in Germany, and setup takes a few lines.",
+  "description": "Add analytics to your Astro site with the @openpanel/astro component. Cookieless by default, event data stored in the EU, and setup takes a few lines.",
   "tagline": "Cookieless analytics for Astro, hosted in the EU.",
   "intro": "Privytics gives your Astro site page views, custom events and funnels without setting a single cookie. You add one component to your root layout, point it at the Privytics API, and every page rendered through that layout is tracked. It works the same whether your site is fully static, server-rendered, or a mix of both.",
   "docsUrl": "https://openpanel.dev/docs/sdks/astro",

@@ -7,7 +7,7 @@ updated: 2026-11-27
 tag: Comparison
 ---
 
-Pick Amplitude if you want a much bigger free plan (2M events a month) or advanced tools like experiments and causal analysis. Pick Privytics if you want analytics without cookies, a public price list and data stored in EU data centres in Germany. We make Privytics, so we also say where Amplitude wins.
+Pick Amplitude if you want a much bigger free plan (2M events a month) or advanced tools like experiments and causal analysis. Pick Privytics if you want analytics without cookies, a public price list and data always stored in the EU. We make Privytics, so we also say where Amplitude wins.
 
 ## At a glance
 
@@ -16,13 +16,13 @@ Pick Amplitude if you want a much bigger free plan (2M events a month) or advanc
 | Free plan          | 10k events/mo         | 2M events/mo                   |
 | From               | €10/mo                | Not listed                     |
 | Cookies            | None                  | Yes                            |
-| Data stored in     | Germany               | US (EU option)                 |
+| Data stored in     | EU                    | US (EU option)                 |
 | Retention, cohorts | ✓ ¹                   | Retention ✓, cohorts from Plus |
-| Self-host          | ✗ ²                   | ✗                              |
+| Self-host          | ✓ ²                   | ✗                              |
 | History            | 12 mo free, 5 yr paid | 1 yr free, 2 yr Plus           |
 | Experiments        | ✗                     | ✓                              |
 
-¹ For signed-in users you identify. ² The engine (OpenPanel) is open source. Both include funnels on every plan. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both include funnels on every plan. Prices excl. VAT.
 
 ## Price by volume
 
@@ -32,7 +32,7 @@ Pick Amplitude if you want a much bigger free plan (2M events a month) or advanc
 | 1M        | €40       | Free       |
 | 10M       | €200      | Not listed |
 
-Prices excl. VAT.
+Both cost less on yearly billing; Privytics gives two months free. Prices excl. VAT.
 
 Above 2M events a month, Amplitude Plus (card required) is priced through a bill estimator. Growth and Enterprise are quoted by sales.
 
@@ -49,8 +49,8 @@ Above 2M events a month, Amplitude Plus (card required) is priced through a bill
 - **You want no cookies.** Nothing is stored on your visitors' devices, so anonymous analytics generally needs no [cookie banner](/blog/cookieless-analytics-gdpr-cookie-banner).
 - **You want a predictable bill.** Fixed monthly tiers, each price listed on [our pricing](/#pricing). A traffic spike inside your tier never changes the bill.
 - **You want the core reports for free.** Funnels, user flows, revenue tracking, alerts and custom dashboards are on every plan. So are retention and cohorts, for signed-in users you identify.
-- **You want your data in Germany.** Analytics data is stored in EU data centres in Germany, and Privytics is operated from Spain.
-- **You want a way out.** Privytics runs on OpenPanel, an open-source engine (AGPL-3.0). You can export all your data and self-host the engine at any time.
+- **You want EU storage with no region to choose.** It applies to every project, and Privytics is operated from Spain.
+- **You want open source.** Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. You can [run it on your own server](/blog/self-host-privytics) and export all your data at any time.
 
 ## Cookies and returning visitors
 

@@ -43,13 +43,13 @@ If nobody on your team will own that list of events, web analytics is the safer 
 | Fathom             | Web     | None    | ✗             | ✗         |
 | Google Analytics 4 | Both    | Yes     | ✓             | ✓         |
 | Mixpanel           | Product | Yes     | ✓             | ✓         |
-| Amplitude          | Product | Yes     | ✓             | ✓         |
-| PostHog            | Product | Yes ¹   | ✓             | ✓         |
-| Privytics          | Product | None    | ✓             | ✓ ²       |
+| Amplitude          | Both    | Yes     | ✓             | ✓         |
+| PostHog            | Both    | Yes ¹   | ✓             | ✓         |
+| Privytics          | Both    | None    | ✓             | ✓ ²       |
 
 ¹ Opt-in cookieless mode. ² For signed-in users you identify.
 
-Google Analytics 4 sits in the middle: it reports traffic and also tracks events, funnels and retention. Tools that set cookies generally need a consent banner in the EU.
+Google Analytics 4, Amplitude, PostHog and Privytics sit in the middle: they report traffic and also track events, funnels and retention. Tools that set cookies generally need a consent banner in the EU.
 
 Umami, a cookieless web tool, also has funnels and retention. Mixpanel, Amplitude and PostHog all offer EU data storage. For full comparisons, see [the best cookieless analytics tools](/blog/best-cookieless-analytics-tools-2026) and [Mixpanel alternatives](/blog/mixpanel-alternatives-2026).
 
@@ -65,7 +65,7 @@ Umami, a cookieless web tool, also has funnels and retention. Mixpanel, Amplitud
 - **You run an app or [SaaS product](/for/saas).** Your questions are about activation, funnels and whether users come back.
 - **You want one tool for both.** Page views, referrers and UTM campaigns sit next to events and funnels.
 - **You would rather skip the banner.** Privytics sets no cookies and stores nothing on your visitors' devices, so anonymous analytics generally needs no [cookie banner](/blog/cookieless-analytics-gdpr-cookie-banner).
-- **You want EU storage by default.** Analytics data is stored in EU data centres in Germany.
+- **You want EU storage by default.** Your analytics data is kept there on every plan, free included.
 
 ## FAQ
 

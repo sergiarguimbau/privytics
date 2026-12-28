@@ -51,7 +51,7 @@ A trial ends; a free plan does not. These tools have no free plan, so after the 
 - You need more free volume: Umami, Mixpanel, PostHog and Amplitude give 10 to 200 times more events.
 - You want simple web analytics for several sites and can show a badge: Simple Analytics.
 - Your marketing runs on Google Ads: linked to Ads, GA4 sends key events as conversions and builds remarketing audiences.
-- You can run your own server and want no subscription: self-host Umami, Matomo or OpenPanel.
+- You want to self-host from a ready-made image: Umami, Plausible's Community Edition, Matomo or OpenPanel. You can [self-host Privytics](/blog/self-host-privytics) too, but you build it from source.
 
 For a closer look at each tool, see [the best Google Analytics alternatives](/blog/best-google-analytics-alternatives-2026).
 
@@ -62,8 +62,8 @@ Our free plan covers one project, with no time limit.
 - You want product analytics for free: funnels, user flows, revenue tracking, custom dashboards and alerts.
 - You want retention, cohorts and user profiles, for signed-in users you identify.
 - You want no cookies: nothing is stored on your visitors' devices, and each visitor gets an [anonymous ID that changes every day](/blog/what-is-cookieless-analytics).
-- You want analytics data stored in EU data centres in Germany.
-- You want no lock-in: Privytics runs on OpenPanel, an open-source engine (AGPL-3.0), and you can export all your data at any time. We are not affiliated with OpenPanel.
+- You want analytics data stored in the EU.
+- You want no lock-in: Privytics is open source (AGPL-3.0), so you can run it on your own server, and you can export all your data at any time. It is built on the OpenPanel engine, but we are not affiliated with OpenPanel.
 
 ## FAQ
 

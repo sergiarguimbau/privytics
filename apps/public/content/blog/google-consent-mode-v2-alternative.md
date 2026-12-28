@@ -61,7 +61,7 @@ That is how we built Privytics: each visitor gets an anonymous ID that changes e
 | Visitors who decline   | Estimated ²        | Counted ³         |
 | Retention, cohorts     | Consented users    | Signed-in users ⁴ |
 | Google Ads remarketing | ✓                  | ✗                 |
-| Data stored in         | Google's servers   | Germany           |
+| Data stored in         | Google's servers   | EU                |
 | Setup                  | Banner + 4 signals | Script or SDK     |
 
 ¹ In the EU, GA4 needs consent before it sets cookies. ² Only above the modelling thresholds; otherwise not measured. ³ Ad blockers block Privytics less often than Google Analytics, but some do. ⁴ For signed-in users you identify; anonymous visitors are not linked across days.
@@ -80,7 +80,7 @@ Whether GA4 itself is lawful in the EU is a separate question, covered in [is Go
 - You don't buy Google Ads, so Consent Mode solves a problem you don't have.
 - You want visitors who would decline a banner counted, on a site of any size.
 - You need funnels, plus retention and cohorts for signed-in users you identify.
-- You want analytics data stored in EU data centres in Germany.
+- You want analytics data stored in the EU.
 - You want a free start: 10,000 events a month for one project, with 12 months of history, no credit card and no time limit.
 
 ## Switching from GA4

@@ -18,11 +18,11 @@ We run Privytics, and we say where another tool fits better.
 | Tool             | Free plan        | From     | Data stored in | Retention, cohorts |
 |------------------|------------------|----------|----------------|--------------------|
 | Fathom           | ✗ (7-day trial)  | $15/mo   | US ¹           | ✗                  |
-| OpenPanel Cloud  | ✗ (30-day trial) | $2.50/mo | Germany        | ✓                  |
-| Plausible        | ✗ (30-day trial) | $9/mo    | Germany        | ✗                  |
-| Simple Analytics | ✓ (badge)        | €20/mo   | EU (mainly NL) | ✗                  |
+| OpenPanel Cloud  | ✗ (30-day trial) | $2.50/mo | EU             | ✓                  |
+| Plausible        | ✗ (30-day trial) | $9/mo    | EU             | ✗                  |
+| Simple Analytics | ✓ (badge)        | €20/mo   | EU             | ✗                  |
 | Umami Cloud      | 100k events/mo   | $20/mo   | US or EU       | ✓ ²                |
-| Privytics        | 10k events/mo    | €10/mo   | Germany        | ✓ ³                |
+| Privytics        | 10k events/mo    | €10/mo   | EU             | ✓ ³                |
 
 ¹ EU visitors' IPs are removed on EU servers; the anonymised data is stored in the US. ² Umami links logged-in users with `umami.identify()`. ³ For signed-in users you identify. Prices excl. VAT.
 
@@ -47,14 +47,14 @@ What sets each one apart:
 - You want a bigger free allowance: Umami Cloud (100k events) or PostHog (1M events, with cookies by default). More in [free analytics with no credit card](/blog/free-analytics-no-credit-card).
 - You need ecommerce or site-search reports: Matomo.
 - You need feature flags, experiments or surveys: PostHog.
-- You want to host it yourself: Umami, Plausible's Community Edition, Matomo or OpenPanel.
+- You want to host it yourself from a ready-made image: Umami, Plausible's Community Edition, Matomo or OpenPanel. You can [self-host Privytics](/blog/self-host-privytics) too, but you build it from source.
 
 ## When Privytics fits
 
 - You want product analytics without cookies: custom events, funnels and revenue on top of your traffic.
 - You want a permanent free plan: 10,000 events a month for one project, 12 months of history, no card. Past that, new events pause until next month and nothing is charged.
 - You want a predictable bill: paid plans are fixed monthly tiers, so a traffic spike inside your tier never changes it ([pricing](/#pricing)).
-- You want analytics data stored in EU data centres in Germany, with a [DPA](/dpa) on every plan, free included.
+- You want analytics data stored in the EU, with a [DPA](/dpa) on every plan, free included.
 - You track a website, a mobile app and a server in one place, with SDKs for each.
 
 ## FAQ

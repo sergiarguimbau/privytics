@@ -24,13 +24,13 @@ If you only used GA's traffic overview, web analytics is enough. If you built fu
 
 |                  | Free plan        | Cookies | Data stored in | Retention, cohorts |
 |------------------|------------------|---------|----------------|--------------------|
-| Plausible        | ✗ (30-day trial) | None    | Germany        | ✗                  |
+| Plausible        | ✗ (30-day trial) | None    | EU             | ✗                  |
 | Fathom           | ✗ (7-day trial)  | None    | US ¹           | ✗                  |
-| Simple Analytics | ✓ (badge)        | None    | EU (mainly NL) | ✗                  |
+| Simple Analytics | ✓ (badge)        | None    | EU             | ✗                  |
 | Umami Cloud      | 100k events/mo   | None    | US or EU       | ✓ ²                |
-| Matomo Cloud     | ✗ (21-day trial) | Yes ³   | Germany        | Cohorts ✓          |
+| Matomo Cloud     | ✗ (21-day trial) | Yes ³   | EU             | Cohorts ✓          |
 | PostHog          | 1M events/mo     | Yes ⁴   | US or EU       | ✓                  |
-| Privytics        | 10k events/mo    | None    | Germany        | ✓ ⁵                |
+| Privytics        | 10k events/mo    | None    | EU             | ✓ ⁵                |
 
 ¹ EU visitors' IP addresses are removed on EU servers; the anonymised data is stored in the US. ² Umami links logged-in users with `umami.identify()`. ³ Three cookies by default; cookieless is an opt-in setting. ⁴ Cookieless mode is opt-in. ⁵ For signed-in users you identify.
 
@@ -50,7 +50,7 @@ Monthly list price at two traffic levels:
 | PostHog          | Free  | Free  |
 | Privytics        | €10   | €40   |
 
-¹ Starter plan; funnels need Business ($39 and $139). Simple Analytics counts page views and Matomo counts hits; the others count page views and events. Prices excl. VAT.
+¹ Starter plan; funnels need Business ($39 and $139). Simple Analytics counts page views and Matomo counts hits; the others count page views and events. Privytics, Plausible, Fathom, Simple Analytics and Matomo give two months free on yearly billing. Prices excl. VAT.
 
 ## Plausible: the simplest traffic dashboard
 
@@ -92,11 +92,11 @@ Compare: [Privytics vs PostHog](/blog/privytics-vs-posthog).
 
 Privytics combines a traffic dashboard with product analytics. For anonymous visitors you get traffic, referrers, UTM campaigns, custom events, goals, revenue and funnels within one visit. Retention across days, cohorts, user profiles and cross-visit funnels work for signed-in users you identify.
 
-Each visitor gets an anonymous ID that changes every day; nothing is stored on the device. Analytics data is stored in EU data centres in Germany.
+Each visitor gets an anonymous ID that changes every day; nothing is stored on the device. Analytics data is stored in the EU.
 
-Free plan: 10,000 events a month for one project, with 12 months of history, no credit card and no time limit. On the free plan, new events pause until next month and nothing is charged. Paid plans add 5 years of history, more projects, data imports and the AI assistant.
+Free plan: 10,000 events a month for one project, with 12 months of history, no credit card and no time limit. Past 10,000 events, new events pause until next month and nothing is charged. Paid plans add 5 years of history, more projects, data imports and the AI assistant.
 
-Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). You can export all your data, so you can self-host the engine or move to OpenPanel's own cloud at any time. Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel.
+Privytics is open source (AGPL-3.0) and built on the OpenPanel engine, so you can [run it on your own server](/blog/self-host-privytics) or move to OpenPanel's own cloud. You can also export all your data at any time. Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel.
 
 Another tool fits better if you need:
 

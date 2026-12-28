@@ -3,8 +3,8 @@
   "kind": "sdk",
   "name": "Nuxt",
   "title": "Nuxt analytics, cookieless and hosted in the EU",
-  "description": "Add product analytics to your Nuxt app with the @openpanel/nuxt module. Cookieless by default, event data stored in Germany, and setup takes about ten lines.",
-  "tagline": "Cookieless product analytics for Nuxt 3 and 4, with event data stored in Germany.",
+  "description": "Add product analytics to your Nuxt app with the @openpanel/nuxt module. Cookieless by default, event data stored in the EU, and setup takes about ten lines.",
+  "tagline": "Cookieless product analytics for Nuxt 3 and 4, with event data stored in the EU.",
   "category": "Web",
   "intro": "Privytics tracks page views, custom events and user profiles in your Nuxt app using the @openpanel/nuxt module. You register the module in nuxt.config.ts, point apiUrl at the Privytics ingestion endpoint, and route changes start being recorded without further wiring. Tracking is cookieless by default, so nothing is written to the visitor's device.",
   "why": [
@@ -75,7 +75,7 @@
     },
     {
       "q": "Where is the data stored?",
-      "a": "Event data is stored in EU data centres in Germany. Privytics is built on the open-source OpenPanel engine and is not affiliated with or endorsed by OpenPanel."
+      "a": "Event data is stored in EU data centres. Privytics is built on the open-source OpenPanel engine and is not affiliated with or endorsed by OpenPanel."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/nuxt",

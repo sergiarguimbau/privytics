@@ -15,16 +15,16 @@ Pick Plausible if you want simple, anonymous stats for a website: traffic, sourc
 | From                    | €10/mo ¹              | $9/mo ¹          |
 | Funnels                 | ✓                     | Business plan    |
 | Retention, cohorts      | ✓ ²                   | ✗                |
-| Self-host               | ✗ ³                   | ✓ ⁴              |
+| Self-host               | ✓ ³                   | ✓ ⁴              |
 | History                 | 12 mo free, 5 yr paid | No limit         |
 | Google Analytics import | ✗                     | ✓                |
 
 ¹ Privytics' €10 covers 100k events; Plausible's $9 covers 10k page views and events.
 ² For signed-in users you identify.
-³ The engine (OpenPanel) is open source.
+³ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics).
 ⁴ Free Community Edition (AGPL), without funnels or revenue goals.
 
-Both set no cookies and store analytics data in Germany. Prices excl. VAT.
+Both set no cookies and store analytics data in the EU. Prices excl. VAT.
 
 ## Cost by monthly volume
 
@@ -34,14 +34,14 @@ Both set no cookies and store analytics data in Germany. Prices excl. VAT.
 | 1M                  | €40       | $69               | $139               |
 | 10M                 | €200      | $169              | $339               |
 
-Both count each page view and each event as one, so the tiers compare directly. Plausible gives two months free on yearly billing. Prices excl. VAT.
+Both count each page view and each event as one, so the tiers compare directly. Both give two months free on yearly billing. Prices excl. VAT.
 
 ## When Plausible is the better choice
 
 - You run a content or marketing site and only need anonymous traffic stats.
 - You want to keep all your history: Plausible sets no time limit.
 - You want to bring your Google Analytics data with you.
-- You want to self-host the product itself, for free.
+- You want to self-host from a ready-made image: Privytics has to be built from source.
 - You have around 10M page views and events a month and need no funnels: Starter costs less at that volume.
 
 Comparing Plausible with another website stats tool? See [Plausible vs Fathom](/blog/plausible-vs-fathom).
@@ -85,4 +85,4 @@ On the free plan, new events pause until next month and nothing is charged; your
 
 ### Can I self-host Privytics?
 
-Privytics is managed only, but it runs on OpenPanel, an open-source engine (AGPL-3.0). You track with the standard OpenPanel SDKs and can export all your data, so you can self-host the engine at any time.
+Yes, for free and with no event limit. Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. Our [self-hosting guide](/blog/self-host-privytics) shows how to build it from source. If you prefer that we run it, use our hosted service. You can still export all your data at any time.

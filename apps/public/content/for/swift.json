@@ -3,8 +3,8 @@
   "kind": "sdk",
   "name": "Swift (iOS)",
   "category": "Mobile",
-  "title": "iOS Swift analytics SDK, cookieless and hosted in Germany",
-  "description": "Track events in your iOS or macOS app with OpenPanel's Swift SDK pointed at Privytics. Cookieless by default, no advertising identifier, data in Germany.",
+  "title": "iOS Swift analytics SDK, cookieless and hosted in the EU",
+  "description": "Track events in your iOS or macOS app with OpenPanel's Swift SDK pointed at Privytics. Cookieless by default, no advertising identifier, data in the EU.",
   "tagline": "Swift analytics for iOS, macOS, tvOS and watchOS. Cookieless, EU-hosted.",
   "intro": "Privytics uses the open-source OpenPanel Swift SDK to send events from iOS, macOS, tvOS and watchOS apps. You add the Swift package, call OpenPanel.initialize once at launch with your client ID and the Privytics API URL, then call OpenPanel.track wherever something happens worth measuring. The whole setup is about five lines in your app delegate or App struct.",
   "why": [
@@ -17,8 +17,8 @@
       "body": "App Store Connect asks you to declare what data you collect and whether it is linked to identity or used for tracking. The SDK sends the event name and your properties along with device context: user agent, OS name and version, and device model. There is no persistent identifier and no cross-app tracking to declare. If you call identify() with your own profile ID, that becomes linked data and you declare it accordingly."
     },
     {
-      "title": "Data is stored in Germany, including from mobile clients",
-      "body": "Every event your app sends goes to api.privytics.com and is stored in EU data centres in Germany. That matters more on mobile than on web, because a mobile SDK is a direct client-to-server pipe with no CDN or proxy in between that you could relocate later."
+      "title": "Data is stored in the EU, including from mobile clients",
+      "body": "Every event your app sends goes to api.privytics.com and is stored in EU data centres. That matters more on mobile than on web, because a mobile SDK is a direct client-to-server pipe with no CDN or proxy in between that you could relocate later."
     },
     {
       "title": "One SDK across every Apple platform",

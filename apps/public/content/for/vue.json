@@ -4,7 +4,7 @@
   "name": "Vue",
   "category": "Web",
   "title": "Vue analytics, cookieless event tracking hosted in the EU",
-  "description": "Add product analytics to your Vue 3 app with the @openpanel/web SDK. Cookieless by default, event data stored in Germany, and setup takes about ten lines.",
+  "description": "Add product analytics to your Vue 3 app with the @openpanel/web SDK. Cookieless by default, event data stored in the EU, and setup takes about ten lines.",
   "tagline": "Cookieless analytics for Vue 3, built on the OpenPanel web SDK.",
   "intro": "Privytics tracks page views and custom events in Vue applications using the OpenPanel web SDK, `@openpanel/web`. There is no separate Vue package and none is needed: you create a single OpenPanel instance in one file, import it wherever you need it, and automatic screen view tracking follows Vue Router without extra wiring. Setup is roughly ten lines plus one import in your entry point.",
   "why": [
@@ -22,7 +22,7 @@
     },
     {
       "title": "Cookieless, so nothing is written to the visitor's device",
-      "body": "Vue apps often ship as a public marketing SPA where a consent wall costs you data. Privytics sets no cookies and stores nothing on the device; the anonymous visitor id resets every day. Event data is stored in EU data centres in Germany."
+      "body": "Vue apps often ship as a public marketing SPA where a consent wall costs you data. Privytics sets no cookies and stores nothing on the device; the anonymous visitor id resets every day. Event data is stored in EU data centres."
     }
   ],
   "steps": [
@@ -80,7 +80,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "Event data is stored in EU data centres in Germany. Privytics is a managed service built on the open-source OpenPanel engine and is not affiliated with or endorsed by OpenPanel."
+      "a": "Event data is stored in EU data centres. Privytics is a managed service built on the open-source OpenPanel engine and is not affiliated with or endorsed by OpenPanel."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/vue",
@@ -94,7 +94,7 @@
     "local repo: /Users/sergi/Documents/dev/openpanel-main-2026/packages/sdks/sdk/src/index.ts (apiUrl option and its default)",
     "local repo: /Users/sergi/Documents/dev/openpanel-main-2026/packages/sdks/web/package.json (confirms package name @openpanel/web)",
     "local repo: /Users/sergi/Documents/dev/openpanel-main-2026/apps/public/content/docs/(tracking)/how-it-works.mdx (device id hashing and daily salt rotation)",
-    "local repo: /Users/sergi/Documents/dev/openpanel-main-2026/apps/public/content/pages/privacy.mdx and pages/dpa.mdx (data residency in Germany)"
+    "local repo: /Users/sergi/Documents/dev/openpanel-main-2026/apps/public/content/pages/privacy.mdx and pages/dpa.mdx (data residency in the EU)"
   ],
   "omitted": [
     "CORRECTED, not omitted: the draft described adding `data-track` and `data-track-*` attributes to arbitrary elements. The SDK source (packages/sdks/web/src/index.ts, trackAttributes) reads `data-track` for the event name and treats every OTHER `data-*` attribute as a camelCased property, and its click handler only matches <button> and <a> via closest(). There is no `data-track-*` convention. The why-block and a new FAQ entry now describe the real behaviour.",

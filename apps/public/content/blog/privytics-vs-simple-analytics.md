@@ -16,14 +16,14 @@ Both tools are cookieless. Simple Analytics is web analytics; Privytics adds pro
 | Free plan          | 10k events/mo | ✓ (badge) ¹           |
 | From               | €10/mo        | €20/mo                |
 | Cookies            | None          | None                  |
-| Data stored in     | Germany       | EU (mainly NL)        |
+| Data stored in     | EU            | EU                    |
 | Funnels            | ✓             | Paid plan (via goals) |
 | Retention, cohorts | ✓ ²           | ✗                     |
-| Self-host          | ✗ ³           | ✗                     |
+| Self-host          | ✓ ³           | ✗                     |
 | Free history       | 12 months     | 30 days               |
 | Mobile SDKs        | ✓             | ✗ ⁴                   |
 
-¹ 1 user, 5 websites, unlimited page views under fair use. ² For signed-in users you identify. ³ The engine (OpenPanel) is open source. ⁴ Apps can send events through its API. Prices excl. VAT.
+¹ 1 user, 5 websites, unlimited page views under fair use. ² For signed-in users you identify. ³ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ⁴ Apps can send events through its API. Prices excl. VAT.
 
 ## Price by volume
 
@@ -33,7 +33,7 @@ Both tools are cookieless. Simple Analytics is web analytics; Privytics adds pro
 | 1M             | €40       | €60              |
 | 10M            | €200      | Custom           |
 
-Privytics counts events: page views, outgoing-link clicks and custom events. Simple Analytics counts page views; its self-serve plans stop at 2.5M, and each extra user costs €20 a month. Prices excl. VAT.
+Privytics counts events: page views, outgoing-link clicks and custom events. Simple Analytics counts page views; its self-serve plans stop at 2.5M, and each extra user costs €20 a month. Both give two months free on yearly billing. Prices excl. VAT.
 
 ## When Simple Analytics is the better choice
 
@@ -46,7 +46,7 @@ Privytics counts events: page views, outgoing-link clicks and custom events. Sim
 
 - **You need product analytics.** Funnels, user flows and alerts come with every plan, free included.
 - **You build an app.** SDKs for [React Native](/for/react-native), Swift and Kotlin, plus Node, Python and the usual web frameworks.
-- **You want an open engine.** Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). You can export all your data and self-host the engine at any time. Privytics is independent and not affiliated with OpenPanel.
+- **You want open source.** Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. You can [run it on your own server](/blog/self-host-privytics) and export all your data at any time. Privytics is independent and not affiliated with OpenPanel.
 
 ## Funnels, retention and cohorts
 
@@ -62,7 +62,7 @@ Calling `identify()` links events to your own user IDs. That is personal data: y
 
 Simple Analytics keeps its primary infrastructure in the Netherlands, with an infrastructure sub-processor in Germany. It uses US providers for payments and for its optional AI features.
 
-Privytics is operated from Spain, and analytics data is stored in EU data centres in Germany. A GDPR data processing agreement ([DPA](/dpa)) is included on every plan, free included. Some supporting services are US companies working under standard contractual clauses: payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features.
+Privytics is operated from Spain, and analytics data is stored in EU data centres. A GDPR data processing agreement ([DPA](/dpa)) is included on every plan, free included. Some supporting services are US companies working under standard contractual clauses: payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features.
 
 ## FAQ
 

@@ -17,7 +17,7 @@ Pick Plausible if you run one small site, need funnels or want to self-host. Pic
 |----------------|------------------|-----------------|
 | Free plan      | ✗ (30-day trial) | ✗ (7-day trial) |
 | From           | $9/mo ¹          | $15/mo ¹        |
-| Data stored in | Germany          | US ²            |
+| Data stored in | EU               | US ²            |
 | Funnels        | Business plan    | ✗               |
 | Self-host      | ✓ ³              | ✗ ⁴             |
 | Sites included | 1, 3 or 10       | 50+             |
@@ -58,7 +58,7 @@ Monthly prices excl. VAT. Both give two months free on yearly billing.
 
 Plausible and Fathom measure website traffic. To follow signed-in users over days and weeks, for example who comes back after signing up, you need product analytics.
 
-That is what we built [Privytics](/) for: cookieless analytics with funnels, plus retention, cohorts and user profiles for signed-in users you identify. Analytics data is stored in EU data centres in Germany, and the free plan covers 10,000 events a month with no credit card.
+That is what we built [Privytics](/) for: open-source, cookieless analytics with funnels, plus retention, cohorts and user profiles for signed-in users you identify. Analytics data is stored in the EU, and the free plan covers 10,000 events a month with no credit card. Paid plans give two months free on yearly billing too.
 
 For a direct comparison, see [Privytics vs Plausible](/blog/privytics-vs-plausible) and [Privytics vs Fathom](/blog/privytics-vs-fathom).
 

@@ -3,8 +3,8 @@
   "kind": "sdk",
   "name": "Node.js",
   "title": "Node.js analytics, cookieless and EU-hosted",
-  "description": "Track server-side events in Node.js with the @openpanel/sdk package. Cookieless by default, event data stored in Germany, and setup takes about ten lines.",
-  "tagline": "Server-side event tracking for Node.js. Cookieless by default, hosted in Germany.",
+  "description": "Track server-side events in Node.js with the @openpanel/sdk package. Cookieless by default, event data stored in the EU, and setup takes about ten lines.",
+  "tagline": "Server-side event tracking for Node.js. Cookieless by default, hosted in the EU.",
   "category": "Backend",
   "intro": "Privytics gives your Node.js backend product analytics: funnels, retention, cohorts and user profiles built from events you send from your own server. You install the @openpanel/sdk package, create one client with your project credentials, and call op.track wherever something meaningful happens. Setup is a few lines and there is no browser involved, so nothing is written to a visitor's device.",
   "why": [
@@ -22,7 +22,7 @@
     },
     {
       "title": "Data is stored in the EU",
-      "body": "Your Node.js service posts to an EU endpoint and the event data is stored in Germany. If your backend already runs in the EU, the event data it sends is stored in the EU too."
+      "body": "Your Node.js service sends its events to our API, and they are stored in EU data centres."
     }
   ],
   "steps": [
@@ -72,7 +72,7 @@
     },
     {
       "q": "Where is my event data stored?",
-      "a": "In EU data centres in Germany. Your Node.js process sends events to https://api.privytics.com and the data is stored in the EU."
+      "a": "In EU data centres. Your Node.js process sends events to https://api.privytics.com."
     },
     {
       "q": "Does the free tier work for backend tracking?",

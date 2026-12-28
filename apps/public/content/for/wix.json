@@ -14,7 +14,7 @@
     },
     {
       "title": "Your data is stored in the EU",
-      "body": "Every event is stored in EU data centres in Germany. You stay the data controller, which keeps things simple for your European visitors."
+      "body": "Every event is stored in EU data centres. You stay the data controller, which keeps things simple for your European visitors."
     },
     {
       "title": "More than basic visit counts",
@@ -56,7 +56,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In the EU, in Germany. History is kept for five years on paid plans and for twelve months on the free plan."
+      "a": "In the EU. History is kept for five years on paid plans and for twelve months on the free plan."
     },
     {
       "q": "Can I track button clicks or events?",
@@ -74,6 +74,6 @@
     "Wix's own built-in analytics is acknowledged but not compared feature by feature; the page keeps to automatic page views.",
     "Verification (2026): Wix Help Center confirms the paste path used in steps 1-2, Site dashboard > Settings > Custom Code, Place Code in: Head, Add Code to Pages: All pages, load once, Apply. Some current Wix UI presents per-section 'Add Code' buttons (Head / Body-start / Body-end) instead of a single '+ Add Custom Code' button; the flow and result are equivalent and the draft matches the canonical label. Sources: support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site.",
     "Verification (2026): the plan gate was confirmed against Wix support docs, custom tracking code requires a Premium plan plus a connected custom domain on a published site. Source: support.wix.com/en/article/upgrading-your-site-to-premium-3066683.",
-    "Product claims checked against the Privytics plan facts: session replay ships on paid plans and is opt-in per project, retention is 5 years on paid and 12 months on the free plan, the free plan covers 10,000 events a month, analytics data is stored in Germany inside the EU, and visitors are counted with a daily-rotating salted hash. These are consistent across intro, why, and faq."
+    "Product claims checked against the Privytics plan facts: session replay ships on paid plans and is opt-in per project, retention is 5 years on paid and 12 months on the free plan, the free plan covers 10,000 events a month, analytics data is stored in the EU, and visitors are counted with a daily-rotating salted hash. These are consistent across intro, why, and faq."
   ]
 }

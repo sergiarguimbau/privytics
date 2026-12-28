@@ -56,7 +56,7 @@ We run Privytics, which is in the table with the same checks as the rest.
 - You want simple web traffic numbers, read only: Plausible, or Umami if you host it yourself.
 - You need experiments and feature flags too: PostHog, Mixpanel or Amplitude.
 - You want large free volumes: Amplitude includes 2M events a month, PostHog and Mixpanel 1M, Clamp 100,000.
-- You want traffic and product analytics without analytics cookies, on a free plan, with the data in Germany: that is what Privytics is for. The free plan covers one project and 10,000 events a month. [Set it up from Claude, ChatGPT, Cursor or VS Code](/docs/mcp).
+- You want traffic and product analytics without analytics cookies, on a free plan, with the data in the EU: that is what Privytics is for. The free plan covers one project and 10,000 events a month. [Set it up from Claude, ChatGPT, Cursor or VS Code](/docs/mcp).
 
 ## How we checked
 

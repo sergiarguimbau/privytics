@@ -18,7 +18,7 @@
     },
     {
       "title": "Your data is stored in the EU",
-      "body": "Your analytics event data is stored in Germany, and Privytics runs the open-source OpenPanel engine. You remain the data controller."
+      "body": "Your analytics event data is stored in the EU, and Privytics runs the open-source OpenPanel engine. You remain the data controller."
     },
     {
       "title": "Works on every Shopify plan",
@@ -62,7 +62,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In the EU. Your analytics event data is stored in EU data centres in Germany."
+      "a": "Your analytics event data is stored in EU data centres."
     },
     {
       "q": "Can I track button clicks or events?",

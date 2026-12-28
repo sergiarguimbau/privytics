@@ -14,7 +14,7 @@
     },
     {
       "title": "Your data is stored in Europe",
-      "body": "Every event is stored on servers in Germany, fully inside the EU. Privytics is managed for you and runs the open-source OpenPanel engine underneath."
+      "body": "Every event is stored on servers in the EU. Privytics is managed for you and runs the open-source OpenPanel engine underneath."
     },
     {
       "title": "Nothing is written to the device",
@@ -62,7 +62,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In EU data centres in Germany. Privytics is managed for you and runs the open-source OpenPanel engine, so there is nothing for you to run or maintain."
+      "a": "In EU data centres. Privytics is managed for you and runs the open-source OpenPanel engine, so there is nothing for you to run or maintain."
     },
     {
       "q": "Can I track button clicks or events?",

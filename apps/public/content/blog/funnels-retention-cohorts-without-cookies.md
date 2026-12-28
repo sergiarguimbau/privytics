@@ -77,7 +77,7 @@ Umami comes closest to us here: no cookies, plus funnels, retention and cohorts.
 - **Signed-in products.** Your key questions are about users with accounts, as in most [SaaS products](/for/saas): activation, retention, feature use.
 - **Short funnels.** Your key funnels finish in one visit, or after sign-in.
 - **No banner.** You would rather not show anonymous visitors a cookie banner.
-- **Data in Germany.** Analytics data is stored in EU data centres in Germany.
+- **EU storage by default.** Your analytics data is kept there on every plan, free included.
 
 ## FAQ
 

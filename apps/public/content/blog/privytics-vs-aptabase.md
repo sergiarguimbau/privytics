@@ -7,20 +7,20 @@ updated: 2026-11-27
 tag: Comparison
 ---
 
-Pick Aptabase if you build a mobile or desktop app and only need simple, anonymous event counts at the lowest price. Pick Privytics if you want product analytics for a website or app: funnels, plus retention, cohorts and user profiles for signed-in users you identify. Both are cookieless and open source at the core.
+Pick Aptabase if you build a mobile or desktop app and only need simple, anonymous event counts at the lowest price. Pick Privytics if you want product analytics for a website or app: funnels, plus retention, cohorts and user profiles for signed-in users you identify. Both are cookieless and open source.
 
 |                    | Privytics     | Aptabase                |
 |--------------------|---------------|-------------------------|
 | Free plan          | 10k events/mo | 20k events/mo           |
 | From               | €10/mo        | $10/mo                  |
-| Data stored in     | Germany       | Germany or US           |
+| Data stored in     | EU            | US or EU                |
 | Funnels            | ✓             | ✗                       |
 | Retention, cohorts | ✓ ¹           | ✗                       |
-| Self-host          | ✗ ²           | ✓                       |
+| Self-host          | ✓ ²           | ✓                       |
 | User profiles      | ✓ ¹           | ✗                       |
 | Built for          | Web and apps  | Mobile and desktop apps |
 
-¹ For signed-in users you identify. ² The engine (OpenPanel) is open source. Both set no cookies. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). Both set no cookies. Prices excl. VAT.
 
 | Events/month | Privytics | Aptabase |
 |--------------|-----------|----------|
@@ -28,14 +28,14 @@ Pick Aptabase if you build a mobile or desktop app and only need simple, anonymo
 | 1M           | €40       | $20      |
 | 10M          | €200      | $140     |
 
-³ The $10 tier covers 200k ([Aptabase pricing](https://www.aptabase.com/pricing)). Prices excl. VAT.
+³ The $10 tier covers 200k ([Aptabase pricing](https://www.aptabase.com/pricing)). Privytics gives two months free on yearly billing. Prices excl. VAT.
 
 ## When Aptabase is the better choice
 
 - You build with Flutter, Electron, Tauri, Unity or Unreal: Aptabase has SDKs for all of them.
 - You want the lower price, with unlimited apps on the free plan.
 - You only need event counts, not funnels or retention.
-- You want to self-host the whole product, with an official setup.
+- You want to self-host from a ready-made image: Privytics has to be built from source.
 - You need your data stored in the US.
 
 ## When Privytics fits
@@ -60,9 +60,9 @@ Aptabase has no such step, and its own FAQ says it cannot measure monthly active
 
 ## Open source and self-hosting
 
-Aptabase is open source: the core is AGPLv3, the SDKs are MIT, and the code has been public since 2023. Privytics is a managed service that runs on OpenPanel, an open-source analytics engine (AGPL-3.0).
+Aptabase is open source: the core is AGPLv3, the SDKs are MIT, and the code has been public since 2023. Privytics is open source too (AGPL-3.0) and built on the OpenPanel engine: use our hosted service, or [run it on your own server](/blog/self-host-privytics) for free.
 
-You track with the standard OpenPanel SDKs and can export all your data. So you can self-host the engine or move to OpenPanel's own cloud at any time. Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel.
+You track with the standard OpenPanel SDKs and can export all your data. So you can leave our hosted service for your own server or OpenPanel's own cloud at any time. Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel.
 
 [Privytics vs OpenPanel](/blog/privytics-vs-openpanel) covers that choice in more detail.
 

@@ -18,7 +18,7 @@
     },
     {
       "title": "Your data is stored in the EU",
-      "body": "Every event is stored in EU data centres in Germany. You remain the data controller for your Framer site."
+      "body": "Every event is stored in EU data centres. You remain the data controller for your Framer site."
     },
     {
       "title": "Free to start, no card",
@@ -56,7 +56,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In the EU. Every event is stored in EU data centres in Germany. You remain the data controller for your Framer site."
+      "a": "Every event is stored in EU data centres. You remain the data controller for your Framer site."
     },
     {
       "q": "Can I track button clicks or events?",

@@ -3,7 +3,7 @@
   "kind": "sdk",
   "name": "Express",
   "title": "Express analytics middleware, cookieless and EU-hosted data",
-  "description": "Add product analytics to Express with the @openpanel/express middleware. Server-side events, no cookies, and event data stored in Germany on Privytics.",
+  "description": "Add product analytics to Express with the @openpanel/express middleware. Server-side events, no cookies, and event data stored in the EU on Privytics.",
   "tagline": "Track events from your Express routes. Cookieless, EU-hosted, a few lines to wire up.",
   "category": "Backend",
   "intro": "Privytics tracks Express apps through `@openpanel/express`, a middleware that wraps the OpenPanel JavaScript SDK and attaches an SDK instance to every request as `req.op`. You call `req.op.track()` inside your route handlers, so events are sent from your server rather than from the browser. Setup is one install, one `app.use()` call, and a track call wherever something worth measuring happens.",
@@ -74,7 +74,7 @@
     },
     {
       "q": "Where is the data stored?",
-      "a": "Event data is stored in EU data centres in Germany. Privytics is a managed service built on the open-source OpenPanel engine (AGPL-3.0) and is not affiliated with, endorsed by, or sponsored by OpenPanel. The SDK packages are OpenPanel's, published under the @openpanel npm scope."
+      "a": "Event data is stored in EU data centres. Privytics is a managed service built on the open-source OpenPanel engine (AGPL-3.0) and is not affiliated with, endorsed by, or sponsored by OpenPanel. The SDK packages are OpenPanel's, published under the @openpanel npm scope."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/express",

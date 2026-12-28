@@ -9,7 +9,7 @@ tag: Guide
 
 Paste one script tag into your app's HTML head, then track five to eight clearly named events. That is all an app built with Cursor, Claude Code, v0, Lovable or Bolt needs to show you whether people use it.
 
-The packages are called `@openpanel/*` because Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel.
+The packages are called `@openpanel/*` because Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). Privytics is open source too, but independent: it is not affiliated with, endorsed by, or sponsored by OpenPanel.
 
 ## Install
 
@@ -146,8 +146,8 @@ Nothing arriving? Check for:
 
 - **You want to start free.** Free plan: 10,000 events a month for one project, with 12 months of history, no credit card and no time limit.
 - **You want funnels and retention.** Both are on every plan, free included.
-- **You care where data lives.** Analytics data is stored in EU data centres in Germany.
-- **You want a way out.** You can export all your data, self-host the engine or move to OpenPanel's own cloud at any time.
+- **You care where data lives.** Analytics data is stored in EU data centres.
+- **You want a way out.** You can export all your data, [run Privytics on your own server](/blog/self-host-privytics) or move to OpenPanel's own cloud at any time.
 
 ## FAQ
 

@@ -53,13 +53,13 @@ GA raises both questions because it sets cookies and sends data to the US. A coo
 |----------------|------------------|-----------------|
 | Cookies        | Yes              | None            |
 | Cookie banner  | Generally needed | Generally not ¹ |
-| Data stored in | Google's servers | Germany         |
+| Data stored in | Google's servers | EU              |
 
 ¹ For anonymous analytics.
 
 Instead of a cookie, each visitor gets an anonymous ID that changes every day; nothing is stored on the device. For developers: the ID is a hash of IP address, user agent and project ID, with a secret salt that rotates at midnight UTC.
 
-Analytics data is stored in EU data centres in Germany. Some supporting services are US companies working under standard contractual clauses: payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features. Our [privacy policy](/privacy) lists each one.
+Analytics data is stored in EU data centres. Some supporting services are US companies working under standard contractual clauses: payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features. Our [privacy policy](/privacy) lists each one.
 
 Two things still apply:
 
@@ -72,12 +72,12 @@ Features and prices side by side: [Privytics vs Google Analytics](/blog/privytic
 
 - **You run on Google Ads.** Linking GA to Google Ads turns key events into Ads conversions and gives you remarketing audiences. Privytics has no Google Ads integration.
 - **You need a banner anyway.** If other tags on your site store data on the device, the banner stays whichever analytics tool you use.
-- **You want it free at any volume.** GA4 is free. Privytics is free up to 10,000 events a month, and paid plans start at €10 a month (excl. VAT).
+- **You want it free at any volume, without running a server.** GA4 is free. Our hosted service is free up to 10,000 events a month, and paid plans start at €10 a month (excl. VAT).
 
 ## When Privytics fits
 
 - You want anonymous analytics that generally needs no cookie banner.
-- You want your analytics data stored in EU data centres in Germany.
+- You want your analytics data stored in the EU.
 - You want product analytics: funnels, plus retention and cohorts for signed-in users you identify ([how that works](/blog/funnels-retention-cohorts-without-cookies)).
 
 ## FAQ

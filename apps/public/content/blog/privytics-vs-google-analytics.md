@@ -7,7 +7,7 @@ updated: 2026-11-27
 tag: Comparison
 ---
 
-Pick Google Analytics 4 if you run Google Ads or need free analytics at high volume. Pick Privytics if you want cookieless analytics that generally needs no cookie banner, with data stored in EU data centres in Germany. We make Privytics, so we also say where GA4 wins.
+Pick Google Analytics 4 if you run Google Ads or need free analytics at high volume. Pick Privytics if you want cookieless analytics that generally needs no cookie banner, with data stored in the EU. We make Privytics, so we also say where GA4 wins.
 
 ## At a glance
 
@@ -16,14 +16,14 @@ Pick Google Analytics 4 if you run Google Ads or need free analytics at high vol
 | Free plan          | 10k events/mo         | ✓                   |
 | From               | €10/mo                | Free (360 on quote) |
 | Cookies            | None                  | Yes                 |
-| Data stored in     | Germany               | Google's servers    |
+| Data stored in     | EU                    | Google's servers    |
 | Retention, cohorts | ✓ ¹                   | ✓                   |
-| Self-host          | ✗ ²                   | ✗                   |
+| Self-host          | ✓ ²                   | ✗                   |
 | History            | 12 mo free, 5 yr paid | 2 or 14 mo ³        |
 | Google Ads         | ✗                     | ✓                   |
 
 ¹ For signed-in users you identify.
-² The engine (OpenPanel) is open source.
+² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics).
 ³ Free GA4 properties. Limits explorations and funnel reports only; large and XL properties get 2 months.
 
 Both include funnels. Prices excl. VAT.
@@ -37,9 +37,9 @@ Both include funnels. Prices excl. VAT.
 ## When Privytics fits
 
 - **You want to drop the cookie banner.** Privytics sets no cookies, so anonymous analytics generally needs no banner (other tags on your site may still need one).
-- **You want your data in Germany.** Analytics data is stored in EU data centres in Germany, and Privytics is operated from Spain.
+- **You want your data in the EU.** Analytics data is stored in EU data centres, and Privytics is operated from Spain.
 - **You want product analytics.** Funnels, user flows and revenue tracking on every plan, plus retention, cohorts and user profiles for signed-in users you identify ([how that works](/blog/funnels-retention-cohorts-without-cookies)).
-- **You want a way out.** Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). You can self-host the engine or move to OpenPanel's own cloud at any time.
+- **You want open source.** Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. You can [run it on your own server](/blog/self-host-privytics) and export all your data at any time.
 
 ## Cookies and consent
 
@@ -53,7 +53,7 @@ Calling `identify()` links events to your own user IDs. That is personal data: y
 
 GA4 stores data on Google's servers, with no choice of region. Its transfers to the US rely on the EU-US Data Privacy Framework, which is valid today but under legal challenge. More in [is Google Analytics legal in the EU in 2026](/blog/is-google-analytics-legal-eu-2026).
 
-On the Privytics side, some supporting services are US companies working under standard contractual clauses. They handle payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features. Our [privacy policy](/privacy) lists each one.
+Privytics stores analytics data in EU data centres. Some supporting services are US companies working under standard contractual clauses. They handle payments, email, error monitoring, website and dashboard hosting with script delivery, and the AI features. Our [privacy policy](/privacy) lists each one.
 
 A GDPR data processing agreement ([DPA](/dpa)) is included on every plan, free included.
 
@@ -73,4 +73,4 @@ Yes: every Privytics plan, free included, has raw data export and a query API. O
 
 ### What does Privytics cost above the free plan?
 
-Fixed monthly tiers, excl. VAT: €10 for 100,000 events, €20 for 500,000, €40 for 1M, €100 for 5M and €200 for 10M. Going over is never charged: on the free plan new events pause until next month, and paid plans get a warning email and an upgrade prompt.
+Fixed monthly tiers, excl. VAT: €10 for 100,000 events, €20 for 500,000, €40 for 1M, €100 for 5M and €200 for 10M. Yearly billing gives two months free. Going over is never charged: on the free plan new events pause until next month, and paid plans get a warning email and an upgrade prompt.

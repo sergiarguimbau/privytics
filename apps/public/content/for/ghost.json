@@ -18,7 +18,7 @@
     },
     {
       "title": "Your data, hosted in the EU",
-      "body": "Your event data is stored on servers in Germany and stays yours. No data is sold or shared, and you remain the data controller."
+      "body": "Your event data is stored on servers in the EU and stays yours. No data is sold or shared, and you remain the data controller."
     },
     {
       "title": "More than page counts",
@@ -56,7 +56,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "On servers in EU data centres in Germany. It stays yours and is never sold. Data is kept for 12 months on the free plan and 5 years on paid."
+      "a": "On servers in EU data centres. It stays yours and is never sold. Data is kept for 12 months on the free plan and 5 years on paid."
     },
     {
       "q": "Can I track custom events like button clicks?",

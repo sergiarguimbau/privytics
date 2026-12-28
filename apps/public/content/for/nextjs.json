@@ -4,8 +4,8 @@
   "name": "Next.js",
   "category": "Web",
   "title": "Next.js analytics, cookieless and EU-hosted event tracking",
-  "description": "Add product analytics to your Next.js app with the @openpanel/nextjs SDK. Cookieless by default, event data stored in Germany, and setup takes a few lines.",
-  "tagline": "Cookieless analytics for Next.js, with event data stored in Germany.",
+  "description": "Add product analytics to your Next.js app with the @openpanel/nextjs SDK. Cookieless by default, event data stored in the EU, and setup takes a few lines.",
+  "tagline": "Cookieless analytics for Next.js, with event data stored in the EU.",
   "intro": "Privytics tracks page views and custom events in Next.js apps through the @openpanel/nextjs SDK. You add one component to your root layout, point it at the Privytics ingestion API, and client-side route changes start registering as screen views. Setup is a few lines, and nothing is written to the visitor's device.",
   "why": [
     {

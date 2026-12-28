@@ -4,7 +4,7 @@
   "name": "Python",
   "category": "Backend",
   "title": "Python analytics for Django and Flask, cookieless and EU-hosted",
-  "description": "Track server-side events from Python with the OpenPanel SDK. Works in Django, Flask and any Python service, sets no cookies, and keeps event data in Germany.",
+  "description": "Track server-side events from Python with the OpenPanel SDK. Works in Django, Flask and any Python service, sets no cookies, and keeps event data in the EU.",
   "tagline": "Server-side analytics for Django, Flask and any Python app. Event data stored in the EU.",
   "intro": "Privytics tracks product events straight from your Python backend using the open-source OpenPanel Python SDK. You install one package, create a client pointed at your Privytics ingestion URL, and call track() wherever something happens: a signup, a payment, a background job finishing. Setup is about five lines, and because the events come from your server there is no browser script and no cookie involved.",
   "docsUrl": "https://openpanel.dev/docs/sdks/python",

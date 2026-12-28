@@ -2,9 +2,9 @@
   "slug": "react",
   "kind": "sdk",
   "name": "React",
-  "title": "React analytics, cookieless and hosted in Germany",
-  "description": "Add product analytics to your React app with the @openpanel/web SDK. Cookieless by default, event data stored in Germany, and setup takes about ten lines.",
-  "tagline": "Cookieless product analytics for React SPAs, with event data stored in Germany.",
+  "title": "React analytics, cookieless and hosted in the EU",
+  "description": "Add product analytics to your React app with the @openpanel/web SDK. Cookieless by default, event data stored in the EU, and setup takes about ten lines.",
+  "tagline": "Cookieless product analytics for React SPAs, with event data stored in the EU.",
   "category": "Web",
   "docsUrl": "https://openpanel.dev/docs/sdks/react",
   "intro": "Privytics tracks page views, custom events and user profiles in a React single page app using the open source @openpanel/web SDK. You create one OpenPanel instance, point apiUrl at Privytics, and import it wherever you need to send an event. There is no provider to wrap your tree in and no router integration to write: client side navigations are picked up automatically.",
@@ -71,7 +71,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "Event data is stored in EU data centres in Germany. You remain the data controller for anything you send, including any user id you pass to identify()."
+      "a": "Event data is stored in EU data centres. You remain the data controller for anything you send, including any user id you pass to identify()."
     }
   ],
   "sourcesUsed": [

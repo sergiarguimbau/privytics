@@ -64,6 +64,7 @@ const SOFTWARE = {
     'Custom events and user profiles',
     'Consent gating',
     'Data export and no lock-in',
+    'Open source (AGPL-3.0), free to self-host',
     'GDPR Article 28 DPA on every plan, free included',
   ],
   offers: {

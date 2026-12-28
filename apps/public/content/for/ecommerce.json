@@ -6,7 +6,7 @@
   "title": "Ecommerce analytics, cookieless and EU-hosted",
   "description": "Cookieless, EU-hosted product analytics for online stores. Build checkout funnels, track cart abandonment, and see repeat-purchase cohorts, with no consent banner for anonymous visitors. Free for 10,000 events a month.",
   "tagline": "Checkout funnels and repeat-purchase cohorts, not just pageview counts.",
-  "intro": "Most store dashboards count pageviews and sessions. Selling more comes from a different question: where do carts fall out of the checkout, and which buyers come back. Privytics is product analytics for commerce, so you map real events onto add-to-cart, checkout, and purchase, then read them as funnels and cohorts. It is cookieless and EU-hosted in Germany, so consent banners do not suppress your conversion data for anonymous visitors.",
+  "intro": "Most store dashboards count pageviews and sessions. Selling more comes from a different question: where do carts fall out of the checkout, and which buyers come back. Privytics is product analytics for commerce, so you map real events onto add-to-cart, checkout, and purchase, then read them as funnels and cohorts. It is cookieless and EU-hosted, so consent banners do not suppress your conversion data for anonymous visitors.",
   "why": [
     {
       "title": "Funnels and cart-abandonment beat pageview counters",
@@ -74,7 +74,7 @@
   "sourcesUsed": [
     "Privytics product analytics feature set: custom events, funnels, retention, cohorts, dashboards, per-user Profiles, and REST API",
     "Privytics cookieless model: daily-rotating salted-hash visitor id, no cookies, nothing stored on the device, so anonymous tracking needs no consent banner",
-    "Privytics plans: free 10,000 events per month with no card and 12-month retention; paid adds session replay and 5-year retention; managed, with event data stored in EU data centres in Germany",
+    "Privytics plans: free 10,000 events per month with no card and 12-month retention; paid adds session replay and 5-year retention; managed, with event data stored in EU data centres",
     "OpenPanel open-source engine that Privytics is built on: window.op track API and the browser install snippet",
     "Store platform reference: Shopify, WooCommerce, BigCommerce, and Wix all support adding a custom script or pixel to the storefront"
   ],

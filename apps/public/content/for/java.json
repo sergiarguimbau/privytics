@@ -3,8 +3,8 @@
   "kind": "sdk",
   "name": "Java",
   "title": "Java analytics SDK, cookieless and EU-hosted event tracking",
-  "description": "Track events from any Java backend with the OpenPanel Java SDK. Cookieless by default, event data stored in Germany. Setup takes a few lines.",
-  "tagline": "Server-side event tracking for JVM backends, cookieless and hosted in Germany.",
+  "description": "Track events from any Java backend with the OpenPanel Java SDK. Cookieless by default, event data stored in the EU. Setup takes a few lines.",
+  "tagline": "Server-side event tracking for JVM backends, cookieless and hosted in the EU.",
   "category": "Backend",
   "intro": "Privytics collects product analytics from Java backends using the OpenPanel Java SDK, a community-maintained library targeting Java 11+. It is a plain JVM library with no framework coupling, so it drops into any Java application. You add one dependency, build a client with your client ID and secret, and point apiUrl at https://api.privytics.com. Tracking calls are asynchronous and return CompletableFuture, so they do not block your request threads.",
   "why": [
@@ -70,7 +70,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "Event data is stored in EU data centres in Germany. The Java SDK sends it to https://api.privytics.com, which you set via apiUrl when building the client."
+      "a": "Event data is stored in EU data centres. The Java SDK sends it to https://api.privytics.com, which you set via apiUrl when building the client."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/java",

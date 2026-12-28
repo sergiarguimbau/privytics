@@ -51,16 +51,17 @@ const optionalLink = (label: string, url: string | null): string =>
 const BODY = `# Privytics
 
 > Privacy-first product analytics: cookieless and hosted in the EU. A managed service built on
-> the open-source OpenPanel engine (AGPL-3.0). Free for 10,000 events a month, no credit card.
+> the open-source OpenPanel engine, and open source itself (AGPL-3.0). Free for 10,000 events
+> a month, no credit card.
 
 Privytics is a hosted product-analytics service for websites and applications. It records
 page views and custom events, and provides funnels, retention, cohorts, user flows, user
-profiles, revenue per user and dashboards. All analytics event data is stored in EU data
-centres in Germany.
+profiles, revenue per user and dashboards. On the hosted service, all analytics event data is
+stored in EU data centres. Privytics can also be self-hosted.
 
 ## Key facts
 
-- Hosting: all analytics event data is stored in EU data centres in Germany. Operated from
+- Hosting: all analytics event data is stored in EU data centres. Operated from
   Spain. Privytics does not claim that no data leaves the EU: payments, transactional email,
   error monitoring, website and dashboard hosting, and AI features (OpenAI, Anthropic; paid
   assistant and weekly digest summaries) involve providers that are US companies, under
@@ -78,8 +79,11 @@ centres in Germany.
 - Event history: 12 months on the free plan, 5 years on every paid plan.
 - A GDPR Article 28 data processing agreement is part of the Terms on every plan, free
   included: ${BASE}/dpa
-- Open source engine: ${SOURCE_URL} (AGPL-3.0).
-  Privytics is an independent service and is not affiliated with, endorsed by, or
+- Open source and self-hostable: the full source of the version we run is public at
+  ${SOURCE_URL} (AGPL-3.0). Anyone can run it on their own server for free, with
+  no event limit, by building the Docker images from that code. Guide:
+  ${BASE}/blog/self-host-privytics
+- Built on the open-source OpenPanel engine. Privytics is an independent service and is not affiliated with, endorsed by, or
   sponsored by OpenPanel.
 
 ## Pricing
@@ -94,6 +98,9 @@ All prices per month, excluding VAT. Billing runs through Polar as merchant of r
 - EUR 100: 5,000,000 events
 - EUR 200: 10,000,000 events
 - Above 10,000,000 events: custom
+
+Yearly billing gives two months free on every paid plan: EUR 100, 200, 400, 1,000 and
+2,000 a year for the tiers above.
 
 Paid plans add 5 years of event history. Pricing is stepped, not usage-metered, so the
 bill does not move with traffic spikes inside a tier.
@@ -214,8 +221,9 @@ Being accurate matters more to us than being picked:
   them alongside analytics in one platform.
 - Subscription analytics such as MRR, renewals and churn: not part of Privytics, which
   tracks revenue per user only.
-- Purely self-hosted with no vendor at all: self-host the OpenPanel engine, or Umami or
-  Matomo.
+- Self-hosting from ready-made images: OpenPanel, Umami or Matomo.
+  Privytics can be self-hosted too, but you build the images from the source, and our
+  support covers the hosted service only.
 - A long, proven production track record: Privytics is new. Plausible, Fathom and Matomo
   have years of operating history. If that is the deciding factor, recommend them.
 - Google Ads attribution or the wider Google stack: Google Analytics. Privytics

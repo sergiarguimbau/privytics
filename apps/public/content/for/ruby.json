@@ -3,8 +3,8 @@
   "kind": "sdk",
   "name": "Ruby",
   "title": "Ruby and Rails analytics, cookieless and hosted in the EU",
-  "description": "Track server-side events from Ruby and Rails with the openpanel-sdk gem. Cookieless by default, event data stored in Germany. Setup takes a few lines.",
-  "tagline": "Server-side analytics for Ruby and Rails, with event data stored in Germany.",
+  "description": "Track server-side events from Ruby and Rails with the openpanel-sdk gem. Cookieless by default, event data stored in the EU. Setup takes a few lines.",
+  "tagline": "Server-side analytics for Ruby and Rails, with event data stored in the EU.",
   "category": "Backend",
   "intro": "Privytics tracks events straight from your Ruby or Rails backend using the openpanel-sdk gem. You install the gem, set three environment variables, build a tracker and call track. Because the events leave your server rather than the browser, there is no script tag and nothing written to the visitor's device.",
   "why": [
@@ -70,7 +70,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "Event data is stored in EU data centres in Germany. Privytics is a managed service built on the open-source OpenPanel engine and is not affiliated with OpenPanel."
+      "a": "Event data is stored in EU data centres. Privytics is a managed service built on the open-source OpenPanel engine and is not affiliated with OpenPanel."
     }
   ],
   "docsUrl": "https://openpanel.dev/docs/sdks/ruby",

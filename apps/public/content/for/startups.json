@@ -3,11 +3,11 @@
   "kind": "usecase",
   "name": "Startups",
   "title": "Product analytics for startups, free up to 10k events",
-  "description": "Funnels, retention and cohorts for small teams. Free up to 10,000 events a month, then stepped pricing from EUR 10. Cookieless, event data stored in Germany.",
+  "description": "Funnels, retention and cohorts for small teams. Free up to 10,000 events a month, then stepped pricing from EUR 10. Cookieless, event data stored in the EU.",
   "tagline": "Funnels, retention and cohorts without an enterprise contract or a data team.",
   "category": "Audience",
   "docsUrl": "https://openpanel.dev/docs/sdks/script",
-  "intro": "Privytics gives a small team the product analytics needed to answer two questions: are new users activating, and are they coming back. You get funnels, retention, cohorts, dashboards, user profiles and custom events, with 10,000 events a month free and no credit card. Event data is stored in Germany and the tracker is cookieless by default, so the setup does not start with a consent management project.",
+  "intro": "Privytics gives a small team the product analytics needed to answer two questions: are new users activating, and are they coming back. You get funnels, retention, cohorts, dashboards, user profiles and custom events, with 10,000 events a month free and no credit card. Event data is stored in the EU and the tracker is cookieless by default, so the setup does not start with a consent management project.",
   "why": [
     {
       "title": "The price is known before you have revenue",
@@ -19,7 +19,7 @@
     },
     {
       "title": "EU hosting is set up once, at the point where it is cheapest to do",
-      "body": "Event data is stored in Germany, the tracker sets no cookies and writes nothing to the device, and the anonymous visitor id resets every day. Deciding this at ten users costs an afternoon. Deciding it at your first enterprise security review, after two years of events sit somewhere else, costs a migration. You remain the data controller for whatever you send us, including any user id you pass to identify()."
+      "body": "Event data is stored in the EU, the tracker sets no cookies and writes nothing to the device, and the anonymous visitor id resets every day. Deciding this at ten users costs an afternoon. Deciding it at your first enterprise security review, after two years of events sit somewhere else, costs a migration. You remain the data controller for whatever you send us, including any user id you pass to identify()."
     },
     {
       "title": "Where another tool is the better call",
@@ -68,7 +68,7 @@
   "omitted": [
     "Any customer count, testimonial, logo wall or reliability figure. None of these are claimed anywhere on the page.",
     "Speed and reliability comparisons against Mixpanel, Amplitude, PostHog or Google Analytics. No comparative measurement was made, so no claim appears in either direction beyond the statement that those tools are analytically deeper.",
-    "Any suggestion that using Privytics makes a startup GDPR compliant. The copy describes the design (cookieless default, German storage, rotating salted hash) and states plainly that the reader remains the data controller.",
+    "Any suggestion that using Privytics makes a startup GDPR compliant. The copy describes the design (cookieless default, EU storage, rotating salted hash) and states plainly that the reader remains the data controller.",
     "A startup discount, YC deal or credits programme. None exists. The free tier and the published steps are the whole offer.",
     "Seat and team-member pricing. The published pricing is event-volume based and nothing is documented about per-seat charges, so the page does not claim unlimited seats or any seat policy.",
     "A session replay code snippet. Replay is real and paid-only, but no complete script-tag configuration example is published, so no snippet was written rather than guessing the option shape.",

@@ -3,8 +3,8 @@
 // Enforces three editorial policies that keep regressing:
 //
 // 1. No hosting-provider brand anywhere public. Infrastructure is deliberately
-//    described only as "EU data centres in Germany" so published copy and legal
-//    text never depend on which provider we happen to run on.
+//    described only as "in the EU" so published copy never depends on which
+//    provider we happen to run on. The country is named in the legal pages only.
 //
 // 2. No self-undermining framing in MARKETING content. "sole trader" and
 //    "pre-launch" are banned from content/ (blog articles, /for guides) and

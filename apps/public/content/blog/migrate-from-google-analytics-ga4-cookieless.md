@@ -14,7 +14,7 @@ Install the new tool next to GA4, run both for two weeks and compare trends, not
 Write down the five to ten questions you answer with GA today, such as "which channel brings signups?". That list is your spec. Then check four things:
 
 - **Cookies.** Choose a tool that sets none by default, or you swap one banner for another.
-- **Where data is stored.** Look for the data region, not the company address. Ours: analytics data is stored in EU data centres in Germany.
+- **Where data is stored.** Look for the data region, not the company address. Ours: analytics data is stored in the EU.
 - **Reports.** Traffic only, or events, funnels and retention too? Match this to your list.
 - **Price at your volume.** Most privacy tools bill by monthly page views or events, while GA4 has no usage bill. Count yours first.
 

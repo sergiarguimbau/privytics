@@ -14,8 +14,6 @@ const CONTACT_EMAIL = 'hello@privytics.com';
 // Official OpenPanel resources we link to whenever we mention them, so the
 // relationship stays transparent and legally clean (nominative use).
 const OPENPANEL_URL = 'https://openpanel.dev';
-const OPENPANEL_SELFHOST_URL =
-  'https://openpanel.dev/docs/self-hosting/self-hosting';
 
 const BAR_HEIGHTS = [38, 52, 46, 63, 71, 58, 84, 96];
 
@@ -127,7 +125,7 @@ const TRUST = [
   'Cookieless analytics',
   'EU-hosted',
   'GDPR DPA included',
-  'Open-source engine',
+  'Open source',
   'Raw data export',
 ];
 
@@ -165,7 +163,15 @@ const FAQ: { q: string; a: string; link?: { href: string; label: string } }[] =
     },
     {
       q: 'Where is my data stored?',
-      a: 'In the EU. All analytics event data is stored in data centres in Germany, and Privytics is operated from Spain.',
+      a: 'All analytics event data is stored in EU data centres, and Privytics is operated from Spain.',
+    },
+    {
+      q: 'Can I self-host Privytics?',
+      a: 'Yes. Privytics is open source (AGPL-3.0), so you can run it on your own server for free, with no event limit. You build it from our public code, and our support covers the hosted service only.',
+      link: {
+        href: '/blog/self-host-privytics',
+        label: 'How to self-host Privytics →',
+      },
     },
     {
       q: 'Do ad blockers block it?',
@@ -547,7 +553,8 @@ export default function Page() {
           </Reveal>
           <p className="pricing-note">
             Every account starts free, and you upgrade from your dashboard when
-            you need more. Prices exclude VAT, which is handled at checkout.
+            you need more. Pay yearly and get two months free. Prices exclude
+            VAT, which is handled at checkout.
           </p>
         </div>
       </section>
@@ -559,18 +566,22 @@ export default function Page() {
               <p className="eyebrow">No lock-in, ever</p>
               <h2>Built on open source, so the exit is always open.</h2>
               <p>
-                Privytics runs on{' '}
+                Privytics is built on{' '}
                 <a href={OPENPANEL_URL} rel="noopener" target="_blank">
                   OpenPanel
                 </a>
-                , an open-source analytics engine. You track with the standard
-                OpenPanel SDKs and can export all your data, so you can{' '}
-                <a href={OPENPANEL_SELFHOST_URL} rel="noopener" target="_blank">
-                  self-host the engine
+                , an open-source analytics engine, and{' '}
+                <a href={SOURCE_URL} rel="noopener" target="_blank">
+                  our own code is public too
+                </a>
+                . You track with the standard OpenPanel SDKs and can export all
+                your data, so you can{' '}
+                <a href="/blog/self-host-privytics">
+                  run Privytics on your own server
                 </a>{' '}
-                or move to OpenPanel&rsquo;s own cloud at any time. What
-                Privytics adds is the offer around it: we run it for you, with a
-                free plan that has no time limit and prices in euros.{' '}
+                or move to OpenPanel&rsquo;s own cloud at any time. The hosted
+                service is for when you would rather have us run it, with a free
+                plan that has no time limit and prices in euros.{' '}
                 <a href="/blog/privytics-vs-openpanel">
                   See how Privytics and OpenPanel Cloud compare
                 </a>

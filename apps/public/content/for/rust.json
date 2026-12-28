@@ -4,8 +4,8 @@
   "name": "Rust",
   "category": "Backend",
   "title": "Rust analytics, cookieless and EU-hosted event tracking",
-  "description": "Track events from your Rust backend with the openpanel_rust crate. Cookieless by default, event data is stored in Germany, and setup takes a few lines.",
-  "tagline": "Server-side analytics for Rust services. No cookies, no client, data stored in Germany.",
+  "description": "Track events from your Rust backend with the openpanel_rust crate. Cookieless by default, event data is stored in the EU, and setup takes a few lines.",
+  "tagline": "Server-side analytics for Rust services. No cookies, no client, data stored in the EU.",
   "intro": "The openpanel_rust crate sends events from your Rust service straight to the Privytics ingestion API over HTTP. You set three environment variables, build a Tracker, and call track() with an event name and a map of properties. Because the events originate on your server, ad blockers and browser privacy settings never touch them.",
   "docsUrl": "https://docs.rs/openpanel_rust/0.4.0/openpanel_sdk/",
   "why": [

@@ -4,7 +4,7 @@
   "name": "Drupal",
   "category": "Web",
   "title": "Drupal analytics, cookieless and EU-hosted",
-  "description": "Add privacy-first analytics to your Drupal site with one snippet. Cookieless, EU-hosted in Germany, and no consent banner for anonymous visitors.",
+  "description": "Add privacy-first analytics to your Drupal site with one snippet. Cookieless, EU-hosted, and no consent banner for anonymous visitors.",
   "tagline": "Privacy-first analytics for Drupal, no cookie banner needed.",
   "intro": "Privytics adds page view and event tracking to your Drupal site with one snippet you paste once. The usual choice on Drupal is the Google Analytics module (GA4), which needs a consent banner for EU visitors. Privytics is cookieless and EU-hosted, so it is paste one snippet, with no consent banner for anonymous visitors. Drupal has no built-in place for site-wide tags, so you first turn on one free, no-code helper module, then paste and save.",
   "why": [
@@ -14,7 +14,7 @@
     },
     {
       "title": "Your data is stored in the EU",
-      "body": "Every event is stored in EU data centres in Germany. For government, university and enterprise Drupal sites, that keeps your analytics data stored inside the EU by default."
+      "body": "Every event is stored in EU data centres, which suits government, university and enterprise Drupal sites."
     },
     {
       "title": "No cookie banner for the anonymous case",
@@ -62,7 +62,7 @@
     },
     {
       "q": "Where is my data stored?",
-      "a": "In EU data centres in Germany. Privytics runs the open-source OpenPanel engine, and your events are stored in the EU by default, which suits public sector and university sites."
+      "a": "In EU data centres, which suits public sector and university sites. Privytics runs the open-source OpenPanel engine."
     },
     {
       "q": "Can I track button clicks or events?",

@@ -7,7 +7,7 @@ updated: 2026-11-27
 tag: Comparison
 ---
 
-Pick Matomo if you need a full Google Analytics replacement with ecommerce reports, or want to run analytics on your own servers. Pick Privytics if you want analytics without cookies, a free plan with no time limit and a lower monthly price. We make Privytics, so we also say where Matomo is the better choice.
+Pick Matomo if you need a full Google Analytics replacement, with ecommerce reports and an importer for your old data. Pick Privytics if you want analytics without cookies, a free plan with no time limit and a lower monthly price. We make Privytics, so we also say where Matomo is the better choice.
 
 ## Side by side
 
@@ -18,13 +18,13 @@ Pick Matomo if you need a full Google Analytics replacement with ecommerce repor
 | Cookies            | None                  | Yes (3) ¹        |
 | Funnels            | ✓                     | ✓ ²              |
 | Retention, cohorts | ✓ ³                   | Cohorts ✓ ²      |
-| Self-host          | ✗ ⁴                   | ✓                |
+| Self-host          | ✓ ⁴                   | ✓                |
 | Ecommerce reports  | ✗ ⁵                   | ✓                |
 | History            | 12 mo free, 5 yr paid | 24 mo raw ⁶      |
 
-¹ Cookieless is an opt-in setting. ² Included in Cloud; paid plugins when self-hosted. ³ For signed-in users you identify. ⁴ The engine (OpenPanel) is open source. ⁵ Revenue tracking is included on every Privytics plan. ⁶ Reports are kept forever. Prices excl. VAT.
+¹ Cookieless is an opt-in setting. ² Included in Cloud; paid plugins when self-hosted. ³ For signed-in users you identify. ⁴ Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ⁵ Revenue tracking is included on every Privytics plan. ⁶ Reports are kept forever. Prices excl. VAT.
 
-Both store analytics data in EU data centres in Germany. Matomo is run by InnoCraft, a New Zealand company, and Privytics is operated from Spain.
+Both store analytics data in the EU. Matomo is run by InnoCraft, a New Zealand company, and Privytics is operated from Spain.
 
 Price per month at the same volume:
 
@@ -34,12 +34,12 @@ Price per month at the same volume:
 | 1M     | €40                | €172                |
 | 10M    | €200               | Contact sales       |
 
-Prices excl. VAT.
+Both give two months free on yearly billing. Prices excl. VAT.
 
 ## When Matomo is the better choice
 
 - You need ecommerce and site-search reports.
-- You want to host it yourself: Matomo's core is free and open source (GPL), with no traffic limit.
+- You want to self-host on an ordinary PHP and MySQL server. Matomo's free core (GPL) runs on one; Privytics has to be built from source and runs more services.
 - You are leaving Google Analytics and want to bring your history: Matomo has a Google Analytics importer.
 - You need a security certification: Matomo is ISO 27001:2022 certified.
 - You manage many sites: Cloud Business includes 30 websites and 30 team members.
@@ -81,7 +81,7 @@ The software is free, but funnels, cohorts and A/B tests are paid plugins. The T
 
 ### Is Matomo Cloud cheaper if I pay yearly?
 
-Yes. Paying yearly gives two months free, so the 50,000-hit plan costs €220 a year instead of €264, excl. VAT.
+Yes. Paying yearly gives two months free, so the 50,000-hit plan costs €220 a year instead of €264. Privytics gives two months free too: 100,000 events a month cost €100 a year instead of €120. Prices excl. VAT.
 
 ### Can I import my Matomo data into Privytics?
 
@@ -89,4 +89,4 @@ No. Privytics imports from Umami, Mixpanel and Amplitude on paid plans, so your 
 
 ### Can I leave Privytics later?
 
-Yes: Privytics runs on OpenPanel, an open-source engine (AGPL-3.0). You can export all your data, then self-host the engine or move to OpenPanel's own cloud.
+Yes: Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. You can export all your data, then [run Privytics on your own server](/blog/self-host-privytics) or move to OpenPanel's own cloud.

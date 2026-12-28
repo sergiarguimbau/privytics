@@ -23,10 +23,10 @@ We make Privytics, one of the tools below. Where another tool fits better, we sa
 |--------------|------------------|-------------|---------|------------------|
 | Mixpanel     | 1M events/mo     | $50/mo      | Yes     | US (EU option) ¹ |
 | Amplitude    | 2M events/mo     | Not listed  | Yes ²   | US (EU option)   |
-| Aptabase     | 20k events/mo    | $10/mo      | None    | Germany or US    |
-| Matomo Cloud | ✗ (21-day trial) | €22/mo      | Yes ³   | Germany          |
+| Aptabase     | 20k events/mo    | $10/mo      | None    | US or EU         |
+| Matomo Cloud | ✗ (21-day trial) | €22/mo      | Yes ³   | EU               |
 | PostHog      | 1M events/mo     | Pay per use | Yes ³   | US or EU         |
-| Privytics    | 10k events/mo    | €10/mo      | None    | Germany          |
+| Privytics    | 10k events/mo    | €10/mo      | None    | EU               |
 
 ¹ The region is chosen when you create a project and cannot be changed later. ² Can run without cookies if configured. ³ Cookieless is an opt-in setting. Prices excl. VAT.
 
@@ -41,7 +41,7 @@ We make Privytics, one of the tools below. Where another tool fits better, we sa
 | PostHog      | Free | Free | ~$325 ²       |
 | Privytics    | €10  | €40  | €200          |
 
-Monthly prices. Matomo counts hits (any page view, event, download, outlink or site search); the others count events. ¹ $576 a month on yearly billing. ² Anonymous events; about $1,080 if they are tied to identified users. Prices excl. VAT.
+Monthly prices. Matomo counts hits (any page view, event, download, outlink or site search); the others count events. ¹ $576 a month on yearly billing. ² Anonymous events; about $1,080 if they are tied to identified users. Matomo Cloud and Privytics give two months free on yearly billing. Prices excl. VAT.
 
 Mixpanel costs nothing up to 2M events a month (1M on the Free plan, 2M on Growth); from about 5M Privytics costs less. Mixpanel's free plan has unlimited seats, but you can only build cohorts on it, not save them. Aptabase costs less than Privytics at every volume here.
 
@@ -69,7 +69,7 @@ Cookieless product analytics on fixed monthly tiers, so a traffic spike inside y
 
 Each visitor gets an anonymous ID that changes every day; nothing is stored on the device. Retention, cohorts and user profiles work for signed-in users you identify. There are no feature flags or experiments.
 
-Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). Privytics is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel. The full comparison is in [Privytics vs Mixpanel](/blog/privytics-vs-mixpanel).
+Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. It is an independent service and is not affiliated with, endorsed by, or sponsored by OpenPanel. The full comparison is in [Privytics vs Mixpanel](/blog/privytics-vs-mixpanel).
 
 ## FAQ
 
@@ -87,4 +87,4 @@ Yes: calling `identify()` links events to your own user IDs. That is personal da
 
 ### Can I self-host a Mixpanel alternative?
 
-Matomo and Aptabase offer self-hosting (Matomo then charges for funnels and cohorts), and PostHog calls self-hosting officially unsupported. Privytics is managed only, but you can export all your data and self-host its open-source engine.
+Yes: Matomo, Aptabase and Privytics can all run on your own server. Matomo then charges for funnels and cohorts. Privytics is free to run, but you [build it from source](/blog/self-host-privytics) and our support covers only the hosted service. PostHog calls self-hosting officially unsupported.

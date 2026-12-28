@@ -7,7 +7,7 @@ updated: 2026-11-27
 tag: Comparison
 ---
 
-PostHog does more: it is an all-in-one suite with product analytics, feature flags, experiments and surveys, among other tools. Privytics focuses on analytics, with no cookies, a fixed monthly price and analytics data stored in EU data centres in Germany. Choose PostHog for one tool that does many jobs, and Privytics for simple, cookieless analytics with a bill you know in advance.
+PostHog does more: it is an all-in-one suite with product analytics, feature flags, experiments and surveys, among other tools. Privytics focuses on analytics, with no cookies, a fixed monthly price and analytics data stored in the EU. Choose PostHog for one tool that does many jobs, and Privytics for simple, cookieless analytics with a bill you know in advance.
 
 ## At a glance
 
@@ -16,12 +16,12 @@ PostHog does more: it is an all-in-one suite with product analytics, feature fla
 | Free plan                  | 10k events/mo         | 1M events/mo           |
 | From                       | €10/mo                | Pay per use            |
 | Cookies                    | None                  | Yes ¹                  |
-| Data stored in             | Germany               | US or EU               |
-| Self-host                  | ✗ ²                   | Unsupported            |
+| Data stored in             | EU                    | US or EU               |
+| Self-host                  | ✓ ²                   | ✓ ²                    |
 | History                    | 12 mo free, 5 yr paid | 1 yr free, 2 yr paid ³ |
 | Feature flags, experiments | ✗                     | ✓                      |
 
-Both have funnels, retention and cohorts; in Privytics, retention and cohorts are [for signed-in users you identify](/blog/funnels-retention-cohorts-without-cookies). ¹ Unless you turn on its cookieless mode. ² The engine (OpenPanel) is open source. ³ Longer on PostHog's paid packages, from $250/mo. Prices excl. VAT.
+Both have funnels, retention and cohorts; in Privytics, retention and cohorts are [for signed-in users you identify](/blog/funnels-retention-cohorts-without-cookies). ¹ Unless you turn on its cookieless mode. ² Without support from either company: PostHog has a one-step Docker script, and Privytics is open source (AGPL-3.0) and [built from source](/blog/self-host-privytics). ³ Longer on PostHog's paid packages, from $250/mo. Prices excl. VAT.
 
 ## Price at volume
 
@@ -36,7 +36,7 @@ PostHog analytics is free up to 1M events a month, then billed per event. Events
 | 2M           | €100      | ~$50               | ~$250               |
 | 10M          | €200      | ~$325              | ~$1,080             |
 
-PostHog figures are its [list prices](https://posthog.com/pricing) for analytics only. Prices excl. VAT.
+Privytics gives two months free on yearly billing. PostHog figures are its [list prices](https://posthog.com/pricing) for analytics only. Prices excl. VAT.
 
 ## When PostHog is the better choice
 

@@ -47,7 +47,7 @@ Privytics sets no cookies and stores nothing on your visitors' devices, so anony
 
 For developers: the ID is a hash of IP address, user agent and project ID, with a secret salt that rotates at midnight UTC. We keep the previous day's salt for one extra day, so a visit that runs past midnight is not split in two. Then we delete it.
 
-- **Data location:** analytics data is stored in EU data centres in Germany.
+- **Data location:** analytics data is stored in EU data centres.
 - **Contract:** a GDPR [data processing agreement](/dpa) is included on every plan, free included.
 - **Signed-in users:** calling `identify()` links events to your own user IDs. That is personal data, so you choose the lawful basis (often consent).
 - **Consent gating:** start with `disabled: true` and call `op.ready()` once the visitor agrees. It works with the [script tag](/for/script-tag) and the SDKs.

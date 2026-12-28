@@ -4,7 +4,7 @@
   "name": "Remix",
   "category": "Web",
   "title": "Remix analytics with Privytics, cookieless and EU-hosted",
-  "description": "Add product analytics to your Remix app with the @openpanel/web SDK. Cookieless by default, event data stored in Germany, and setup takes a few lines.",
+  "description": "Add product analytics to your Remix app with the @openpanel/web SDK. Cookieless by default, event data stored in the EU, and setup takes a few lines.",
   "tagline": "Cookieless analytics for Remix, with event data stored in the EU.",
   "docsUrl": "https://openpanel.dev/docs/sdks/web",
   "intro": "Privytics gives your Remix app page views, custom events, funnels and user profiles without cookies. You install the @openpanel/web SDK, point it at the Privytics ingestion API, and load it from your client entry file. Client-side navigations between Remix routes are picked up automatically, so the whole setup is one module and one import.",
@@ -83,7 +83,7 @@
     },
     {
       "q": "Where is the event data stored?",
-      "a": "Event data is stored in EU data centres in Germany. Privytics is built on the open-source OpenPanel engine and is not affiliated with OpenPanel."
+      "a": "Event data is stored in EU data centres. Privytics is built on the open-source OpenPanel engine and is not affiliated with OpenPanel."
     }
   ],
   "sourcesUsed": [

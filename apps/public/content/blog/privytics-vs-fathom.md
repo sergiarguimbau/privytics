@@ -15,14 +15,14 @@ Pick Fathom for simple, cookieless traffic stats; it has a 7-day trial and no fr
 |--------------------|-----------------------|-----------------|
 | Free plan          | 10k events/mo         | ✗ (7-day trial) |
 | From               | €10/mo                | $15/mo          |
-| Data stored in     | Germany               | US ³            |
+| Data stored in     | EU                    | US ³            |
 | Funnels            | ✓                     | ✗               |
 | Retention, cohorts | ✓ ¹                   | ✗               |
-| Self-host          | ✗ ²                   | ✗               |
+| Self-host          | ✓ ²                   | ✗               |
 | Sites              | 1 free, more paid     | 50+             |
 | History            | 12 mo free, 5 yr paid | Unlimited ⁴     |
 
-¹ For signed-in users you identify. ² The engine (OpenPanel) is open source. ³ EU visitors' IP addresses are removed on EU servers; the anonymised data is stored in the US. ⁴ While you are a customer. Both set no cookies and track custom events and revenue. Prices excl. VAT.
+¹ For signed-in users you identify. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). ³ EU visitors' IP addresses are removed on EU servers; the anonymised data is stored in the US. ⁴ While you are a customer. Both set no cookies and track custom events and revenue. Prices excl. VAT.
 
 ## Price by volume
 
@@ -32,7 +32,7 @@ Pick Fathom for simple, cookieless traffic stats; it has a 7-day trial and no fr
 | 1M             | €40       | $60    |
 | 10M            | €200      | $200   |
 
-Both count each page view and custom event as one; Privytics also counts outgoing-link clicks. Fathom gives two months free on yearly billing. Prices excl. VAT.
+Both count each page view and custom event as one; Privytics also counts outgoing-link clicks. Both give two months free on yearly billing. Prices excl. VAT.
 
 ## When Fathom is the better choice
 
@@ -44,8 +44,8 @@ Both count each page view and custom event as one; Privytics also counts outgoin
 
 - **You want a free plan.** 10,000 events a month for one project, with no credit card and no time limit. Fathom's trial lasts 7 days and asks for a card up front.
 - **You need product analytics.** Funnels, user flows and alerts, plus retention and cohorts for the users you identify.
-- **Data location matters to you.** Analytics data is stored in EU data centres in Germany, and a GDPR [DPA](/dpa) is included on every plan.
-- **You want an open engine.** Privytics runs on OpenPanel, an open-source analytics engine (AGPL-3.0). You can export all your data and self-host the engine at any time.
+- **Data location matters to you.** Analytics data is stored in EU data centres, and a GDPR [DPA](/dpa) is included on every plan.
+- **You want open source.** Privytics is open source (AGPL-3.0) and built on the OpenPanel engine. You can [run it on your own server](/blog/self-host-privytics) and export all your data at any time.
 
 ## Funnels, retention and cohorts
 
