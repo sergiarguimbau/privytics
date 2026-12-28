@@ -258,6 +258,29 @@ function Component() {
     form.clearErrors();
   }, [isWebsite, isApp, isBackend, form]);
 
+  const completeWebsite = () => {
+    const value = toOrigin(form.getValues('domain') ?? '');
+    if (!value) {
+      return;
+    }
+    form.setValue('domain', value, { shouldValidate: true });
+    // The origin added for the website follows the website; the
+    // ones the user added by hand stay.
+    const cors = form.getValues().cors;
+    const previous = autoOrigin.current;
+    autoOrigin.current = value;
+    if (previous && cors.includes(previous)) {
+      form.setValue(
+        'cors',
+        cors.map((origin) => (origin === previous ? value : origin))
+      );
+      return;
+    }
+    if (cors.length === 0) {
+      form.setValue('cors', [value, LOCAL_DEV_ORIGIN]);
+    }
+  };
+
   // `enforceAccess` checks any organizationId key that is present, even an
   // undefined one, so each branch sends only its own workspace field.
   const onSubmit: SubmitHandler<IForm> = ({
@@ -290,7 +313,14 @@ function Component() {
     form.formState.errors.backend?.message;
 
   return (
-    <form className="col" onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
+    <form
+      className="col"
+      onSubmit={(event) => {
+        // Enter submits while the field still has focus, so no blur ran.
+        completeWebsite();
+        return form.handleSubmit(onSubmit, onInvalid)(event);
+      }}
+    >
       <OnboardingHeading
         className="mb-10"
         description="A project is one website, app or service you want to track. You can add more later."
@@ -451,28 +481,7 @@ function Component() {
             placeholder="acme.com"
             size="xl"
             {...form.register('domain')}
-            onBlur={(event) => {
-              const value = toOrigin(event.target.value);
-              if (!value) {
-                return;
-              }
-              form.setValue('domain', value, { shouldValidate: true });
-              // The origin added for the website follows the website; the
-              // ones the user added by hand stay.
-              const cors = form.getValues().cors;
-              const previous = autoOrigin.current;
-              autoOrigin.current = value;
-              if (previous && cors.includes(previous)) {
-                form.setValue(
-                  'cors',
-                  cors.map((origin) => (origin === previous ? value : origin))
-                );
-                return;
-              }
-              if (cors.length === 0) {
-                form.setValue('cors', [value, LOCAL_DEV_ORIGIN]);
-              }
-            }}
+            onBlur={completeWebsite}
           />
           {domain && (
             <button

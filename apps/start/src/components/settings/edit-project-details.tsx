@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Widget, WidgetBody, WidgetHead } from '@/components/widget';
 import { handleError, useTRPC } from '@/integrations/trpc/react';
+import { toOrigin } from '@/utils/origin';
 
 type Props = { project: IServiceProjectWithClients };
 
@@ -111,7 +112,9 @@ export default function EditProjectDetails({ project }: Props) {
           <AnimateHeight open={hasDomain}>
             <Input
               placeholder="https://example.com"
-              {...form.register('domain')}
+              {...form.register('domain', {
+                setValueAs: (value: string | null) => value && toOrigin(value),
+              })}
               className="mb-4"
               defaultValue={project.domain ?? ''}
               error={form.formState.errors.domain?.message}

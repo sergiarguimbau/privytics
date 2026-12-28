@@ -86,13 +86,13 @@ test('the form validates name, type and domain before creating anything', async 
   await expect(dialog.getByText('Issues')).toHaveCount(2);
 
   await dialog.getByLabel('Project name').fill('E2E org never created');
-  await dialog.getByLabel('Domain').fill('not a url');
+  await dialog.getByLabel('Domain', { exact: true }).fill('not a url');
   await submit(dialog);
   await expect(dialog.getByText('Issues')).toHaveCount(1);
   await shot(page, 'create-project-validation');
 
   await dialog.getByText('Website', { exact: true }).click();
-  await expect(dialog.getByLabel('Domain')).toBeHidden();
+  await expect(dialog.getByLabel('Domain', { exact: true })).toBeHidden();
   await expect(dialog.getByRole('switch', { name: /^App/ })).toBeEnabled();
   await dialog.getByText('App', { exact: true }).click();
   await expect(dialog.getByRole('switch', { name: /^Website/ })).toBeDisabled();
@@ -105,6 +105,23 @@ test('the form validates name, type and domain before creating anything', async 
   expect(after.length).toBe(before.length);
 });
 
+test('Enter in the domain field completes the address', async ({ page }) => {
+  // Aborted, so no project is created.
+  let sent: { domain: string; cors: string[] } | undefined;
+  await page.route('**/trpc/project.create*', (route) => {
+    sent = route.request().postDataJSON().json;
+    return route.abort();
+  });
+  const dialog = await openFromActionMenu(page);
+  await dialog.getByLabel('Project name').fill('E2E org enter');
+  await dialog.getByText('Website', { exact: true }).click();
+  await dialog.getByLabel('Domain', { exact: true }).fill('enter.example.com');
+  await dialog.getByLabel('Domain', { exact: true }).press('Enter');
+
+  await expect.poll(() => sent?.domain).toBe('https://enter.example.com');
+  expect(sent?.cors).toEqual(['https://enter.example.com']);
+});
+
 test('a website + backend project is created with its domains and leads into setup', async ({
   page,
   seed,
@@ -115,7 +132,7 @@ test('a website + backend project is created with its domains and leads into set
 
   await dialog.getByLabel('Project name').fill(name);
   await dialog.getByText('Website', { exact: true }).click();
-  const domain = dialog.getByLabel('Domain');
+  const domain = dialog.getByLabel('Domain', { exact: true });
   await domain.fill('https://e2e-org.example.com');
   await domain.blur();
   // Leaving the domain field seeds the allowed domains with it.

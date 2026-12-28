@@ -47,7 +47,9 @@ export default function AddProject() {
   // The domain's origin is kept in "Allowed domains" as it is typed (a website
   // with none refuses every browser event); origins added by hand stay.
   const mirroredOrigin = useRef<string | null>(null);
-  const domainField = form.register('domain');
+  const domainField = form.register('domain', {
+    setValueAs: (value: string | null) => value && toOrigin(value),
+  });
   const mirrorDomain = (domain: string) => {
     const next = domain.includes('.') ? toOrigin(domain) : null;
     const previous = mirroredOrigin.current;

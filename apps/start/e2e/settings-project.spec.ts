@@ -100,7 +100,10 @@ test.describe('details', () => {
 
     await page.getByLabel('Name').fill(renamed);
     await page.getByRole('switch').click();
-    await page.getByPlaceholder('https://example.com').fill(DOMAIN);
+    // Typed without the scheme, as people do.
+    await page
+      .getByPlaceholder('https://example.com')
+      .fill(DOMAIN.replace('https://', ''));
     await addTag(page, /Add a domain/, 'allowed.example.com');
     await addTag(page, /Add a domain/, '*');
     await expect(page.getByText('https://allowed.example.com')).toBeVisible();
@@ -185,7 +188,10 @@ test.describe('details', () => {
     await gotoHydrated(page, settingsPath('details'), saveButton);
 
     await page.getByRole('switch').click();
-    await page.getByPlaceholder('https://example.com').fill(DOMAIN);
+    // Typed without the scheme, as people do.
+    await page
+      .getByPlaceholder('https://example.com')
+      .fill(DOMAIN.replace('https://', ''));
     await addTag(page, /Add a domain/, 'allowed.example.com');
     await addTag(page, /Add a domain/, 'allowed.example.com');
     await addTag(page, /Add a domain/, '*');

@@ -282,6 +282,31 @@ test('the timezone picker searches and keeps the choice', async ({
   await expect(page.getByRole('option')).toHaveCount(0);
 });
 
+test('Enter in the website field completes the address, like the button does', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await continueAsUser(context, baseURL);
+  // Aborted, so no project is created.
+  let sent: { domain: string; cors: string[] } | undefined;
+  await page.route('**/trpc/onboarding.project*', (route) => {
+    sent = route.request().postDataJSON().json;
+    return route.abort();
+  });
+  await gotoHydrated(page, '/onboarding/project');
+  await page.getByLabel('Project name').fill('E2E auth enter');
+  await page.getByRole('button', { name: /^Website/ }).click();
+  await page.getByLabel('Website URL').fill('enter.example.com');
+  await page.getByLabel('Website URL').press('Enter');
+
+  await expect.poll(() => sent?.domain).toBe('https://enter.example.com');
+  expect(sent?.cors).toEqual([
+    'https://enter.example.com',
+    'http://localhost:*',
+  ]);
+});
+
 test('a website project leads to the connect step with its one-time credentials', async ({
   page,
   context,
