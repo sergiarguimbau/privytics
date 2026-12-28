@@ -138,7 +138,7 @@ Keep the system stopped while the images build, because 8 GB may not be enough f
 
 ## If you want something easier to host
 
-[Umami](/blog/privytics-vs-umami) needs only a database and has a ready-made image. [OpenPanel](/blog/privytics-vs-openpanel) publishes ready-made images of the same engine and has more self-hosting documentation. Both are good choices.
+[Umami](/blog/privytics-vs-umami) needs only a database and has a ready-made image. [OpenPanel](/blog/privytics-vs-openpanel) has more self-hosting documentation and free ready-made images of its version 2. On 28 December 2026 the images of version 3, the engine Privytics is built on, were for its paying supporters. Both are good choices.
 
 ## Licence
 

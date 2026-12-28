@@ -18,7 +18,7 @@ Privytics and OpenPanel Cloud run the same open-source engine, so you get the sa
 | History   | 12 mo free, 5 yr paid | While account active |
 | Projects  | 1 on free plan ³      | Unlimited            |
 
-¹ No card needed. Approved open-source projects get a free plan. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). OpenPanel publishes ready-made images. ³ Paid plans can add more. Prices excl. VAT.
+¹ No card needed. Approved open-source projects get a free plan. ² Open source (AGPL-3.0); you [build it from source](/blog/self-host-privytics). OpenPanel publishes free ready-made images of its version 2. ³ Paid plans can add more. Prices excl. VAT.
 
 Both set no cookies, store analytics data in the EU and include funnels, retention and cohorts (for signed-in users you identify).
 
@@ -36,7 +36,7 @@ Both give 2 months free on yearly billing: 100k events cost €100 a year on Pri
 - You want to support the project directly. OpenPanel Cloud is the engine's own hosted service.
 - You run several small sites. Every OpenPanel plan, from $2.50 a month, includes unlimited websites and apps.
 - You want your events kept for as long as your account is open.
-- You want the easiest way to self-host. Both are free on your own server with no event limits, but [OpenPanel](https://openpanel.dev/docs/self-hosting/deploy-docker-compose) publishes ready-made images and full self-hosting docs. With Privytics you build the images yourself.
+- You want the easiest way to self-host. Both are free on your own server with no event limits, but [OpenPanel](https://openpanel.dev/docs/self-hosting/deploy-docker-compose) publishes full self-hosting docs and free ready-made images of its version 2 (version 3 was for its paying supporters on 28 December 2026). With Privytics you build the images yourself.
 
 ## When Privytics fits
 

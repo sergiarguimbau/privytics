@@ -762,7 +762,7 @@ function HeroChart() {
   return (
     <div className="chart" aria-hidden="true">
       <div className="chart-head">
-        <span className="chart-title">Signups this week</span>
+        <span className="chart-title">Example: signups this week</span>
         <span className="chart-value">
           1,284<span className="up">+18%</span>
         </span>
