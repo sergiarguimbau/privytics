@@ -41,13 +41,13 @@ function makeSteps(
       day: 0,
       step: 'first',
       template: 'onboarding-welcome',
-      data: () => ({ firstName: 'A', dashboardUrl: 'x', hasData: true }),
+      data: () => ({ firstName: 'A', dashboardUrl: 'x', installUrl: 'x', hasData: true }),
     }),
     step<Ctx, 'onboarding-dashboards'>({
       day: 10,
       step: 'second',
       template: 'onboarding-dashboards',
-      data: () => ({ firstName: 'A', dashboardUrl: 'x', hasData: true }),
+      data: () => ({ firstName: 'A', dashboardUrl: 'x', installUrl: 'x', hasData: true }),
     }),
   ];
   return base.map((entry, index) => ({ ...entry, ...overrides[index] }));

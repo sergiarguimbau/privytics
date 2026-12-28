@@ -7,6 +7,7 @@ import { withUtm } from '../utm';
 export const zOnboardingWelcome = z.object({
   firstName: z.string().optional(),
   dashboardUrl: z.string(),
+  installUrl: z.string(),
   hasData: z.boolean().default(false),
 });
 
@@ -15,6 +16,7 @@ export default OnboardingWelcome;
 export function OnboardingWelcome({
   firstName,
   dashboardUrl = 'https://app.privytics.com',
+  installUrl = dashboardUrl,
   hasData = false,
   unsubscribeUrl,
 }: Props & { unsubscribeUrl?: string }) {
@@ -47,13 +49,10 @@ export function OnboardingWelcome({
           <List
             items={[
               <Link
-                href={withUtm(
-                  'https://privytics.com/docs',
-                  'onboarding-welcome'
-                )}
+                href={withUtm(installUrl, 'onboarding-welcome')}
                 key="install"
               >
-                Install the tracking script
+                Install Privytics, or copy the prompt for your AI assistant
               </Link>,
               <Link
                 href={withUtm(
@@ -77,5 +76,7 @@ export function OnboardingWelcome({
 OnboardingWelcome.PreviewProps = {
   firstName: 'Alex',
   dashboardUrl: 'https://app.privytics.com/org-id',
+  installUrl:
+    'https://app.privytics.com/org-id/project-id/settings/tracking',
   hasData: false,
 };

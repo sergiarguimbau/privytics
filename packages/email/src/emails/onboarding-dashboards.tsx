@@ -7,6 +7,7 @@ import { withUtm } from '../utm';
 export const zOnboardingDashboards = z.object({
   firstName: z.string().optional(),
   dashboardUrl: z.string(),
+  installUrl: z.string(),
   hasData: z.boolean().default(false),
   eventsCount: z.number().optional(),
 });
@@ -19,6 +20,7 @@ export default OnboardingDashboards;
 export function OnboardingDashboards({
   firstName,
   dashboardUrl = 'https://app.privytics.com',
+  installUrl = dashboardUrl,
   hasData = false,
   eventsCount,
   unsubscribeUrl,
@@ -34,13 +36,8 @@ export function OnboardingDashboards({
         <Text>
           If you still want to try Privytics, the install is the only thing in
           the way:{' '}
-          <Link
-            href={withUtm(
-              'https://privytics.com/docs',
-              'onboarding-dashboards'
-            )}
-          >
-            install guide
+          <Link href={withUtm(installUrl, 'onboarding-dashboards')}>
+            open your install page
           </Link>
           .
         </Text>
@@ -91,6 +88,8 @@ export function OnboardingDashboards({
 OnboardingDashboards.PreviewProps = {
   firstName: 'Alex',
   dashboardUrl: 'https://app.privytics.com/org-id',
+  installUrl:
+    'https://app.privytics.com/org-id/project-id/settings/tracking',
   hasData: true,
   eventsCount: 48_211,
 };

@@ -5,6 +5,7 @@ import { withUtm } from '../utm';
 
 export const zOnboardingWhatToTrack = z.object({
   firstName: z.string().optional(),
+  installUrl: z.string(),
   hasData: z.boolean().default(false),
   eventsCount: z.number().optional(),
 });
@@ -16,6 +17,7 @@ export type Props = z.infer<typeof zOnboardingWhatToTrack>;
 export default OnboardingWhatToTrack;
 export function OnboardingWhatToTrack({
   firstName,
+  installUrl = 'https://app.privytics.com',
   hasData = false,
   eventsCount,
   unsubscribeUrl,
@@ -53,18 +55,13 @@ export function OnboardingWhatToTrack({
           <Text>
             Usually that means the install didn't happen, or something is
             blocking the script. Both are quick to sort out:{' '}
-            <Link
-              href={withUtm(
-                'https://privytics.com/docs',
-                'onboarding-what-to-track'
-              )}
-            >
-              install guide
+            <Link href={withUtm(installUrl, 'onboarding-what-to-track')}>
+              open your install page
             </Link>
             .
           </Text>
           <Text>
-            If something in the docs didn't make sense, reply and tell me where
+            If something didn't make sense, reply and tell me where
             you got stuck. That helps me either way.
           </Text>
         </>
@@ -76,6 +73,8 @@ export function OnboardingWhatToTrack({
 
 OnboardingWhatToTrack.PreviewProps = {
   firstName: 'Alex',
+  installUrl:
+    'https://app.privytics.com/org-id/project-id/settings/tracking',
   hasData: true,
   eventsCount: 12_544,
 };

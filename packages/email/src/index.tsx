@@ -18,6 +18,8 @@ function redactEmail(email: string): string {
 export * from './unsubscribe';
 
 const FROM = process.env.EMAIL_SENDER ?? 'hello@privytics.com';
+// The sending domain has no mailbox, and several templates invite a reply.
+const REPLY_TO = 'support@privytics.com';
 
 export type EmailData<T extends TemplateKey> = z.infer<Templates[T]['schema']>;
 export type EmailTemplate = keyof Templates;
@@ -95,6 +97,7 @@ export async function sendEmail<T extends TemplateKey>(
       const transport = createSmtpTransport();
       const res = await transport.sendMail({
         from: FROM,
+        replyTo: REPLY_TO,
         to,
         subject,
         html,
@@ -122,6 +125,7 @@ export async function sendEmail<T extends TemplateKey>(
   try {
     const res = await resend.emails.send({
       from: FROM,
+      replyTo: REPLY_TO,
       to,
       subject,
       react: <template.Component {...(props.data as any)} />,

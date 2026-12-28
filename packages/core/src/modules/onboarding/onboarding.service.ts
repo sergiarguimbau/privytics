@@ -307,6 +307,15 @@ const syncGetters = {
   dashboardUrl: (ctx: OnboardingContext) => {
     return `${ctx.dashboardUrl}/${ctx.org.id}`;
   },
+  // Only shown to a workspace without any event, so every project still needs
+  // the install and the first one will do.
+  installUrl: (ctx: OnboardingContext) => {
+    const [project] = ctx.org.projects;
+    const workspaceUrl = `${ctx.dashboardUrl}/${ctx.org.id}`;
+    return project
+      ? `${workspaceUrl}/${project.id}/settings/tracking`
+      : workspaceUrl;
+  },
 } as const;
 
 const ONBOARDING_EMAILS: SequenceStep<OnboardingContext>[] = [
@@ -317,6 +326,7 @@ const ONBOARDING_EMAILS: SequenceStep<OnboardingContext>[] = [
     data: async (ctx) => ({
       firstName: syncGetters.firstName(ctx),
       dashboardUrl: syncGetters.dashboardUrl(ctx),
+      installUrl: syncGetters.installUrl(ctx),
       hasData: (await ctx.getUsage()).hasData,
     }),
   }),
@@ -328,6 +338,7 @@ const ONBOARDING_EMAILS: SequenceStep<OnboardingContext>[] = [
       const usage = await ctx.getUsage();
       return {
         firstName: syncGetters.firstName(ctx),
+        installUrl: syncGetters.installUrl(ctx),
         hasData: usage.hasData,
         eventsCount: usage.eventsCount,
       };
@@ -342,6 +353,7 @@ const ONBOARDING_EMAILS: SequenceStep<OnboardingContext>[] = [
       return {
         firstName: syncGetters.firstName(ctx),
         dashboardUrl: syncGetters.dashboardUrl(ctx),
+        installUrl: syncGetters.installUrl(ctx),
         hasData: usage.hasData,
         eventsCount: usage.eventsCount,
       };

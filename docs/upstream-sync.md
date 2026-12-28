@@ -125,6 +125,11 @@ changing the rule also means recalculating past sessions from their
 with the old value, and the sums go wrong. Run it again 2 hours after the
 deploy for the sessions that were open at that moment.
 
+**Keep our first-event defaults** when upstream changes onboarding or its emails:
+a website project also accepts `LOCAL_DEV_ORIGIN` from the start (dashboard and
+MCP `create_project`), onboarding emails link to the project's own install page
+(`installUrl`), and every email has a `replyTo` mailbox we read.
+
 One safeguard when linking out: following upstream docs verbatim leaves the
 default `apiUrl`, which sends events to OpenPanel's host. The note in
 `apps/start/src/components/onboarding/install-manual.tsx` covers the install

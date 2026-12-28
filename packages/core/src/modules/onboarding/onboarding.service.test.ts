@@ -147,6 +147,25 @@ test('sends the no-data branch of what-to-track on day 2', async () => {
   });
 });
 
+test('links the install page of the first project, or the workspace without one', async () => {
+  const { dashboardUrl } = testCoreConfig();
+  organizationFindMany.mockResolvedValue([
+    org({ projects: [{ id: 'site' }, { id: 'app' }] }),
+    org({ id: 'org-2', projects: [] }),
+  ]);
+
+  await runOnboardingCron(deps, logger);
+
+  const links = sendEmail.mock.calls.map(
+    ([, options]) =>
+      (options as { data: { installUrl: string } }).data.installUrl
+  );
+  expect(links).toEqual([
+    `${dashboardUrl}/org-1/site/settings/tracking`,
+    `${dashboardUrl}/org-2`,
+  ]);
+});
+
 test('completes onboarding once a subscribed org is past the last email', async () => {
   organizationFindMany.mockResolvedValue([
     org({
