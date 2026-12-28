@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 372" width="560" height="372" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">Eight weeks in which nothing changed</title>
+  <desc id="desc">Simulated signups for a site with 250 visitors a week and a constant 3% signup rate: 12, 12, 9, 7, 7, 4, 9 and 11. From week five to week six they fall by 43%, and from week six to week seven they rise by 125%.</desc>
+
+  <rect width="560" height="372" rx="12" fill="#f5f9f9"/>
+  <text x="28" y="42" font-size="21" font-weight="600" fill="#0f1719">Eight weeks in which nothing changed</text>
+  <text x="28" y="70" font-size="18" fill="#5d6d73">Simulated: 250 visitors a week, 3% sign up</text>
+
+  <line x1="28" y1="290" x2="532" y2="290" stroke="#d3e0de" stroke-width="2"/>
+  <path d="M40.5 290 V126 Q40.5 122 44.5 122 H74.5 Q78.5 122 78.5 126 V290 Z" fill="#0c6b69"/>
+  <text x="59.5" y="113" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">12</text>
+  <path d="M103.5 290 V126 Q103.5 122 107.5 122 H137.5 Q141.5 122 141.5 126 V290 Z" fill="#0c6b69"/>
+  <text x="122.5" y="113" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">12</text>
+  <text x="122.5" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#5d6d73">0%</text>
+  <path d="M166.5 290 V168 Q166.5 164 170.5 164 H200.5 Q204.5 164 204.5 168 V290 Z" fill="#0c6b69"/>
+  <text x="185.5" y="155" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">9</text>
+  <text x="185.5" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#5d6d73">−25%</text>
+  <path d="M229.5 290 V196 Q229.5 192 233.5 192 H263.5 Q267.5 192 267.5 196 V290 Z" fill="#0c6b69"/>
+  <text x="248.5" y="183" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">7</text>
+  <text x="248.5" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#5d6d73">−22%</text>
+  <path d="M292.5 290 V196 Q292.5 192 296.5 192 H326.5 Q330.5 192 330.5 196 V290 Z" fill="#0c6b69"/>
+  <text x="311.5" y="183" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">7</text>
+  <text x="311.5" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#5d6d73">0%</text>
+  <path d="M355.5 290 V238 Q355.5 234 359.5 234 H389.5 Q393.5 234 393.5 238 V290 Z" fill="#0c6b69"/>
+  <text x="374.5" y="225" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">4</text>
+  <text x="374.5" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#0f1719">−43%</text>
+  <path d="M418.5 290 V168 Q418.5 164 422.5 164 H452.5 Q456.5 164 456.5 168 V290 Z" fill="#0c6b69"/>
+  <text x="437.5" y="155" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">9</text>
+  <text x="437.5" y="320" text-anchor="middle" font-size="17" font-weight="600" fill="#0f1719">+125%</text>
+  <path d="M481.5 290 V140 Q481.5 136 485.5 136 H515.5 Q519.5 136 519.5 140 V290 Z" fill="#0c6b69"/>
+  <text x="500.5" y="127" text-anchor="middle" font-size="19" font-weight="600" fill="#0f1719">11</text>
+  <text x="500.5" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#5d6d73">+22%</text>
+  <text x="28" y="352" font-size="18" fill="#5d6d73">Signups, and the change on the week before</text>
+</svg>

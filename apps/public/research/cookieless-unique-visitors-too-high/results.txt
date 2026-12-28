@@ -1,0 +1,30 @@
+Invented traffic. "shown" is what a tool with a daily ID reports for the period.
+
+site                      days seed  people   shown  factor  average day  days x average / people  came on one day only
+Marketing site               1    7    1080    1080    1.00       1080.0                     1.00                  100%
+Marketing site               1    8     752     752    1.00        752.0                     1.00                  100%
+Marketing site               1    9     719     719    1.00        719.0                     1.00                  100%
+Marketing site               7    7    4663    6052    1.30        864.6                     1.30                   75%
+Marketing site               7    8    5659    7215    1.27       1030.7                     1.27                   77%
+Marketing site               7    9    3998    5095    1.27        727.9                     1.27                   77%
+Marketing site              30    7   19273   26535    1.38        884.5                     1.38                   71%
+Marketing site              30    8   21186   28717    1.36        957.2                     1.36                   72%
+Marketing site              30    9   23921   32241    1.35       1074.7                     1.35                   72%
+Online shop                  1    7     260     260    1.00        260.0                     1.00                  100%
+Online shop                  1    8     338     338    1.00        338.0                     1.00                  100%
+Online shop                  1    9     277     277    1.00        277.0                     1.00                  100%
+Online shop                  7    7    2127    3016    1.42        430.9                     1.42                   69%
+Online shop                  7    8    2601    3753    1.44        536.1                     1.44                   68%
+Online shop                  7    9    2081    3008    1.45        429.7                     1.45                   66%
+Online shop                 30    7    8546   13527    1.58        450.9                     1.58                   62%
+Online shop                 30    8   10899   17195    1.58        573.2                     1.58                   62%
+Online shop                 30    9    7803   12386    1.59        412.9                     1.59                   61%
+Product people log in to     1    7     177     177    1.00        177.0                     1.00                  100%
+Product people log in to     1    8     194     194    1.00        194.0                     1.00                  100%
+Product people log in to     1    9     104     104    1.00        104.0                     1.00                  100%
+Product people log in to     7    7     800    1820    2.27        260.0                     2.27                   36%
+Product people log in to     7    8    1127    2487    2.21        355.3                     2.21                   35%
+Product people log in to     7    9     770    1757    2.28        251.0                     2.28                   31%
+Product people log in to    30    7    2590    8479    3.27        282.6                     3.27                   24%
+Product people log in to    30    8    3623   11797    3.26        393.2                     3.26                   26%
+Product people log in to    30    9    3264   10514    3.22        350.5                     3.22                   25%

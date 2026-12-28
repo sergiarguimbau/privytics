@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">When Search Console impressions were correct in 2025 and 2026</title>
+  <desc id="desc">In 2025, impressions were correct until 12 May and too high from 13 May to the end of the year. In 2026, they were too high until 27 April and correct from 28 April. Only the 15 dates from 28 April to 12 May are correct in both years.</desc>
+  <rect width="720" height="372" rx="12" fill="#f5f9f9"/>
+
+  <text x="24" y="46" font-size="24" font-weight="700" fill="#0f1719">Impressions in Google Search Console</text>
+
+  <g font-size="24" font-weight="600" fill="#0f1719">
+    <text x="24" y="118">2025</text>
+    <text x="24" y="198">2026</text>
+  </g>
+
+  <!-- 592 px for 365 days, from x = 104 -->
+  <rect x="104" y="78" width="214" height="64" fill="#0c6b69"/>
+  <rect x="318" y="78" width="378" height="64" fill="#ffffff" stroke="#5d6d73" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="104" y="158" width="190" height="64" fill="#ffffff" stroke="#5d6d73" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="294" y="158" width="402" height="64" fill="#0c6b69"/>
+
+  <g font-size="23" font-weight="600" text-anchor="middle">
+    <text x="199" y="118" fill="#ffffff">Correct</text>
+    <text x="507" y="118" fill="#5d6d73">Too high</text>
+    <text x="199" y="198" fill="#5d6d73">Too high</text>
+    <text x="507" y="198" fill="#ffffff">Correct</text>
+  </g>
+
+  <g font-size="21" fill="#5d6d73">
+    <text x="104" y="254">Jan</text>
+    <text x="250" y="254" text-anchor="middle">Apr</text>
+    <text x="398" y="254" text-anchor="middle">Jul</text>
+    <text x="547" y="254" text-anchor="middle">Oct</text>
+    <text x="696" y="254" text-anchor="end">Dec</text>
+  </g>
+
+  <rect x="294" y="68" width="24" height="164" fill="none" stroke="#0f1719" stroke-width="3"/>
+  <line x1="306" y1="232" x2="306" y2="284" stroke="#0f1719" stroke-width="3"/>
+
+  <text x="306" y="314" font-size="24" font-weight="700" fill="#0f1719" text-anchor="middle">28 April to 12 May</text>
+  <text x="306" y="346" font-size="23" fill="#0f1719" text-anchor="middle">The only 15 dates correct in both years</text>
+</svg>

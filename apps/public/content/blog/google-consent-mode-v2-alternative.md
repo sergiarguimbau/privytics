@@ -31,9 +31,9 @@ It works with four signals:
 The two setups differ in what Google receives when a visitor declines:
 
 - **Basic:** tags wait for the visitor's choice. If they decline, nothing is sent.
-- **Advanced:** tags load on every page, with defaults set to denied. If the visitor declines, Google still gets cookieless pings.
+- **Advanced:** [tags load on every page, with defaults set to denied](/blog/european-websites-before-consent). If the visitor declines, [Google still gets cookieless pings](/blog/google-analytics-after-reject).
 
-Each ping carries the consent choice, a timestamp, the user agent, the referrer, an ad-click flag and a random number. So in advanced mode, "declined" does not mean nothing happens. Whether that is acceptable is a call for your DPO, not your ad agency.
+Each ping carries the consent choice, a timestamp, the browser, the address and title of the page, the page before it, an ad-click flag and a random number. So in advanced mode, "declined" does not mean nothing happens. Whether that is acceptable is a call for your DPO, not your ad agency.
 
 ## What happens to visitors who decline
 
@@ -50,7 +50,7 @@ So in GA4, retention and cohorts only cover visitors who accepted.
 
 ## The cookieless alternative
 
-Cookieless analytics stores nothing on the visitor's device, which removes the usual trigger for the banner rule. So anonymous analytics [generally needs no cookie banner](/blog/cookieless-analytics-gdpr-cookie-banner), and there is no consent signal to send.
+Cookieless analytics stores nothing on the visitor's device, which removes [the usual trigger for the banner rule](/blog/eu-cookie-banner-reform). So anonymous analytics [generally needs no cookie banner](/blog/cookieless-analytics-gdpr-cookie-banner), and there is no consent signal to send.
 
 That is how we built Privytics: each visitor gets an anonymous ID that changes every day. For developers: the ID is a hash of IP address, user agent and project ID, with a secret salt that rotates at midnight UTC.
 
@@ -86,7 +86,7 @@ Whether GA4 itself is lawful in the EU is a separate question, covered in [is Go
 ## Switching from GA4
 
 1. **Decide what you need Google for.** If you don't buy Google Ads, the answer is often nothing. If you do, keep GA4 for the ads and measure your site with Privytics.
-2. **Run both for a few weeks.** Expect higher numbers on the cookieless side: visitors who decline are counted, and an anonymous visitor who returns on another day counts again.
+2. **Run both for a few weeks.** Expect higher numbers on the cookieless side: visitors who decline are counted, and [an anonymous visitor who returns on another day counts again](/blog/cookieless-unique-visitors-too-high).
 3. **Trim the banner.** Any other tag that stores data on the device brings the banner back, so check them all.
 
 The step-by-step version is in [migrating from GA4 to cookieless analytics](/blog/migrate-from-google-analytics-ga4-cookieless).

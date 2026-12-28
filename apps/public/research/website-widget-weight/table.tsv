@@ -1,0 +1,32 @@
+group	name	kb	range	wireKb	requests	servers	cookies	storageKeys	kbAfterClick	secondPageWireKb
+analytics	Google Analytics	161	161-161	185	2	2	2	0		
+analytics	Meta pixel	108	108-108	125	3	2	0	0		
+analytics	Matomo	71	71-71	94	3	2	2	0		
+analytics	Umami	6	6-6	21	2	2	0	0		
+analytics	Privytics	5	5-5	21	2	2	0	0		
+analytics	Plausible	2	2-2	17	1	1	0	0		
+lazy	YouTube far down the page	1293	1293-1293	1369	15	7	5	2		
+lazy	YouTube far down the page with loading=lazy	0	0-0	7	0	0	0	0		
+placeholder	Calendly own popup link	7	7-7	22	2	1	1	0	4172	
+placeholder	Calendly booking form	0	0-0	7	0	0	0	0	4165	
+placeholder	Instagram post	0	0-0	7	0	0	0	0	2014	
+placeholder	YouTube video	0	0-0	7	0	0	0	0	1295	
+secondPage	Calendly booking form	4502	4502-4502	4631	36	10	4	4		43
+secondPage	SoundCloud track	1491	1491-1491	1564	99	6	0	1		20
+secondPage	YouTube video	1299	1299-1303	1394	18	9	5	2		70
+widget	Calendly booking form	4502	4502-4503	4631	36	10	4	4		
+widget	SoundCloud track	1490	1490-1491	1562	99	6	0	1		
+widget	YouTube video	1298	1298-1299	1393	18	9	5	2		
+widget	YouTube video, no-cookie address	1295	1295-1295	1375	15	7	0	2		
+widget	Facebook page box	1084	1084-1085	1160	26	3	0	0		
+widget	Instagram post	1076	1076-1081	1370	37	3	0	0		
+widget	Google reCAPTCHA (checkbox)	844	844-880	911	13	3	1	2		
+widget	Spotify track	831	831-831	913	34	7	2	0		
+widget	Google Maps	763	763-763	841	37	6	0	0		
+widget	hCaptcha	586	586-586	629	5	4	1	0		
+widget	OpenStreetMap	550	550-550	616	9	2	0	0		
+widget	X post	452	452-452	502	20	5	2	0		
+widget	Vimeo video	447	447-449	521	21	7	4	3		
+widget	Cloudflare Turnstile	336	334-339	353	3	1	0	1		
+widget	Stripe.js	308	308-340	351	6	3	3	0		
+widget	Google Fonts (one family)	50	50-50	72	2	2	0	0		

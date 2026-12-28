@@ -11,7 +11,7 @@ Install the new tool next to GA4, run both for two weeks and compare trends, not
 
 ## Step 1: Pick one tool
 
-Write down the five to ten questions you answer with GA today, such as "which channel brings signups?". That list is your spec. Then check four things:
+Write down the five to ten questions you answer with GA today, such as "[which channel brings signups?](/blog/signups-up-luck)". That list is your spec. Then check four things:
 
 - **Cookies.** Choose a tool that sets none by default, or you swap one banner for another.
 - **Where data is stored.** Look for the data region, not the company address. Ours: analytics data is stored in the EU.
@@ -73,7 +73,7 @@ The free plan covers 10,000 events a month, and each page view, outgoing-link cl
 
 ## Step 4: Compare trends, not totals
 
-The numbers will differ, and that is normal. Chart three or four metrics from your list side by side. If both show the same peaks and dips, your tagging works; if one shows a trend the other misses, fix it before you switch.
+[The numbers will differ](/blog/same-visits-five-analytics-tools), and that is normal. Chart three or four metrics from your list side by side. If both show the same peaks and dips, your tagging works; if one shows a trend the other misses, fix it before you switch.
 
 | Metric | Privytics vs GA4 |
 |---|---|
@@ -121,7 +121,7 @@ Yes, for Ads conversions and remarketing audiences, since Privytics has no Googl
 
 ### Does Privytics replace Google Search Console?
 
-No. Search Console is a separate Google tool for your search reports, so keep using it.
+No. Search Console is a separate Google tool for [your search reports](/blog/2026-traffic-dates), so keep using it.
 
 ### Do I need to update my privacy notice?
 

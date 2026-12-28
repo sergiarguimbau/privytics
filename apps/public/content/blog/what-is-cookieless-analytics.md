@@ -40,7 +40,7 @@ Rules differ by country, and any other tag that stores data on the device brings
 A cookie can recognise a visitor for months. A daily ID cannot, so some numbers read differently:
 
 - **One day:** visits and visitors are close to Google Analytics, or a bit higher, because people who would decline a banner are still counted.
-- **A week or a month:** unique visitors read higher, because an anonymous visitor who returns on another day counts again.
+- **A week or a month:** [unique visitors read higher](/blog/cookieless-unique-visitors-too-high), because an anonymous visitor who returns on another day counts again.
 - **Returning visitors** read lower, for the same reason.
 
 Signed-in users are the exception. Calling `identify()` links events to your own user IDs, so one person's visits join up across days and devices. That unlocks retention, cohorts and user profiles for signed-in users you identify.

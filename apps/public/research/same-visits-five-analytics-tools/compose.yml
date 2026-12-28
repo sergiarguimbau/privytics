@@ -1,0 +1,51 @@
+# The four other tools. Privytics runs from the development set-up of this
+# repository (AGENTS.md in the root), with its API on port 3333.
+name: bench
+services:
+  pg:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: "${BENCH_PASSWORD:?}" }
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20 }
+  ch:
+    image: clickhouse/clickhouse-server:24.12-alpine
+    environment: { CLICKHOUSE_SKIP_USER_SETUP: "1" }
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping || exit 1"], interval: 3s, retries: 30 }
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    environment: { DATABASE_URL: "postgresql://postgres:${BENCH_PASSWORD:?}@pg:5432/umami", APP_SECRET: "${BENCH_KEY:?}" }
+    ports: ["127.0.0.1:18001:3000"]
+    depends_on: { pg: { condition: service_healthy } }
+  plausible:
+    image: ghcr.io/plausible/community-edition:v3.2.2
+    command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
+    environment:
+      BASE_URL: http://plausible.test
+      HTTP_PORT: "8000"
+      SECRET_KEY_BASE: "${BENCH_KEY:?}"
+      DATABASE_URL: "postgres://postgres:${BENCH_PASSWORD:?}@pg:5432/plausible"
+      CLICKHOUSE_DATABASE_URL: http://ch:8123/plausible_events
+      DISABLE_REGISTRATION: "false"
+    ports: ["127.0.0.1:18002:8000"]
+    depends_on: { pg: { condition: service_healthy }, ch: { condition: service_healthy } }
+  maria:
+    image: mariadb:11
+    environment: { MARIADB_ROOT_PASSWORD: "${BENCH_PASSWORD:?}", MARIADB_DATABASE: matomo }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 3s, retries: 30 }
+  matomo:
+    image: matomo:6.0.1-apache
+    environment:
+      MATOMO_DATABASE_HOST: maria
+      MATOMO_DATABASE_USERNAME: root
+      MATOMO_DATABASE_PASSWORD: "${BENCH_PASSWORD:?}"
+      MATOMO_DATABASE_DBNAME: matomo
+    ports: ["127.0.0.1:18003:80"]
+    depends_on: { maria: { condition: service_healthy } }
+  goatcounter:
+    image: arp242/goatcounter:2.7
+    # Its default limit of 4 requests a second is too low for ten visitors at once.
+    command: serve -automigrate -ratelimit count:1000/1,api-count:1000/1,api:1000/1,export:1000/1,login:1000/1
+    volumes: ["goat:/home/goatcounter/goatcounter-data"]
+    ports: ["127.0.0.1:18004:8080"]
+volumes:
+  goat:

@@ -43,7 +43,7 @@ Both include funnels. Prices excl. VAT.
 
 ## Cookies and consent
 
-GA4 sets cookies, so in the EU it generally needs consent before it runs. Visitors who decline are not measured, or only estimated on larger sites. Our [Consent Mode guide](/blog/google-consent-mode-v2-alternative) explains how that works.
+GA4 sets cookies, so in the EU it generally needs consent before it runs. [Visitors who decline are not measured](/blog/google-analytics-after-reject), or only estimated on larger sites. Our [Consent Mode guide](/blog/google-consent-mode-v2-alternative) explains how that works.
 
 Privytics stores nothing on your visitors' devices. Instead, each visitor gets an anonymous ID that changes every day. For developers: the ID is a hash of IP address, user agent and project ID, with a secret salt that rotates at midnight UTC.
 
@@ -61,11 +61,11 @@ A GDPR data processing agreement ([DPA](/dpa)) is included on every plan, free i
 
 ### Is Privytics a drop-in replacement for Google Analytics?
 
-For everyday reports, mostly yes: traffic, top pages, referrers, UTM campaigns, custom events, goals and live visitors. It does not replace Google Ads attribution or Search Console reports.
+For everyday reports, mostly yes: traffic, top pages, [referrers, UTM campaigns](/blog/claude-chatgpt-direct-traffic), custom events, goals and live visitors. It does not replace Google Ads attribution or [Search Console reports](/blog/2026-traffic-dates).
 
 ### Will my visitor numbers match GA4?
 
-Not exactly: daily counts are similar or a bit higher, since people who would decline a banner are still counted. Over a week or a month, unique visitors read higher and returning visitors lower: an anonymous visitor who returns another day counts again.
+Not exactly: daily counts are similar or a bit higher, since people who would decline a banner are still counted. Over a week or a month, [unique visitors read higher and returning visitors lower](/blog/cookieless-unique-visitors-too-high): an anonymous visitor who returns another day counts again.
 
 ### Can I export my raw data?
 

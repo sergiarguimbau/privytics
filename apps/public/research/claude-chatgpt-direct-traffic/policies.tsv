@@ -1,0 +1,16 @@
+address asked	where it ended	status (curl / Chrome)	Referrer-Policy header	meta referrer	a normal link would pass
+https://claude.ai/	claude.ai	403 / 403	unknown: a check for robots answered, not the app	unknown	unknown
+https://chatgpt.com/	chatgpt.com	200 / 403	strict-origin-when-cross-origin	origin	site name
+https://gemini.google.com/app	gemini.google.com	200 / 200	none	origin	site name
+https://www.perplexity.ai/	www.perplexity.ai	200 / 200	strict-origin	none	site name
+https://copilot.microsoft.com/	copilot.com	200 / 200	strict-origin-when-cross-origin	none	site name
+https://app.slack.com/client	app.slack.com	200 / 200	no-referrer	no-referrer (curl), same-origin (sign-in page in Chrome)	nothing
+https://grok.com/	grok.com	200 / 200	origin-when-cross-origin	none	site name
+https://duck.ai/	duck.ai	200 / 200	origin	none	site name
+https://notebooklm.google.com/	notebook.google.com	200 / 200	none	origin	site name
+https://www.meta.ai/	www.meta.ai	403 / 200	strict-origin-when-cross-origin (Chrome)	none	site name
+https://you.com/	you.com	200 / 200	strict-origin-when-cross-origin	none	site name
+https://www.kimi.com/	www.kimi.com	200 / 200	none	none	site name (browser default)
+https://chat.qwen.ai/	chat.qwen.ai	200 / 200	none	no-referrer-when-downgrade	full address
+https://chat.mistral.ai/chat	chat.mistral.ai	403 / 403	unknown: a check for robots answered, not the app	unknown	unknown
+https://chat.deepseek.com/	chat.deepseek.com	202 / 403	unknown: a check for robots answered, not the app	unknown	unknown

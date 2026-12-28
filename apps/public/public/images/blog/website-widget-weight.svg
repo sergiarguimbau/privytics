@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 582" width="560" height="582" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">What one widget adds to an empty page</title>
+  <desc id="desc">Calendly booking form 4,502 KB. SoundCloud track 1,490 KB. YouTube video 1,298 KB. YouTube video, no-cookie address 1,295 KB. Facebook page box 1,084 KB. Instagram post 1,076 KB. Google reCAPTCHA (checkbox) 844 KB. Spotify track 831 KB. Google Maps 763 KB. hCaptcha 586 KB. OpenStreetMap 550 KB. X post 452 KB. Vimeo video 447 KB. Cloudflare Turnstile 336 KB. Stripe.js 308 KB. Google Fonts (one family) 50 KB.</desc>
+  <rect width="560" height="582" rx="12" fill="#f5f9f9"/>
+  <text x="24" y="42" font-size="20" font-weight="600" fill="#0f1719">What one widget adds to an empty page</text>
+  <text x="24" y="68" font-size="17" fill="#5d6d73">First visit, empty cache, compressed size</text>
+  <line x1="206" y1="88" x2="206" y2="568" stroke="#d3e0de" stroke-width="1.5"/>
+  <text x="24" y="109" font-size="17" fill="#0f1719">Calendly form</text>
+  <path d="M206 93h234.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-234.0z" fill="#0c6b69"/>
+  <text x="454.0" y="109" font-size="17" font-weight="600" fill="#0f1719">4,502 KB</text>
+  <text x="24" y="139" font-size="17" fill="#0f1719">SoundCloud track</text>
+  <path d="M206 123h74.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-74.8z" fill="#0c6b69"/>
+  <text x="294.8" y="139" font-size="17" font-weight="600" fill="#0f1719">1,490 KB</text>
+  <text x="24" y="169" font-size="17" fill="#0f1719">YouTube video</text>
+  <path d="M206 153h64.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-64.6z" fill="#0c6b69"/>
+  <text x="284.6" y="169" font-size="17" font-weight="600" fill="#0f1719">1,298 KB</text>
+  <text x="24" y="199" font-size="17" fill="#0f1719">YouTube, no-cookie</text>
+  <path d="M206 183h64.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-64.5z" fill="#0c6b69"/>
+  <text x="284.5" y="199" font-size="17" font-weight="600" fill="#0f1719">1,295 KB</text>
+  <text x="24" y="229" font-size="17" fill="#0f1719">Facebook page box</text>
+  <path d="M206 213h53.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-53.3z" fill="#0c6b69"/>
+  <text x="273.3" y="229" font-size="17" font-weight="600" fill="#0f1719">1,084 KB</text>
+  <text x="24" y="259" font-size="17" fill="#0f1719">Instagram post</text>
+  <path d="M206 243h52.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-52.9z" fill="#0c6b69"/>
+  <text x="272.9" y="259" font-size="17" font-weight="600" fill="#0f1719">1,076 KB</text>
+  <text x="24" y="289" font-size="17" fill="#0f1719">Google reCAPTCHA</text>
+  <path d="M206 273h40.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-40.6z" fill="#0c6b69"/>
+  <text x="260.6" y="289" font-size="17" font-weight="600" fill="#0f1719">844 KB</text>
+  <text x="24" y="319" font-size="17" fill="#0f1719">Spotify track</text>
+  <path d="M206 303h39.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-39.9z" fill="#0c6b69"/>
+  <text x="259.9" y="319" font-size="17" font-weight="600" fill="#0f1719">831 KB</text>
+  <text x="24" y="349" font-size="17" fill="#0f1719">Google Maps</text>
+  <path d="M206 333h36.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-36.3z" fill="#0c6b69"/>
+  <text x="256.3" y="349" font-size="17" font-weight="600" fill="#0f1719">763 KB</text>
+  <text x="24" y="379" font-size="17" fill="#0f1719">hCaptcha</text>
+  <path d="M206 363h27.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-27.0z" fill="#0c6b69"/>
+  <text x="247.0" y="379" font-size="17" font-weight="600" fill="#0f1719">586 KB</text>
+  <text x="24" y="409" font-size="17" fill="#0f1719">OpenStreetMap</text>
+  <path d="M206 393h25.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-25.1z" fill="#0c6b69"/>
+  <text x="245.1" y="409" font-size="17" font-weight="600" fill="#0f1719">550 KB</text>
+  <text x="24" y="439" font-size="17" fill="#0f1719">X post</text>
+  <path d="M206 423h19.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-19.9z" fill="#0c6b69"/>
+  <text x="239.9" y="439" font-size="17" font-weight="600" fill="#0f1719">452 KB</text>
+  <text x="24" y="469" font-size="17" fill="#0f1719">Vimeo video</text>
+  <path d="M206 453h19.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-19.6z" fill="#0c6b69"/>
+  <text x="239.6" y="469" font-size="17" font-weight="600" fill="#0f1719">447 KB</text>
+  <text x="24" y="499" font-size="17" fill="#0f1719">Cloudflare Turnstile</text>
+  <path d="M206 483h13.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-13.8z" fill="#0c6b69"/>
+  <text x="233.8" y="499" font-size="17" font-weight="600" fill="#0f1719">336 KB</text>
+  <text x="24" y="529" font-size="17" fill="#0f1719">Stripe.js</text>
+  <path d="M206 513h12.3a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-12.3z" fill="#0c6b69"/>
+  <text x="232.3" y="529" font-size="17" font-weight="600" fill="#0f1719">308 KB</text>
+  <text x="24" y="559" font-size="17" fill="#0f1719">Google Fonts</text>
+  <path d="M206 543h1.3a1.3 1.3 0 0 1 1.3 1.3v17.4a1.3 1.3 0 0 1 -1.3 1.3h-1.3z" fill="#0c6b69"/>
+  <text x="218.6" y="559" font-size="17" font-weight="600" fill="#0f1719">50 KB</text>
+</svg>

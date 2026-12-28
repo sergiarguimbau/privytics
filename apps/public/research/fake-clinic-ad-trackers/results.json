@@ -1,0 +1,3254 @@
+{
+ "measured": "2026-12-28T09:06:40.626Z",
+ "chrome": "159.0.8154.113",
+ "planted": {
+  "email in the page address": [
+   "planted.address@example-patient.com"
+  ],
+  "token in the page address": [
+   "sk_fake_token"
+  ],
+  "page title": [
+   "Hepatitis results for Marisol"
+  ],
+  "name of the file clicked": [
+   "lab-result-hepatitis-marisol"
+  ],
+  "text of the button clicked": [
+   "Book hepatitis C treatment"
+  ],
+  "typed name": [
+   "Marisol Typedname",
+   "Typedname"
+  ],
+  "typed email": [
+   "maria.test@example-patient.com",
+   "e425ba4ad6420376d78bd2b4fa716b4d00c8a103eacc0c6c1964045d42abd3a4"
+  ],
+  "typed phone": [
+   "612345678",
+   "d500e1b5b11d4a3049f3a6761ac1720f7d33ffc18160dc9ca1a68cbcd1948d9c",
+   "11f976ff0fae9007051c1c0be7821b65f86e69e36f63542ae8c72dbf3b9cd9dc",
+   "1e41ef79cb1baa05fa88e837a70de6f6ae248454bc8dae474312c0baebe8c7a5"
+  ],
+  "typed symptoms": [
+   "Night sweats"
+  ]
+ },
+ "runs": [
+  {
+   "run": 1,
+   "tag": "meta",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798448801084&iw=fal"
+     },
+     "url": "https://www.facebook.com/tr/?id=111111111111111&ev=PageView&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&rl=&if=false&ts=1798448801084&iw=false&sw=1280&sh=900&v=2.9.451&r=stable&ec=0&o=65692&it=1798448800953&coo=false&expv2[0]=pl0&expv2[1]=el3&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=im0&expv2[6]=hf1&expv2[7]=md1&expv2[8]=ot1&expv2[9]=hv1&expv2[10]=rh0&expv2[11]=ah0&expv2[12]=nv0&rqm=GET",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "inic.example/thanks&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798448821771&iw=false&s"
+     },
+     "url": "https://www.facebook.com/tr/?id=111111111111111&ev=PageView&dl=https%3A%2F%2Fclinic.example%2Fthanks&rl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&if=false&ts=1798448821771&iw=false&sw=1280&sh=900&v=2.9.451&r=stable&ec=0&o=65692&it=1798448821746&coo=false&expv2[0]=pl0&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=ct1&expv2[6]=hf0&expv2[7]=pr0&expv2[8]=md1&expv2[9]=ot1&expv2[10]=hv1&expv2[11]=rh0&expv2[12]=ah0&expv2[13]=nv0&rqm=GET",
+     "body": ""
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "meta",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798448829421&iw=fal"
+     },
+     "url": "https://www.facebook.com/tr/?id=111111111111111&ev=PageView&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&rl=&if=false&ts=1798448829421&iw=false&sw=1280&sh=900&v=2.9.451&r=stable&ec=0&o=65692&it=1798448829402&coo=false&expv2[0]=pl1&expv2[1]=el3&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=ct0&expv2[6]=hf1&expv2[7]=md1&expv2[8]=ot1&expv2[9]=hv1&expv2[10]=rh0&expv2[11]=ah0&expv2[12]=nv1&rqm=GET",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798448850040&iw=false&s",
+      "typed name": "PageView&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.example/results?ema"
+     },
+     "url": "https://www.facebook.com/tr/?id=111111111111111&ev=PageView&dl=https%3A%2F%2Fclinic.example%2Fthanks%3Ffull_name%3DMarisol%2BTypedname%26email%3Dmaria.test%2540example-patient.com%26phone%3D612345678%26symptoms%3DNight%2Bsweats&rl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&if=false&ts=1798448850040&iw=false&sw=1280&sh=900&v=2.9.451&r=stable&ec=0&o=65692&it=1798448850005&coo=false&expv2[0]=pl1&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra0&expv2[4]=rp0&expv2[5]=ct0&expv2[6]=hf0&expv2[7]=pr0&expv2[8]=md1&expv2[9]=ot1&expv2[10]=hv1&expv2[11]=rh0&expv2[12]=ah0&expv2[13]=nv1&rqm=GET",
+     "body": ""
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "google",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8448857&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1z8d_G-0000000000za208xf1&_p=1798448857486&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&cid=702296842.1798448858&frm=0&pscdl=noapi&rcb=13&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=1&tag_exp=115616986~115938465~115938469~120385422~125040403~125040411&sid=1798448857&sct=1&seg=0&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Hepatitis%20results%20for%20Marisol&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=231",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8448857&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1za200xf1&_p=1798448857486&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=702296842.1798448858&frm=0&pscdl=noapi&rcb=13&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=2&tag_exp=115616986~115938465~115938469~120385422~125040403~125040411&sid=1798448857&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Hepatitis%20results%20for%20Marisol&en=user_engagement&_et=20479&tfd=20712",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd="
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1z8d_G-0000000000za208xf1&_p=1798448878196&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=702296842.1798448858&frm=0&pscdl=noapi&rcb=7&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=1&tag_exp=115616986~115938465~115938468~120385422~125040403~125040411&sid=1798448857&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fthanks&dr=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Thank%20you&en=page_view&_ee=1&tfd=5292",
+     "body": ""
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et="
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1za200xf1&_p=1798448878196&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=702296842.1798448858&frm=0&pscdl=noapi&rcb=7&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=2&tag_exp=115616986~115938465~115938468~120385422~125040403~125040411&sid=1798448857&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fthanks&dr=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Thank%20you&en=user_engagement&_et=5748&tfd=6038",
+     "body": ""
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 1,
+   "tag": "google",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8448886&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1z8d_G-0000000000za208xf1&_p=1798448885850&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&cid=409869196.1798448886&frm=0&pscdl=noapi&rcb=19&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=1&tag_exp=115938465~115938468~119404697~120385422~124896446~125040403~125040411&sid=1798448886&sct=1&seg=0&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Hepatitis%20results%20for%20Marisol&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=229",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8448886&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1za200xf1&_p=1798448885850&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=409869196.1798448886&frm=0&pscdl=noapi&rcb=19&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=2&tag_exp=115938465~115938468~119404697~120385422~124896446~125040403~125040411&sid=1798448886&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Hepatitis%20results%20for%20Marisol&en=user_engagement&_et=20352&tfd=20582",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1z8d_G-0000000000za208xf1&_p=1798448906429&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=409869196.1798448886&frm=0&pscdl=noapi&rcb=4&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=1&tag_exp=115938466~115938468~120385422~124411063~124896446~125040403~125040411&sid=1798448886&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fthanks%3Ffull_name%3DMarisol%2BTypedname%26email%3Dmaria.test%2540example-patient.com%26phone%3D612345678%26symptoms%3DNight%2Bsweats&dr=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Thank%20you&en=page_view&_ee=1&tfd=5241",
+     "body": ""
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     },
+     "url": "https://region1.google-analytics.com/g/collect?v=2&tid=G-0000000000&gtm=45je6cg1za200xf1&_p=1798448906429&gcd=13l3l3l2l1l1&npa=1&dma_cps=a&dma=1&_eu=AAAAAAQ&cid=409869196.1798448886&frm=0&pscdl=noapi&rcb=4&sr=1280x900&uaa=arm&uab=64&uafvl=Google%2520Chrome%3B159.0.8154.113%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113&uam=&uamb=0&uap=macOS&uapv=15.7.7&uaw=0&ul=en-gb&_s=2&tag_exp=115938466~115938468~120385422~124411063~124896446~125040403~125040411&sid=1798448886&sct=1&seg=1&dl=https%3A%2F%2Fclinic.example%2Fthanks%3Ffull_name%3DMarisol%2BTypedname%26email%3Dmaria.test%2540example-patient.com%26phone%3D612345678%26symptoms%3DNight%2Bsweats&dr=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&dt=Thank%20you&en=user_engagement&_et=5776&tfd=6018",
+     "body": ""
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 1,
+   "tag": "linkedin",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-8489-07742224a6a8&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     },
+     "url": "https://px.ads.linkedin.com/collect?v=2&fmt=js&pid=111111&time=1798448914154&pageLoadId=6412d8b7-a7d6-4a86-8489-07742224a6a8&url=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token",
+     "body": ""
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"45851eeb-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448914158,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"45851eeb-6fcf-6d98-6e76-80cb3dfd9dd0\",\"pageLoadId\":\"6412d8b7-a7d6-4a86-8489-07742224a6a8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"PAGE_VISIT\",\"pageInstanceId\":\"1c2093cc-da31-33e7-6ea2-0ff692f9a2a6\"}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"e46dac49-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448920212,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"e46dac49-4386-92d4-c834-ef4730366ff4\",\"pageLoadId\":\"6412d8b7-a7d6-4a86-8489-07742224a6a8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":{\"elementSemanticType\":null,\"elementValue\":null,\"elementType\":null,\"tagName\":\"A\",\"backgroundImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"lab-result-hepatitis-marisol.pdf\",\"elementTitle\":null,\"cursor\":\"pointer\"},\"innerElements\":null,\"elementCrumbsTree\":[{\"tagName\":\"p\",\"nthChild\":1},{\"tagName\":\"a\",\"nthChild\":0,\"id\":\"file\",\"attributes\":{\"href\":\"/files/lab-result-hepatitis-marisol.pdf\"}}],\"isFilteredByClient\":false}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"7f99307f-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448934643,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"7f99307f-f8b3-933a-0a15-de7a21eb402c\",\"pageLoadId\":\"6412d8b7-a7d6-4a86-8489-07742224a6a8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"\",\"domAttributes\":{\"elementSemanticType\":null,\"elementValue\":null,\"elementType\":\"submit\",\"tagName\":\"BUTTON\",\"backgroundImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"cursor\":\"default\",\"formAction\":\"/thanks\",\"isFormSubmission\":true},\"innerElements\":null,\"elementCrumbsTree\":[{\"tagName\":\"form\",\"nthChild\":2,\"attributes\":{\"action\":\"/thanks\",\"method\":\"post\"}},{\"tagName\":\"button\",\"nthChild\":4,\"id\":\"b\"}],\"isFilteredByClient\":false}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/wa/?medium=beacon&fmt=b",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448934664,\"domain\":\"clinic.example\",\"url\":\"\",\"websiteSignalRequestId\":\"0e0bf8bd-8a97-1b01-f821-652ca02df1a3\",\"pageLoadId\":\"6412d8b7-a7d6-4a86-8489-07742224a6a8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"hem\":null,\"pageInstanceId\":\"1c2093cc-da31-33e7-6ea2-0ff692f9a2a6\",\"signalType\":\"PAGE_VISIT\",\"signalSubType\":\"DWELL\",\"dwellMs\":20504,\"dwellSegmentId\":\"dwell:1c2093cc-da31-33e7-6ea2-0ff692f9a2a6:1\"}"
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/collect?v=2&fmt=js&pid=111111&time=1798448934773&pageLoadId=322145d2-bd0b-4323-ad63-1c62d946bf69&url=https%3A%2F%2Fclinic.example%2Fthanks",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448934775,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/thanks\",\"websiteSignalRequestId\":\"ae837a00-4c96-ef42-6934-fe3beb3bba28\",\"pageLoadId\":\"322145d2-bd0b-4323-ad63-1c62d946bf69\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Thank you\",\"hem\":null,\"signalType\":\"PAGE_VISIT\",\"pageInstanceId\":\"75693d9e-5881-642a-deeb-dad25721d7b5\"}"
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/wa/?medium=beacon&fmt=b",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448940675,\"domain\":\"clinic.example\",\"url\":\"\",\"websiteSignalRequestId\":\"e85894f9-3dae-e103-ea81-6e679ddafba8\",\"pageLoadId\":\"322145d2-bd0b-4323-ad63-1c62d946bf69\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"hem\":null,\"pageInstanceId\":\"75693d9e-5881-642a-deeb-dad25721d7b5\",\"signalType\":\"PAGE_VISIT\",\"signalSubType\":\"DWELL\",\"dwellMs\":5900,\"dwellSegmentId\":\"dwell:75693d9e-5881-642a-deeb-dad25721d7b5:1\"}"
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "linkedin",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-a097-a7c8c8f7a9d8&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     },
+     "url": "https://px.ads.linkedin.com/collect?v=2&fmt=js&pid=111111&time=1798448942420&pageLoadId=733b0249-10be-4b12-a097-a7c8c8f7a9d8&url=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token",
+     "body": ""
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"409edb7d-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448942426,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"409edb7d-e927-9303-e8f4-ba921956e2e8\",\"pageLoadId\":\"733b0249-10be-4b12-a097-a7c8c8f7a9d8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"PAGE_VISIT\",\"pageInstanceId\":\"1ae35486-160d-37b7-329d-40ad0423e296\"}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"d2b3e3e9-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448948483,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"d2b3e3e9-1489-0713-cb7b-e194b00bc669\",\"pageLoadId\":\"733b0249-10be-4b12-a097-a7c8c8f7a9d8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":{\"elementSemanticType\":null,\"elementValue\":null,\"elementType\":null,\"tagName\":\"A\",\"backgroundImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"lab-result-hepatitis-marisol.pdf\",\"elementTitle\":null,\"cursor\":\"pointer\"},\"innerElements\":null,\"elementCrumbsTree\":[{\"tagName\":\"p\",\"nthChild\":1},{\"tagName\":\"a\",\"nthChild\":0,\"id\":\"file\",\"attributes\":{\"href\":\"/files/lab-result-hepatitis-marisol.pdf\"}}],\"isFilteredByClient\":false}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"146236e8-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448962987,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"146236e8-0d56-ae21-e172-61b795455325\",\"pageLoadId\":\"733b0249-10be-4b12-a097-a7c8c8f7a9d8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"\",\"domAttributes\":{\"elementSemanticType\":null,\"elementValue\":null,\"elementType\":\"submit\",\"tagName\":\"BUTTON\",\"backgroundImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"cursor\":\"default\",\"formAction\":\"/thanks\",\"isFormSubmission\":true},\"innerElements\":null,\"elementCrumbsTree\":[{\"tagName\":\"form\",\"nthChild\":2,\"attributes\":{\"action\":\"/thanks\",\"method\":\"get\"}},{\"tagName\":\"button\",\"nthChild\":4,\"id\":\"b\"}],\"isFilteredByClient\":false}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/wa/?medium=beacon&fmt=b",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448963005,\"domain\":\"clinic.example\",\"url\":\"\",\"websiteSignalRequestId\":\"9190a270-6742-ace9-d23d-f16fef6d7453\",\"pageLoadId\":\"733b0249-10be-4b12-a097-a7c8c8f7a9d8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"hem\":null,\"pageInstanceId\":\"1ae35486-160d-37b7-329d-40ad0423e296\",\"signalType\":\"PAGE_VISIT\",\"signalSubType\":\"DWELL\",\"dwellMs\":20577,\"dwellSegmentId\":\"dwell:1ae35486-160d-37b7-329d-40ad0423e296:1\"}"
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "typed name": "856c7e8&url=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats"
+     },
+     "url": "https://px.ads.linkedin.com/collect?v=2&fmt=js&pid=111111&time=1798448963107&pageLoadId=0a140b6e-5ec9-4731-8384-bcd64856c7e8&url=https%3A%2F%2Fclinic.example%2Fthanks%3Ffull_name%3DMarisol%2BTypedname%26email%3Dmaria.test%2540example-patient.com%26phone%3D612345678%26symptoms%3DNight%2Bsweats",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "typed name": "ple\",\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalReq",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalRequestId\":\"d2de68c4-2"
+     },
+     "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448963108,\"domain\":\"clinic.example\",\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalRequestId\":\"d2de68c4-2101-5960-df3d-f0df437b613e\",\"pageLoadId\":\"0a140b6e-5ec9-4731-8384-bcd64856c7e8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Thank you\",\"hem\":null,\"signalType\":\"PAGE_VISIT\",\"pageInstanceId\":\"220999a2-b756-f2a0-3ac2-28270c08f78c\"}"
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {},
+     "url": "https://px.ads.linkedin.com/wa/?medium=beacon&fmt=b",
+     "body": "{\"pids\":[111111],\"scriptVersion\":1000050,\"time\":1798448969012,\"domain\":\"clinic.example\",\"url\":\"\",\"websiteSignalRequestId\":\"e85053bd-bf79-3d2b-cd82-9dc1c1bf4e58\",\"pageLoadId\":\"0a140b6e-5ec9-4731-8384-bcd64856c7e8\",\"isTranslated\":false,\"liFatId\":\"\",\"liGiant\":\"\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"hem\":null,\"pageInstanceId\":\"220999a2-b756-f2a0-3ac2-28270c08f78c\",\"signalType\":\"PAGE_VISIT\",\"signalSubType\":\"DWELL\",\"dwellMs\":5903,\"dwellSegmentId\":\"dwell:220999a2-b756-f2a0-3ac2-28270c08f78c:1\"}"
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "tiktok",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     },
+     "url": "https://analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "body": "{\"event\":\"EnrichIpv6\",\"event_id\":\"\",\"message_id\":\"messageId-1798448971068-3742903567202-C000000000000000000#source=2\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:31.068Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA-C000000000000000000\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"trigger_event\":\"Pageview\"}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel",
+     "body": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1798448971068-3742903567202-C000000000000000000\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:31.068Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA-C000000000000000000\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448971276-3594646684213\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:31.276Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448971572-4093432498189\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:31.572Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-form_visible\"}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"64210"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/monitor",
+     "body": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"C000000000000000000\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":894,\"time_to_navigation_start\":905,\"latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0\",\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"64200880-029e-11f2-a765-ea1c2ab30b3a\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"form_visible\",\"partner\":\"non\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"C000000000000000000\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.0.0::0.0.0.0::0.0.0|\"}}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448977141-8878891330014\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:37.141Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Click\",\"auto_collected_properties\":{\"page_trigger\":\"Click\",\"trigger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"inner_text\":\"lab-result-hepatitis-marisol.pdf\",\"xpath\":\"/HTML/body[1]/p[1]/a[1]\",\"num_child_buttons\":0,\"timestamp\":\"2026-12-28T09:09:37.136Z\",\"position\":{\"x\":8,\"y\":79.875},\"filter_version\":\"v1\"},\"intent_data\":[{\"destination\":\"https://clinic.example/files/lab-result-hepatitis-marisol.pdf\",\"inner_text\":\"lab-result-hepatitis-marisol.pdf\",\"from\":\"composedPath\"}]}}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448981069-5193544624906\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:41.069Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"twt\",\"inter\":{\"ct\":1,\"st\":0},\"page_inter\":{\"metrics_type\":\"ct|st\",\"ct\":1,\"st\":0}}}"
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448991070-6402304411473\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:51.070Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"twt\",\"inter\":{\"ct\":0,\"st\":1},\"page_inter\":{\"metrics_type\":\"ct|st\",\"ct\":0,\"st\":1}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448991517-1285305927420\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:51.517Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-start_fill_form\"}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448991518-7878390866326\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:51.518Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Click\",\"auto_collected_properties\":{\"page_trigger\":\"Click\",\"trigger_element\":{\"tag\":\"BUTTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]/form[1]/button[1]\",\"num_child_buttons\":0,\"timestamp\":\"2026-12-28T09:09:51.516Z\",\"position\":{\"x\":849.890625,\"y\":134.875}}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"64210"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/monitor",
+     "body": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"C000000000000000000\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":20841,\"time_to_navigation_start\":20852,\"latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0\",\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"64200880-029e-11f2-a765-ea1c2ab30b3a\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"start_fill_form\",\"partner\":\"non\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"C000000000000000000\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.0.0::0.0.0.0::0.0.0|\"}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448991538-3866945815502\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:51.538Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-a_wJp.0.0::64200880-029e-11f2-a765-ea1c2ab30b3a\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"pl\",\"inter\":{\"ct\":1,\"st\":0,\"pl\":20873},\"page_inter\":{\"metrics_type\":\"ct|st|pl\",\"ct\":1,\"st\":0,\"pl\":20873}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel",
+     "body": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1798448991857-4332735163326-C000000000000000000\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:51.857Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA-C000000000000000000\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-HBNcU.1.0::70896b07-029e-11f2-b061-6618013d4b49-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448992059-7936138090452\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:52.059Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a::scwxSOG-AQldVyx8eXoA\",\"pageview_id\":\"64210e56-029e-11f2-a765-ea1c2ab30b3a-HBNcU.1.0::70896b07-029e-11f2-b061-6618013d4b49\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":1,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Thank you\\\"}\"}}}"
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "tiktok",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     },
+     "url": "https://analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "body": "{\"event\":\"EnrichIpv6\",\"event_id\":\"\",\"message_id\":\"messageId-1798448999637-1405253481809-C000000000000000000#source=2\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:59.637Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70-C000000000000000000\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"trigger_event\":\"Pageview\"}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel",
+     "body": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1798448999637-1405253481809-C000000000000000000\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:59.637Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70-C000000000000000000\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798448999844-1361828562521\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:09:59.844Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449000139-6485225849418\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:00.139Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-form_visible\"}}"
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"75233"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/monitor",
+     "body": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"C000000000000000000\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":941,\"time_to_navigation_start\":948,\"latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0\",\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"75231035-029e-11f2-a7df-7a728069428d\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"form_visible\",\"partner\":\"non\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"C000000000000000000\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.0.0::0.0.0.0::0.0.0|\"}}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449005730-1837255901879\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:05.730Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Click\",\"auto_collected_properties\":{\"page_trigger\":\"Click\",\"trigger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"inner_text\":\"lab-result-hepatitis-marisol.pdf\",\"xpath\":\"/HTML/body[1]/p[1]/a[1]\",\"num_child_buttons\":0,\"timestamp\":\"2026-12-28T09:10:05.725Z\",\"position\":{\"x\":8,\"y\":79.875},\"filter_version\":\"v1\"},\"intent_data\":[{\"destination\":\"https://clinic.example/files/lab-result-hepatitis-marisol.pdf\",\"inner_text\":\"lab-result-hepatitis-marisol.pdf\",\"from\":\"composedPath\"}]}}"
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449009637-4883279085151\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:09.637Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"twt\",\"inter\":{\"ct\":1,\"st\":0},\"page_inter\":{\"metrics_type\":\"ct|st\",\"ct\":1,\"st\":0}}}"
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449019638-4613707607079\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:19.638Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"twt\",\"inter\":{\"ct\":0,\"st\":1},\"page_inter\":{\"metrics_type\":\"ct|st\",\"ct\":0,\"st\":1}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449020173-8066747045074\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:20.173Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-start_fill_form\"}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449020174-7981348071278\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:20.174Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Click\",\"auto_collected_properties\":{\"page_trigger\":\"Click\",\"trigger_element\":{\"tag\":\"BUTTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]/form[1]/button[1]\",\"num_child_buttons\":0,\"timestamp\":\"2026-12-28T09:10:20.172Z\",\"position\":{\"x\":849.890625,\"y\":134.875}}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"75233"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/monitor",
+     "body": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"C000000000000000000\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":20975,\"time_to_navigation_start\":20982,\"latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0\",\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"75231035-029e-11f2-a7df-7a728069428d\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"start_fill_form\",\"partner\":\"non\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"C000000000000000000\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.0.0::0.0.0.0::0.0.0|\"}}"
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/inter",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449020190-8398393349121\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:20.190Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-xw8mR.0.0::75231035-029e-11f2-a7df-7a728069428d\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":0},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Pf\",\"auto_collected_properties\":{\"action_event\":\"pl\",\"inter\":{\"ct\":1,\"st\":0,\"pl\":21000},\"page_inter\":{\"metrics_type\":\"ct|st|pl\",\"ct\":1,\"st\":0,\"pl\":21000}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel",
+     "body": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1798449020545-6891507784666-C000000000000000000\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:20.545Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70-C000000000000000000\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-NGmn6.1.0::819eca7d-029e-11f2-a050-ba81f6247960-C000000000000000000\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\"},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     },
+     "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+     "body": "{\"event_id\":\"\",\"message_id\":\"messageId-1798449020748-7077478334071\",\"is_onsite\":false,\"timestamp\":\"2026-12-28T09:10:20.748Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{},\"pixel\":{\"code\":\"C000000000000000000\",\"runtime\":\"1\",\"codes\":\"C000000000000000000\"},\"page\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"75233a3a-029e-11f2-a7df-7a728069428d::J8MD6eztfD3kt9vayK70\",\"pageview_id\":\"75233a3a-029e-11f2-a7df-7a728069428d-NGmn6.1.0::819eca7d-029e-11f2-a050-ba81f6247960\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"index\":1,\"sessions\":[]},\"_inspection\":{\"vids\":\"76936274,77502531\"},\"properties\":{},\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Thank you\\\"}\"}}}"
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "microsoft",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=9&evt=pageLoad&sv=2&asc=D&cdb=",
+      "page title": "b1&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     },
+     "url": "https://bat.bing.net/action/0?ti=11111111&Ver=2&mid=9db81326-d20c-45b5-afee-ba2b1ee231b1&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis%20results%20for%20Marisol&p=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&r=&lt=9&evt=pageLoad&sv=2&asc=D&cdb=AQAY&rn=908304",
+     "body": ""
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=9db81326-d20c-45b5-afee-ba2b1ee231b1&bo=1&evt=consent&src=enforced&cdb=AQAY&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=9db81326-d20c-45b5-afee-ba2b1ee231b1&bo=3&evt=pageHide&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=c1848e80-0a2f-4a59-9a84-fb63773c39b1&bo=1&evt=consent&src=enforced&cdb=AQAY&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "linic.example/thanks&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=15&evt=pageLoad&sv=2&asc=D&cdb=AQ"
+     },
+     "url": "https://bat.bing.net/action/0?ti=11111111&Ver=2&mid=c1848e80-0a2f-4a59-9a84-fb63773c39b1&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Thank%20you&p=https%3A%2F%2Fclinic.example%2Fthanks&r=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&lt=15&evt=pageLoad&sv=2&asc=D&cdb=AQAY&rn=489487",
+     "body": ""
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=c1848e80-0a2f-4a59-9a84-fb63773c39b1&bo=3&evt=pageHide&asc=D",
+     "body": ""
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 1,
+   "tag": "microsoft",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=7&evt=pageLoad&sv=2&asc=D&cdb=",
+      "page title": "2e&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     },
+     "url": "https://bat.bing.net/action/0?ti=11111111&Ver=2&mid=63923b49-1aee-4787-84b3-22da762e2f2e&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis%20results%20for%20Marisol&p=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&r=&lt=7&evt=pageLoad&sv=2&asc=D&cdb=AQAY&rn=152374",
+     "body": ""
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=63923b49-1aee-4787-84b3-22da762e2f2e&bo=1&evt=consent&src=enforced&cdb=AQAY&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=63923b49-1aee-4787-84b3-22da762e2f2e&bo=3&evt=pageHide&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=6386b691-dbc2-4703-a551-e30b89724748&bo=1&evt=consent&src=enforced&cdb=AQAY&asc=D",
+     "body": ""
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "ymptoms=Night sweats&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=20&evt=pageLoad&sv=2&asc=D&cdb=AQ",
+      "typed name": "Thank you&p=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.e",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.example/results?emai"
+     },
+     "url": "https://bat.bing.net/action/0?ti=11111111&Ver=2&mid=6386b691-dbc2-4703-a551-e30b89724748&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Thank%20you&p=https%3A%2F%2Fclinic.example%2Fthanks%3Ffull_name%3DMarisol%2BTypedname%26email%3Dmaria.test%2540example-patient.com%26phone%3D612345678%26symptoms%3DNight%2Bsweats&r=https%3A%2F%2Fclinic.example%2Fresults%3Femail%3Dplanted.address%2540example-patient.com%26token%3Dsk_fake_token&lt=20&evt=pageLoad&sv=2&asc=D&cdb=AQAY&rn=436601",
+     "body": ""
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {},
+     "url": "https://bat.bing.net/actionp/0?ti=11111111&Ver=2&mid=6386b691-dbc2-4703-a551-e30b89724748&bo=3&evt=pageHide&asc=D",
+     "body": ""
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "meta",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798449084789&iw=fal"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "inic.example/thanks&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798449105385&iw=false&s"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "meta",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798449113000&iw=fal"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798449133673&iw=false&s",
+      "typed name": "PageView&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.example/results?ema"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "google",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449141&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449141&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd="
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et="
+     }
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 2,
+   "tag": "google",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449169&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449169&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     }
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 2,
+   "tag": "linkedin",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-ae9b-442eb3e11585&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"28faa2b6-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"84dc19ee-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"2c7f7611-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "linkedin",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-a20a-78262eb0a8ee&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"8269f283-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"2a739924-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"cebcf8ce-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "typed name": "c056d5d&url=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "typed name": "ple\",\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalReq",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalRequestId\":\"2c2eb3d3-8"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "tiktok",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"0d3b1"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"0d3b1"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "tiktok",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"1e4d6"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"1e4d6"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "microsoft",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=17&evt=pageLoad&sv=2&asc=D&cdb",
+      "page title": "1d&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "linic.example/thanks&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=20&evt=pageLoad&sv=2&asc=D&cdb=AQ"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 2,
+   "tag": "microsoft",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=11&evt=pageLoad&sv=2&asc=D&cdb",
+      "page title": "17&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "ymptoms=Night sweats&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=22&evt=pageLoad&sv=2&asc=D&cdb=AQ",
+      "typed name": "Thank you&p=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.e",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.example/results?emai"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "meta",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798449368479&iw=fal"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "inic.example/thanks&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798449389166&iw=false&s"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "meta",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "1111111&ev=PageView&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&rl=&if=false&ts=1798449396869&iw=fal"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/en_US/fbevents.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "connect.facebook.net/signals/config/111111111111111",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "www.facebook.com/tr/",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&rl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&if=false&ts=1798449417658&iw=false&s",
+      "typed name": "PageView&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&rl=https://clinic.example/results?ema"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "google",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449425&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449425&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd="
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "inic.example/thanks&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et="
+     }
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 3,
+   "tag": "google",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449453&sct=1&seg=0&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=page_view&_fv=1&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "8449453&sct=1&seg=1&dl=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=",
+      "page title": "=planted.address@example-patient.com&token=sk_fake_token&dt=Hepatitis results for Marisol&en=user_engagement&_"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "www.googletagmanager.com/gtag/js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=page_view&_ee=1&tfd=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "region1.google-analytics.com/g/collect",
+     "planted": {
+      "email in the page address": "mptoms=Night sweats&dr=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&dt=Thank you&en=user_engagement&_et=",
+      "typed name": "=1&seg=1&dl=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&dr=https://clinic.example/results?ema"
+     }
+    }
+   ],
+   "cookies": [
+    "_ga",
+    "_ga_0000000000"
+   ]
+  },
+  {
+   "run": 3,
+   "tag": "linkedin",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-b445-cb7e17c206b6&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"28e3a3d7-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"3e4213bc-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"d8c85c73-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "linkedin",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "email in the page address": "-bbf9-8783680cbc62&url=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"47d542aa-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"fda02c6d-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "name of the file clicked": "for Marisol\",\"hem\":null,\"signalType\":\"CLICK\",\"href\":\"/files/lab-result-hepatitis-marisol.pdf\",\"domAttributes\":"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "email in the page address": "clinic.example\",\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"websiteSignalRequestId\":\"a5f5c4e3-",
+      "page title": "\",\"misc\":{\"psbState\":-4},\"isLinkedInApp\":false,\"pageTitle\":\"Hepatitis results for Marisol\",\"hem\":null,\"signalT",
+      "text of the button clicked": "ImageSrc\":null,\"imageSrc\":null,\"imageAlt\":null,\"innerText\":\"Book hepatitis C treatment\",\"elementTitle\":null,\"c"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "snap.licdn.com/li.lms-analytics/insight.min.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "px.ads.linkedin.com/collect",
+     "planted": {
+      "typed name": "04f78d8&url=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {
+      "typed name": "ple\",\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalReq",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"websiteSignalRequestId\":\"27a73411-1"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "px.ads.linkedin.com/wa/",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "tiktok",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"b684d"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"b684d"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "le/thanks\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "tiktok",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "e\":\"1\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"1\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "page title": "\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"Hepatitis results for Marisol\\\"}\"}}}"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"c7700"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "name of the file clicked": "ger_element\":{\"tag\":\"A\",\"attributes\":{\"destination\":\"/files/lab-result-hepatitis-marisol.pdf\",\"id\":\"file\"},\"in"
+     }
+    },
+    {
+     "step": "click on the file",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "typing",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},",
+      "text of the button clicked": "TTON\",\"attributes\":{\"id\":\"b\",\"type\":\"submit\"},\"inner_text\":\"Book hepatitis C treatment\",\"xpath\":\"/HTML/body[1]"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/monitor",
+     "planted": {
+      "email in the page address": "latency\":0,\"page_url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"att_status\":3,\"pageview_id\":\"c7700"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/inter",
+     "planted": {
+      "email in the page address": "00000\"},\"page\":{\"url\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"referrer\":\"\",\"load_progress\":\"2\"},"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/events.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/main.MWRmN2RiOGY1MA.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "analytics.tiktok.com/i18n/pixel/static/identify_acc0a459.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"1\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     }
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "analytics.tiktok.com/api/v2/pixel/act",
+     "planted": {
+      "email in the page address": "ht sweats\",\"referrer\":\"https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token\",\"load_progress\":\"2\"},\"library\":{\"na",
+      "typed name": "ge\":{\"url\":\"https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats\",\"referrer\":\"https://clinic.example/r"
+     }
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "microsoft",
+   "form": "post",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=17&evt=pageLoad&sv=2&asc=D&cdb",
+      "page title": "b8&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "linic.example/thanks&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=15&evt=pageLoad&sv=2&asc=D&cdb=AQ"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  },
+  {
+   "run": 3,
+   "tag": "microsoft",
+   "form": "get",
+   "requests": [
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": " results for Marisol&p=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&r=&lt=21&evt=pageLoad&sv=2&asc=D&cdb",
+      "page title": "52&bo=2&pi=918639831&lg=en-GB&sw=1280&sh=900&sc=24&nwd=1&tl=Hepatitis results for Marisol&p=https://clinic.exa"
+     }
+    },
+    {
+     "step": "page load",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/bat.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "script",
+     "method": "GET",
+     "to": "bat.bing.com/p/action/11111111.js",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    },
+    {
+     "step": "submit",
+     "kind": "data",
+     "method": "GET",
+     "to": "bat.bing.net/action/0",
+     "planted": {
+      "email in the page address": "ymptoms=Night sweats&r=https://clinic.example/results?email=planted.address@example-patient.com&token=sk_fake_",
+      "token in the page address": "ple/results?email=planted.address@example-patient.com&token=sk_fake_token&lt=17&evt=pageLoad&sv=2&asc=D&cdb=AQ",
+      "typed name": "Thank you&p=https://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&pho",
+      "typed email": "s://clinic.example/thanks?full_name=Marisol Typedname&email=maria.test@example-patient.com&phone=612345678&sym",
+      "typed phone": "arisol Typedname&email=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.e",
+      "typed symptoms": "ail=maria.test@example-patient.com&phone=612345678&symptoms=Night sweats&r=https://clinic.example/results?emai"
+     }
+    },
+    {
+     "step": "leave",
+     "kind": "data",
+     "method": "POST",
+     "to": "bat.bing.net/actionp/0",
+     "planted": {}
+    }
+   ],
+   "cookies": []
+  }
+ ]
+}

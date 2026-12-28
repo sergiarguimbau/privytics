@@ -131,7 +131,7 @@ Yes. Use one plan for every platform and send the platform as a property, so `si
 
 ### Can I put personal data in event properties?
 
-Keep names, emails and other personal details out of event names and properties. To know who did something, call `identify()` with your internal user ID instead.
+[Keep names, emails and other personal details out of event names and properties](/blog/fake-clinic-ad-trackers). To know who did something, call `identify()` with your internal user ID instead.
 
 ### How do I make AI coding tools follow the plan?
 

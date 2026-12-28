@@ -1,0 +1,52 @@
+[
+  {
+    "name": "February 2026 Discover update",
+    "start": "2026-02-05",
+    "end": "2026-02-27"
+  },
+  {
+    "name": "March 2026 spam update",
+    "start": "2026-03-24",
+    "end": "2026-03-25"
+  },
+  {
+    "name": "March 2026 core update",
+    "start": "2026-03-27",
+    "end": "2026-04-08"
+  },
+  {
+    "name": "May 2026 core update",
+    "start": "2026-05-21",
+    "end": "2026-06-02"
+  },
+  {
+    "name": "June 2026 spam update",
+    "start": "2026-06-24",
+    "end": "2026-06-26"
+  },
+  {
+    "name": "August 2026 spam update",
+    "start": "2026-08-18",
+    "end": "2026-08-21"
+  },
+  {
+    "name": "September 2026 spam update",
+    "start": "2026-09-24",
+    "end": "2026-10-08"
+  },
+  {
+    "name": "November 2026 core update",
+    "start": "2026-11-10",
+    "end": "2026-11-24"
+  },
+  {
+    "name": "December 2026 core update",
+    "start": "2026-12-02",
+    "end": "2026-12-18"
+  },
+  {
+    "name": "December 2026 spam update",
+    "start": "2026-12-08",
+    "end": "2026-12-09"
+  }
+]

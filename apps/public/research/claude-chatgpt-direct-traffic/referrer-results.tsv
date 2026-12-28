@@ -1,0 +1,31 @@
+browser	case	Referer header	document.referrer	query that arrived
+chrome 159.0.8154.113	normal link	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	new tab, noopener	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	noreferrer link	(nothing)	(nothing)	(nothing)
+chrome 159.0.8154.113	noopener noreferrer, new tab	(nothing)	(nothing)	(nothing)
+chrome 159.0.8154.113	page policy no-referrer	(nothing)	(nothing)	(nothing)
+chrome 159.0.8154.113	page policy origin	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	page policy strict-origin	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	page policy strict-origin-when-cross-origin	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	page policy origin, noreferrer link	(nothing)	(nothing)	(nothing)
+chrome 159.0.8154.113	noreferrer link with tag	(nothing)	(nothing)	?utm_source=chatgpt.com
+chrome 159.0.8154.113	page policy no-referrer, link with tag	(nothing)	(nothing)	?utm_source=chatgpt.com
+chrome 159.0.8154.113	noreferrer link with tag, redirect keeps the query	(nothing)	(nothing)	?utm_source=chatgpt.com
+chrome 159.0.8154.113	noreferrer link with tag, redirect drops the query	(nothing)	(nothing)	(nothing)
+chrome 159.0.8154.113	normal link, redirect drops the query	https://assistant.test/	https://assistant.test/	(nothing)
+chrome 159.0.8154.113	normal link to an http address	(nothing)	(nothing)	(nothing)
+webkit 26.5	normal link	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	new tab, noopener	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	noreferrer link	(nothing)	(nothing)	(nothing)
+webkit 26.5	noopener noreferrer, new tab	(nothing)	(nothing)	(nothing)
+webkit 26.5	page policy no-referrer	(nothing)	(nothing)	(nothing)
+webkit 26.5	page policy origin	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	page policy strict-origin	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	page policy strict-origin-when-cross-origin	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	page policy origin, noreferrer link	(nothing)	(nothing)	(nothing)
+webkit 26.5	noreferrer link with tag	(nothing)	(nothing)	?utm_source=chatgpt.com
+webkit 26.5	page policy no-referrer, link with tag	(nothing)	(nothing)	?utm_source=chatgpt.com
+webkit 26.5	noreferrer link with tag, redirect keeps the query	(nothing)	(nothing)	?utm_source=chatgpt.com
+webkit 26.5	noreferrer link with tag, redirect drops the query	(nothing)	(nothing)	(nothing)
+webkit 26.5	normal link, redirect drops the query	https://assistant.test/	https://assistant.test/	(nothing)
+webkit 26.5	normal link to an http address	(nothing)	(nothing)	(nothing)

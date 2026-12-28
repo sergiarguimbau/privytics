@@ -1,0 +1,34 @@
+visit	umami 3.5.1 (referrer / channel)	plausible CE 3.2.2 (source / channel)	matomo 6.0.1 (channel / name)	privytics (name / type)	runs in which umami stored the visit (of 4)
+chatgpt/ref	chatgpt.com / llm	chatgpt.com / Organic Search	AI Assistants / ChatGPT	ChatGPT / ai	4
+chatgpt/tag	(none) / direct	chatgpt.com / Organic Search	AI Assistants / ChatGPT	ChatGPT / ai	4
+claude/ref	claude.ai / llm	claude.ai / Referral	AI Assistants / Claude	Claude / ai	4
+claude/tag	(none) / direct	claude.ai / Referral	AI Assistants / Claude	Claude / ai	4
+copilot-new/ref	copilot.com / organicSocial	copilot.com / Referral	Websites / copilot.com	https://copilot.com / (no type)	4
+copilot/ref	copilot.microsoft.com / llm	copilot.microsoft.com / Referral	AI Assistants / Copilot	Microsoft Copilot / ai	4
+copilot/tag	(none) / direct	copilot.com / Referral	Campaigns / copilot.com	copilot.com / (no type)	4
+deepseek/ref	chat.deepseek.com / referral	chat.deepseek.com / Referral	AI Assistants / Deepseek	DeepSeek Chat / ai	3
+deepseek/tag	(none) / direct	deepseek / Referral	Campaigns / deepseek	DeepSeek / ai	4
+duckai/ref	duck.ai / referral	duck.ai / Referral	AI Assistants / Duck.ai	https://duck.ai / (no type)	4
+duckai/tag	(none) / direct	duck.ai / Referral	AI Assistants / Duck.ai	duck.ai / (no type)	4
+gemini/ref	gemini.google.com / llm	Google / Organic Search	AI Assistants / Gemini	Google Gemini / ai	3
+gemini/tag	(none) / direct	gemini / Referral	Campaigns / gemini	gemini / (no type)	4
+google/ref	google.com / organicSearch	Google / Organic Search	Search Engines / Google	Google / search	3
+googsrc/ref	google.com / organicSearch	Google / Organic Search	Search Engines / Google	Google / search	4
+grok/ref	grok.com / referral	grok.com / Referral	AI Assistants / Grok	Grok / ai	4
+grok/tag	(none) / direct	grok.com / Referral	AI Assistants / Grok	Grok / ai	4
+kimi/ref	kimi.com / referral	kimi.com / Referral	Websites / www.kimi.com	https://www.kimi.com / (no type)	4
+kimi/tag	(none) / direct	kimi / Referral	Campaigns / kimi	Kimi / ai	4
+metaai/ref	meta.ai / llm	meta.ai / Referral	AI Assistants / Meta AI	Meta AI / ai	4
+metaai/tag	(none) / direct	meta.ai / Referral	AI Assistants / Meta AI	Meta AI / ai	4
+mistral/ref	chat.mistral.ai / referral	chat.mistral.ai / Referral	AI Assistants / Le Chat	Mistral Le Chat / ai	4
+mistral/tag	(none) / direct	mistral / Referral	Campaigns / mistral	Mistral / ai	4
+notebook-new/ref	notebook.google.com / organicSearch	Google / Organic Search	Websites / notebook.google.com	https://notebook.google.com / (no type)	4
+notebooklm/ref	notebooklm.google.com / organicSearch	Google / Organic Search	AI Assistants / NotebookLM	https://notebooklm.google.com / (no type)	4
+notebooklm/tag	(none) / direct	notebooklm / Referral	Campaigns / notebooklm	notebooklm / (no type)	4
+nothing/none	(none) / direct	Direct / None / Direct	Direct Entry	Direct / Not set / (no type)	4
+perplexity/ref	perplexity.ai / llm	Perplexity / Organic Search	AI Assistants / Perplexity	Perplexity / ai	3
+perplexity/tag	(none) / direct	Perplexity / Organic Search	Campaigns / perplexity	Perplexity / ai	4
+qwen/ref	chat.qwen.ai / referral	chat.qwen.ai / Referral	AI Assistants / Qwen	https://chat.qwen.ai / (no type)	4
+qwen/tag	(none) / direct	qwen / Referral	Campaigns / qwen	qwen / (no type)	4
+you/ref	you.com / referral	you.com / Referral	AI Assistants / You	You.com / ai	4
+you/tag	(none) / direct	you.com / Referral	AI Assistants / You	You.com / ai	4

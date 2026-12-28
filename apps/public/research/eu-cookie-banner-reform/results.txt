@@ -1,0 +1,19 @@
+ok       commission p.40: such as a market research company
+ok       commission p.84: solely for its own use
+ok       commission p.85: single-click button or equivalent means
+ok       commission p.85: least six months
+ok       commission p.85: 6 months following the date of entry into force
+ok       commission p.85: Paragraphs 1 and 2 shall not apply to controllers that are media
+ok       commission p.85: 24 months following the date of entry into force of this Regulation
+ok       commission p.85: 48 months following the
+ok       commission p.90: This paragraph shall not apply if the subscriber or user is a natural person
+ok       council p.1: agreed by the Permanent Representatives Committee
+ok       council p.46: without analysing individual subscriber or user behaviour
+ok       council p.46: analytics information from other websites
+ok       council p.50: user has deleted the cookies
+ok       council p.144: Automated and machine-readable indications
+ok       council p.157: or by a third party on behalf of that provider
+ok       council p.157: shared with third parties or combined with data from third parties
+ok       council p.157: measuring the display and performance of advertising
+ok       council p.158: least four months
+ok       council p.158: 24 months after the adoption of this Regulation

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 654" width="560" height="654" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">The invented clinic page and which tags tried to send each part of it</title>
+  <desc id="desc">A drawing of the test page. Page address with an email and a token: all five tags. Page title, Hepatitis results for Marisol: Google, LinkedIn, TikTok and Microsoft. Name of the file clicked: LinkedIn and TikTok. Text of the button clicked: LinkedIn and TikTok. Answers typed into the form: none of the five. A note says that with a real account the Meta and Google tags can report clicks too.</desc>
+  <rect width="560" height="654" rx="12" fill="#f5f9f9"/>
+  <g font-size="16" font-weight="600" fill="#5d6d73"><text x="24" y="36">The page</text><text x="352" y="36">Tried to send it</text></g>
+  <rect x="16" y="52" width="312" height="98" rx="12" fill="#ffffff" stroke="#d3e0de"/>
+  <text x="32" y="78" font-size="15" fill="#5d6d73">Page address</text>
+  <text x="32" y="105" font-size="18" font-weight="600" fill="#0f1719">/results?email=…</text>
+  <text x="32" y="128" font-size="18" font-weight="600" fill="#0f1719">&amp;token=sk_fake_token</text>
+  <line x1="328" y1="101" x2="344" y2="101" stroke="#0c6b69" stroke-width="2"/>
+  <rect x="344" y="52" width="200" height="98" rx="12" fill="#0c6b69"/>
+  <text x="444" y="107" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">All five</text>
+  <rect x="16" y="160" width="312" height="98" rx="12" fill="#ffffff" stroke="#d3e0de"/>
+  <text x="32" y="186" font-size="15" fill="#5d6d73">Page title</text>
+  <text x="32" y="213" font-size="18" font-weight="600" fill="#0f1719">Hepatitis results</text>
+  <text x="32" y="236" font-size="18" font-weight="600" fill="#0f1719">for Marisol</text>
+  <line x1="328" y1="209" x2="344" y2="209" stroke="#0c6b69" stroke-width="2"/>
+  <rect x="344" y="160" width="200" height="98" rx="12" fill="#0c6b69"/>
+  <text x="444" y="203" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">Google, LinkedIn,</text>
+  <text x="444" y="228" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">TikTok, Microsoft</text>
+  <rect x="16" y="268" width="312" height="98" rx="12" fill="#ffffff" stroke="#d3e0de"/>
+  <text x="32" y="294" font-size="15" fill="#5d6d73">Clicked file</text>
+  <text x="32" y="321" font-size="18" font-weight="600" fill="#0c6b69" text-decoration="underline">lab-result-hepatitis</text>
+  <text x="32" y="344" font-size="18" font-weight="600" fill="#0c6b69" text-decoration="underline">-marisol.pdf</text>
+  <line x1="328" y1="317" x2="344" y2="317" stroke="#0c6b69" stroke-width="2"/>
+  <rect x="344" y="268" width="200" height="98" rx="12" fill="#0c6b69"/>
+  <text x="444" y="323" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">LinkedIn, TikTok</text>
+  <rect x="16" y="376" width="312" height="98" rx="12" fill="#ffffff" stroke="#d3e0de"/>
+  <text x="32" y="402" font-size="15" fill="#5d6d73">Clicked button</text>
+  <text x="32" y="429" font-size="18" font-weight="600" fill="#0c6b69">Book hepatitis C</text>
+  <text x="32" y="452" font-size="18" font-weight="600" fill="#0c6b69">treatment</text>
+  <line x1="328" y1="425" x2="344" y2="425" stroke="#0c6b69" stroke-width="2"/>
+  <rect x="344" y="376" width="200" height="98" rx="12" fill="#0c6b69"/>
+  <text x="444" y="431" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">LinkedIn, TikTok</text>
+  <rect x="16" y="484" width="312" height="98" rx="12" fill="#ffffff" stroke="#d3e0de"/>
+  <text x="32" y="510" font-size="15" fill="#5d6d73">Typed answers</text>
+  <text x="32" y="537" font-size="18" font-weight="600" fill="#0f1719">Name, email,</text>
+  <text x="32" y="560" font-size="18" font-weight="600" fill="#0f1719">phone, symptoms</text>
+  <line x1="328" y1="533" x2="344" y2="533" stroke="#d3e0de" stroke-width="2"/>
+  <rect x="344" y="484" width="200" height="98" rx="12" fill="#ffffff" stroke="#5d6d73" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="444" y="539" font-size="18" font-weight="600" fill="#5d6d73" text-anchor="middle">None of the five</text>
+  <g font-size="16" fill="#5d6d73"><text x="24" y="616">Test with made-up accounts. With a real one, the Meta and</text><text x="24" y="637">Google tags can report clicks too.</text></g>
+</svg>

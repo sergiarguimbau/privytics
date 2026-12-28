@@ -53,7 +53,7 @@ What sets each one apart:
 
 - You want product analytics without cookies: custom events, funnels and revenue on top of your traffic.
 - You want a permanent free plan: 10,000 events a month for one project, 12 months of history, no card. Past that, new events pause until next month and nothing is charged.
-- You want a predictable bill: paid plans are fixed monthly tiers, so a traffic spike inside your tier never changes it ([pricing](/#pricing)).
+- You want a predictable bill: paid plans are fixed monthly tiers, so [a traffic spike](/blog/robots-in-analytics) inside your tier never changes it ([pricing](/#pricing)).
 - You want analytics data stored in the EU, with a [DPA](/dpa) on every plan, free included.
 - You track a website, a mobile app and a server in one place, with SDKs for each.
 
@@ -61,7 +61,7 @@ What sets each one apart:
 
 ### Are cookieless visitor counts accurate?
 
-With a [daily anonymous ID](/blog/what-is-cookieless-analytics), visitors per day are close to Google Analytics or a bit higher: people who would decline a banner still count. Over a week or a month, unique visitors read higher and returning visitors lower, as someone who returns on another day counts as new.
+With a [daily anonymous ID](/blog/what-is-cookieless-analytics), visitors per day are close to Google Analytics or a bit higher: people who would decline a banner still count. Over a week or a month, [unique visitors read higher and returning visitors lower](/blog/cookieless-unique-visitors-too-high), as someone who returns on another day counts as new.
 
 ### Do ad blockers block cookieless tools?
 

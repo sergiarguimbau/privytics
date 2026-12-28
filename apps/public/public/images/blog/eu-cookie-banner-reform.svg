@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 424" width="720" height="424" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">When each draft would apply, in months after the law passes</title>
+  <desc id="desc">Commission text: visitor counting without consent and the refusal rules apply after 6 months, websites must obey browser signals after 24 months, large browsers must offer them after 48 months. Council text: visitor counting and the refusal rules apply after 24 months through national laws, and browser signals are deleted.</desc>
+  <rect width="720" height="424" rx="12" fill="#f5f9f9"/>
+
+  <g font-size="22" font-weight="600" fill="#0f1719">
+    <text x="28" y="46">Commission text, November 2025</text>
+    <text x="28" y="250">Council text, October 2026</text>
+  </g>
+
+  <g stroke="#d3e0de" stroke-width="4" stroke-linecap="round">
+    <line x1="40" y1="112" x2="670" y2="112"/>
+    <line x1="40" y1="316" x2="670" y2="316"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#5d6d73" stroke-width="3">
+    <circle cx="40" cy="112" r="8"/>
+    <circle cx="40" cy="316" r="8"/>
+  </g>
+  <g fill="#0c6b69">
+    <circle cx="119" cy="112" r="11"/>
+    <circle cx="355" cy="112" r="11"/>
+    <circle cx="670" cy="112" r="11"/>
+    <circle cx="355" cy="316" r="11"/>
+  </g>
+
+  <g font-size="20" font-weight="600" fill="#0c6b69" text-anchor="middle">
+    <text x="119" y="88">6 months</text>
+    <text x="355" y="88">24 months</text>
+    <text x="692" y="88" text-anchor="end">48 months</text>
+    <text x="355" y="292">24 months</text>
+  </g>
+
+  <g font-size="20" fill="#0f1719" text-anchor="middle">
+    <text x="119" y="152">Visitor counting,</text>
+    <text x="119" y="177">refusal rules</text>
+    <text x="355" y="152">Sites must obey</text>
+    <text x="355" y="177">browser signals</text>
+    <text x="692" y="152" text-anchor="end">Big browsers</text>
+    <text x="692" y="177" text-anchor="end">must offer them</text>
+    <text x="355" y="356">Visitor counting,</text>
+    <text x="355" y="381">refusal rules</text>
+  </g>
+
+  <rect x="508" y="336" width="184" height="60" rx="12" fill="#ffffff" stroke="#d3e0de" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g font-size="20" fill="#5d6d73">
+    <text x="600" y="361" text-anchor="middle">Browser signals:</text>
+    <text x="600" y="385" text-anchor="middle">deleted</text>
+    <text x="28" y="356">Law passes</text>
+  </g>
+</svg>

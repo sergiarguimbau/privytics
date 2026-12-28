@@ -61,7 +61,7 @@ Every Privytics plan also has user flows, revenue tracking, alerts and custom da
 
 ## How each one counts visitors
 
-By default, both work the same way. Each visitor gets an anonymous ID that changes every day, and nothing is stored on the device. So neither tool can tell that Monday's visitor came back on Tuesday.
+By default, [both work the same way](/blog/same-visits-five-analytics-tools). Each visitor gets an anonymous ID that changes every day, and nothing is stored on the device. So neither tool can tell that Monday's visitor came back on Tuesday.
 
 For developers: Privytics hashes the IP address, user agent and project ID with a secret salt that rotates at midnight UTC. Plausible's daily hash uses the site domain instead of a project ID.
 

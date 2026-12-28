@@ -49,7 +49,7 @@ Both give two months free on yearly billing. Prices excl. VAT.
 - You want a free plan, not a trial: 10,000 events a month for one project, no card.
 - You want no cookies by default, with nothing to configure.
 - You want to pay less: Privytics costs under a third of Matomo Cloud at 100k and 1M.
-- You want no surprise charges when your traffic spikes.
+- You want no surprise charges when [your traffic spikes](/blog/robots-in-analytics).
 
 ## What counts, and what happens when you go over
 

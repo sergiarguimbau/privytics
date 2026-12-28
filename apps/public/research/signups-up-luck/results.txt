@@ -1,0 +1,61 @@
+Eight simulated weeks in a row, 250 visitors each, nothing changed:
+12, 12 (+0%), 9 (-25%), 7 (-22%), 7 (+0%), 4 (-43%), 9 (+125%), 11 (+22%) 
+
+Signup rate 3% in both weeks. Change against the week before.
+
+visitors  change       exact     up   down  simulated
+     250  30% or more   56.1%   30.7%   25.4%   56.2%
+     250  50% or more   35.7%   23.8%   11.9%   35.9%
+     250 100% or more   11.9%   11.9%    0.0%   11.9%
+    1000  30% or more   24.1%   15.5%    8.5%   24.2%
+    1000  50% or more    6.8%    6.3%    0.5%    6.8%
+    1000 100% or more    0.5%    0.5%    0.0%    0.5%
+    2500  30% or more    6.8%    5.3%    1.5%    6.8%
+    2500  50% or more    0.7%    0.7%    0.0%    0.7%
+    2500 100% or more    0.0%    0.0%    0.0%    0.0%
+    4000  30% or more    2.3%    2.0%    0.3%    2.3%
+    4000  50% or more    0.1%    0.1%    0.0%    0.1%
+    4000 100% or more    0.0%    0.0%    0.0%    0.0%
+   10000  30% or more    0.1%    0.1%    0.0%    0.1%
+   10000  50% or more    0.0%    0.0%    0.0%    0.0%
+   10000 100% or more    0.0%    0.0%    0.0%    0.0%
+
+The average number of signups matters, not the visitors: 1,000 visitors at 0.75% also average 7.5.
+  30% or more:   56.5%
+  50% or more:   36.2%
+
+A week without a single signup, at 3%:
+  100 visitors: once in 21 weeks
+  250 visitors: once in 2028 weeks
+
+The range that holds at least 9 of 10 unchanged weeks:
+visitors  average  from  to   against the average
+     250      7.5     3   12   -60.0% to   60.0%  (holds 94.1%)
+    1000       30    21   39   -30.0% to   30.0%  (holds 92.3%)
+    2500       75    61   89   -18.7% to   18.7%  (holds 91.1%)
+    4000      120   103  138   -14.2% to   15.0%  (holds 90.5%)
+   10000      300   272  328    -9.3% to    9.3%  (holds 90.5%)
+
+Smallest rise that an unchanged site reaches in fewer than 1 week in 20:
+     250 +151%    4.8%
+    1000 +54%    4.9%
+    2500 +31%    4.8%
+    4000 +24%    4.7%
+   10000 +15%    4.2%
+
+Same question when the rate wobbles between 2.4% and 3.6% (simulated):
+     250 30% or more   58.1%   50% or more   38.1%
+    1000 30% or more   32.3%   50% or more   11.4%
+    2500 30% or more   19.6%   50% or more    4.3%
+    4000 30% or more   15.4%   50% or more    2.6%
+   10000 30% or more   10.6%   50% or more    1.0%
+
+The worked example: four weeks of 250 visitors, believe it at 40 signups or more
+  true rate 3.0%, average 30: reaches 40 in 4.4% of cases
+  true rate 4.5%, average 45: reaches 40 in 79.7% of cases
+  true rate 6.0%, average 60: reaches 40 in 99.8% of cases
+
+Visitors needed in each period to notice a real rise (5% level, two-sided, 80% power):
+  3% to 3.6%: 13911
+  3% to 4.5%: 2515
+  3% to 6.0%: 746

@@ -1040,6 +1040,7 @@ footer {
   background: var(--bg-soft);
   padding: 2px 6px;
   border-radius: 5px;
+  overflow-wrap: break-word;
 }
 
 .legal-prose pre {
@@ -1227,6 +1228,51 @@ footer {
   max-width: 100%;
   height: auto;
   margin: 1.75rem auto;
+}
+
+/* The small calculators inside some posts (app/blog/calculators.tsx). */
+.calculator {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.calculator-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.calculator-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.calculator label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 16px: iOS zooms the page into any smaller input. */
+.calculator input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.calculator output {
+  display: block;
+  margin-top: 1rem;
+  color: var(--ink-2);
 }
 
 /* End-of-post CTA. Sits after the article body and is visually separated from

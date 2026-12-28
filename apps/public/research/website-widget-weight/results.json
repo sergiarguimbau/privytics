@@ -1,0 +1,2730 @@
+{
+ "date": "2026-12-28T09:07:08.269Z",
+ "browser": "Chrome 159.0.8154.113, headless",
+ "waitMs": 15000,
+ "runs": [
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "YouTube video",
+   "kb": 1298,
+   "wireKb": 1392,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "YouTube video, no-cookie address",
+   "kb": 1295,
+   "wireKb": 1375,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube-nocookie.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "www.youtube-nocookie.com:yt-icons-last-purged",
+    "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+    "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+    "67 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Vimeo video",
+   "kb": 447,
+   "wireKb": 521,
+   "requests": 21,
+   "hosts": [
+    "arclight.vimeo.com",
+    "f.vimeocdn.com",
+    "i.vimeocdn.com",
+    "player.vimeo.com",
+    "vimeo.com",
+    "vod-adaptive-ak.vimeocdn.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "__cf_bm (.vimeo.com)",
+    "__cf_ob (player.vimeo.com)",
+    "cf_clearance (.vimeo.com)",
+    "vuid (.vimeo.com)"
+   ],
+   "storage": [
+    "player.vimeo.com:LOCAL_STORAGE_ID_PICOX_ID",
+    "player.vimeo.com:LOCAL_STORAGE_ID_VIMEO_PLAYER",
+    "player.vimeo.com:PLAYER_PICOX_SAMPLING_SEED"
+   ],
+   "failed": [],
+   "largest": [
+    "237 KB https://f.vimeocdn.com/p/4.47.0/js/player.module.js",
+    "95 KB https://f.vimeocdn.com/p/4.47.0/js/vendor.module.js",
+    "25 KB https://f.vimeocdn.com/p/4.47.0/css/player.css",
+    "24 KB https://player.vimeo.com/cdn-cgi/challenge-platform/h/g/scripts/precursor/17ee31ac63b7/main.js",
+    "13 KB https://player.vimeo.com/video/76979871"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Google Maps",
+   "kb": 763,
+   "wireKb": 841,
+   "requests": 38,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "places.googleapis.com",
+    "www.google.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "104 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/places.js",
+    "87 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/main.js",
+    "77 KB https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/intl/en_gb/init_embed.js",
+    "73 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/util.js",
+    "64 KB https://maps.googleapis.com/maps/api/js/StaticMapService.GetMapImage"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "OpenStreetMap",
+   "kb": 550,
+   "wireKb": 616,
+   "requests": 9,
+   "hosts": [
+    "tile.openstreetmap.org",
+    "www.openstreetmap.org"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "303 KB https://www.openstreetmap.org/assets/embed-d157e30102441e5a9609e5074d4f326a4c9c67fcf1fca39c13fbec752aa7b11e.js",
+    "42 KB https://tile.openstreetmap.org/15/16046/12355.png",
+    "41 KB https://tile.openstreetmap.org/15/16046/12356.png",
+    "40 KB https://tile.openstreetmap.org/15/16047/12356.png",
+    "39 KB https://tile.openstreetmap.org/15/16047/12355.png"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Spotify track",
+   "kb": 831,
+   "wireKb": 913,
+   "requests": 34,
+   "hosts": [
+    "apresolve.spotify.com",
+    "embed-cdn.spotifycdn.com",
+    "encore.scdn.co",
+    "gew1-spclient.spotify.com",
+    "image-cdn-fa.spotifycdn.com",
+    "o22381.ingest.us.sentry.io",
+    "open.spotify.com"
+   ],
+   "cookies": [
+    "sp_landing (.spotify.com)",
+    "sp_t (.spotify.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "134 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/pages/_app-5befe4f727784ba6.js",
+    "123 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/491-1339a3ae0b44fbd5.js",
+    "101 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/ce49f700-c436e6bb80232f23.js",
+    "88 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/8272.2b79e001c7e55343.js",
+    "60 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/framework-f782221fec0b51a6.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "SoundCloud track",
+   "kb": 1490,
+   "wireKb": 1562,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "w.soundcloud.com:ddSession_datadome"
+   ],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Facebook page box",
+   "kb": 1084,
+   "wireKb": 1160,
+   "requests": 26,
+   "hosts": [
+    "scontent.xx.fbcdn.net",
+    "static.xx.fbcdn.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "296 KB https://static.xx.fbcdn.net/rsrc.php/v5/y0/l/0,cross/EBbMEwEco6I.css",
+    "126 KB https://scontent.xx.fbcdn.net/v/t15.5256-10/894753026_1994239128218225_2234322794072030381_n.jpg",
+    "121 KB https://static.xx.fbcdn.net/rsrc.php/v4iF-a4/yc/l/en_GB-j/3RrTDlvz9f_.js",
+    "99 KB https://static.xx.fbcdn.net/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "77 KB https://scontent.xx.fbcdn.net/v/t39.30808-6/756138980_1586883190150362_1776895842644499433_n.avif"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "X post",
+   "kb": 452,
+   "wireKb": 503,
+   "requests": 20,
+   "hosts": [
+    "cdn.syndication.twimg.com",
+    "pbs.twimg.com",
+    "platform.twitter.com",
+    "syndication.twitter.com",
+    "syndication.x.com"
+   ],
+   "cookies": [
+    "__cf_bm (.twitter.com)",
+    "__cf_bm (.x.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "164 KB https://platform.twitter.com/embed/embed.9449.78398904051446294e3d.js",
+    "106 KB https://platform.twitter.com/widgets/widget_iframe.1227a5674072e080ffb1ba14ac0c1079.html",
+    "84 KB https://platform.twitter.com/embed/embed.9203.1b3edf1dee6d205547e0.js",
+    "28 KB https://platform.twitter.com/widgets.js",
+    "21 KB https://platform.twitter.com/embed/embed.ondemand.Tweet.81f6f5a50fbfe5bd028c.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Instagram post",
+   "kb": 1076,
+   "wireKb": 1371,
+   "requests": 37,
+   "hosts": [
+    "scontent.cdninstagram.com",
+    "static.cdninstagram.com",
+    "www.instagram.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [
+    "scontent.cdninstagram.com net::ERR_ABORTED",
+    "scontent.cdninstagram.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "135 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css",
+    "97 KB https://static.cdninstagram.com/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "94 KB https://static.cdninstagram.com/rsrc.php/v4/yC/r/VWuIt0PvXsU.js",
+    "87 KB https://static.cdninstagram.com/rsrc.php/v4idBq4/yf/l/en_GB-j/i2WcSw2vH_Y.js",
+    "75 KB https://static.cdninstagram.com/rsrc.php/v4/yV/r/aKHVSqWNJr7.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Google reCAPTCHA (checkbox)",
+   "kb": 844,
+   "wireKb": 911,
+   "requests": 13,
+   "hosts": [
+    "fonts.gstatic.com",
+    "www.google.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "_GRECAPTCHA (www.google.com)"
+   ],
+   "storage": [
+    ":rc::a",
+    "www.google.com:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "36 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/styles__ltr.css",
+    "35 KB https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+    "30 KB https://www.google.com/recaptcha/api2/anchor"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "hCaptcha",
+   "kb": 586,
+   "wireKb": 628,
+   "requests": 5,
+   "hosts": [
+    "api.hcaptcha.com",
+    "bc4d27462f3c.w.hcaptcha.com",
+    "js.hcaptcha.com",
+    "newassets.hcaptcha.com"
+   ],
+   "cookies": [
+    "__cf_bm (.hcaptcha.com)"
+   ],
+   "storage": [],
+   "failed": [
+    "0657c762f1e8.w.hcaptcha.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "344 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html",
+    "239 KB https://js.hcaptcha.com/1/api.js",
+    "3 KB https://bc4d27462f3c.w.hcaptcha.com/logo.png",
+    "0 KB https://api.hcaptcha.com/checksiteconfig",
+    "0 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Cloudflare Turnstile",
+   "kb": 339,
+   "wireKb": 356,
+   "requests": 3,
+   "hosts": [
+    "challenges.cloudflare.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "challenges.cloudflare.com:cf.turnstile.u"
+   ],
+   "failed": [],
+   "largest": [
+    "309 KB https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/jiwwk/1x00000000000000000000AA/auto/fbE/new/normal",
+    "29 KB https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js",
+    "0 KB https://challenges.cloudflare.com/turnstile/v0/api.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Google Fonts (one family)",
+   "kb": 50,
+   "wireKb": 72,
+   "requests": 2,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "49 KB https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "1 KB https://fonts.googleapis.com/css2"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Stripe.js",
+   "kb": 308,
+   "wireKb": 351,
+   "requests": 6,
+   "hosts": [
+    "js.stripe.com",
+    "m.stripe.com",
+    "m.stripe.network"
+   ],
+   "cookies": [
+    "__stripe_mid (.blank.example)",
+    "__stripe_sid (.blank.example)",
+    "m (m.stripe.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "290 KB https://js.stripe.com/v3/",
+    "14 KB https://m.stripe.network/out-4.5.45.js",
+    "1 KB https://m.stripe.network/inner.html",
+    "1 KB https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html",
+    "1 KB https://m.stripe.com/6"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "widget",
+   "name": "Calendly booking form",
+   "kb": 4502,
+   "wireKb": 4631,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1354 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Google Analytics",
+   "kb": 161,
+   "wireKb": 185,
+   "requests": 3,
+   "hosts": [
+    "region1.google-analytics.com",
+    "www.googletagmanager.com"
+   ],
+   "cookies": [
+    "_ga (.blank.example)",
+    "_ga_0000000000 (.blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "160 KB https://www.googletagmanager.com/gtag/js",
+    "1 KB https://region1.google-analytics.com/g/collect",
+    "0 KB https://www.googletagmanager.com/td"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Meta pixel",
+   "kb": 108,
+   "wireKb": 125,
+   "requests": 3,
+   "hosts": [
+    "connect.facebook.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "105 KB https://connect.facebook.net/en_US/fbevents.js",
+    "3 KB https://connect.facebook.net/signals/config/111111111111111",
+    "0 KB https://www.facebook.com/tr/"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Matomo",
+   "kb": 71,
+   "wireKb": 94,
+   "requests": 3,
+   "hosts": [
+    "cdn.matomo.cloud",
+    "demo.matomo.cloud"
+   ],
+   "cookies": [
+    "_pk_id.1.a042 (blank.example)",
+    "_pk_ses.1.a042 (blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "70 KB https://cdn.matomo.cloud/demo.matomo.cloud/matomo.js",
+    "0 KB https://demo.matomo.cloud/plugins/HeatmapSessionRecording/configs.php",
+    "0 KB https://demo.matomo.cloud/matomo.php"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Plausible",
+   "kb": 2,
+   "wireKb": 17,
+   "requests": 1,
+   "hosts": [
+    "plausible.io"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "2 KB https://plausible.io/js/script.js"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Umami",
+   "kb": 6,
+   "wireKb": 21,
+   "requests": 2,
+   "hosts": [
+    "cloud.umami.is",
+    "gateway.umami.is"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "6 KB https://cloud.umami.is/script.js",
+    "0 KB https://gateway.umami.is/api/send"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "analytics",
+   "name": "Privytics",
+   "kb": 5,
+   "wireKb": 21,
+   "requests": 2,
+   "hosts": [
+    "api.privytics.com",
+    "privytics.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "4 KB https://privytics.com/op1.js",
+    "0 KB https://api.privytics.com/track"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "placeholder",
+   "name": "Calendly booking form",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 4165,
+    "wireKb": 4286,
+    "requests": 35,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "group": "placeholder",
+   "name": "Instagram post",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 2014,
+    "wireKb": 2089,
+    "requests": 38,
+    "hosts": [
+     "scontent.cdninstagram.com",
+     "static.cdninstagram.com",
+     "www.instagram.com"
+    ],
+    "cookies": [],
+    "storage": [],
+    "failed": [],
+    "largest": [
+     "400 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "289 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "222 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "157 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "133 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "group": "placeholder",
+   "name": "YouTube video",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 1295,
+    "wireKb": 1376,
+    "requests": 15,
+    "hosts": [
+     "fonts.gstatic.com",
+     "i.ytimg.com",
+     "jnn-pa.googleapis.com",
+     "www.google.com",
+     "www.gstatic.com",
+     "www.youtube-nocookie.com",
+     "yt3.ggpht.com"
+    ],
+    "cookies": [],
+    "storage": [
+     "www.youtube-nocookie.com:yt-icons-last-purged",
+     "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+    ],
+    "failed": [],
+    "largest": [
+     "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+     "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+     "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+     "68 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+     "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "group": "lazy",
+   "name": "YouTube far down the page",
+   "kb": 1293,
+   "wireKb": 1369,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.youtube.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 1,
+   "group": "lazy",
+   "name": "YouTube far down the page with loading=lazy",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": []
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "YouTube video",
+   "kb": 1299,
+   "wireKb": 1393,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "YouTube video, no-cookie address",
+   "kb": 1295,
+   "wireKb": 1376,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube-nocookie.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "www.youtube-nocookie.com:yt-icons-last-purged",
+    "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+    "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+    "67 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Vimeo video",
+   "kb": 449,
+   "wireKb": 522,
+   "requests": 21,
+   "hosts": [
+    "arclight.vimeo.com",
+    "f.vimeocdn.com",
+    "i.vimeocdn.com",
+    "player.vimeo.com",
+    "vimeo.com",
+    "vod-adaptive-ak.vimeocdn.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "__cf_bm (.vimeo.com)",
+    "__cf_ob (player.vimeo.com)",
+    "cf_clearance (.vimeo.com)",
+    "vuid (.vimeo.com)"
+   ],
+   "storage": [
+    "player.vimeo.com:LOCAL_STORAGE_ID_PICOX_ID",
+    "player.vimeo.com:LOCAL_STORAGE_ID_VIMEO_PLAYER",
+    "player.vimeo.com:PLAYER_PICOX_SAMPLING_SEED"
+   ],
+   "failed": [],
+   "largest": [
+    "237 KB https://f.vimeocdn.com/p/4.47.0/js/player.module.js",
+    "95 KB https://f.vimeocdn.com/p/4.47.0/js/vendor.module.js",
+    "25 KB https://player.vimeo.com/cdn-cgi/challenge-platform/h/g/scripts/precursor/17ee31ac63b7/main.js",
+    "25 KB https://f.vimeocdn.com/p/4.47.0/css/player.css",
+    "13 KB https://player.vimeo.com/video/76979871"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Google Maps",
+   "kb": 763,
+   "wireKb": 841,
+   "requests": 37,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "places.googleapis.com",
+    "www.google.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "104 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/places.js",
+    "88 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/main.js",
+    "77 KB https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/intl/en_gb/init_embed.js",
+    "73 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/util.js",
+    "64 KB https://maps.googleapis.com/maps/api/js/StaticMapService.GetMapImage"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "OpenStreetMap",
+   "kb": 550,
+   "wireKb": 616,
+   "requests": 9,
+   "hosts": [
+    "tile.openstreetmap.org",
+    "www.openstreetmap.org"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "303 KB https://www.openstreetmap.org/assets/embed-d157e30102441e5a9609e5074d4f326a4c9c67fcf1fca39c13fbec752aa7b11e.js",
+    "42 KB https://tile.openstreetmap.org/15/16046/12355.png",
+    "41 KB https://tile.openstreetmap.org/15/16046/12356.png",
+    "40 KB https://tile.openstreetmap.org/15/16047/12356.png",
+    "39 KB https://tile.openstreetmap.org/15/16047/12355.png"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Spotify track",
+   "kb": 831,
+   "wireKb": 915,
+   "requests": 34,
+   "hosts": [
+    "apresolve.spotify.com",
+    "embed-cdn.spotifycdn.com",
+    "encore.scdn.co",
+    "gew1-spclient.spotify.com",
+    "image-cdn-fa.spotifycdn.com",
+    "o22381.ingest.us.sentry.io",
+    "open.spotify.com"
+   ],
+   "cookies": [
+    "sp_landing (.spotify.com)",
+    "sp_t (.spotify.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "134 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/pages/_app-5befe4f727784ba6.js",
+    "123 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/491-1339a3ae0b44fbd5.js",
+    "101 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/ce49f700-c436e6bb80232f23.js",
+    "88 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/8272.2b79e001c7e55343.js",
+    "60 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/framework-f782221fec0b51a6.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "SoundCloud track",
+   "kb": 1491,
+   "wireKb": 1563,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "w.soundcloud.com:ddSession_datadome"
+   ],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Facebook page box",
+   "kb": 1085,
+   "wireKb": 1161,
+   "requests": 26,
+   "hosts": [
+    "scontent.xx.fbcdn.net",
+    "static.xx.fbcdn.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "296 KB https://static.xx.fbcdn.net/rsrc.php/v5/y0/l/0,cross/EBbMEwEco6I.css",
+    "126 KB https://scontent.xx.fbcdn.net/v/t15.5256-10/894753026_1994239128218225_2234322794072030381_n.jpg",
+    "121 KB https://static.xx.fbcdn.net/rsrc.php/v4iF-a4/yc/l/en_GB-j/3RrTDlvz9f_.js",
+    "98 KB https://static.xx.fbcdn.net/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "77 KB https://scontent.xx.fbcdn.net/v/t39.30808-6/756138980_1586883190150362_1776895842644499433_n.avif"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "X post",
+   "kb": 452,
+   "wireKb": 502,
+   "requests": 20,
+   "hosts": [
+    "cdn.syndication.twimg.com",
+    "pbs.twimg.com",
+    "platform.twitter.com",
+    "syndication.twitter.com",
+    "syndication.x.com"
+   ],
+   "cookies": [
+    "__cf_bm (.twitter.com)",
+    "__cf_bm (.x.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "164 KB https://platform.twitter.com/embed/embed.9449.78398904051446294e3d.js",
+    "106 KB https://platform.twitter.com/widgets/widget_iframe.1227a5674072e080ffb1ba14ac0c1079.html",
+    "84 KB https://platform.twitter.com/embed/embed.9203.1b3edf1dee6d205547e0.js",
+    "28 KB https://platform.twitter.com/widgets.js",
+    "21 KB https://platform.twitter.com/embed/embed.ondemand.Tweet.81f6f5a50fbfe5bd028c.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Instagram post",
+   "kb": 1081,
+   "wireKb": 1367,
+   "requests": 38,
+   "hosts": [
+    "scontent.cdninstagram.com",
+    "static.cdninstagram.com",
+    "www.instagram.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [
+    "scontent.cdninstagram.com net::ERR_ABORTED",
+    "scontent.cdninstagram.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "135 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css",
+    "97 KB https://static.cdninstagram.com/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "94 KB https://static.cdninstagram.com/rsrc.php/v4/yC/r/VWuIt0PvXsU.js",
+    "87 KB https://static.cdninstagram.com/rsrc.php/v4idBq4/yf/l/en_GB-j/i2WcSw2vH_Y.js",
+    "75 KB https://static.cdninstagram.com/rsrc.php/v4/yV/r/aKHVSqWNJr7.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Google reCAPTCHA (checkbox)",
+   "kb": 844,
+   "wireKb": 911,
+   "requests": 13,
+   "hosts": [
+    "fonts.gstatic.com",
+    "www.google.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "_GRECAPTCHA (www.google.com)"
+   ],
+   "storage": [
+    ":rc::a",
+    "www.google.com:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "36 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/styles__ltr.css",
+    "35 KB https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+    "30 KB https://www.google.com/recaptcha/api2/anchor"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "hCaptcha",
+   "kb": 586,
+   "wireKb": 629,
+   "requests": 5,
+   "hosts": [
+    "0bc537c77896.w.hcaptcha.com",
+    "api.hcaptcha.com",
+    "js.hcaptcha.com",
+    "newassets.hcaptcha.com"
+   ],
+   "cookies": [
+    "__cf_bm (.hcaptcha.com)"
+   ],
+   "storage": [],
+   "failed": [
+    "9fbf0055bd1b.w.hcaptcha.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "344 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html",
+    "238 KB https://js.hcaptcha.com/1/api.js",
+    "3 KB https://0bc537c77896.w.hcaptcha.com/logo.png",
+    "0 KB https://api.hcaptcha.com/checksiteconfig",
+    "0 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Cloudflare Turnstile",
+   "kb": 334,
+   "wireKb": 352,
+   "requests": 3,
+   "hosts": [
+    "challenges.cloudflare.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "challenges.cloudflare.com:cf.turnstile.u"
+   ],
+   "failed": [],
+   "largest": [
+    "304 KB https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/5mp1q/1x00000000000000000000AA/auto/fbE/new/normal",
+    "29 KB https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js",
+    "0 KB https://challenges.cloudflare.com/turnstile/v0/api.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Google Fonts (one family)",
+   "kb": 50,
+   "wireKb": 72,
+   "requests": 2,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "49 KB https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "1 KB https://fonts.googleapis.com/css2"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Stripe.js",
+   "kb": 340,
+   "wireKb": 383,
+   "requests": 6,
+   "hosts": [
+    "js.stripe.com",
+    "m.stripe.com",
+    "m.stripe.network"
+   ],
+   "cookies": [
+    "__stripe_mid (.blank.example)",
+    "__stripe_sid (.blank.example)",
+    "m (m.stripe.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "321 KB https://js.stripe.com/v3/",
+    "15 KB https://m.stripe.network/out-4.5.45.js",
+    "2 KB https://m.stripe.network/inner.html",
+    "1 KB https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html",
+    "1 KB https://js.stripe.com/v3/fingerprinted/js/m-outer-df5ee3b49f88025f22168cdfc5823764.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "widget",
+   "name": "Calendly booking form",
+   "kb": 4502,
+   "wireKb": 4631,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Google Analytics",
+   "kb": 161,
+   "wireKb": 185,
+   "requests": 2,
+   "hosts": [
+    "region1.google-analytics.com",
+    "www.googletagmanager.com"
+   ],
+   "cookies": [
+    "_ga (.blank.example)",
+    "_ga_0000000000 (.blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "160 KB https://www.googletagmanager.com/gtag/js",
+    "1 KB https://region1.google-analytics.com/g/collect"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Meta pixel",
+   "kb": 108,
+   "wireKb": 125,
+   "requests": 3,
+   "hosts": [
+    "connect.facebook.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "105 KB https://connect.facebook.net/en_US/fbevents.js",
+    "3 KB https://connect.facebook.net/signals/config/111111111111111",
+    "0 KB https://www.facebook.com/tr/"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Matomo",
+   "kb": 71,
+   "wireKb": 94,
+   "requests": 3,
+   "hosts": [
+    "cdn.matomo.cloud",
+    "demo.matomo.cloud"
+   ],
+   "cookies": [
+    "_pk_id.1.a042 (blank.example)",
+    "_pk_ses.1.a042 (blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "70 KB https://cdn.matomo.cloud/demo.matomo.cloud/matomo.js",
+    "0 KB https://demo.matomo.cloud/plugins/HeatmapSessionRecording/configs.php",
+    "0 KB https://demo.matomo.cloud/matomo.php"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Plausible",
+   "kb": 2,
+   "wireKb": 17,
+   "requests": 1,
+   "hosts": [
+    "plausible.io"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "2 KB https://plausible.io/js/script.js"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Umami",
+   "kb": 6,
+   "wireKb": 21,
+   "requests": 2,
+   "hosts": [
+    "cloud.umami.is",
+    "gateway.umami.is"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "6 KB https://cloud.umami.is/script.js",
+    "0 KB https://gateway.umami.is/api/send"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "analytics",
+   "name": "Privytics",
+   "kb": 5,
+   "wireKb": 21,
+   "requests": 2,
+   "hosts": [
+    "api.privytics.com",
+    "privytics.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "4 KB https://privytics.com/op1.js",
+    "0 KB https://api.privytics.com/track"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "placeholder",
+   "name": "Calendly booking form",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 4169,
+    "wireKb": 4290,
+    "requests": 35,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1779 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "group": "placeholder",
+   "name": "Instagram post",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 2014,
+    "wireKb": 2087,
+    "requests": 38,
+    "hosts": [
+     "scontent.cdninstagram.com",
+     "static.cdninstagram.com",
+     "www.instagram.com"
+    ],
+    "cookies": [],
+    "storage": [],
+    "failed": [],
+    "largest": [
+     "400 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "288 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "223 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "157 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "133 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "group": "placeholder",
+   "name": "YouTube video",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 1295,
+    "wireKb": 1375,
+    "requests": 15,
+    "hosts": [
+     "fonts.gstatic.com",
+     "i.ytimg.com",
+     "jnn-pa.googleapis.com",
+     "www.google.com",
+     "www.gstatic.com",
+     "www.youtube-nocookie.com",
+     "yt3.ggpht.com"
+    ],
+    "cookies": [],
+    "storage": [
+     "www.youtube-nocookie.com:yt-icons-last-purged",
+     "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+    ],
+    "failed": [],
+    "largest": [
+     "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+     "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+     "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+     "67 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+     "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "group": "lazy",
+   "name": "YouTube far down the page",
+   "kb": 1293,
+   "wireKb": 1369,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.youtube.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 2,
+   "group": "lazy",
+   "name": "YouTube far down the page with loading=lazy",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": []
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "YouTube video",
+   "kb": 1298,
+   "wireKb": 1393,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "YouTube video, no-cookie address",
+   "kb": 1295,
+   "wireKb": 1375,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube-nocookie.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "www.youtube-nocookie.com:yt-icons-last-purged",
+    "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+    "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+    "67 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Vimeo video",
+   "kb": 447,
+   "wireKb": 521,
+   "requests": 21,
+   "hosts": [
+    "arclight.vimeo.com",
+    "f.vimeocdn.com",
+    "i.vimeocdn.com",
+    "player.vimeo.com",
+    "vimeo.com",
+    "vod-adaptive-ak.vimeocdn.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "__cf_bm (.vimeo.com)",
+    "__cf_ob (player.vimeo.com)",
+    "cf_clearance (.vimeo.com)",
+    "vuid (.vimeo.com)"
+   ],
+   "storage": [
+    "player.vimeo.com:LOCAL_STORAGE_ID_PICOX_ID",
+    "player.vimeo.com:LOCAL_STORAGE_ID_VIMEO_PLAYER",
+    "player.vimeo.com:PLAYER_PICOX_SAMPLING_SEED"
+   ],
+   "failed": [],
+   "largest": [
+    "237 KB https://f.vimeocdn.com/p/4.47.0/js/player.module.js",
+    "95 KB https://f.vimeocdn.com/p/4.47.0/js/vendor.module.js",
+    "25 KB https://f.vimeocdn.com/p/4.47.0/css/player.css",
+    "24 KB https://player.vimeo.com/cdn-cgi/challenge-platform/h/g/scripts/precursor/17ee31ac63b7/main.js",
+    "13 KB https://player.vimeo.com/video/76979871"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Google Maps",
+   "kb": 763,
+   "wireKb": 841,
+   "requests": 37,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "maps.googleapis.com",
+    "maps.gstatic.com",
+    "places.googleapis.com",
+    "www.google.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "104 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/places.js",
+    "88 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/main.js",
+    "77 KB https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/intl/en_gb/init_embed.js",
+    "73 KB https://maps.googleapis.com/maps-api-v3/api/js/67/5c/intl/en_gb/util.js",
+    "64 KB https://maps.googleapis.com/maps/api/js/StaticMapService.GetMapImage"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "OpenStreetMap",
+   "kb": 550,
+   "wireKb": 616,
+   "requests": 9,
+   "hosts": [
+    "tile.openstreetmap.org",
+    "www.openstreetmap.org"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "303 KB https://www.openstreetmap.org/assets/embed-d157e30102441e5a9609e5074d4f326a4c9c67fcf1fca39c13fbec752aa7b11e.js",
+    "42 KB https://tile.openstreetmap.org/15/16046/12355.png",
+    "41 KB https://tile.openstreetmap.org/15/16046/12356.png",
+    "40 KB https://tile.openstreetmap.org/15/16047/12356.png",
+    "39 KB https://tile.openstreetmap.org/15/16047/12355.png"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Spotify track",
+   "kb": 831,
+   "wireKb": 913,
+   "requests": 34,
+   "hosts": [
+    "apresolve.spotify.com",
+    "embed-cdn.spotifycdn.com",
+    "encore.scdn.co",
+    "gew1-spclient.spotify.com",
+    "image-cdn-fa.spotifycdn.com",
+    "o22381.ingest.us.sentry.io",
+    "open.spotify.com"
+   ],
+   "cookies": [
+    "sp_landing (.spotify.com)",
+    "sp_t (.spotify.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "134 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/pages/_app-5befe4f727784ba6.js",
+    "123 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/491-1339a3ae0b44fbd5.js",
+    "101 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/ce49f700-c436e6bb80232f23.js",
+    "88 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/8272.2b79e001c7e55343.js",
+    "60 KB https://embed-cdn.spotifycdn.com/_next/static/chunks/framework-f782221fec0b51a6.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "SoundCloud track",
+   "kb": 1490,
+   "wireKb": 1562,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "w.soundcloud.com:ddSession_datadome"
+   ],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Facebook page box",
+   "kb": 1084,
+   "wireKb": 1160,
+   "requests": 26,
+   "hosts": [
+    "scontent.xx.fbcdn.net",
+    "static.xx.fbcdn.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "297 KB https://static.xx.fbcdn.net/rsrc.php/v5/y0/l/0,cross/EBbMEwEco6I.css",
+    "126 KB https://scontent.xx.fbcdn.net/v/t15.5256-10/894753026_1994239128218225_2234322794072030381_n.jpg",
+    "121 KB https://static.xx.fbcdn.net/rsrc.php/v4iF-a4/yc/l/en_GB-j/3RrTDlvz9f_.js",
+    "98 KB https://static.xx.fbcdn.net/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "77 KB https://scontent.xx.fbcdn.net/v/t39.30808-6/756138980_1586883190150362_1776895842644499433_n.avif"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "X post",
+   "kb": 452,
+   "wireKb": 501,
+   "requests": 20,
+   "hosts": [
+    "cdn.syndication.twimg.com",
+    "pbs.twimg.com",
+    "platform.twitter.com",
+    "syndication.twitter.com",
+    "syndication.x.com"
+   ],
+   "cookies": [
+    "__cf_bm (.twitter.com)",
+    "__cf_bm (.x.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "164 KB https://platform.twitter.com/embed/embed.9449.78398904051446294e3d.js",
+    "106 KB https://platform.twitter.com/widgets/widget_iframe.1227a5674072e080ffb1ba14ac0c1079.html",
+    "84 KB https://platform.twitter.com/embed/embed.9203.1b3edf1dee6d205547e0.js",
+    "28 KB https://platform.twitter.com/widgets.js",
+    "21 KB https://platform.twitter.com/embed/embed.ondemand.Tweet.81f6f5a50fbfe5bd028c.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Instagram post",
+   "kb": 1076,
+   "wireKb": 1370,
+   "requests": 37,
+   "hosts": [
+    "scontent.cdninstagram.com",
+    "static.cdninstagram.com",
+    "www.instagram.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [
+    "scontent.cdninstagram.com net::ERR_ABORTED",
+    "scontent.cdninstagram.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "133 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css",
+    "97 KB https://static.cdninstagram.com/rsrc.php/v4/yd/r/i3xSA6xIIT7.js",
+    "94 KB https://static.cdninstagram.com/rsrc.php/v4/yC/r/VWuIt0PvXsU.js",
+    "87 KB https://static.cdninstagram.com/rsrc.php/v4idBq4/yf/l/en_GB-j/i2WcSw2vH_Y.js",
+    "74 KB https://static.cdninstagram.com/rsrc.php/v4/yV/r/aKHVSqWNJr7.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Google reCAPTCHA (checkbox)",
+   "kb": 880,
+   "wireKb": 949,
+   "requests": 13,
+   "hosts": [
+    "fonts.gstatic.com",
+    "www.google.com",
+    "www.gstatic.com"
+   ],
+   "cookies": [
+    "_GRECAPTCHA (www.google.com)"
+   ],
+   "storage": [
+    ":rc::a",
+    "www.google.com:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "66 KB https://www.google.com/recaptcha/api2/anchor",
+    "36 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/styles__ltr.css",
+    "35 KB https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "hCaptcha",
+   "kb": 586,
+   "wireKb": 629,
+   "requests": 5,
+   "hosts": [
+    "api.hcaptcha.com",
+    "e4ed1d12a596.w.hcaptcha.com",
+    "js.hcaptcha.com",
+    "newassets.hcaptcha.com"
+   ],
+   "cookies": [
+    "__cf_bm (.hcaptcha.com)"
+   ],
+   "storage": [],
+   "failed": [
+    "73a924a094de.w.hcaptcha.com net::ERR_ABORTED"
+   ],
+   "largest": [
+    "344 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html",
+    "238 KB https://js.hcaptcha.com/1/api.js",
+    "3 KB https://e4ed1d12a596.w.hcaptcha.com/logo.png",
+    "0 KB https://api.hcaptcha.com/checksiteconfig",
+    "0 KB https://newassets.hcaptcha.com/captcha/v1/e1bb21152518b434fb80779c3a38262d90abcbeb/static/hcaptcha.html"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Cloudflare Turnstile",
+   "kb": 336,
+   "wireKb": 353,
+   "requests": 3,
+   "hosts": [
+    "challenges.cloudflare.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "challenges.cloudflare.com:cf.turnstile.u"
+   ],
+   "failed": [],
+   "largest": [
+    "306 KB https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/av0/rch/75c1r/1x00000000000000000000AA/auto/fbE/new/normal",
+    "29 KB https://challenges.cloudflare.com/turnstile/v0/g/17ee31ac63b7/api.js",
+    "0 KB https://challenges.cloudflare.com/turnstile/v0/api.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Google Fonts (one family)",
+   "kb": 50,
+   "wireKb": 72,
+   "requests": 2,
+   "hosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "49 KB https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "1 KB https://fonts.googleapis.com/css2"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Stripe.js",
+   "kb": 308,
+   "wireKb": 351,
+   "requests": 6,
+   "hosts": [
+    "js.stripe.com",
+    "m.stripe.com",
+    "m.stripe.network"
+   ],
+   "cookies": [
+    "__stripe_mid (.blank.example)",
+    "__stripe_sid (.blank.example)",
+    "m (m.stripe.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "290 KB https://js.stripe.com/v3/",
+    "14 KB https://m.stripe.network/out-4.5.45.js",
+    "1 KB https://m.stripe.network/inner.html",
+    "1 KB https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html",
+    "1 KB https://m.stripe.com/6"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "widget",
+   "name": "Calendly booking form",
+   "kb": 4503,
+   "wireKb": 4633,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1776 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Google Analytics",
+   "kb": 161,
+   "wireKb": 185,
+   "requests": 2,
+   "hosts": [
+    "region1.google-analytics.com",
+    "www.googletagmanager.com"
+   ],
+   "cookies": [
+    "_ga (.blank.example)",
+    "_ga_0000000000 (.blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "160 KB https://www.googletagmanager.com/gtag/js",
+    "1 KB https://region1.google-analytics.com/g/collect"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Meta pixel",
+   "kb": 108,
+   "wireKb": 125,
+   "requests": 3,
+   "hosts": [
+    "connect.facebook.net",
+    "www.facebook.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "105 KB https://connect.facebook.net/en_US/fbevents.js",
+    "3 KB https://connect.facebook.net/signals/config/111111111111111",
+    "0 KB https://www.facebook.com/tr/"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Matomo",
+   "kb": 71,
+   "wireKb": 94,
+   "requests": 3,
+   "hosts": [
+    "cdn.matomo.cloud",
+    "demo.matomo.cloud"
+   ],
+   "cookies": [
+    "_pk_id.1.a042 (blank.example)",
+    "_pk_ses.1.a042 (blank.example)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "70 KB https://cdn.matomo.cloud/demo.matomo.cloud/matomo.js",
+    "0 KB https://demo.matomo.cloud/plugins/HeatmapSessionRecording/configs.php",
+    "0 KB https://demo.matomo.cloud/matomo.php"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Plausible",
+   "kb": 2,
+   "wireKb": 17,
+   "requests": 1,
+   "hosts": [
+    "plausible.io"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "2 KB https://plausible.io/js/script.js"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Umami",
+   "kb": 6,
+   "wireKb": 22,
+   "requests": 2,
+   "hosts": [
+    "cloud.umami.is",
+    "gateway.umami.is"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "6 KB https://cloud.umami.is/script.js",
+    "0 KB https://gateway.umami.is/api/send"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "analytics",
+   "name": "Privytics",
+   "kb": 5,
+   "wireKb": 21,
+   "requests": 2,
+   "hosts": [
+    "api.privytics.com",
+    "privytics.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "4 KB https://privytics.com/op1.js",
+    "0 KB https://api.privytics.com/track"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "placeholder",
+   "name": "Calendly booking form",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 4165,
+    "wireKb": 4286,
+    "requests": 35,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "group": "placeholder",
+   "name": "Instagram post",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 2014,
+    "wireKb": 2087,
+    "requests": 38,
+    "hosts": [
+     "scontent.cdninstagram.com",
+     "static.cdninstagram.com",
+     "www.instagram.com"
+    ],
+    "cookies": [],
+    "storage": [],
+    "failed": [],
+    "largest": [
+     "400 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "288 KB https://scontent.cdninstagram.com/v/t51.82787-15/649141724_18099622430508895_8987271955314495552_n.jpg",
+     "223 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "157 KB https://scontent.cdninstagram.com/v/t51.82787-15/653400356_18198970552338861_5695973199119209852_n.jpg",
+     "135 KB https://static.cdninstagram.com/rsrc.php/v5/yu/l/0,cross/HcnbehevERs.css"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "group": "placeholder",
+   "name": "YouTube video",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [],
+   "afterClick": {
+    "kb": 1295,
+    "wireKb": 1375,
+    "requests": 15,
+    "hosts": [
+     "fonts.gstatic.com",
+     "i.ytimg.com",
+     "jnn-pa.googleapis.com",
+     "www.google.com",
+     "www.gstatic.com",
+     "www.youtube-nocookie.com",
+     "yt3.ggpht.com"
+    ],
+    "cookies": [],
+    "storage": [
+     "www.youtube-nocookie.com:yt-icons-last-purged",
+     "www.youtube-nocookie.com:ytidb::LAST_RESULT_ENTRY_KEY"
+    ],
+    "failed": [],
+    "largest": [
+     "641 KB https://www.youtube-nocookie.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+     "246 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMA",
+     "188 KB https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMyw",
+     "67 KB https://www.youtube-nocookie.com/embed/jNQXAC9IVRw",
+     "61 KB https://www.youtube-nocookie.com/s/player/e03ac44d/www-player.css"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "group": "lazy",
+   "name": "YouTube far down the page",
+   "kb": 1293,
+   "wireKb": 1368,
+   "requests": 15,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.youtube.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ]
+  },
+  {
+   "run": 3,
+   "group": "lazy",
+   "name": "YouTube far down the page with loading=lazy",
+   "kb": 0,
+   "wireKb": 7,
+   "requests": 0,
+   "hosts": [],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": []
+  },
+  {
+   "run": 1,
+   "group": "placeholder",
+   "name": "Calendly own popup link",
+   "kb": 7,
+   "wireKb": 22,
+   "requests": 2,
+   "hosts": [
+    "assets.calendly.com"
+   ],
+   "cookies": [
+    "__cf_bm (.calendly.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "5 KB https://assets.calendly.com/assets/external/widget.js",
+    "2 KB https://assets.calendly.com/assets/external/widget.css"
+   ],
+   "afterClick": {
+    "kb": 4136,
+    "wireKb": 4263,
+    "requests": 38,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "group": "placeholder",
+   "name": "Calendly own popup link",
+   "kb": 7,
+   "wireKb": 22,
+   "requests": 2,
+   "hosts": [
+    "assets.calendly.com"
+   ],
+   "cookies": [
+    "__cf_bm (.calendly.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "6 KB https://assets.calendly.com/assets/external/widget.js",
+    "1 KB https://assets.calendly.com/assets/external/widget.css"
+   ],
+   "afterClick": {
+    "kb": 4172,
+    "wireKb": 4301,
+    "requests": 38,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "group": "placeholder",
+   "name": "Calendly own popup link",
+   "kb": 7,
+   "wireKb": 22,
+   "requests": 2,
+   "hosts": [
+    "assets.calendly.com"
+   ],
+   "cookies": [
+    "__cf_bm (.calendly.com)"
+   ],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "5 KB https://assets.calendly.com/assets/external/widget.js",
+    "2 KB https://assets.calendly.com/assets/external/widget.css"
+   ],
+   "afterClick": {
+    "kb": 4172,
+    "wireKb": 4300,
+    "requests": 38,
+    "hosts": [
+     "accounts.google.com",
+     "assets.calendly.com",
+     "calendly.com",
+     "cdn.cookielaw.org",
+     "d3v0px0pttie1i.cloudfront.net",
+     "dfp.calendly.com",
+     "geolocation.onetrust.com",
+     "notifier-configs.airbrake.io",
+     "www.gstatic.com",
+     "www.recaptcha.net"
+    ],
+    "cookies": [
+     "OptanonConsent (.calendly.com)",
+     "_GRECAPTCHA (www.recaptcha.net)",
+     "__cf_bm (.calendly.com)",
+     "_cfuvid (.calendly.com)"
+    ],
+    "storage": [
+     ":_cache",
+     ":rc::a",
+     "calendly.com:_cache",
+     "www.recaptcha.net:rc::a"
+    ],
+    "failed": [],
+    "largest": [
+     "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+     "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+     "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+     "164 KB https://assets.calendly.com/pxwebj3qd.js",
+     "124 KB https://cdn.cookielaw.org/scripttemplates/202508.2.0/otBannerSdk.js"
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "group": "secondPage",
+   "name": "Calendly booking form",
+   "kb": 4502,
+   "wireKb": 4631,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ],
+   "secondPageWireKb": 43
+  },
+  {
+   "run": 1,
+   "group": "secondPage",
+   "name": "SoundCloud track",
+   "kb": 1491,
+   "wireKb": 1564,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ],
+   "secondPageWireKb": 20
+  },
+  {
+   "run": 1,
+   "group": "secondPage",
+   "name": "YouTube video",
+   "kb": 1303,
+   "wireKb": 1397,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ],
+   "secondPageWireKb": 66
+  },
+  {
+   "run": 2,
+   "group": "secondPage",
+   "name": "Calendly booking form",
+   "kb": 4502,
+   "wireKb": 4632,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ],
+   "secondPageWireKb": 43
+  },
+  {
+   "run": 2,
+   "group": "secondPage",
+   "name": "SoundCloud track",
+   "kb": 1491,
+   "wireKb": 1564,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "w.soundcloud.com:ddSession_datadome"
+   ],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ],
+   "secondPageWireKb": 20
+  },
+  {
+   "run": 2,
+   "group": "secondPage",
+   "name": "YouTube video",
+   "kb": 1299,
+   "wireKb": 1393,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ],
+   "secondPageWireKb": 71
+  },
+  {
+   "run": 3,
+   "group": "secondPage",
+   "name": "Calendly booking form",
+   "kb": 4502,
+   "wireKb": 4631,
+   "requests": 36,
+   "hosts": [
+    "accounts.google.com",
+    "assets.calendly.com",
+    "calendly.com",
+    "cdn.cookielaw.org",
+    "d3v0px0pttie1i.cloudfront.net",
+    "dfp.calendly.com",
+    "geolocation.onetrust.com",
+    "notifier-configs.airbrake.io",
+    "www.gstatic.com",
+    "www.recaptcha.net"
+   ],
+   "cookies": [
+    "OptanonConsent (.calendly.com)",
+    "_GRECAPTCHA (www.recaptcha.net)",
+    "__cf_bm (.calendly.com)",
+    "_cfuvid (.calendly.com)"
+   ],
+   "storage": [
+    ":_cache",
+    ":rc::a",
+    "calendly.com:_cache",
+    "www.recaptcha.net:rc::a"
+   ],
+   "failed": [],
+   "largest": [
+    "1775 KB https://assets.calendly.com/assets/booking/js/booking-178b5d38e.js",
+    "1353 KB https://assets.calendly.com/assets/booking/css/booking-15420d040.css",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "368 KB https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js",
+    "164 KB https://assets.calendly.com/pxwebj3qd.js"
+   ],
+   "secondPageWireKb": 84
+  },
+  {
+   "run": 3,
+   "group": "secondPage",
+   "name": "SoundCloud track",
+   "kb": 1491,
+   "wireKb": 1564,
+   "requests": 99,
+   "hosts": [
+    "api-widget.soundcloud.com",
+    "dwt.soundcloud.com",
+    "i1.sndcdn.com",
+    "w.soundcloud.com",
+    "wave.sndcdn.com",
+    "widget.sndcdn.com"
+   ],
+   "cookies": [],
+   "storage": [
+    "w.soundcloud.com:ddSession_datadome"
+   ],
+   "failed": [],
+   "largest": [
+    "1263 KB https://widget.sndcdn.com/widget-9-9cb61d128942.js",
+    "52 KB https://widget.sndcdn.com/widget-0-610f51841c4b.js",
+    "51 KB https://dwt.soundcloud.com/tags.js",
+    "15 KB https://api-widget.soundcloud.com/tracks/293/comments",
+    "6 KB https://i1.sndcdn.com/artworks-000067273316-smsiqx-t200x200.jpg"
+   ],
+   "secondPageWireKb": 20
+  },
+  {
+   "run": 3,
+   "group": "secondPage",
+   "name": "YouTube video",
+   "kb": 1299,
+   "wireKb": 1394,
+   "requests": 18,
+   "hosts": [
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "static.doubleclick.net",
+    "www.google.com",
+    "www.gstatic.com",
+    "www.youtube.com",
+    "yt3.ggpht.com"
+   ],
+   "cookies": [
+    "VISITOR_INFO1_LIVE (.youtube.com)",
+    "VISITOR_PRIVACY_METADATA (.youtube.com)",
+    "YSC (.youtube.com)",
+    "__Secure-ROLLOUT_TOKEN (.youtube.com)",
+    "__Secure-YNID (.youtube.com)"
+   ],
+   "storage": [
+    "www.youtube.com:yt-icons-last-purged",
+    "www.youtube.com:ytidb::LAST_RESULT_ENTRY_KEY"
+   ],
+   "failed": [],
+   "largest": [
+    "641 KB https://www.youtube.com/s/player/e03ac44d/player_embed_tcl.vflset/en_GB/base.js",
+    "246 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/ck=ytembeds.base.qt4fzGrUa_0.L.W.O/am=AAAAAAABAMAB/d=1/exm",
+    "188 KB https://www.youtube.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.H_qAiIsMt64.es5.O/am=AAAAAAABAMAB/d=1/excm=base,root/br=1/rs=AGKMywGZz7Xbavb",
+    "69 KB https://www.youtube.com/embed/jNQXAC9IVRw",
+    "61 KB https://www.youtube.com/s/player/e03ac44d/www-player.css"
+   ],
+   "secondPageWireKb": 70
+  }
+ ]
+}

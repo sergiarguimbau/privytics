@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { type ComponentProps, isValidElement } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SIGNUP_URL } from '../../links';
@@ -7,8 +8,9 @@ import { MarkdownLink } from '../../markdown-link';
 import { ORGANIZATION } from '../../structured-data';
 import { SignupStrip } from '../../signup-strip';
 import { SiteFooter } from '../../site-footer';
+import { BlogCalculator } from '../calculators';
 import { extractFaq } from '../faq';
-import { getAllPosts, getPost } from '../posts';
+import { getAllPosts, getPost, lastModified, shareImage } from '../posts';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -40,14 +42,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: post.title,
       description: post.description,
       publishedTime: post.date || undefined,
-      modifiedTime: post.updated || post.date || undefined,
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Privytics' }],
+      modifiedTime: lastModified(post) || undefined,
+      images: [
+        { url: shareImage(slug), width: 1200, height: 630, alt: post.title },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: ['/og.png'],
+      images: [shareImage(slug)],
     },
   };
 }
@@ -62,6 +66,17 @@ function formatDate(iso: string): string {
     year: 'numeric',
     timeZone: 'UTC',
   });
+}
+
+/** A fenced block with the language "calculator" shows the calculator it names. */
+function CodeBlock({ children }: ComponentProps<'pre'>) {
+  if (
+    isValidElement<ComponentProps<'code'>>(children) &&
+    children.props.className === 'language-calculator'
+  ) {
+    return <BlogCalculator name={String(children.props.children).trim()} />;
+  }
+  return <pre>{children}</pre>;
 }
 
 export default async function BlogPost({ params }: Params) {
@@ -92,10 +107,10 @@ export default async function BlogPost({ params }: Params) {
         '@type': 'Article',
         headline: post.title,
         description: post.description,
-        image: ['https://privytics.com/og.png'],
+        image: [`https://privytics.com${shareImage(slug)}`],
         inLanguage: 'en',
         datePublished: toIso(post.date),
-        dateModified: toIso(post.updated || post.date),
+        dateModified: toIso(lastModified(post)),
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         isPartOf: { '@id': 'https://privytics.com/#website' },
         author: { '@id': 'https://privytics.com/#organization' },
@@ -159,7 +174,10 @@ export default async function BlogPost({ params }: Params) {
             : ''}
         </p>
         <SignupStrip location="blog-top" />
-        <Markdown components={{ a: MarkdownLink }} remarkPlugins={[remarkGfm]}>
+        <Markdown
+          components={{ a: MarkdownLink, pre: CodeBlock }}
+          remarkPlugins={[remarkGfm]}
+        >
           {post.body}
         </Markdown>
 

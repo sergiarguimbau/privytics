@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">Sessions that Google Analytics credited to the right source</title>
+  <desc id="desc">Claude 0 of 63 sessions, Slack 0 of 31, ChatGPT 78 of 87, Perplexity 57 of 62. Links from Claude and Slack arrive with nothing. Links from ChatGPT usually arrive with a tag, links from Perplexity with the site name.</desc>
+  <rect width="720" height="452" rx="12" fill="#f5f9f9"/>
+  <text x="24" y="46" font-size="24" font-weight="700" fill="#0f1719">Credited to the right source in Google Analytics</text>
+
+  <g font-size="23" font-weight="600" fill="#0f1719">
+    <text x="24" y="98">Claude</text>
+    <text x="24" y="184">Slack</text>
+    <text x="24" y="270">ChatGPT</text>
+    <text x="24" y="356">Perplexity</text>
+  </g>
+  <g font-size="22" fill="#5d6d73">
+    <text x="152" y="98">arrives with nothing</text>
+    <text x="152" y="184">arrives with nothing</text>
+    <text x="152" y="270">usually a tag: utm_source=chatgpt.com</text>
+    <text x="152" y="356">its site name: www.perplexity.ai</text>
+  </g>
+
+  <g fill="#ffffff" stroke="#d3e0de" stroke-width="1.5">
+    <rect x="24" y="110" width="550" height="32" rx="8"/>
+    <rect x="24" y="196" width="550" height="32" rx="8"/>
+    <rect x="24" y="282" width="550" height="32" rx="8"/>
+    <rect x="24" y="368" width="550" height="32" rx="8"/>
+  </g>
+  <!-- 550 px = 100%: 78/87 = 493, 57/62 = 506 -->
+  <g fill="#0c6b69">
+    <rect x="24" y="282" width="493" height="32" rx="8"/>
+    <rect x="24" y="368" width="506" height="32" rx="8"/>
+  </g>
+  <g font-size="24" font-weight="700" fill="#0c6b69" text-anchor="end">
+    <text x="696" y="134">0 of 63</text>
+    <text x="696" y="220">0 of 31</text>
+    <text x="696" y="306">78 of 87</text>
+    <text x="696" y="392">57 of 62</text>
+  </g>
+  <text x="24" y="434" font-size="21" fill="#5d6d73">Sessions counted by SparkToro, published 14 December 2026</text>
+</svg>

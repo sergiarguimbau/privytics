@@ -22,7 +22,7 @@ Most of the confusion comes from mixing two rules. Each has its own law and its 
 
 The DPF only answers the second question. You can pass one and fail the other.
 
-The cookie rule is about storing or reading data on the visitor's device. Standard GA sets cookies, so in the EU it generally needs consent before it runs, whatever happens to the DPF. Our [cookie banner guide](/blog/cookieless-analytics-gdpr-cookie-banner) covers that rule in detail.
+The cookie rule is about storing or reading data on the visitor's device. Standard GA sets cookies, so in the EU [it generally needs consent before it runs](/blog/european-websites-before-consent), whatever happens to the DPF. Our [cookie banner guide](/blog/cookieless-analytics-gdpr-cookie-banner) covers that rule in detail.
 
 ## Why people say it was banned
 
@@ -84,7 +84,7 @@ Features and prices side by side: [Privytics vs Google Analytics](/blog/privytic
 
 ### Does Consent Mode v2 let me skip the cookie banner?
 
-No. Consent Mode is a signal, not consent: in the EU, GA4 still needs consent before it sets cookies ([more on Consent Mode](/blog/google-consent-mode-v2-alternative)).
+No. [Consent Mode is a signal, not consent](/blog/google-analytics-after-reject): in the EU, GA4 still needs consent before it sets cookies ([more on Consent Mode](/blog/google-consent-mode-v2-alternative)).
 
 ### Can Google Analytics store my data in the EU?
 
@@ -96,4 +96,4 @@ It can be. The CJEU held in 2016 that even a dynamic IP address can be personal 
 
 ### Are the rules the same in every country?
 
-No. France and the UK, for example, allow some audience measurement without consent, under conditions, so follow the rules where your visitors are.
+No. France and the UK, for example, [allow some audience measurement without consent](/blog/eu-cookie-banner-reform), under conditions, so follow the rules where your visitors are.

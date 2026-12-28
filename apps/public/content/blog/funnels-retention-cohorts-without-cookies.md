@@ -87,7 +87,7 @@ Yes: once events are linked to your own user IDs, that is personal data, and you
 
 ### Why do weekly unique visitors look higher than in Google Analytics?
 
-An anonymous visitor who returns on another day counts again, so weekly and monthly unique visitors read higher and returning visitors lower. Signed-in users you identify are counted once across days and devices.
+An anonymous visitor who returns on another day counts again, so [weekly and monthly unique visitors read higher](/blog/cookieless-unique-visitors-too-high) and returning visitors lower. Signed-in users you identify are counted once across days and devices.
 
 ### Are funnels, retention and cohorts on the free plan?
 

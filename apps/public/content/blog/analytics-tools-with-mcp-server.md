@@ -9,7 +9,7 @@ tag: Comparison
 
 Most of them do. We opened the documentation of 18 web and product analytics tools on 28 December 2026, and 16 have an official MCP server. For Fathom and Pirsch we found only community projects.
 
-An MCP server lets an assistant such as Claude, ChatGPT or Cursor read your analytics, so you can ask "where did last week's sign-ups come from?" instead of building a report. Having one no longer sets a tool apart. These four things do: who runs the server, how you sign in, whether it can change anything, and whether the free plan includes it.
+An MCP server lets an assistant such as Claude, ChatGPT or Cursor read your analytics, so you can ask "[where did last week's sign-ups come from?](/blog/claude-chatgpt-direct-traffic)" instead of building a report. Having one no longer sets a tool apart. These four things do: who runs the server, how you sign in, whether it can change anything, and whether the free plan includes it.
 
 We run Privytics, which is in the table with the same checks as the rest.
 

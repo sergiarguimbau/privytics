@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 356" width="560" height="356" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="title">Bounce rate that four tools give the same visits</title>
+  <desc id="desc">For the same visits, the bounce rate is 73% in Privytics, 60% in Plausible, 57% in Umami and 50% in Matomo.</desc>
+
+  <rect width="560" height="356" rx="12" fill="#f5f9f9"/>
+  <text x="28" y="42" font-size="21" font-weight="600" fill="#0f1719">Same visits, four bounce rates</text>
+  <text x="28" y="70" font-size="18" fill="#5d6d73">12 scripted visits, 28 December 2026</text>
+
+  <text x="28" y="112" font-size="18" fill="#33454b">Privytics (ours)</text>
+  <path d="M28 122 H462 Q466 122 466 126 V140 Q466 144 462 144 H28 Z" fill="#0c6b69"/>
+  <text x="476" y="140" font-size="19" font-weight="600" fill="#0f1719">73%</text>
+  <text x="28" y="174" font-size="18" fill="#33454b">Plausible</text>
+  <path d="M28 184 H384 Q388 184 388 188 V202 Q388 206 384 206 H28 Z" fill="#0c6b69"/>
+  <text x="398" y="202" font-size="19" font-weight="600" fill="#0f1719">60%</text>
+  <text x="28" y="236" font-size="18" fill="#33454b">Umami</text>
+  <path d="M28 246 H366 Q370 246 370 250 V264 Q370 268 366 268 H28 Z" fill="#0c6b69"/>
+  <text x="380" y="264" font-size="19" font-weight="600" fill="#0f1719">57%</text>
+  <text x="28" y="298" font-size="18" fill="#33454b">Matomo</text>
+  <path d="M28 308 H324 Q328 308 328 312 V326 Q328 330 324 330 H28 Z" fill="#0c6b69"/>
+  <text x="338" y="326" font-size="19" font-weight="600" fill="#0f1719">50%</text>
+</svg>

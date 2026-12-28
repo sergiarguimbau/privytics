@@ -90,7 +90,7 @@ Compare: [Privytics vs PostHog](/blog/privytics-vs-posthog).
 
 ## Privytics: cookieless product analytics
 
-Privytics combines a traffic dashboard with product analytics. For anonymous visitors you get traffic, referrers, UTM campaigns, custom events, goals, revenue and funnels within one visit. Retention across days, cohorts, user profiles and cross-visit funnels work for signed-in users you identify.
+Privytics combines a traffic dashboard with product analytics. For anonymous visitors you get traffic, [referrers, UTM campaigns](/blog/claude-chatgpt-direct-traffic), custom events, goals, revenue and funnels within one visit. Retention across days, cohorts, user profiles and cross-visit funnels work for signed-in users you identify.
 
 Each visitor gets an anonymous ID that changes every day; nothing is stored on the device. Analytics data is stored in the EU.
 

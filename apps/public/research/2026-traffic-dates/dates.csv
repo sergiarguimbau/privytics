@@ -1,0 +1,25 @@
+start,end,tool,what_changed,number_that_moved,direction,kind,source
+2025-05-13,2026-04-27,Search Console,Logging error; past figures stay wrong,"Impressions, CTR and average position",Impressions too high until the end date,count,https://support.google.com/webmasters/answer/6211453
+2026-02-05,2026-02-27,Google Discover,February 2026 Discover update (English in the US),Discover visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-02-28,2026-03-01,Search Console,Two days missing from the bulk export for some properties,Exported rows,Missing,count,https://support.google.com/webmasters/answer/6211453
+2026-03-24,2026-03-25,Google Search,March 2026 spam update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-03-27,2026-04-08,Google Search,March 2026 core update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-04-16,2026-04-27,Search Console,Job listing and job details appearances not logged,Clicks and impressions for those two appearances,Missing,count,https://support.google.com/webmasters/answer/6211453
+2026-05-07,2026-05-08,Search Console,Discover logging error,Discover clicks and impressions,Too low,count,https://support.google.com/webmasters/answer/6211453
+2026-05-07,,Google Search,FAQ rich results no longer shown,FAQ impressions,Down for good,results page,https://support.google.com/webmasters/answer/6211453
+2026-05-13,,GA4,AI Assistant channel added,Referral and AI Assistant,Visits move from the first to the second,count,https://support.google.com/analytics/answer/9164320
+2026-05-21,2026-05-21,Search Console,Discover logging error,Discover clicks and impressions,Too low,count,https://support.google.com/webmasters/answer/6211453
+2026-05-21,2026-06-02,Google Search,May 2026 core update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-06-11,,GA4,Source platform values changed; Source group added,Visits by source platform,Move between rows,count,https://support.google.com/analytics/answer/9164320
+2026-06-24,2026-06-24,Search Console,Discover logging error,Discover clicks and impressions,Too low,count,https://support.google.com/webmasters/answer/6211453
+2026-06-24,2026-06-26,Google Search,June 2026 spam update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-08-13,2026-08-13,Search Console,Discover logging error,Discover clicks and impressions,Too low,count,https://support.google.com/webmasters/answer/6211453
+2026-08-18,2026-08-21,Google Search,August 2026 spam update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-09-09,2026-09-28,Gemini,Links carried utm_source=gemini (start date approximate; 18 to 28 September in a second source),Visits labelled Gemini,Up and then back down; Direct the reverse,count,https://natzir.com/en/analytics/ai-traffic-measurability/
+2026-09-24,2026-10-08,Google Search,September 2026 spam update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-10-08,2026-10-15,ChatGPT,Links lost utm_source=chatgpt.com (7 to 16 October in one set of server logs),Visits labelled ChatGPT,Down; Direct up,count,https://www.linkedin.com/posts/cedrichuesler_relieved-it-was-a-bug-chatgpt-is-tagging-share-7516558430854152192-vTAO/
+2026-11-09,2026-11-11,Search Console,Logging error in the generative AI report for Search,Impressions in that report,Too low,count,https://support.google.com/webmasters/answer/6211453
+2026-11-10,2026-11-24,Google Search,November 2026 core update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-12-02,2026-12-18,Google Search,December 2026 core update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json
+2026-12-05,,Search Console,Branded queries classified differently,Clicks and impressions with the branded filter,Down,count,https://support.google.com/webmasters/answer/6211453
+2026-12-08,2026-12-09,Google Search,December 2026 spam update,Search visits,Up or down,ranking,https://status.search.google.com/incidents.json

@@ -15,13 +15,13 @@ This is not legal advice: it shows which rule covers what, so you can brief your
 
 ![Decision tree with three questions: does your analytics use cookies, do other tags use cookies, do local rules require consent. Any yes means a banner is needed. Three noes mean often no banner is needed, and GDPR still applies.](/images/blog/cookie-banner-decision-tree.svg)
 
-**1. Does your analytics use cookies or other device storage?** The banner rule comes from the EU's ePrivacy law, not from GDPR. It covers storing or reading data on a visitor's device, such as cookies or local storage. So cookie-based analytics generally needs consent first.
+**1. Does your analytics use cookies or other device storage?** The banner rule comes from the EU's ePrivacy law, not from GDPR. It covers storing or reading data on a visitor's device, such as cookies or local storage. So [cookie-based analytics generally needs consent first](/blog/european-websites-before-consent).
 
 [Cookieless analytics](/blog/what-is-cookieless-analytics) stores nothing on the device, which removes the usual trigger.
 
-**2. Do other tags on your site use cookies?** Ad pixels, chat widgets, embedded videos and A/B testing tools often store data on the device. Any one of them brings the banner back, whatever your analytics does.
+**2. Do other tags on your site use cookies?** [Ad pixels](/blog/fake-clinic-ad-trackers), chat widgets, [embedded videos](/blog/website-widget-weight) and A/B testing tools often store data on the device. Any one of them brings the banner back, whatever your analytics does.
 
-**3. Do the rules where your visitors are require consent anyway?** Each country has its own version of the ePrivacy rule, and the planned EU-wide regulation was withdrawn. So the answer can differ by country:
+**3. Do the rules where your visitors are require consent anyway?** Each country has its own version of the ePrivacy rule, and [the planned EU-wide regulation was withdrawn](/blog/eu-cookie-banner-reform). So the answer can differ by country:
 
 - **EU guidance:** the European Data Protection Board (EDPB) reads the rule broadly. Under its [guidelines on what the rule covers](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en), a script that makes the browser send data, or IP-based tracking, can be covered. The guidelines are not binding, and being covered does not always mean consent.
 - **France:** the [CNIL exemption](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience) allows some audience measurement without consent, under conditions. Providers check themselves against them; the CNIL does not certify tools.

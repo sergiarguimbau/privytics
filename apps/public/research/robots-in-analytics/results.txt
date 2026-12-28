@@ -1,0 +1,152 @@
+Robots study, 28 December 2026. Runs w1 and w2: the full set. w3: the page with the check, plus Chrome started from a terminal (c/cli, and c/cli-guard on the page with the check).
+Columns: case, visitors, visits, page views, bounces, seconds.
+Cases that begin with "with-" ran on the page with the check. A kind that a tool does not list was not counted.
+
+=== run /w1/b
+[umami]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[plausible]
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[matomo]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[goatcounter]
+k                          visitors  visits  views  bounces  seconds
+cloud-server-address       10        10      10     -        -
+headless-hidden-flag       10        10      10     -        -
+old-chrome                 10        10      10     -        -
+with-headless-hidden-flag  10        10      10     -        -
+
+[goatcounter, visits it set aside as robots: case, reason code, how many]
+k                                   bot  n
+ahrefs                              3    10
+automated-real-chrome               153  10
+chatgpt-user                        3    10
+claudebot                           6    10
+googlebot                           3    10
+gptbot                              3    10
+headless-chrome                     5    10
+headless-normal-name                153  10
+lighthouse                          5    10
+with-automated-real-chrome/guard/a  153  10
+with-headless-chrome/guard/a        5    10
+with-headless-normal-name/guard/a   153  10
+
+[privytics]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-chrome	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+
+=== run /w2/b
+[umami]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[plausible]
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[matomo]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+[goatcounter]
+k                          visitors  visits  views  bounces  seconds
+cloud-server-address       10        10      10     -        -
+headless-hidden-flag       10        10      10     -        -
+old-chrome                 10        10      10     -        -
+with-headless-hidden-flag  10        10      10     -        -
+
+[goatcounter, visits it set aside as robots: case, reason code, how many]
+k                                   bot  n
+ahrefs                              3    10
+automated-real-chrome               153  10
+chatgpt-user                        3    10
+claudebot                           6    10
+googlebot                           3    10
+gptbot                              3    10
+headless-chrome                     5    10
+headless-normal-name                153  10
+lighthouse                          5    10
+with-automated-real-chrome/guard/a  153  10
+with-headless-chrome/guard/a        5    10
+with-headless-normal-name/guard/a   153  10
+
+[privytics]
+automated-real-chrome	10	10	10	10	0
+cloud-server-address	10	10	10	10	0
+headless-chrome	10	10	10	10	0
+headless-hidden-flag	10	10	10	10	0
+headless-normal-name	10	10	10	10	0
+old-chrome	10	10	10	10	0
+with-headless-hidden-flag	10	10	10	10	0
+
+=== run /w3/b
+[umami]
+with-headless-hidden-flag	10	10	10	10	0
+[plausible]
+with-headless-hidden-flag	10	10	10	10	0
+[matomo]
+with-headless-hidden-flag	10	10	10	10	0
+[goatcounter]
+k                          visitors  visits  views  bounces  seconds
+with-headless-hidden-flag  10        10      10     -        -
+
+[goatcounter, visits it set aside as robots: case, reason code, how many]
+k                                   bot  n
+with-automated-real-chrome/guard/a  153  10
+with-headless-chrome/guard/a        5    10
+with-headless-normal-name/guard/a   153  10
+
+[privytics]
+with-headless-hidden-flag	10	10	10	10	0
+
+=== run /w3/c
+[umami]
+[plausible]
+[matomo]
+[goatcounter]
+k   visitors  visits  views  bounces  seconds
+
+[goatcounter, visits it set aside as robots: case, reason code, how many]
+k                  bot  n
+cli                5    1
+cli-guard/guard/a  5    1
+
+[privytics]
+cli	1	1	1	1	0
+
+=== a second, fresh Matomo 6.0.1
+Ten visits per kind and run. w1m0: before its list of cloud addresses was loaded. w1m2 and w1m3: after
+"console core:run-scheduled-tasks --force ...TrackingSpamPrevention\Tasks.updateBlockedIpRanges" and
+"console core:clear-caches". Columns: case, tracking requests in its web server log, visits recorded.
+The visible Chrome sent only part of its ten requests within the four seconds; Matomo recorded all it got.
+w1m0/b/cloud-server-address	-	10
+w1m2/b/cloud-server-address	10	0
+w1m2/b/automated-real-chrome	6	6
+w1m3/b/cloud-server-address	10	0
+w1m3/b/automated-real-chrome	7	7
+w1m3/b/headless-hidden-flag	10	10

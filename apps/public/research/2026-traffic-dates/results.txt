@@ -1,0 +1,9 @@
+Ranking updates in the feed: 10, all dates match dates.csv
+Help pages: every date found
+Impressions right in both years: 15 of 365 dates, 2026-04-28 to 2026-05-12
+Overlap: 2026-05-21 Search Console, Discover logging error | May 2026 core update
+Overlap: 2026-06-24 Search Console, Discover logging error | June 2026 spam update
+Overlap: 2026-09-09 Gemini, Links carried utm_source=gemini (start date approximate; 18 to 28 September in a second source) | September 2026 spam update
+Overlap: 2026-10-08 ChatGPT, Links lost utm_source=chatgpt.com (7 to 16 October in one set of server logs) | September 2026 spam update
+Overlap: 2026-11-09 Search Console, Logging error in the generative AI report for Search | November 2026 core update
+Overlap: 2026-12-05 Search Console, Branded queries classified differently | December 2026 core update
