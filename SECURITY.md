@@ -4,7 +4,7 @@ We welcome reports of security issues in Privytics.
 
 ## Reporting a vulnerability
 
-Please don't report security issues through public GitHub issues, pull requests, or our Discord. Report it privately instead, either by email to security@privytics.com or through the repository's GitHub Security Advisories at https://github.com/sergiarguimbau/privytics/security/advisories/new ("Report a vulnerability"). Our contact details are also in our [security.txt](https://privytics.com/.well-known/security.txt).
+Please don't report security issues through public GitHub issues or pull requests. Report it privately instead, either by email to security@privytics.com or through the repository's GitHub Security Advisories at https://github.com/sergiarguimbau/privytics/security/advisories/new ("Report a vulnerability"). Our contact details are also in our [security.txt](https://privytics.com/.well-known/security.txt).
 
 To help us triage quickly, please include what you can:
 
@@ -28,10 +28,10 @@ Please give us a reasonable chance to release a fix and notify self-hosters befo
 
 Security fixes land on the latest release. Before reporting an issue on a self-hosted instance, please confirm it reproduces on the latest version.
 
-| Version                 | Supported           |
-| ----------------------- | ------------------- |
-| Latest release / `main` | Yes                 |
-| Older releases          | No (please upgrade) |
+| Version        | Supported           |
+| -------------- | ------------------- |
+| Latest release | Yes                 |
+| Older releases | No (please upgrade) |
 
 ## Scope
 
@@ -59,8 +59,10 @@ We treat security research done in good faith under this policy as authorized, a
 
 We publicly thank researchers who report valid vulnerabilities, with their permission. If you'd like to be listed, tell us in your report how you want to be credited.
 
-- [@geo-chen](https://github.com/geo-chen) — broken object-level authorization in saved reports (June 2026)
-- [@CyberKareem](https://github.com/CyberKareem) — stored XSS in the favicon proxy, SSRF in the site checker, and cross-tenant access to dashboard layouts (June 2026)
-- [@hotplugin0x01](https://github.com/hotplugin0x01) — SSRF in the favicon and OG image proxy (July 2026)
-- [@tonghuaroot](https://github.com/tonghuaroot) — SSRF in the site checker and cross-tenant access to dashboard layouts (July–August 2026)
-- [@dstours](https://github.com/dstours) — remote code execution through chart formulas (August 2026)
+These reports were made to OpenPanel, the engine Privytics is built on, and their fixes are part of Privytics:
+
+- [@geo-chen](https://github.com/geo-chen): broken object-level authorization in saved reports (June 2026)
+- [@CyberKareem](https://github.com/CyberKareem): stored XSS in the favicon proxy, SSRF in the site checker, and cross-tenant access to dashboard layouts (June 2026)
+- [@hotplugin0x01](https://github.com/hotplugin0x01): SSRF in the favicon and OG image proxy (July 2026)
+- [@tonghuaroot](https://github.com/tonghuaroot): SSRF in the site checker and cross-tenant access to dashboard layouts (July–August 2026)
+- [@dstours](https://github.com/dstours): remote code execution through chart formulas (August 2026)

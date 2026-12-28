@@ -2,96 +2,110 @@
 
 [![mcptry](https://mcptry.com/badge/com.privytics/mcp)](https://mcptry.com/servers/com.privytics/mcp)
 
-The source for [Privytics](https://privytics.com), a managed, EU-hosted,
-privacy-first product-analytics service.
+**Web and product analytics without cookies.** See where your visitors come
+from, then what they do in your product. Privytics sets no cookies and stores
+nothing on your visitors' devices, so anonymous analytics usually needs no
+cookie banner.
 
-Privytics is built on the open-source
-[OpenPanel](https://openpanel.dev) analytics engine and is distributed under the
-same licence, the **GNU AGPL-3.0**. In line with the AGPL, this repository is the
-corresponding source of the version we operate.
+[Website](https://privytics.com) ·
+[Live demo](https://demo.privytics.com) ·
+[Docs](https://privytics.com/docs) ·
+[Run it on your own server](#on-your-own-server)
 
-Privytics is an independent service and is **not affiliated with, endorsed by, or
-sponsored by OpenPanel**. "OpenPanel" is a trademark of its respective owner and
-is used here only to describe the origin of this software.
+[![The Privytics overview: visitors, sessions, revenue, sources and pages of an online shop](.github/images/overview.webp)](https://demo.privytics.com)
 
-- Website: <https://privytics.com>
-- Live demo, no account needed: <https://demo.privytics.com>
-- Docs: <https://privytics.com/docs>
-- Upstream engine: <https://github.com/Openpanel-dev/openpanel>
-- Upstream docs: <https://openpanel.dev/docs>
+*The [live demo](https://demo.privytics.com) needs no account. Its shop is
+invented and so is its data.*
 
-## How this fork differs from upstream
+## What it does
 
-This is OpenPanel (currently v3.30.0) with our changes on top:
+- **Your traffic, live.** Visitors, pages, sources, campaigns, countries and
+  devices on one page.
+- **What people do.** Send your own events and see where people drop out of a
+  sign-up or a checkout. If you identify your signed-in users, also see who
+  comes back and what each one did.
+- **Answers from your AI assistant.** Connect Claude, ChatGPT, Cursor or any
+  other MCP client and ask about your data in plain words.
+  [How to connect it](https://privytics.com/docs/mcp).
+- **Numbers that mean something.** Known robots and automated browsers are left
+  out. A visit to a single page is not a bounce if anything else happens on it
+  10 seconds or more after it opened.
+  [How we count](https://privytics.com/docs/metrics).
+- **Works with your stack.** One script tag, or SDKs for JavaScript, React
+  Native, iOS, Android, Python and more. [Setup guides](https://privytics.com/for).
 
-- Privytics branding (name, logo, teal colours) across the dashboard, emails,
-  the AI assistant and the MCP server.
-- A permanent **free tier** (10,000 events per month), Privytics pricing,
-  paid-only session replay and AI chat, and plan-based data retention.
-- Our own marketing, legal, and docs site under `apps/public`.
-- The upstream telemetry ping, feedback widget and trial wind-down are removed.
+| Where a checkout loses people | Who is on the site now |
+|---|---|
+| ![A funnel with the four steps of a checkout, and the same funnel by device](.github/images/funnel.webp) | ![A world map with the latest visits and events](.github/images/realtime.webp) |
 
-`MODIFICATIONS.md` has the full list. Internal `@openpanel/*` package names are
-kept unchanged so our diff on top of upstream stays small.
+## Start using it
 
-## Licence and attribution
+### On our servers
 
-- `LICENSE.md`, the full GNU AGPL-3.0 licence (unchanged from upstream).
-- `MODIFICATIONS.md`, the AGPL modification notice and summary of changes.
-- `TRADEMARK.md`, our trademark notice: nominative use of the OpenPanel name, linking to OpenPanel's own guidelines upstream.
+[Create an account](https://app.privytics.com/onboarding). The free plan has no
+time limit and needs no card: 10,000 events a month, one project and 12 months
+of history. Paid plans start at €10 a month. Your analytics data is stored in
+the EU. [Prices](https://privytics.com/#pricing)
 
-## Branch and upstream model
-
-Two branches with distinct jobs:
-
-- **`main`** mirrors OpenPanel's `main` (remote `upstream`). It is a clean,
-  read-only copy of upstream. It is never deployed and never receives our commits.
-- **`privytics`** is the production branch: an upstream release plus our
-  changes (branding, free tier, billing, marketing site, AI cost control).
-  Production is built and deployed from here.
-
-Upstream releases are **merged by hand** into `privytics`, following
-`docs/upstream-sync.md`. History is never rewritten, so nothing is
-force-pushed. Nothing runs on a schedule. There is a manual-trigger workflow
-(`.github/workflows/upstream-check.yml`) that counts new `upstream/main`
-commits and previews conflicts, but it only runs when you press it, and it
-never merges or pushes for real.
-
-That is deliberate. An earlier version synced and force-pushed automatically,
-which is unsafe: a "clean" sync only means no textual conflicts, not that the
-code still builds, and nothing type-checked the result before it landed on the
-production branch. Do **not** merge `privytics` into `main`; keep the mirror
-clean.
-
-Production servers pin specific image **digests**, so a new build only reaches
-production when you bump the digest. Review or test a build before shipping it,
-and never sync and bump a digest on the same day.
-
-## Development
-
-This is a Bun monorepo (apps + packages). It needs Bun 1.4.4 (`.bun-version`)
-and Node 24.22.1 (`.nvmrc`). The engine, SDKs, and tracking APIs are documented
-upstream at <https://openpanel.dev/docs>. The Privytics billing model is
-described in `packages/payments/PRIVYTICS_BILLING.md`.
-
-Run locally (needs Docker):
+### On your own server
 
 ```bash
-bun install
-cp .env.example .env
-bun run dock:up          # Postgres, ClickHouse, Redis, Redpanda
-bun run codegen          # Prisma client + geo data
-bun run migrate:deploy   # once, against the local Docker databases
-bun run dev              # API + worker (:3333) and dashboard (:3000)
+curl -fsSL https://github.com/sergiarguimbau/privytics/releases/latest/download/install.sh | sh
 ```
 
-The dashboard reads local env from `apps/start/.dev.vars` (Cloudflare dev
-override, it takes precedence over the production values in
-`apps/start/wrangler.jsonc`) rather than the root `.env`; put
-`API_URL=http://localhost:3333` there for local work. `bun run test` runs the
-test suites.
+You need a Linux server with 4 GB of memory, [Docker](https://docs.docker.com/engine/install/)
+and a domain that points to the server. The installer asks for the address,
+starts everything and gets the HTTPS certificate. Run it again to update.
 
-Event ingestion runs through Kafka (Redpanda): the API produces every tracked
-event to it and the worker consumes it. It is the only events transport, so
-`KAFKA_BROKERS` must be set (`.env.example` points it at the local `op-rp`
-service from `docker-compose.yml`), and production needs a Redpanda service too.
+To try it on your own computer first, answer `http://localhost`.
+
+It is free, with no event limit and no licence key, and it reports nothing to us.
+One thing works only on our servers: signing in from ChatGPT or Claude on the
+web. Claude Code, Cursor and others connect to your own server with a token. The
+[self-hosting guide](https://privytics.com/blog/self-host-privytics) covers
+backups, email and using your own web server.
+
+## Why not use OpenPanel directly?
+
+Privytics is built on [OpenPanel](https://github.com/Openpanel-dev/openpanel),
+so it is a fair question. Most of the code here is theirs, and they are the
+better choice if:
+
+- you want new features first. They write the engine, and we merge their
+  releases later, by hand;
+- you want the larger community and more documentation;
+- you run many small sites on a hosted plan. Theirs all include unlimited
+  projects;
+- you maintain an open-source project. They have a
+  [free plan](https://openpanel.dev/open-source) for those.
+
+Privytics is worth a look if:
+
+- you want a hosted free plan that does not end, or
+  [lower prices in euros](https://privytics.com/blog/privytics-vs-openpanel) up
+  to 10 million events a month;
+- you want to connect Claude, ChatGPT or Cursor to our hosted service by
+  signing in, without copying a token;
+- you prefer our way of counting bounces and robots;
+- you want to self-host with one command and no usage reports. OpenPanel's
+  self-hosted version sends its address and event count to OpenPanel unless you
+  turn that off.
+
+[MODIFICATIONS.md](MODIFICATIONS.md) lists everything we changed.
+
+## Help
+
+- Something broken, or an idea: [open an issue](https://github.com/sergiarguimbau/privytics/issues).
+- A security problem: [report it privately](SECURITY.md).
+- Your account on our servers: hello@privytics.com. Our support covers the
+  hosted service, not your own server, but issues are welcome from everyone.
+- Working on the code: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+[GNU AGPL-3.0](LICENSE.md), the same as OpenPanel. This repository is the source
+of the version we run.
+
+Privytics is an independent service and is not affiliated with, endorsed by, or
+sponsored by OpenPanel. "OpenPanel" is a trademark of its owner, used here only
+to say where this software comes from. See [TRADEMARK.md](TRADEMARK.md).
