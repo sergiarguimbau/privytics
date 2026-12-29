@@ -47,10 +47,19 @@ export function resolveProjectId(
  *
  * - Root clients must supply a projectId per call (multi-project access).
  * - Read clients have it fixed in context — it's not included in the schema.
- * - Privytics: users name the project on every call.
+ * - Privytics: a user with a single project may leave it out; `scopeToProject`
+ *   fills it in before the tool runs.
  */
 export function projectIdSchema(context: McpAuthContext) {
-  return context.projectId === null || context.clientType === 'user'
+  if (context.clientType === 'user') {
+    return z
+      .string()
+      .optional()
+      .describe(
+        'Project ID, as returned by list_projects. Can be left out when there is only one project.'
+      );
+  }
+  return context.projectId === null
     ? z
         .string()
         .describe('Project ID, as returned by list_projects')

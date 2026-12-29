@@ -431,6 +431,10 @@ const rawSchema = z.object({
   /** Set on the demo deployment only. `validateSessionToken` short-circuits on
    *  it, and `enforceAccess` bans mutations for it. */
   DEMO_USER_ID: optionalString,
+  /** Both or neither: the example project MCP users may read, and the public
+   *  dashboard that shows it. */
+  MCP_SAMPLE_PROJECT_ID: optionalString,
+  MCP_SAMPLE_DASHBOARD_URL: optionalString,
   /** The client ids whose requests log ip/UA. */
   ENABLE_VERBOSE_LOGGING: optionalString,
 
@@ -877,6 +881,13 @@ function deriveCoreConfig(raw: RawEnv): CoreConfig {
     apiPublicUrl: deriveApiPublicUrl(raw),
     apiUrl: deriveApiUrl(raw),
     demoUserId: raw.DEMO_USER_ID,
+    sampleProject:
+      raw.MCP_SAMPLE_PROJECT_ID && raw.MCP_SAMPLE_DASHBOARD_URL
+        ? {
+            id: raw.MCP_SAMPLE_PROJECT_ID,
+            dashboardUrl: raw.MCP_SAMPLE_DASHBOARD_URL.replace(/\/$/, ''),
+          }
+        : undefined,
     // The same rule packages/db/scripts/migrate-code.ts applies when it creates
     // the schema: `<table>_replicated ON CLUSTER` exists only when the operator
     // set CLICKHOUSE_CLUSTER. Inferring it from !SELF_HOSTED made any process

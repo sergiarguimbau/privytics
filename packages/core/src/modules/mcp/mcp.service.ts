@@ -18,6 +18,7 @@ import {
   bearerChallenge,
   scopeToProject,
 } from './src/oauth';
+import { SAMPLE_DATA_NOTE, withSampleLinks } from './src/sample-project';
 import { createMcpServer } from './src/server';
 import type { McpToolDeps } from './src/tools/shared';
 import { trackToolCall } from './src/usage';
@@ -153,14 +154,33 @@ export async function handleStatelessMcpRequest(
   logToolCall(deps, message, context);
   const isInitializeRequest =
     'method' in message && message.method === 'initialize';
+  const isSample = context.clientType === 'user' && context.isSample === true;
   const response = await runOnEphemeralServer(
-    { context, deps, dbJsonNull: deps.prisma.DbNull, services },
+    {
+      context,
+      deps: isSample ? withSampleLinks(deps) : deps,
+      dbJsonNull: deps.prisma.DbNull,
+      services,
+    },
     message,
     isInitializeRequest
   );
+  if (isSample) {
+    labelSampleData(response);
+  }
   recordToolResult(deps, context, message, response, start);
 
   return { status: 200, body: response };
+}
+
+function labelSampleData(response: unknown) {
+  if (
+    isRecord(response) &&
+    isRecord(response.result) &&
+    Array.isArray(response.result.content)
+  ) {
+    response.result.content.unshift({ type: 'text', text: SAMPLE_DATA_NOTE });
+  }
 }
 
 /** A failed `tools/call`, answered without building a server. */

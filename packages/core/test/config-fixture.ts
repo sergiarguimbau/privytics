@@ -16,6 +16,7 @@ export function testCoreConfig(
     apiPublicUrl: undefined,
     apiUrl: undefined,
     demoUserId: undefined,
+    sampleProject: undefined,
     clickhouseClustered: true,
     adminAuth: undefined,
     encryptionKey: undefined,

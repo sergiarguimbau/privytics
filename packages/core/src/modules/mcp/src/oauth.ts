@@ -10,7 +10,9 @@ import {
 } from '../../../shared/access-lookups';
 import { MCP_SCOPE, mcpResourceUrl } from '../../auth/auth.constants';
 import { authenticateToken, type McpAuthContext, McpAuthError } from './auth';
+import { scopeToSample } from './sample-project';
 import { TOOL_ANNOTATIONS } from './tool-annotations';
+import { listUserAccess } from './user-projects';
 
 /** RFC 9728: clients look under the root and under the resource's path. */
 export const PROTECTED_RESOURCE_PATH = '/.well-known/oauth-protected-resource';
@@ -30,12 +32,17 @@ const INVALID_ACCESS_TOKEN = 'Invalid or expired access token';
 
 /** Tools a user may call without naming a project. Everything else needs one. */
 const TOOLS_WITHOUT_PROJECT: ReadonlySet<string> = new Set([
+  'get_account',
   'list_projects',
   'create_project',
 ]);
 const NO_PROJECT_ACCESS = 'Project not found or you do not have access to it.';
 const PROJECT_REQUIRED =
   'projectId is required. list_projects returns the projects you can access.';
+const NO_PROJECT_YET =
+  'You cannot open any project yet. list_projects returns your workspaces, your role in each and whether you can add a project; otherwise an owner or admin has to give you access.';
+/** Past this, list_projects is the better answer. */
+const MAX_PROJECTS_IN_ERROR = 20;
 
 type UserContext = Extract<McpAuthContext, { clientType: 'user' }>;
 
@@ -171,25 +178,54 @@ function toolCall(params: unknown): { name: unknown; projectId: unknown } {
   return { name, projectId: args?.projectId };
 }
 
+function isKnownTool(name: unknown): name is string {
+  return typeof name === 'string' && Object.hasOwn(TOOL_ANNOTATIONS, name);
+}
+
+/** Names the choices, so the assistant can repeat the call at once. */
+function whichProject(projects: { id: string; name: string }[]): string {
+  if (projects.length === 0) {
+    return NO_PROJECT_YET;
+  }
+  if (projects.length > MAX_PROJECTS_IN_ERROR) {
+    return PROJECT_REQUIRED;
+  }
+  const listed = projects.map(({ id, name }) => `${id} (${name})`).join(', ');
+  return `projectId is required, because you can open ${projects.length} projects: ${listed}.`;
+}
+
 /**
  * Narrows a user's context to the project a `tools/call` names, or answers
  * the text of the tool error to return instead. Fails closed: a call naming
- * no project runs only if its tool needs none.
+ * no project runs only if its tool needs none or the user has a single one.
  */
 export async function scopeToProject(
   deps: ServiceDeps,
   context: UserContext,
   params: unknown
 ): Promise<McpAuthContext | string> {
-  const { name, projectId } = toolCall(params);
+  const call = toolCall(params);
+  const { name } = call;
   // These tools take no projectId, so a stray one must not make them fail.
   if (typeof name === 'string' && TOOLS_WITHOUT_PROJECT.has(name)) {
     return context;
   }
+  let { projectId } = call;
+  if (projectId === undefined && isKnownTool(name)) {
+    const { projects } = await listUserAccess(deps.db, context.userId);
+    const [only] = projects;
+    if (!only || projects.length > 1) {
+      return whichProject(projects);
+    }
+    projectId = only.id;
+  }
   if (typeof projectId !== 'string') {
-    const isKnownTool =
-      typeof name === 'string' && Object.hasOwn(TOOL_ANNOTATIONS, name);
-    return isKnownTool ? PROJECT_REQUIRED : `Unknown tool: ${String(name)}`;
+    return isKnownTool(name)
+      ? PROJECT_REQUIRED
+      : `Unknown tool: ${String(name)}`;
+  }
+  if (projectId === deps.config.sampleProject?.id) {
+    return (await scopeToSample(deps, context, name)) ?? NO_PROJECT_ACCESS;
   }
 
   const project = await deps.db.project.findFirst({

@@ -17,6 +17,7 @@ const read = (title: string): ToolAnnotation => ({
 });
 
 export const TOOL_ANNOTATIONS: Record<string, ToolAnnotation> = {
+  get_account: read('Get connected account'),
   list_projects: read('List projects'),
   get_dashboard_urls: read('Get dashboard links'),
   get_dashboard: read('Get dashboard'),

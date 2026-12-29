@@ -272,22 +272,26 @@ describe('the 401 challenge', () => {
 });
 
 describe('access token verification', () => {
-  test('a valid token lists the tools, with projectId required', async () => {
+  test('a valid token lists the tools, with projectId optional', async () => {
     const response = await listTools(accessToken());
     expect(response.status).toBe(200);
     const { tools } = (
       response.body as {
         result: {
-          tools: { name: string; inputSchema: { required?: string[] } }[];
+          tools: {
+            name: string;
+            inputSchema: { properties?: object; required?: string[] };
+          }[];
         };
       }
     ).result;
     const byName = new Map(tools.map((tool) => [tool.name, tool]));
     expect(byName.has('list_projects')).toBe(true);
     expect(byName.has('create_dashboard')).toBe(true);
-    expect(byName.get('query_events')?.inputSchema.required).toContain(
-      'projectId'
-    );
+    const { properties, required = [] } =
+      byName.get('query_events')?.inputSchema ?? {};
+    expect(properties).toHaveProperty('projectId');
+    expect(required).not.toContain('projectId');
   });
 
   test('a token issued in the consent second counts as after it', async () => {
@@ -486,9 +490,11 @@ describe('the user context', () => {
   test('a project tool without a projectId is refused before it runs', async () => {
     const result = await callTool('list_dashboards');
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toBe(
-      'projectId is required. list_projects returns the projects you can access.'
-    );
+    // Both projects are named, so the assistant can repeat the call at once.
+    expect(result.content[0].text).toContain(`${MEMBER_PROJECT} (`);
+    expect(result.content[0].text).toContain(`${VIEWER_PROJECT} (`);
+    expect(result.content[0].text).not.toContain(UNGRANTED_PROJECT);
+    expect(result.content[0].text).not.toContain(FOREIGN_PROJECT);
   });
 
   test('an unknown tool is refused, with or without a project', async () => {
@@ -513,5 +519,177 @@ describe('the user context', () => {
     expect(body.error !== undefined || body.result?.isError === true).toBe(
       true
     );
+  });
+});
+
+describe('someone without data of their own', () => {
+  const DEMO = 'https://demo.test';
+  const NEWCOMER = `${RUN}-newcomer`;
+  const SOLO = `${RUN}-solo`;
+  const SOLO_ORG = `${RUN}-solo-org`;
+  const SOLO_PROJECT = `${RUN}-solo-project`;
+  let withShop: ServiceDeps;
+
+  async function call(
+    userId: string,
+    name: string,
+    args: Record<string, unknown> = {},
+    scope = withShop
+  ) {
+    const { body } = await post(
+      accessToken({ sub: userId }),
+      {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name, arguments: args },
+      },
+      scope
+    );
+    const { result } = body as {
+      result: {
+        content: { text: string }[];
+        isError?: boolean;
+        structuredContent?: unknown;
+      };
+    };
+    return {
+      isError: result.isError === true,
+      texts: result.content.map(({ text }) => text),
+      structuredContent: result.structuredContent,
+    };
+  }
+
+  beforeAll(async () => {
+    withShop = await testServiceDeps({
+      config: testCoreConfig({
+        apiPublicUrl: API_URL,
+        // The shop belongs to a workspace nobody here is a member of.
+        sampleProject: { id: FOREIGN_PROJECT, dashboardUrl: DEMO },
+      }),
+      auth: deps.auth,
+      clients: {} as ServiceDeps['clients'],
+      buffers: {} as ServiceDeps['buffers'],
+      queues: {} as ServiceDeps['queues'],
+    });
+    await createUserWithConsent(NEWCOMER);
+    await createUserWithConsent(SOLO);
+    await deps.db.organization.create({
+      data: {
+        id: SOLO_ORG,
+        name: 'Solo workspace',
+        members: {
+          create: {
+            role: 'owner',
+            email: `${SOLO}@openpanel.test`,
+            userId: SOLO,
+          },
+        },
+        projects: { create: { id: SOLO_PROJECT, name: SOLO_PROJECT } },
+      },
+    });
+  });
+
+  test('list_projects offers the example shop, apart from their projects', async () => {
+    const { texts } = await call(NEWCOMER, 'list_projects');
+    const listed = JSON.parse(texts[0] ?? '');
+    expect(listed.projects).toEqual([]);
+    expect(listed.nextStep).toContain('create_project');
+    expect(listed.sampleProject).toMatchObject({
+      id: FOREIGN_PROJECT,
+      dashboardUrl: `${DEMO}/${FOREIGN_ORG}/${FOREIGN_PROJECT}`,
+    });
+  });
+
+  test('the shop answers with a label first and links to the demo', async () => {
+    const answer = await call(NEWCOMER, 'get_dashboard_urls', {
+      projectId: FOREIGN_PROJECT,
+    });
+    expect(answer.isError).toBe(false);
+    expect(answer.texts[0]).toContain('Example data');
+    const urls = JSON.parse(answer.texts[1] ?? '') as Record<string, string>;
+    expect(Object.values(urls).every((url) => url.startsWith(DEMO))).toBe(true);
+    expect(urls).not.toHaveProperty('insights');
+  });
+
+  test('nothing in the shop can be changed or set up', async () => {
+    const { TOOL_ANNOTATIONS } = await import('./tool-annotations');
+    const refused = Object.entries(TOOL_ANNOTATIONS)
+      .filter(
+        ([name, { readOnlyHint }]) =>
+          name !== 'create_project' &&
+          (!readOnlyHint ||
+            name === 'get_install_snippet' ||
+            name === 'check_events')
+      )
+      .map(([name]) => name);
+    expect(refused.length).toBeGreaterThan(8);
+    for (const name of refused) {
+      const answer = await call(NEWCOMER, name, {
+        projectId: FOREIGN_PROJECT,
+        name: 'Nope',
+      });
+      expect({ name, ...answer }).toMatchObject({
+        name,
+        isError: true,
+        texts: [expect.stringContaining('can only be read')],
+      });
+    }
+    expect(
+      await deps.db.dashboard.count({ where: { projectId: FOREIGN_PROJECT } })
+    ).toBe(0);
+  });
+
+  test('only the shop opens up, and only where it is configured', async () => {
+    const denied = {
+      isError: true,
+      texts: ['Project not found or you do not have access to it.'],
+    };
+    expect(
+      await call(NEWCOMER, 'list_dashboards', { projectId: MEMBER_PROJECT })
+    ).toMatchObject(denied);
+    expect(
+      await call(
+        NEWCOMER,
+        'list_dashboards',
+        { projectId: FOREIGN_PROJECT },
+        deps
+      )
+    ).toMatchObject(denied);
+  });
+
+  test('a call without a project never falls back to the shop', async () => {
+    const answer = await call(NEWCOMER, 'list_dashboards');
+    expect(answer.isError).toBe(true);
+    expect(answer.texts[0]).toContain('You cannot open any project yet');
+  });
+
+  test('a single project is used without naming it', async () => {
+    const answer = await call(SOLO, 'get_dashboard_urls');
+    expect(answer.isError).toBe(false);
+    expect(answer.texts).toHaveLength(1);
+    expect(answer.texts[0]).toContain(`/${SOLO_ORG}/${SOLO_PROJECT}`);
+  });
+
+  test('get_account says whose connection it is, without name or email', async () => {
+    const answer = await call(SOLO, 'get_account');
+    expect(answer.structuredContent).toEqual({
+      id: SOLO,
+      nickname: 'Solo workspace',
+    });
+    expect(JSON.parse(answer.texts[0] ?? '')).toEqual({
+      id: SOLO,
+      nickname: 'Solo workspace',
+    });
+    const newcomer = await call(NEWCOMER, 'get_account');
+    expect(newcomer.structuredContent).toEqual({ id: NEWCOMER });
+    const { body } = await listTools(accessToken());
+    const { tools } = (body as { result: { tools: { name: string }[] } })
+      .result;
+    expect(tools.find(({ name }) => name === 'get_account')).toMatchObject({
+      _meta: { 'openai/profile': true },
+      outputSchema: { required: ['id'] },
+      annotations: { readOnlyHint: true },
+    });
   });
 });
