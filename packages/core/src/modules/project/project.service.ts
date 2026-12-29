@@ -15,6 +15,7 @@ import { TABLE_NAMES } from '../../shared/ch-tables';
 import { hashClientSecret, newClientSecret } from '../../shared/client-secret';
 import { getId } from '../../slug-id';
 import { getClientByIdCached } from '../client/client.service';
+import { defaultAllowedOrigins } from '../onboarding/onboarding.constants';
 import type { IProjectFilters } from './project.constants';
 
 // `getLastEventPerProject` sends session_timezone=UTC; `getProjectEventsCount` is a
@@ -391,7 +392,7 @@ export function createProjectService(
         // may not, so fall back to the domain here.
         cors: (input.cors.length > 0 || !input.domain
           ? input.cors
-          : [input.domain]
+          : defaultAllowedOrigins(input.domain)
         ).map((c) => stripTrailingSlash(c)),
         crossDomain: input.crossDomain ?? false,
         allowUnsafeRevenueTracking: false,

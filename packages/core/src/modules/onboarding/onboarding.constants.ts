@@ -4,6 +4,33 @@ import { zTimezone } from '../organization/organization.constants';
 // Allowed next to the site's own origin: the install is first tried on a dev
 // server, and a refused event looks like a broken product.
 export const LOCAL_DEV_ORIGIN = 'http://localhost:*';
+const ANY_ORIGIN = '*';
+/** Loopback, private networks and the names reserved for them: never public. */
+const LOCAL_HOSTNAME =
+  /^(?:localhost|\[::1\]|(?:127|10)(?:\.\d+){3}|192\.168(?:\.\d+){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d+){2}|.+\.(?:localhost|local|test))$/;
+
+/** `http://localhost[:port]` for a page on the person's own computer or network. */
+export function asLocalhost(origin: string | undefined): string | undefined {
+  // Not URL.parse: this also runs in the dashboard, and older browsers lack it.
+  let url: URL;
+  try {
+    url = new URL(origin ?? '');
+  } catch {
+    return;
+  }
+  if (!LOCAL_HOSTNAME.test(url.hostname)) {
+    return;
+  }
+  return `http://localhost${url.port && `:${url.port}`}`;
+}
+
+/**
+ * What a new project accepts events from. A site that is not online yet has no
+ * public address to list, and one published later would be refused in silence.
+ */
+export function defaultAllowedOrigins(origin: string): string[] {
+  return asLocalhost(origin) ? [ANY_ORIGIN] : [origin, LOCAL_DEV_ORIGIN];
+}
 
 // Set by openpanel.dev on the first visit, readable by the dashboard because
 // both share the registrable domain. The value is URL-encoded JSON matching
