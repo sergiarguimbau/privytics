@@ -235,8 +235,8 @@ export default function Page() {
               <span className="h1-soft">Not who your visitors are.</span>
             </h1>
             <p className="sub">
-              Every event in your product, tracked without cookies and stored in
-              the EU. Free for your first 10,000 events a month.
+              Privytics tracks every event in your product without cookies and
+              stores it in the EU. Free for your first 10,000 events a month.
             </p>
             <div className="hero-cta">
               <a
@@ -699,6 +699,7 @@ export default function Page() {
             </div>
             <div className="footer-col">
               <h4>Company</h4>
+              <a href="/about">About</a>
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms</a>
               <a href="/dpa">DPA</a>

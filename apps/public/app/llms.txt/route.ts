@@ -236,6 +236,7 @@ ${postsSection()}
 ## Links
 
 - Home: ${BASE}
+- What Privytics is and its official addresses: ${BASE}/about
 - Sign up (free, no credit card): ${SIGNUP_URL}
 - Log in: ${LOGIN_URL}
 ${optionalLink('Live demo', DEMO_URL)}- Setup guides: ${BASE}/for

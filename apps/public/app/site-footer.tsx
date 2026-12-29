@@ -47,6 +47,7 @@ export function SiteFooter() {
 
         <div className="site-foot-col">
           <h4>Resources</h4>
+          <a href="/about">About</a>
           <a href="/#pricing">Pricing</a>
           <a href="/docs">Docs</a>
           <a href="/docs/claude">Claude</a>

@@ -18,17 +18,18 @@ const BASE = 'https://privytics.com';
 // the home or /for copy materially changes, DOCS_UPDATED when /docs or any
 // page under it does, and each legal date together with that document's "Last
 // updated" line in app/legal/content.json.
-const SITE_UPDATED = new Date('2026-12-05T00:00:00Z');
-const PRIVACY_UPDATED = new Date('2026-12-07T00:00:00Z');
+const SITE_UPDATED = new Date('2026-12-29T00:00:00Z');
+const PRIVACY_UPDATED = new Date('2026-12-29T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-16T00:00:00Z');
 const DPA_UPDATED = new Date('2026-12-05T00:00:00Z');
 const COOKIE_UPDATED = new Date('2026-11-17T00:00:00Z');
-const DOCS_UPDATED = new Date('2026-12-28T00:00:00Z');
+const DOCS_UPDATED = new Date('2026-12-29T00:00:00Z');
 
 // Keep in sync with the routes under apps/public/app.
 // /blog has no lastModified: it changes whenever a post does.
 const ROUTES: { path: string; priority: number; lastModified?: Date }[] = [
   { path: '', priority: 1, lastModified: SITE_UPDATED },
+  { path: '/about', priority: 0.8, lastModified: SITE_UPDATED },
   { path: '/docs', priority: 0.8, lastModified: DOCS_UPDATED },
   { path: '/docs/metrics', priority: 0.7, lastModified: DOCS_UPDATED },
   { path: '/docs/claude', priority: 0.7, lastModified: DOCS_UPDATED },

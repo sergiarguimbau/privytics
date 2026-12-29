@@ -6,6 +6,7 @@ export const TERMS_MD: string = content.terms;
 export const PRIVACY_MD: string = content.privacy;
 export const DPA_MD: string = content.dpa;
 export const COOKIE_MD: string = content.cookie;
+export const ABOUT_MD: string = content.about;
 export const DOCS_MD: string = content.docs;
 export const METRICS_DOCS_MD: string = content.metrics;
 // The assistant pages share everything after their own connect steps.

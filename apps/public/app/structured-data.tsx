@@ -25,6 +25,7 @@ export const ORGANIZATION = {
   // similarly named ones.
   sameAs: [
     SOURCE_URL,
+    'https://www.linkedin.com/company/privytics',
     'https://claude.ai/directory/privytics',
     'https://chatgpt.com/plugins/plugin_asdk_app_6b13719997748191bdff6164cc8d1d84',
     'https://mcptry.com/servers/com.privytics/mcp',
