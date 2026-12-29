@@ -1,9 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { ServiceDeps } from '../../../../services';
-import {
-  canWriteProject,
-  resolveProjectAccess,
-} from '../../../../shared/access-lookups';
+import { canWriteProject } from '../../../../shared/access-lookups';
 import {
   isOrganizationAdminRole,
   normalizeOrganizationRole,
@@ -11,7 +8,9 @@ import {
 import { countOwnedOrganizations } from '../../../organization/organization.service';
 import { isFreeProjectLimitReached } from '../../../project/project.service';
 import type { McpAuthContext } from '../auth';
-import { PLANS_URL, projectDashboardUrl } from './setup';
+import { describeSampleProject } from '../sample-project';
+import { listUserAccess } from '../user-projects';
+import { INSTALL_STEPS, PLANS_URL, projectDashboardUrl } from './setup';
 import { type McpToolDeps, withErrorHandling } from './shared';
 
 const DESCRIPTIONS: Record<McpAuthContext['clientType'], string> = {
@@ -21,48 +20,25 @@ const DESCRIPTIONS: Record<McpAuthContext['clientType'], string> = {
 };
 
 // Someone who signed up while connecting an assistant lands here with nothing.
-const NO_PROJECT_NEXT_STEP =
-  'There is no project yet. create_project makes one from a name and a site address, get_install_snippet returns the code for its framework, and check_events confirms that events arrive.';
+const NO_PROJECT_NEXT_STEP = `There is no project yet. create_project makes one from a name and an address; a site that is not online yet uses http://localhost and already counts its visits. ${INSTALL_STEPS}`;
+const NO_DATA_NEXT_STEP = `No project has received data yet. ${INSTALL_STEPS}`;
+
+function nextStep(projectCount: number, canCreateProject: boolean) {
+  if (projectCount > 0) {
+    return NO_DATA_NEXT_STEP;
+  }
+  // An invited member without access needs an admin, not a second workspace.
+  return canCreateProject ? NO_PROJECT_NEXT_STEP : undefined;
+}
 
 /** Privytics: every project the user can open, across their workspaces. */
 async function listUserProjects(deps: ServiceDeps, userId: string) {
-  const { db, config } = deps;
-  const members = await db.member.findMany({
-    where: { userId },
-    select: {
-      role: true,
-      projectScope: true,
-      organization: {
-        select: {
-          id: true,
-          name: true,
-          subscriptionState: true,
-        },
-      },
-      projects: { select: { projectId: true, level: true } },
-    },
-  });
-  const [projects, ownedOrganizations] = await Promise.all([
-    db.project.findMany({
-      where: {
-        organizationId: { in: members.map((m) => m.organization.id) },
-        deleteAt: null,
-      },
-      orderBy: { eventsCount: 'desc' },
-      select: {
-        id: true,
-        name: true,
-        organizationId: true,
-        domain: true,
-        types: true,
-        cors: true,
-        firstEventAt: true,
-      },
-    }),
+  const [{ memberships, projects }, ownedOrganizations] = await Promise.all([
+    listUserAccess(deps.db, userId),
     countOwnedOrganizations(deps, userId),
   ]);
   const organizations = await Promise.all(
-    members.map(async ({ organization, role }) => {
+    memberships.map(async ({ organization, role }) => {
       const memberRole = normalizeOrganizationRole(role);
       const canCreateProject =
         isOrganizationAdminRole(memberRole) &&
@@ -76,44 +52,33 @@ async function listUserProjects(deps: ServiceDeps, userId: string) {
       };
     })
   );
-  const memberOf = new Map(members.map((m) => [m.organization.id, m]));
-  const visibleProjects = projects.flatMap(
-    ({ cors, firstEventAt, ...project }) => {
-      const member = memberOf.get(project.organizationId);
-      const access =
-        member &&
-        resolveProjectAccess({
-          role: member.role,
-          projectScope: member.projectScope,
-          grant:
-            member.projects.find((row) => row.projectId === project.id) ?? null,
-        });
-      if (!access) {
-        return [];
-      }
-      return [
-        {
-          ...project,
-          allowedOrigins: cors,
-          firstEventAt: firstEventAt?.toISOString() ?? null,
-          access: canWriteProject(access) ? 'write' : 'read',
-          dashboardUrl: projectDashboardUrl(
-            config,
-            project.organizationId,
-            project.id
-          ),
-        },
-      ];
-    }
+  const hasData = projects.some(
+    ({ firstEventAt, eventsCount }) => firstEventAt !== null || eventsCount > 0
   );
-  // An invited member without access needs an admin, not a second workspace.
-  const canStartProject =
-    organizations.length === 0 || organizations.some((o) => o.canCreateProject);
+  const sampleProject = hasData ? null : await describeSampleProject(deps);
   return {
     organizations,
-    projects: visibleProjects,
-    ...(visibleProjects.length === 0 &&
-      canStartProject && { nextStep: NO_PROJECT_NEXT_STEP }),
+    projects: projects.map(
+      ({ cors, firstEventAt, eventsCount, access, ...project }) => ({
+        ...project,
+        allowedOrigins: cors,
+        firstEventAt: firstEventAt?.toISOString() ?? null,
+        access: canWriteProject(access) ? 'write' : 'read',
+        dashboardUrl: projectDashboardUrl(
+          deps.config,
+          project.organizationId,
+          project.id
+        ),
+      })
+    ),
+    ...(!hasData && {
+      nextStep: nextStep(
+        projects.length,
+        organizations.length === 0 ||
+          organizations.some((o) => o.canCreateProject)
+      ),
+    }),
+    ...(sampleProject && { sampleProject }),
     newWorkspaceIncludesFreePlan: ownedOrganizations === 0,
     plansUrl: PLANS_URL,
   };

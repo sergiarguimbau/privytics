@@ -25,6 +25,8 @@ export type McpAuthContext =
       userId: string;
       /** The OAuth client the user approved: which assistant is calling. */
       oauthClientId: string;
+      /** The call reads the example shop, not a project of the user's. */
+      isSample?: boolean;
     });
 
 export class McpAuthError extends Error {

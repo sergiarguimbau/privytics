@@ -253,6 +253,11 @@ export interface CoreConfig {
   apiPublicUrl: string | undefined;
   /** Set on the demo deployment only: every session resolves to this user. */
   demoUserId: string | undefined;
+  /**
+   * The public demo's project, which any MCP user may read before having data
+   * of their own, and the address of the dashboard that shows it.
+   */
+  sampleProject: { id: string; dashboardUrl: string } | undefined;
   /** CLICKHOUSE_CLUSTER. Must agree with what `migrate:deploy` created. */
   clickhouseClustered: boolean;
   /**

@@ -88,6 +88,10 @@ export function registerDashboardLinkTools(
           pages: `${base}/pages`,
           insights: `${base}/insights`,
         };
+        // The public demo leaves this page out.
+        if (context.clientType === 'user' && context.isSample) {
+          delete urls.insights;
+        }
 
         if (profileId) {
           urls.profile = `${base}/profiles/${segment(profileId)}`;

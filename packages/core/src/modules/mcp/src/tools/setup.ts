@@ -24,7 +24,7 @@ import {
   isFreeTierBlocked,
   isIngestionWoundDown,
 } from '../../../ingest/ingest.service';
-import { LOCAL_DEV_ORIGIN } from '../../../onboarding/onboarding.constants';
+import { defaultAllowedOrigins } from '../../../onboarding/onboarding.constants';
 import { createOnboardingProject } from '../../../onboarding/onboarding.service';
 import {
   FREE_PLAN_PROJECT_LIMIT_MESSAGE,
@@ -45,6 +45,11 @@ const SITE_URL = 'https://privytics.com';
 /** Informational only: assistant directories refuse checkout and upgrade links. */
 export const PLANS_URL = `${SITE_URL}/#pricing`;
 const DEFAULT_API_URL = 'https://api.privytics.com';
+const LOCAL_ORIGINS_NOTE =
+  'An entry for localhost also covers 127.0.0.1, private network addresses and .localhost, .test and .local names.';
+
+export const INSTALL_STEPS =
+  'get_install_snippet returns the code for the framework of the site or app, and check_events confirms that events arrive.';
 /** A self-hosted API_URL with a path is not known here; never our cloud's. */
 const UNKNOWN_API_URL = '<your API_URL>';
 
@@ -246,10 +251,9 @@ async function createProject(
   if ('error' in target) {
     return target;
   }
-  // Always explicit: onboarding falls back to `*` for a website without any.
   const cors =
     input.allowedOrigins ??
-    (domain ? [new URL(domain).origin, LOCAL_DEV_ORIGIN] : []);
+    (domain ? defaultAllowedOrigins(new URL(domain).origin) : []);
   const oauthClient = await deps.db.oauthClient.findUnique({
     where: { clientId: oauthClientId },
     select: { redirectUris: true },
@@ -306,7 +310,9 @@ async function createProject(
     allowedOrigins: cors.map((origin) => stripTrailingSlash(origin)),
     dashboardUrl,
     eventsAccepted: accepting,
-    ...(!accepting && { plansUrl: PLANS_URL }),
+    ...(accepting
+      ? { nextStep: INSTALL_STEPS }
+      : { plansUrl: PLANS_URL }),
   };
 }
 
@@ -368,7 +374,7 @@ function registerCreateProject(
         .max(MAX_ALLOWED_ORIGINS)
         .optional()
         .describe(
-          "Browser origins whose events are accepted. Defaults to the domain's origin and localhost."
+          `Browser origins whose events are accepted; events from any other are refused. ${LOCAL_ORIGINS_NOTE} Without it, the project accepts the domain's origin and localhost or, for a site that only runs locally, any origin, so that it keeps counting once it is published. Needed only for a site with several domains.`
         ),
       organizationId: z
         .string()
@@ -475,7 +481,7 @@ function eventsDetail(
     case 'no_recent_events':
       return 'The project has received events before, but none in the last 24 hours.';
     case 'none_yet':
-      return 'No events have arrived yet. Browser events are accepted only from the allowed origins; app and server SDKs send the client secret. Visits from automated or headless browsers count only on localhost and 127.0.0.1.';
+      return `No events have arrived yet. Browser events are accepted only from the allowed origins. ${LOCAL_ORIGINS_NOTE} App and server SDKs send the client secret. Visits from automated or headless browsers count only on localhost and 127.0.0.1.`;
     default:
       return `${BLOCKED_DETAIL[status]} Ingestion answers 202 {"blocked":true}, so the SDK reports success while the event is dropped. Plans: ${PLANS_URL}`;
   }

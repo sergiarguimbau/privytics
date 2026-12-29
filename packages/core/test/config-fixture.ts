@@ -15,6 +15,7 @@ export function testCoreConfig(
     dashboardUrl: '',
     apiPublicUrl: undefined,
     demoUserId: undefined,
+    sampleProject: undefined,
     clickhouseClustered: true,
     adminAuth: undefined,
     encryptionKey: undefined,

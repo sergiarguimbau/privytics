@@ -1078,6 +1078,7 @@ describe('every tool, as a member with write access', () => {
     const allTime = { startDate: '2000-01-01', endDate: '2099-01-01' };
     const charlie = { profileId: FIXTURE.profiles.charlie };
 
+    await answer('get_account', { projectId: undefined });
     await answer('list_projects', { projectId: undefined });
     const created = await answer('create_project', {
       projectId: undefined,

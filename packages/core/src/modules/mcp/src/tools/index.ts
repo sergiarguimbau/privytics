@@ -18,6 +18,7 @@ import { registerRetentionTools } from './analytics/retention';
 import { registerSessionTools } from './analytics/sessions';
 import { registerTrafficTools } from './analytics/traffic';
 import { registerUserFlowTools } from './analytics/user-flow';
+import { registerAccountTool } from './account';
 import { registerDashboardLinkTools } from './dashboard-links';
 import { registerDashboardManagementTools } from './dashboard-management';
 import { registerGscCannibalizationTools } from './gsc/cannibalization';
@@ -31,6 +32,9 @@ import type { McpToolDeps } from './shared';
 export function registerAllTools(server: McpServer, tools: McpToolDeps): void {
   // Project access — always call first to discover available projects
   registerProjectTools(server, tools);
+  if (tools.context.clientType === 'user') {
+    registerAccountTool(server, tools, tools.context);
+  }
   registerSetupTools(server, tools);
   registerDashboardLinkTools(server, tools);
   registerDashboardManagementTools(server, tools);

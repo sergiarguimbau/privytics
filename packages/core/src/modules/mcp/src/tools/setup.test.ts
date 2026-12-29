@@ -306,8 +306,8 @@ describe('create_project', () => {
       FREE_TIER_EVENTS_LIMIT
     );
     expect(organization?.attribution).toMatchObject({ utmSource: 'claude' });
-    // Explicit, never the `*` onboarding gives a website without origins.
-    const origins = ['http://localhost:3000', LOCAL_DEV_ORIGIN];
+    // Not online yet: whatever address it is published at must work.
+    const origins = ['*'];
     expect(organization?.projects[0]?.cors).toEqual(origins);
     expect(answer.json).toEqual({
       projectId: organization?.projects[0]?.id,
@@ -316,6 +316,7 @@ describe('create_project', () => {
       allowedOrigins: origins,
       dashboardUrl: `${DASHBOARD}/${organization?.id}/${organization?.projects[0]?.id}`,
       eventsAccepted: true,
+      nextStep: expect.stringContaining('get_install_snippet'),
     });
     expect(answer.text).not.toContain('mcpToken');
   });
@@ -638,7 +639,10 @@ describe('list_projects for a user', () => {
       },
     ]);
     expect(answer.json.newWorkspaceIncludesFreePlan).toBe(false);
-    expect(answer.json).not.toHaveProperty('nextStep');
+    // It has a project already: what is missing is the data.
+    expect(answer.json.nextStep).toContain('get_install_snippet');
+    expect(answer.json.nextStep).not.toContain('create_project');
+    expect(answer.json).not.toHaveProperty('sampleProject');
     expect(answer.json.plansUrl).toBe(PLANS_URL);
   });
 
@@ -879,9 +883,10 @@ describe('check_events', () => {
     });
   });
 
-  test('a user must name the project, for this tool and get_install_snippet', async () => {
-    const required =
-      'projectId is required. list_projects returns the projects you can access.';
+  test('a user with several projects must name one, for this tool and get_install_snippet', async () => {
+    const required = expect.stringContaining(
+      `projectId is required, because you can open 5 projects: ${RUN}-`
+    );
     expect(await callAsUser(user('checker'), 'check_events')).toMatchObject({
       isError: true,
       text: required,

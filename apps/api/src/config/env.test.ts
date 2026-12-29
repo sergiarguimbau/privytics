@@ -253,6 +253,20 @@ describe('derived values, computed once in the transform', () => {
     }
   });
 
+  it('sampleProject needs both halves', () => {
+    expect(loadConfig(base).core.sampleProject).toBeUndefined();
+    expect(
+      loadConfig({ ...base, MCP_SAMPLE_PROJECT_ID: 'shop' }).core.sampleProject
+    ).toBeUndefined();
+    expect(
+      loadConfig({
+        ...base,
+        MCP_SAMPLE_PROJECT_ID: 'shop',
+        MCP_SAMPLE_DASHBOARD_URL: 'https://demo.example/',
+      }).core.sampleProject
+    ).toEqual({ id: 'shop', dashboardUrl: 'https://demo.example' });
+  });
+
   it('adminAuth needs both halves or neither', () => {
     expect(loadConfig(base).core.adminAuth).toBeUndefined();
     expect(
