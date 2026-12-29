@@ -75,6 +75,7 @@ fs.writeFileSync(`${SCHEDULED}/dates.json`, JSON.stringify(dates));
 const include = [
   '/api/*',
   '/_scheduled/*',
+  '/hello/*',
   ...new Set(
     Object.values(changed)
       .flat()

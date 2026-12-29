@@ -5,6 +5,3 @@
 /sign-up https://app.privytics.com/onboarding 302
 /signup https://app.privytics.com/onboarding 302
 /register https://app.privytics.com/onboarding 302
-/hello/:site/:on https://app.privytics.com/onboarding?site=:site&on=:on&utm_source=email 302
-/hello/:site https://app.privytics.com/onboarding?site=:site&utm_source=email 302
-/hello/:site/ https://app.privytics.com/onboarding?site=:site&utm_source=email 302
