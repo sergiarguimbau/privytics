@@ -34,7 +34,7 @@ Privytics is web and product analytics without cookies, run from Spain by Sergi 
 - Which analytics tools its home page loads, and how much they weigh. Any browser that opens the page can see this.
 - Whether we wrote to you, and what you answered.
 
-Some websites we found through the public lists of Hacker News and Y Combinator. We did not buy a list, and we do not pass yours to anyone except the company that runs our mailbox.
+We found your website in a public list: Hacker News, Y Combinator, a directory of European products such as European Alternatives, Buy European or euro-stack, or the list of popular websites that Google publishes. We did not buy a list, and we do not pass yours to anyone except the company that runs our mailbox.
 
 ## How long we keep it
 
