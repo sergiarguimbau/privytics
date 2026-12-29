@@ -1,5 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { zOnboardingProject } from '@openpanel/core/modules/onboarding/onboarding.constants';
+import {
+  asLocalhost,
+  defaultAllowedOrigins,
+  zOnboardingProject,
+} from '@openpanel/core/modules/onboarding/onboarding.constants';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import {
@@ -44,21 +48,21 @@ export default function AddProject() {
       backend: false,
     },
   });
-  // The domain's origin is kept in "Allowed domains" as it is typed (a website
+  // The domain's origins are kept in "Allowed domains" as it is typed (a website
   // with none refuses every browser event); origins added by hand stay.
-  const mirroredOrigin = useRef<string | null>(null);
+  const mirroredOrigins = useRef<string[]>([]);
   const domainField = form.register('domain', {
     setValueAs: (value: string | null) => value && toOrigin(value),
   });
   const mirrorDomain = (domain: string) => {
-    const next = domain.includes('.') ? toOrigin(domain) : null;
-    const previous = mirroredOrigin.current;
-    mirroredOrigin.current = next;
-    const kept = form.getValues().cors.filter((origin) => origin !== previous);
-    form.setValue(
-      'cors',
-      next && !kept.includes(next) ? [next, ...kept] : kept
-    );
+    const origin = toOrigin(domain);
+    const isComplete = domain.includes('.') || asLocalhost(origin);
+    const previous = mirroredOrigins.current;
+    mirroredOrigins.current = isComplete ? defaultAllowedOrigins(origin) : [];
+    const kept = form
+      .getValues()
+      .cors.filter((entry) => !previous.includes(entry));
+    form.setValue('cors', [...new Set([...mirroredOrigins.current, ...kept])]);
   };
   const trpc = useTRPC();
   const queryClient = useQueryClient();
@@ -110,7 +114,7 @@ export default function AddProject() {
     if (!isWebsite) {
       form.setValue('domain', null);
       form.setValue('cors', []);
-      mirroredOrigin.current = null;
+      mirroredOrigins.current = [];
     }
   }, [isWebsite, form]);
 
@@ -180,7 +184,7 @@ export default function AddProject() {
                           {...domainField}
                           className="mb-4"
                           error={form.formState.errors.domain?.message}
-                          hint="The address of the site you will track."
+                          hint="The address of the site you will track. Not online yet? Enter localhost."
                           onBlur={(e) => {
                             domainField.onBlur(e);
                             const value = toOrigin(e.target.value);
@@ -202,7 +206,7 @@ export default function AddProject() {
                           render={({ field }) => (
                             <WithLabel
                               id="project-cors"
-                              hint="Sites allowed to send events to this project. Your domain is added for you; add any other domain that runs the same tracking code."
+                              hint="Sites allowed to send events to this project. Your domain and localhost are added for you; add any other domain that runs the same tracking code."
                               label="Allowed domains"
                             >
                               <TagInput

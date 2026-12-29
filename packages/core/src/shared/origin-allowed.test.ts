@@ -51,6 +51,45 @@ describe('isOriginAllowed', () => {
     expect(isOriginAllowed(entry, 'http://localhost.evil.com:80')).toBe(false);
   });
 
+  it('takes any address of the own computer or network for localhost', () => {
+    const local = [
+      'http://127.0.0.1:8000',
+      'http://[::1]:5173',
+      'http://192.168.1.35:3000',
+      'http://10.0.0.7',
+      'http://172.20.10.2:3000',
+      'https://myapp.test',
+      'http://myapp.localhost:3000',
+      'http://my-mac.local:3000',
+    ];
+    const elsewhere = [
+      'http://127.0.0.1.evil.com',
+      'http://192.168.1.35.evil.com:3000',
+      'http://172.32.0.1',
+      'http://8.8.8.8',
+      'https://myapp.test.com',
+      'https://localtest.example',
+    ];
+    const allowed = (cors: string[], origins: string[]) =>
+      origins.filter((origin) => isOriginAllowed(cors, origin));
+    expect(allowed(['https://foo.com', 'http://localhost:*'], local)).toEqual(
+      local
+    );
+    expect(allowed(['http://localhost:*'], elsewhere)).toEqual([]);
+    // Without localhost in the list, nothing local gets in.
+    expect(allowed(['https://foo.com'], local)).toEqual([]);
+    expect(allowed(['http://127.0.0.1:8000'], local)).toEqual([
+      'http://127.0.0.1:8000',
+    ]);
+    // A port in the entry still counts.
+    expect(allowed(['http://localhost:3000'], local)).toEqual([
+      'http://192.168.1.35:3000',
+      'http://172.20.10.2:3000',
+      'http://myapp.localhost:3000',
+      'http://my-mac.local:3000',
+    ]);
+  });
+
   it('treats regex syntax in an entry as literal text', () => {
     expect(isOriginAllowed(['*.fo+.com'], 'https://a.fooo.com')).toBe(false);
     expect(isOriginAllowed(['(a+)+*'], `https://${'a'.repeat(5000)}!`)).toBe(

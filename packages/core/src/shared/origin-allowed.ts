@@ -1,6 +1,8 @@
 // The browser-origin rule ingestion applies, shared with the tracking
 // diagnosis so what the chat reports is what the API enforces.
 
+import { asLocalhost } from '../modules/onboarding/onboarding.constants';
+
 const DOMAIN_PROTOCOL = /https?:\/\//;
 const DOMAIN_TRAILING_SLASH = /\/$/;
 const DOMAIN_PORT = /:\d+$/;
@@ -41,11 +43,23 @@ function originHost(origin: string | undefined): string | undefined {
   return host ? cleanDomain(host) : undefined;
 }
 
-/** Whether `origin` matches the project's allowed origins (`*.foo.com` wildcards and `*` included). */
+/**
+ * Whether `origin` matches the project's allowed origins (`*.foo.com` wildcards
+ * and `*` included). Many dev servers open 127.0.0.1, a `.test` name or, for a
+ * phone, the computer's network address: where localhost is allowed, so are they.
+ */
 export function isOriginAllowed(
   cors: string[],
   origin: string | undefined
 ): boolean {
+  const localOrigin = asLocalhost(origin);
+  return (
+    matchesOrigins(cors, origin) ||
+    (localOrigin !== undefined && matchesOrigins(cors, localOrigin))
+  );
+}
+
+function matchesOrigins(cors: string[], origin: string | undefined): boolean {
   const cleanedOrigin = cleanDomain(origin || '');
   const host = originHost(origin);
   const domainAllowed = cors.find((domain) => {

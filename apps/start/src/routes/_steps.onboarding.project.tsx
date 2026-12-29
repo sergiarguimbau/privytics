@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  defaultAllowedOrigins,
   LOCAL_DEV_ORIGIN,
   zOnboardingProject,
 } from '@openpanel/core/modules/onboarding/onboarding.constants';
@@ -217,7 +218,7 @@ function Component() {
   const [workspaceEdited, setWorkspaceEdited] = useState(false);
   const [showWorkspaceSettings, setShowWorkspaceSettings] = useState(false);
   const [showCorsInput, setShowCorsInput] = useState(false);
-  const autoOrigin = useRef<string | null>(null);
+  const completedWebsite = useRef<string | null>(null);
 
   useEffect(() => {
     trackFunnel('onboarding_project_viewed', { hasWorkspaces });
@@ -250,6 +251,7 @@ function Component() {
     if (!isWebsite) {
       form.setValue('domain', null);
       form.setValue('cors', []);
+      completedWebsite.current = null;
       setShowCorsInput(false);
     }
   }, [isWebsite, form]);
@@ -264,21 +266,21 @@ function Component() {
       return;
     }
     form.setValue('domain', value, { shouldValidate: true });
-    // The origin added for the website follows the website; the
+    // The origins added for the website follow the website; the
     // ones the user added by hand stay.
-    const cors = form.getValues().cors;
-    const previous = autoOrigin.current;
-    autoOrigin.current = value;
-    if (previous && cors.includes(previous)) {
-      form.setValue(
-        'cors',
-        cors.map((origin) => (origin === previous ? value : origin))
-      );
+    if (value === completedWebsite.current) {
       return;
     }
-    if (cors.length === 0) {
-      form.setValue('cors', [value, LOCAL_DEV_ORIGIN]);
-    }
+    const previous = completedWebsite.current
+      ? defaultAllowedOrigins(completedWebsite.current)
+      : [];
+    completedWebsite.current = value;
+    form.setValue('cors', [
+      ...new Set([
+        ...defaultAllowedOrigins(value),
+        ...form.getValues().cors.filter((origin) => !previous.includes(origin)),
+      ]),
+    ]);
   };
 
   // `enforceAccess` checks any organizationId key that is present, even an
@@ -475,7 +477,7 @@ function Component() {
         <div className="col gap-3 pb-10">
           <InputWithLabel
             error={form.formState.errors.domain?.message}
-            hint="Browser events are only accepted from this domain and from localhost, so you can test before you publish."
+            hint="Not online yet? Enter localhost. Browser events are accepted from this domain and from your own computer, so you can test before you publish."
             inputMode="url"
             label="Website URL"
             placeholder="acme.com"

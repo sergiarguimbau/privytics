@@ -293,7 +293,10 @@ test('createProjectForOrganization allows the domain when no origins were given'
     types: ['website'],
   });
 
-  expect(result.project.cors).toEqual(['https://example.com']);
+  expect(result.project.cors).toEqual([
+    'https://example.com',
+    'http://localhost:*',
+  ]);
 });
 
 test('createProjectForOrganization keeps explicit origins and adds none without a domain', async () => {
