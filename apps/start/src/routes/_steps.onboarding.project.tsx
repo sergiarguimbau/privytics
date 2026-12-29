@@ -32,6 +32,7 @@ import {
 import TagInput from '@/components/forms/tag-input';
 import FullPageLoadingState from '@/components/full-page-loading-state';
 import { OnboardingHeading } from '@/components/onboarding/onboarding-heading';
+import { SerieIcon } from '@/components/report-chart/common/serie-icon';
 import { Button } from '@/components/ui/button';
 import { Combobox } from '@/components/ui/combobox';
 import { Label } from '@/components/ui/label';
@@ -44,9 +45,10 @@ import {
   trackFunnel,
   useSecondsOnStep,
 } from '@/utils/funnel-tracking';
+import { zPersonalLink } from '@/utils/personal-link';
 import { isSignedIn } from '@/utils/route-session';
 
-const validateSearch = z.object({
+const validateSearch = zPersonalLink.extend({
   inviteId: z.string().optional(),
   // Set by the OAuth sign-up redirect (sign-in-oauth.tsx).
   signup: z.enum(['google', 'github']).optional().catch(undefined),
@@ -54,9 +56,12 @@ const validateSearch = z.object({
 export const Route = createFileRoute('/_steps/onboarding/project')({
   component: Component,
   validateSearch,
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, search }) => {
     if (!(await isSignedIn(context))) {
-      throw redirect({ to: '/onboarding' });
+      throw redirect({
+        to: '/onboarding',
+        search: { site: search.site, on: search.on },
+      });
     }
   },
   loader: async ({ context, location }) => {
@@ -109,12 +114,20 @@ const PROJECT_TYPES: {
   },
 ];
 
+// Counts the workspaces that came from the links we write to people.
+const PERSONAL_LINK_ATTRIBUTION = {
+  utmSource: 'email',
+  utmCampaign: 'personal-link',
+};
+
 const TIMEZONES = ['UTC', ...Intl.supportedValuesOf('timeZone')].map(
   (zone) => ({ value: zone, label: zone })
 );
 
 function Component() {
   const workspaceFieldId = useId();
+  const { signup, site, on } = Route.useSearch();
+  const siteOrigin = site ? toOrigin(site) : '';
   const trpc = useTRPC();
   const queryClient = useQueryClient();
   const { data: organizations } = useQuery(
@@ -182,6 +195,7 @@ function Component() {
           params: {
             projectId: res.projectId!,
           },
+          search: { site, on },
         });
       },
     })
@@ -192,10 +206,10 @@ function Component() {
     defaultValues: {
       organization: '',
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      project: '',
-      domain: '',
-      cors: [],
-      website: false,
+      project: site ?? '',
+      domain: siteOrigin,
+      cors: siteOrigin ? defaultAllowedOrigins(siteOrigin) : [],
+      website: Boolean(site),
       app: false,
       backend: false,
     },
@@ -218,13 +232,14 @@ function Component() {
   const [workspaceEdited, setWorkspaceEdited] = useState(false);
   const [showWorkspaceSettings, setShowWorkspaceSettings] = useState(false);
   const [showCorsInput, setShowCorsInput] = useState(false);
-  const completedWebsite = useRef<string | null>(null);
+  const completedWebsite = useRef<string | null>(siteOrigin || null);
+  // A personal link already answers every question of the form.
+  const [showForm, setShowForm] = useState(!site);
 
   useEffect(() => {
     trackFunnel('onboarding_project_viewed', { hasWorkspaces });
   }, [hasWorkspaces]);
 
-  const { signup } = Route.useSearch();
   useEffect(() => {
     if (!signup) {
       return;
@@ -294,6 +309,7 @@ function Component() {
       mutation.mutate({
         ...values,
         organization,
+        attribution: site ? PERSONAL_LINK_ATTRIBUTION : undefined,
       });
       return;
     }
@@ -307,6 +323,8 @@ function Component() {
     trackFunnel('onboarding_project_invalid', {
       fields: Object.keys(errors),
     });
+    // The field that needs attention may be behind the summary.
+    setShowForm(true);
   };
 
   const typeError =
@@ -314,15 +332,50 @@ function Component() {
     form.formState.errors.app?.message ??
     form.formState.errors.backend?.message;
 
+  const submit = (event: React.FormEvent) => {
+    // Enter submits while the field still has focus, so no blur ran.
+    completeWebsite();
+    return form.handleSubmit(onSubmit, onInvalid)(event);
+  };
+
+  // Someone with a workspace still has to say which one the project goes in.
+  if (site && !(showForm || hasWorkspaces)) {
+    return (
+      <form className="col gap-8" onSubmit={submit}>
+        <OnboardingHeading
+          description="Your link already answered the questions. Check it is the right website and create the project."
+          title={`Set up ${site}`}
+        />
+        <div className="row items-center gap-4 rounded-xl border p-5">
+          <SerieIcon className="size-8 shrink-0" name={siteOrigin} />
+          <div className="col min-w-0 flex-1 gap-0.5">
+            <div className="truncate font-medium">{projectName}</div>
+            <div className="truncate text-muted-foreground text-sm">
+              Website · Free plan, 10,000 events a month
+            </div>
+          </div>
+          <button
+            className="shrink-0 text-sm underline-offset-4 hover:underline"
+            onClick={() => setShowForm(true)}
+            type="button"
+          >
+            Change
+          </button>
+        </div>
+        <Button
+          className="w-full"
+          loading={mutation.isPending}
+          size="xl"
+          type="submit"
+        >
+          Create project
+        </Button>
+      </form>
+    );
+  }
+
   return (
-    <form
-      className="col"
-      onSubmit={(event) => {
-        // Enter submits while the field still has focus, so no blur ran.
-        completeWebsite();
-        return form.handleSubmit(onSubmit, onInvalid)(event);
-      }}
-    >
+    <form className="col" onSubmit={submit}>
       <OnboardingHeading
         className="mb-10"
         description="A project is one website, app or service you want to track. You can add more later."

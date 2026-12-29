@@ -20,14 +20,17 @@ import {
   oauthContinueUrl,
 } from '@/integrations/auth/oauth-query';
 import { failureReason, trackFunnel } from '@/utils/funnel-tracking';
+import { createProjectPath, type PersonalLink } from '@/utils/personal-link';
 
 const validator = zSignUpEmail;
 type IForm = z.infer<typeof validator>;
 
 export function SignUpEmailForm({
   inviteId,
+  personalLink = {},
 }: {
   inviteId: string | undefined;
+  personalLink?: PersonalLink;
 }) {
   const authClient = useAuthClient();
   const mutation = useMutation({
@@ -54,7 +57,8 @@ export function SignUpEmailForm({
         });
       }
       toast.success('Successfully signed up');
-      window.location.href = continueUrl ?? '/';
+      window.location.href =
+        continueUrl ?? (personalLink.site ? createProjectPath(personalLink) : '/');
     },
     onError(error) {
       trackFunnel('auth_signup_failed', {

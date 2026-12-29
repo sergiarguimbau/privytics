@@ -34,6 +34,8 @@ export type FunnelEvent =
   | 'onboarding_project_create_failed'
   | 'onboarding_connect_viewed'
   | 'onboarding_install_method_selected'
+  | 'onboarding_install_help_used'
+  | 'onboarding_site_platform_selected'
   | 'onboarding_framework_selected'
   | 'onboarding_framework_guide_clicked'
   | 'onboarding_snippet_copied'

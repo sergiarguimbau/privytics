@@ -1,6 +1,6 @@
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, redirect, useLocation } from '@tanstack/react-router';
-import { AlertCircleIcon, MailOpenIcon } from 'lucide-react';
+import { AlertCircleIcon, CheckIcon, MailOpenIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { z } from 'zod';
 import { AuthHeading } from '@/components/auth/auth-shell';
@@ -12,12 +12,19 @@ import { useAppContext } from '@/hooks/use-app-context';
 import { signedOAuthSearch } from '@/integrations/auth/oauth-query';
 import { useTRPC } from '@/integrations/trpc/react';
 import { trackFunnel } from '@/utils/funnel-tracking';
+import { zPersonalLink } from '@/utils/personal-link';
 import { isSignedIn } from '@/utils/route-session';
 import { createEntityTitle, PAGE_TITLES } from '@/utils/title';
 
-const validateSearch = z.object({
+const validateSearch = zPersonalLink.extend({
   inviteId: z.string().optional(),
 });
+
+const PERSONAL_POINTS = [
+  'Runs next to Google Analytics or whatever you use now, so you can compare both.',
+  'One snippet to paste. If you would rather not, we install it with you, free.',
+  'Not for you? Delete the snippet and everything is as it was.',
+];
 export const Route = createFileRoute('/_public/onboarding')({
   head: () => ({
     meta: [
@@ -34,6 +41,12 @@ export const Route = createFileRoute('/_public/onboarding')({
         throw redirect({
           to: '/invite/$inviteId',
           params: { inviteId: search.inviteId },
+        });
+      }
+      if (search.site) {
+        throw redirect({
+          to: '/onboarding/project',
+          search: { site: search.site, on: search.on },
         });
       }
       throw redirect({ to: '/' });
@@ -72,7 +85,8 @@ export const Route = createFileRoute('/_public/onboarding')({
 });
 
 function Component() {
-  const { inviteId } = Route.useSearch();
+  const { inviteId, site, on } = Route.useSearch();
+  const personalLink = { site, on };
   const { isSelfHosted } = useAppContext();
   const trpc = useTRPC();
   const { data: providers } = useSuspenseQuery(
@@ -97,8 +111,9 @@ function Component() {
       inviteExpired: invite?.isExpired ?? null,
       google: providers.google,
       github: providers.github,
+      isPersonalLink: Boolean(site),
     });
-  }, [inviteId, invite?.isExpired, providers.google, providers.github]);
+  }, [inviteId, invite?.isExpired, providers.google, providers.github, site]);
 
   const signInHref = inviteId
     ? `/login?inviteId=${encodeURIComponent(inviteId)}`
@@ -112,7 +127,21 @@ function Component() {
 
   return (
     <div className="col w-full gap-8">
-      <AuthHeading description={description} title="Create your account" />
+      <AuthHeading
+        description={description}
+        title={site ? `Analytics for ${site}` : 'Create your account'}
+      />
+
+      {site && !isSelfHosted && (
+        <ul className="col gap-2.5 rounded-xl bg-def-200 p-4 text-sm">
+          {PERSONAL_POINTS.map((point) => (
+            <li className="row items-start gap-2.5" key={point}>
+              <CheckIcon className="mt-0.5 shrink-0 text-highlight" size={16} />
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {invite && !invite.isExpired && (
         <div className="row items-start gap-3 rounded-xl bg-def-200 p-4">
@@ -151,6 +180,7 @@ function Component() {
             {providers.google && (
               <SignInOAuth
                 inviteId={inviteId}
+                personalLink={personalLink}
                 provider="google"
                 type="sign-up"
               />
@@ -158,6 +188,7 @@ function Component() {
             {providers.github && (
               <SignInOAuth
                 inviteId={inviteId}
+                personalLink={personalLink}
                 provider="github"
                 type="sign-up"
               />
@@ -167,7 +198,7 @@ function Component() {
         </>
       )}
 
-      <SignUpEmailForm inviteId={inviteId} />
+      <SignUpEmailForm inviteId={inviteId} personalLink={personalLink} />
 
       {!isSelfHosted && (
         <p className="text-center text-muted-foreground text-xs leading-relaxed">

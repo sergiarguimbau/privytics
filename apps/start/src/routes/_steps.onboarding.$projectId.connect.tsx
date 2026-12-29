@@ -25,7 +25,9 @@ import {
   useMcpToken,
 } from '@/hooks/use-client-secret';
 import { useTRPC } from '@/integrations/trpc/react';
+import { cn } from '@/utils/cn';
 import { trackFunnel, useSecondsOnStep } from '@/utils/funnel-tracking';
+import { zPersonalLink } from '@/utils/personal-link';
 import { isSignedIn } from '@/utils/route-session';
 import { createEntityTitle, PAGE_TITLES } from '@/utils/title';
 
@@ -39,6 +41,7 @@ export const Route = createFileRoute('/_steps/onboarding/$projectId/connect')({
     }
   },
   component: Component,
+  validateSearch: zPersonalLink,
   loader: async ({ context, params }) => {
     const projectQuery =
       context.trpc.project.getProjectWithClients.queryOptions({
@@ -83,6 +86,7 @@ export const Route = createFileRoute('/_steps/onboarding/$projectId/connect')({
 
 function Component() {
   const { projectId } = Route.useParams();
+  const { site, on } = Route.useSearch();
   const trpc = useTRPC();
   const { apiUrl, scriptUrl } = useAppContext();
   const { data: project } = useQuery(
@@ -161,13 +165,16 @@ function Component() {
           <>
             Add the snippet to{' '}
             <strong className="text-foreground">{project.name}</strong> and we
-            confirm the first event right here. Your keys stay on the side; you
-            can also do this later from the dashboard.
+            confirm the first event right here.{' '}
+            {site
+              ? 'Keep the analytics you have: both run side by side, so you can compare them for as long as you like.'
+              : 'Your keys stay on the side; you can also do this later from the dashboard.'}
           </>
         }
         title={`Install ${BRAND.name}`}
       />
-      <aside className={sidebarPlacement}>
+      {/* Whoever comes from a personal link reads it on a phone: steps first. */}
+      <aside className={cn(sidebarPlacement, site && 'max-lg:order-last')}>
         <FirstEventStatus
           events={events}
           help={
@@ -201,9 +208,12 @@ function Component() {
       <div className="col gap-10 lg:col-start-1">
         <InstallGuide
           context={context}
+          defaultMethod={site ? 'manual' : 'ai'}
+          on={on}
           projectId={project.id}
           projectName={project.name}
           projectTypes={project.types}
+          site={site}
         />
         <div className="row items-center justify-between gap-4 border-t pt-8">
           {isVerified ? (

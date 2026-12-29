@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { InstallHelp } from './install-help';
 import { InstallManual } from './install-manual';
 import type { SnippetContext } from './install-snippets';
 import { InstallWithAi } from './install-with-ai';
 import { cn } from '@/utils/cn';
 import { trackFunnel } from '@/utils/funnel-tracking';
 
-type InstallMethod = 'ai' | 'manual';
+type InstallMethod = 'ai' | 'manual' | 'help';
 type ProjectType = 'website' | 'app' | 'backend';
 
 const METHODS: { key: InstallMethod; label: string; hint: string }[] = [
@@ -17,7 +18,12 @@ const METHODS: { key: InstallMethod; label: string; hint: string }[] = [
   {
     key: 'manual',
     label: 'Manual setup',
-    hint: 'Copy the snippet for your framework',
+    hint: 'Copy the snippet for your site',
+  },
+  {
+    key: 'help',
+    label: 'Get help',
+    hint: 'Send it to whoever runs the site',
   },
 ];
 
@@ -27,15 +33,20 @@ interface Props {
   projectTypes: ProjectType[];
   context: SnippetContext;
   defaultMethod?: InstallMethod;
+  /** From a personal link: the website and what it is built with. */
+  site?: string;
+  on?: string;
 }
 
-/** The two ways to add the SDK, as a segmented switch. */
+/** The ways to add the SDK, as a segmented switch. */
 export function InstallGuide({
   projectId,
   projectName,
   projectTypes,
   context,
   defaultMethod = 'ai',
+  site,
+  on,
 }: Props) {
   const [method, setMethod] = useState<InstallMethod>(defaultMethod);
 
@@ -51,7 +62,7 @@ export function InstallGuide({
     <div className="col gap-6">
       <div
         aria-label="Installation method"
-        className="grid grid-cols-2 gap-1 rounded-xl bg-def-200 p-1 dark:bg-def-300"
+        className="grid grid-cols-3 gap-1 rounded-xl bg-def-200 p-1 dark:bg-def-300"
         role="tablist"
       >
         {METHODS.map((item) => {
@@ -61,7 +72,7 @@ export function InstallGuide({
               aria-controls={`install-${item.key}`}
               aria-selected={active}
               className={cn(
-                'col items-start gap-0.5 rounded-lg px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'col items-start gap-0.5 rounded-lg px-3 py-2.5 text-left sm:px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 active
                   ? 'bg-background shadow-sm'
                   : 'text-muted-foreground hover:text-foreground'
@@ -85,18 +96,28 @@ export function InstallGuide({
         id={`install-${method}`}
         role="tabpanel"
       >
-        {method === 'ai' ? (
+        {method === 'ai' && (
           <InstallWithAi
             context={context}
             projectId={projectId}
             projectName={projectName}
             projectTypes={projectTypes}
           />
-        ) : (
+        )}
+        {method === 'manual' && (
           <InstallManual
             context={context}
+            on={on}
             projectId={projectId}
             projectTypes={projectTypes}
+          />
+        )}
+        {method === 'help' && (
+          <InstallHelp
+            context={context}
+            projectId={projectId}
+            projectName={projectName}
+            site={site}
           />
         )}
       </div>

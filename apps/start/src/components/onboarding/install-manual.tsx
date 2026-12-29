@@ -8,7 +8,15 @@ import {
   scriptUrlOf,
   usesClientSecret,
 } from './install-snippets';
+import { installTarget, pastesScript, SITE_PLATFORMS } from './site-platforms';
 import Syntax from '@/components/syntax';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { trackFunnel } from '@/utils/funnel-tracking';
 
 type ProjectType = 'website' | 'app' | 'backend';
@@ -17,19 +25,27 @@ interface Props {
   projectId: string;
   projectTypes: ProjectType[];
   context: SnippetContext;
+  /** What a personal link says the site is built with. */
+  on?: string;
 }
 
-export function InstallManual({ projectId, projectTypes, context }: Props) {
+export function InstallManual({ projectId, projectTypes, context, on }: Props) {
+  const [target] = useState(() => installTarget(on));
   const [framework, setFramework] = useState<Framework>(
-    () => frameworksFor(projectTypes).suggested[0]!
+    () => target.framework ?? frameworksFor(projectTypes).suggested[0]!
   );
+  const [platform, setPlatform] = useState(target.platform);
   const frameworkLabelId = useId();
+  const platformLabelId = useId();
   const snippets = getInstallSnippets(framework, context);
   const secretMissing = usesClientSecret(framework) && !context.clientSecret;
   const scriptUrl = scriptUrlOf(context);
   const loadsScript = snippets.some((snippet) =>
     snippet.code.includes(scriptUrl)
   );
+
+  // Site builders have their own box for it, described above the snippet.
+  const pastesElsewhere = pastesScript(framework) && platform.key !== 'code';
 
   const select = (next: Framework | null) => {
     if (!next) {
@@ -40,6 +56,18 @@ export function InstallManual({ projectId, projectTypes, context }: Props) {
       framework: next.key,
     });
     setFramework(next);
+  };
+
+  const selectPlatform = (key: string) => {
+    const next = SITE_PLATFORMS.find((candidate) => candidate.key === key);
+    if (!next) {
+      return;
+    }
+    trackFunnel('onboarding_site_platform_selected', {
+      projectId,
+      platform: next.key,
+    });
+    setPlatform(next);
   };
 
   return (
@@ -56,6 +84,52 @@ export function InstallManual({ projectId, projectTypes, context }: Props) {
         />
       </div>
 
+      {pastesScript(framework) && (
+        <div className="col gap-3 rounded-xl bg-def-200 p-4 dark:bg-def-300">
+          <div className="row flex-wrap items-center gap-3">
+            <span className="font-medium" id={platformLabelId}>
+              Where do you paste it?
+            </span>
+            <Select onValueChange={selectPlatform} value={platform.key}>
+              <SelectTrigger
+                aria-labelledby={platformLabelId}
+                className="w-full bg-background sm:w-56"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {SITE_PLATFORMS.map((candidate) => (
+                  <SelectItem key={candidate.key} value={candidate.key}>
+                    {candidate.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <p>{platform.steps}</p>
+          {platform.note && (
+            <p className="text-muted-foreground text-sm">{platform.note}</p>
+          )}
+          {platform.guide && (
+            <a
+              className="row items-center gap-1.5 self-start text-sm underline hover:text-foreground"
+              href={platform.guide}
+              onClick={() =>
+                trackFunnel('onboarding_framework_guide_clicked', {
+                  projectId,
+                  framework: platform.key,
+                })
+              }
+              rel="noreferrer"
+              target="_blank"
+            >
+              Step by step for {platform.name}
+              <ExternalLinkIcon size={14} />
+            </a>
+          )}
+        </div>
+      )}
+
       <div className="col gap-5">
         {snippets.map((snippet, index) => (
           <div className="col gap-2" key={snippet.title}>
@@ -63,7 +137,7 @@ export function InstallManual({ projectId, projectTypes, context }: Props) {
               <span className="center-center size-5 rounded-full bg-def-200 text-xs tabular-nums dark:bg-def-300">
                 {index + 1}
               </span>
-              {snippet.title}
+              {pastesElsewhere ? 'Copy this code' : snippet.title}
             </div>
             <Syntax
               className="border"

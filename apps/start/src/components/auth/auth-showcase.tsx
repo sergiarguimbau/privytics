@@ -10,7 +10,7 @@ const ROTATE_EVERY_MS = 7000;
 const TESTIMONIALS: { quote: string; author: string; site?: string }[] = [
   {
     quote:
-      'Funnels, retention, and session replay. The depth of the big tools, without the mess.',
+      'Traffic, funnels and retention. The depth of the big tools, without the mess.',
     author: BRAND.name,
   },
   {

@@ -6,6 +6,7 @@ import { useAppContext } from '@/hooks/use-app-context';
 import { unwrap, useAuthClient } from '@/integrations/auth/client';
 import { leaveIfOAuthLinkExpired } from '@/integrations/auth/oauth-query';
 import { failureReason, trackFunnel } from '@/utils/funnel-tracking';
+import { createProjectPath, type PersonalLink } from '@/utils/personal-link';
 
 export type OAuthProvider = 'google' | 'github';
 
@@ -60,11 +61,13 @@ export function SignInOAuth({
   provider,
   type,
   inviteId,
+  personalLink = {},
   isLastUsed,
 }: {
   provider: OAuthProvider;
   type: 'sign-in' | 'sign-up';
   inviteId?: string;
+  personalLink?: PersonalLink;
   isLastUsed?: boolean;
 }) {
   const authClient = useAuthClient();
@@ -75,12 +78,15 @@ export function SignInOAuth({
       unwrap(
         authClient.signIn.social({
           provider,
-          callbackURL: dashboardUrl,
+          // An existing account that followed a personal link gets its project.
+          callbackURL: personalLink.site
+            ? `${dashboardUrl}${createProjectPath(personalLink)}`
+            : dashboardUrl,
           // New accounts land where `/` would send them anyway, tagged so
           // onboarding can count the sign-up. Invited users skip onboarding.
           newUserCallbackURL: inviteId
             ? undefined
-            : `${dashboardUrl}/onboarding/project?signup=${provider}`,
+            : `${dashboardUrl}${createProjectPath(personalLink, { signup: provider })}`,
           errorCallbackURL: `${dashboardUrl}/login`,
           additionalData: inviteId ? { inviteId } : undefined,
         })
